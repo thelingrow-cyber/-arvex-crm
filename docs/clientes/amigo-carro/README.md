@@ -1,7 +1,7 @@
 # Cliente: amigo do carro
 
 **Status:** cliente desde 30/10/2026, o primeiro teste da ARVEX como empresa AI native (serviço entregue por software).
-**Nome / @:** _pendente_. Pedir ao Vitor.
+**Nome:** Álvaro Reis (WhatsApp na instância `maquina-vitor`: `226061459710093@lid`). **@:** _pendente_.
 **Nicho:** SUVs grandes e picapes, com foco em lançamentos, híbridos e chineses (GWM, BYD/Denza) contra os "queridinhos" (SW4, H9, Hilux, Ranger, Amarok, S10, Defender).
 
 ## O que a ARVEX entrega
@@ -43,7 +43,7 @@ Detalhes do molde:
 
 ## Pendências para virar cliente de verdade
 
-- [ ] Nome e @ dele, e acesso às métricas do Instagram (prova do teste).
+- [ ] @ dele (nome já: Álvaro) e acesso às métricas do Instagram (prova do teste).
 - [ ] Combinar o escopo: quantos vídeos por semana e se ele quer pauta e roteiro ou só edição.
 - [ ] Preço, mesmo que de amigo. A tese só fica provada se ele pagar pelo resultado mais de uma vez.
 - [ ] Linha de base: seguidores e views médias **antes** da ARVEX, para medir depois.
