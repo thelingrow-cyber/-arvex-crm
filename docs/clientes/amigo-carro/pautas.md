@@ -13,6 +13,7 @@ O pauteiro alimenta este banco a partir de notícias automotivas (lançamentos n
 - Tank 400 × SW4/H9/Pajero
 - Denza B5 × Defender/SW4/H9
 - Hilux 2027 × Ranger/Amarok/S10
+- Jetour G700 (904 cv, ~R$ 500 mil) × marcas tradicionais
 
 ## Próximas
 

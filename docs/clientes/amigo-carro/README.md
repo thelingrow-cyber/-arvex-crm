@@ -27,6 +27,7 @@ Detalhes do molde:
   - `tools/video-recut/work/2026-10-29-amigo-carro/clipes`: Hilux nova, Ranger, Amarok, S10.
   - `tools/video-recut/work/2026-10-23-amigo-3/clipes`: Denza, Defender.
   - `tools/video-recut/videos/2026-10-amigo-carro-2/clipes`: Tank 400, H9, SW4, Pajero.
+  - `tools/video-recut/work/2026-11-04-amigo-carro/clipes`: Jetour G700 (filme oficial, Jetour UAE, Autonews).
 - Baixar só trechos curtos: `yt-dlp --download-sections`.
 
 ## Entregues
@@ -38,6 +39,7 @@ Detalhes do molde:
 | 22/10 | Tank 400 × SW4/H9 | Ronan `Dc7MgQRixax` |
 | 23/10 | Denza B5 × Defender | Ronan `DexrQ-zicTh` |
 | 29/10 | Hilux 2027 "já nasceu velha?" | Ronan `DdXN8QFCS1C` |
+| 04/11 | Jetour G700 "904 cv por R$ 500 mil" | — (roteiro dele) |
 
 ## Pendências para virar cliente de verdade
 
