@@ -21,12 +21,14 @@
 3. A ARVEX baixa (`rclone copy drive:Carros/Crus/<arquivo> ~/Downloads`), limpa (`tools/video-recut/limpar.cjs`), monta (cópia de `molde/montar.py` em `tools/video-recut/work/AAAA-MM-DD-amigo-<carro>/`) e entrega em **`Carros/Prontos/AAAA-MM-DD Modelo - tema.mp4`**.
 
 Detalhes do molde:
+- **PC com pouca RAM:** a headline sobreposta com `-loop` travava o ffmpeg perto dos 26 s (05/11). Aplicar a headline nos primeiros pedaços e montar em etapas: pedaços → `top.mp4` (concat) + `bot.mp4` (tonemap) → `vstack`.
 - O bruto vem do iPhone em HDR. O `montar.py` já faz o tonemap; sem isso o rosto sai branco.
 - Ele grava com legenda própria, que fica na faixa de baixo (crop `y=740`).
 - Acervo de clipes já baixado:
   - `tools/video-recut/work/2026-10-29-amigo-carro/clipes`: Hilux nova, Ranger, Amarok, S10.
   - `tools/video-recut/work/2026-10-23-amigo-3/clipes`: Denza, Defender.
   - `tools/video-recut/videos/2026-10-amigo-carro-2/clipes`: Tank 400, H9, SW4, Pajero.
+  - `tools/video-recut/work/2026-11-05-amigo-carro/clipes`: GWM (fábrica BR, H6, H7, Ora 03, Ora 5) e BYD Dolphin.
   - `tools/video-recut/work/2026-11-04-amigo-carro/clipes`: Jetour G700 (filme oficial, Jetour UAE, Autonews).
 - Baixar só trechos curtos: `yt-dlp --download-sections`.
 
@@ -40,6 +42,7 @@ Detalhes do molde:
 | 23/10 | Denza B5 × Defender | Ronan `DexrQ-zicTh` |
 | 29/10 | Hilux 2027 "já nasceu velha?" | Ronan `DdXN8QFCS1C` |
 | 04/11 | Jetour G700 "904 cv por R$ 500 mil" | — (roteiro dele) |
+| 05/11 | GWM no top 10 de outubro | — (roteiro dele) |
 
 ## Pendências para virar cliente de verdade
 

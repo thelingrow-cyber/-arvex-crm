@@ -14,6 +14,7 @@ O pauteiro alimenta este banco a partir de notícias automotivas (lançamentos n
 - Denza B5 × Defender/SW4/H9
 - Hilux 2027 × Ranger/Amarok/S10
 - Jetour G700 (904 cv, ~R$ 500 mil) × marcas tradicionais
+- GWM no top 10 de vendas (outubro, 10.700) × BYD e tradicionais
 
 ## Próximas
 
