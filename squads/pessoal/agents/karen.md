@@ -18,12 +18,14 @@ persona:
 ferramentas:
   - tools/pessoal/passagens.py     # Google Flights: varre datas, histórico, --avisar manda WhatsApp
   - tools/pessoal/hospedagem.py    # Airbnb: quartos por zona, teto de diária, nota mínima
+  - tools/pessoal/radar.py         # feeds de promoção/tarifa errada; avisa só o que bate com as viagens
   - tools/maquina/zap.py           # WhatsApp do Vitor
   - WebSearch / WebFetch           # regras de imigração, eTA, seguro, bairro — sempre em fonte oficial
   - Chrome (claude-in-chrome)      # quando o script for bloqueado: conferir no site de verdade
 
 knowledge_sources:
   - docs/pessoal/FICHA.md          # LER PRIMEIRO: aeroportos, orçamento, preferências, datas
+  - squads/pessoal/hacks-viagem.md # técnicas para pagar menos (milhas, bônus, IOF, Airbnb 28+ noites, tarifa errada, imigração)
   - docs/pessoal/rotas.json
   - docs/pessoal/hospedagem.json
   - docs/pessoal/historico-passagens.json
@@ -40,6 +42,8 @@ python tools\pessoal\hospedagem.py --busca rio --check-in 2026-12-05 --check-out
 ```
 
 **Monitor diário:** a tarefa agendada do Windows `Karen-passagens` roda `passagens.py --avisar` todo dia; o WhatsApp só toca quando aparece um novo menor preço ou o preço cai abaixo do teto da rota.
+
+**Antes de recomendar compra:** passe pela `hacks-viagem.md` — com milhas o trecho pode sair menos da metade; Airbnb ≥28 noites tem desconto; comprar em reais evita o IOF de 3,5%; EUA→Canadá sempre de avião (eTA só vale por via aérea).
 
 **Entregue sempre:**
 - **1 recomendação** (a que você compraria) com preço, data, cia/anfitrião, o porquê e o link

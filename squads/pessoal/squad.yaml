@@ -15,9 +15,13 @@ stats:
   agents_count: 1
   tasks_count: 0
 
+base_compartilhada:
+  - squads/pessoal/hacks-viagem.md   # técnicas para pagar menos, com fonte e risco (pesquisa 2026-11-06)
+
 ferramentas:
   - tools/pessoal/passagens.py    # Google Flights (fast-flights): varre datas, guarda histórico, avisa no WhatsApp
   - tools/pessoal/hospedagem.py   # Airbnb (pyairbnb): quartos por zona e teto de diária
+  - tools/pessoal/radar.py        # RSS de promoções e tarifa errada (leve, pode rodar a cada 30 min)
   - tools/maquina/zap.py          # WhatsApp do Vitor (instância maquina-vitor)
 
 # Dados pessoais NUNCA entram no Git: ficam em docs/pessoal/ (gitignored, só nesta máquina)
