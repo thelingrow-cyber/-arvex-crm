@@ -58,7 +58,7 @@ def main():
             vistos.add(it["link"])
             t = norm(it["titulo"])
             # milheiro caro não é oportunidade: "milheiro a partir de R$ 29,40" com teto de R$ 16 fica de fora
-            mil = re.search(r"milheiro[^r]*r\$\s*([\d]+,\d{2})", t)
+            mil = re.search(r"milheiro.*?r\$\s*([\d]+,\d{2})", t)
             if mil and float(mil.group(1).replace(",", ".")) > cfg.get("milheiro_max", 99):
                 continue
             for g in cfg["grupos"]:
