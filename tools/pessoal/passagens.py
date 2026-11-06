@@ -61,6 +61,7 @@ def varrer(origens, destinos, dias):
             for de in destinos:
                 r = mais_barato(o, de, d)
                 if r:
+                    r["q_de"], r["q_para"] = o, de  # código pesquisado (cidade), para casar trechos separados
                     res.append(r)
                 time.sleep(1.5)  # gentil com o Google
     return res
@@ -71,6 +72,22 @@ def rodar(rota):
         trechos = varrer(rota["origens"], rota["destinos"], datas(rota["ida"], rota.get("passo_dias", 1)))
         trechos.sort(key=lambda r: r["preco"])
         melhores = [{"preco": t["preco"], "ida": t} for t in trechos]
+    elif rota["tipo"] == "conexao-separada":
+        # 2 bilhetes: origem -> hub (ex.: Bogotá, Panamá, Cancún) e hub -> destino, com 0-1 dia no hub.
+        # Mais barato às vezes, mas é auto-conexão: se o 1º atrasar, a cia do 2º não tem obrigação nenhuma.
+        dias1 = list(datas(rota["ida"], rota.get("passo_dias", 1)))
+        cmin, cmax = rota.get("conexao_dias", [1, 1])
+        fim2 = dt.date.fromisoformat(rota["ida"][1]) + dt.timedelta(days=cmax)
+        dias2 = sorted({d + dt.timedelta(days=k) for d in dias1 for k in range(cmin, cmax + 1) if d + dt.timedelta(days=k) <= fim2})
+        p1 = varrer(rota["origens"], rota["hubs"], dias1)
+        p2 = varrer(rota["hubs"], rota["destinos"], dias2)
+        melhores = []
+        for a in p1:
+            for b in p2:
+                gap = (dt.date.fromisoformat(b["data"]) - dt.date.fromisoformat(a["data"])).days
+                if a["q_para"] == b["q_de"] and cmin <= gap <= cmax:
+                    melhores.append({"preco": a["preco"] + b["preco"], "ida": a, "volta": b, "dias": gap, "separada": True})
+        melhores.sort(key=lambda m: m["preco"])
     else:  # ida-volta-separadas: compra 2 só-idas e combina pela duração da estadia
         idas = varrer(rota["origens"], rota["destinos"], datas(rota["ida"]))
         voltas = varrer(rota["destinos"], rota["origens"], datas(rota["volta"]))
@@ -87,7 +104,10 @@ def rodar(rota):
 def linha(m):
     i = m["ida"]
     txt = f"R$ {m['preco']:,}".replace(",", ".") + f" | ida {i['data']} {i['de']}->{i['para']} {i['saida']} {i['cia']} ({i['paradas']} parada(s))"
-    if "volta" in m:
+    if m.get("separada"):
+        v = m["volta"]
+        txt += f" + 2º bilhete {v['data']} {v['de']}->{v['para']} {v['saida']} {v['cia']} ({v['paradas']} parada(s)) | {m['dias']} dia(s) no hub"
+    elif "volta" in m:
         v = m["volta"]
         txt += f" | volta {v['data']} {v['de']}->{v['para']} {v['saida']} {v['cia']} | {m['dias']} dias"
     return txt
