@@ -198,7 +198,8 @@ def esperar(minutos=30, desde=None):
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8")
+    if sys.stdout:  # None no pythonw (tarefa agendada)
+        sys.stdout.reconfigure(encoding="utf-8")
     a = sys.argv[1:]
     if not a:
         sys.exit(__doc__)

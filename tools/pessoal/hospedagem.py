@@ -49,6 +49,9 @@ def buscar(b, zona):
             qtd = 0
         if diaria > b["diaria_max"] or nota < b.get("nota_min", 0) or qtd < b.get("avaliacoes_min", 0):
             continue
+        texto = f"{it.get('name') or ''} {it.get('title') or ''}".lower()
+        if any(x in texto for x in b.get("excluir", [])):  # ex.: "mulheres" (quarto só feminino)
+            continue
         out.append({"zona": zona["nome"], "nome": it.get("name") or it.get("title"), "titulo": it.get("title"),
                     "diaria": diaria, "total": total, "nota": nota, "avaliacoes": qtd,
                     "cancelamento_gratis": any(m.get("type") == "FREE_CANCELLATION_HIGHLIGHT"

@@ -46,7 +46,11 @@ def main():
     ap.add_argument("--avisar", action="store_true")
     ap.add_argument("--tudo", action="store_true")
     a = ap.parse_args()
-    sys.stdout.reconfigure(encoding="utf-8")
+    if sys.stdout is None:  # pythonw (tarefa agendada) não tem console: vai para log
+        sys.stdout = sys.stderr = open(PASTA / "karen.log", "a", encoding="utf-8")
+        print(f"--- {Path(__file__).name} {__import__('datetime').datetime.now():%Y-%m-%d %H:%M}")
+    else:
+        sys.stdout.reconfigure(encoding="utf-8")
 
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     vistos = set() if a.tudo or not VISTOS.exists() else set(json.loads(VISTOS.read_text(encoding="utf-8")))
