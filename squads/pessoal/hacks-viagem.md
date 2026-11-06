@@ -245,3 +245,10 @@ Base de conhecimento da Karen. Pesquisa de 06/11/2026 (squad Research).
 - flyporter.com, aeroroutes.com, travelmarketreport.com (Porter/Flair)
 - digitalnomads.world, trustedhousesitters.com/blog (preços de housesitting)
 - moneywise.com, ksat.com, going.com (tarifas erradas)
+
+## Mito: "o site sobe o preço porque você pesquisou várias vezes" (adicionado 2026-11-06)
+
+- **Status: MITO na maior parte (evidência fraca a favor).** A autoridade de concorrência da Holanda (ACM) mediu que a tarifa de um mesmo voo muda 30 a 35 vezes no período de venda e concluiu que truques de navegador (cookies, aba anônima) não mudam o preço cobrado. Só a Consumer Reports (2016) viu preços um pouco menores com cookies desligados, e o resultado não foi replicado com rigor.
+- A subida que a pessoa percebe é inventário e preço dinâmico: lugares baratos acabam e a tarifa sobe perto da data.
+- **Como aplicar:** criar alerta de preço é seguro. Antes de pagar, abrir em aba anônima não custa nada (checagem de 30 s), mas não é estratégia.
+- Fontes: [iamexpat — estudo ACM](https://www.iamexpat.nl/lifestyle/lifestyle-news/one-flight-35-prices-dutch-study-debunks-browser-cookie-myth) · [Time](https://time.com/4899508/flight-search-history-price) · [Business Traveller](https://www.businesstraveller.com/business-travel/2017/09/21/repeated-flight-searches-probably-dont-lead-higher-ticket-prices/)
