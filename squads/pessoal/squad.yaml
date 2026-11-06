@@ -1,0 +1,34 @@
+name: pessoal
+title: PESSOAL Squad
+description: Assistente da vida pessoal do Vitor — viagens, hospedagem e moradia. Pesquisa, compara, monitora e avisa; quem compra é ele.
+version: "1.0.0"
+icon: "🧭"
+namespace: Pessoal
+scope: project
+created_at: "2026-11-06"
+author: thelingrow-cyber
+
+agents:
+  - karen
+
+stats:
+  agents_count: 1
+  tasks_count: 0
+
+ferramentas:
+  - tools/pessoal/passagens.py    # Google Flights (fast-flights): varre datas, guarda histórico, avisa no WhatsApp
+  - tools/pessoal/hospedagem.py   # Airbnb (pyairbnb): quartos por zona e teto de diária
+  - tools/maquina/zap.py          # WhatsApp do Vitor (instância maquina-vitor)
+
+# Dados pessoais NUNCA entram no Git: ficam em docs/pessoal/ (gitignored, só nesta máquina)
+base_local:
+  - docs/pessoal/FICHA.md                   # quem é, aeroportos, orçamento, preferências, documentos
+  - docs/pessoal/rotas.json                 # rotas monitoradas
+  - docs/pessoal/hospedagem.json            # buscas de hospedagem
+  - docs/pessoal/historico-passagens.json   # menor preço já visto por rota
+
+escopo_atual:
+  - passagens (Rio em dezembro, turnê EUA → Canadá → Europa)
+  - hospedagem no Rio
+proximas_frentes:
+  - finanças pessoais da viagem · documentos (eTA Canadá, seguro viagem) · agenda
