@@ -1,5 +1,26 @@
 # Ponto de retomada
 
+## ▶ RETOMAR AQUI — 06–09/11/2026 (Claude Code, Orion → Téo/editor): conteúdo da semana
+
+- **Publicados:**
+  - Story "Errei, é que é tanta coisa, meu chefe" (áudio + player): `02-Rascunhos/2026-11-05-errei-chefe/`.
+  - Story "O segredo é só não largar o osso" (foto P&B dele): `02-Rascunhos/2026-11-06-nao-largar-o-osso/`.
+  - Reel Thiel/Girard (arquivo dele, edição no formato da referência): https://www.instagram.com/reel/DfY5iWkDxhS/ — `02-Rascunhos/2026-11-06-thiel-competicao/`.
+  - Story Batman jazz (take + trilha "Batman's Solitude", sem frase): `02-Rascunhos/2026-11-06-batman-jazz/`.
+  - Reel "Ambição obsessiva + leveza é rara" (ref. Jude Fredman, Verstappen): https://www.instagram.com/reel/DfeLvwkiQwS/ — `02-Rascunhos/2026-11-07-ambicao-brincadeira/` (`montar.py C`, música da ligação em loop, voz −15 LUFS / música −33).
+  - Reel sem voz "Agradeço o conselho, mas eu vi aonde ele te levou." (take 8AE6 + faixa branca): https://www.instagram.com/reel/DfgIsoyme3d/ — `02-Rascunhos/2026-11-09-agradeco-conselho/`.
+- **Decisões/lições:**
+  - Story = 1080×1920 exato, texto em y 250–1670.
+  - Título no estilo da casa (Arial fina caixa alta); na ambição ele quis 2 linhas "AMBIÇÃO OBSESSIVA + LEVEZA / É RARA".
+  - Imagens de terceiros: Commons com licença + CREDITOS.txt; nada de nudez (Atlas cortado).
+  - Legenda padrão: só @vitorsimoesb + hashtags.
+  - Sem voz: referências boas em @fealvessn e @viniciusareb (vídeos 5–15 s, frase na tela). Frases guardadas: "Esse mês eu não saio… Me chamaram:", "Quando perguntam o que eu faço… trabalho com internet", "POV: teus amigos também têm empresa…".
+- **Pendentes:**
+  - Proposta de escala (3 faixas: Revelação 3/sem, Fala rápida 2/dia, Sem voz/story 1–2/dia; gravação em lote 2×/sem; gerador a partir de referência) — esperando as 3 decisões dele.
+  - Plano Instagram + newsletter (`docs/conteudo/PLANO-INSTAGRAM-NEWSLETTER-2026-11.md`) — 5 decisões dele.
+  - Métricas dos reels da semana; Costco sem voz sem take; apagar 2 stories antigos da API.
+  - Aviso: o client_id compartilhado do rclone vai parar de funcionar em 2026.
+
 ## ▶ RETOMAR AQUI — 01/11/2026 (Claude Code, Orion → Rui/Halbert): Rockefeller + story
 
 - **Publicados:**

@@ -1,0 +1,150 @@
+{
+ "titulo": "A maior injustiça do Vale do Silício.",
+ "titulo_tam": 50,
+ "topo": {
+  "seq": [
+   {
+    "de": 0.0,
+    "video": "tools/video-recut/videos/2026-11-whatsapp/yt-_iGws2PPtNU.mp4",
+    "inicio": 18.4,
+    "crop": "340:252:150:48"
+   },
+   {
+    "de": 8.9,
+    "arquivo": "tools/video-recut/videos/2026-11-whatsapp/twitter-placa.jpg"
+   },
+   {
+    "de": 11.6,
+    "video": "tools/video-recut/videos/2026-11-whatsapp/yt-C_9H_qcukHs.mp4",
+    "inicio": 36.5,
+    "crop": "969:718:155:0"
+   },
+   {
+    "de": 12.8,
+    "arquivo": "tools/video-recut/videos/2026-11-whatsapp/tweet-zoom.png"
+   },
+   {
+    "de": 18.8,
+    "arquivo": "tools/video-recut/videos/2026-11-whatsapp/wa-logo.png"
+   },
+   {
+    "de": 21.3,
+    "video": "tools/video-recut/videos/2026-11-whatsapp/yt-36TH33mAzrk.mp4",
+    "inicio": 27.0,
+    "crop": "969:718:155:0"
+   },
+   {
+    "de": 23.3,
+    "video": "tools/video-recut/videos/2026-11-whatsapp/yt-VKpCEXnQb3Y.mp4",
+    "inicio": 1.0,
+    "crop": "969:718:155:0"
+   },
+   {
+    "de": 25.8,
+    "video": "tools/video-recut/videos/2026-11-whatsapp/yt-36TH33mAzrk.mp4",
+    "inicio": 43.5,
+    "crop": "969:718:0:0"
+   },
+   {
+    "de": 29.9,
+    "video": "tools/video-recut/videos/2026-11-whatsapp/yt-C_9H_qcukHs.mp4",
+    "inicio": 17.6,
+    "crop": "969:718:155:0"
+   },
+   {
+    "de": 32.2,
+    "arquivo": "tools/video-recut/videos/2026-11-whatsapp/tweet-zoom.png"
+   },
+   {
+    "de": 36.1,
+    "video": "tools/video-recut/videos/2026-11-whatsapp/yt-C_9H_qcukHs.mp4",
+    "inicio": 44.0
+   },
+   {
+    "de": 39.2,
+    "video": "tools/video-recut/videos/2026-11-whatsapp/yt-36TH33mAzrk.mp4",
+    "inicio": 27.5,
+    "crop": "969:718:155:0"
+   },
+   {
+    "de": 41.4,
+    "video": "tools/video-recut/videos/2026-11-instagram/digitando.webm",
+    "inicio": 0,
+    "crop": "2900:2148:600:0"
+   },
+   {
+    "de": 45.4,
+    "video": "tools/video-recut/videos/2026-11-whatsapp/yt-_iGws2PPtNU.mp4",
+    "inicio": 20.5,
+    "crop": "340:252:150:48"
+   }
+  ]
+ },
+ "laterais": [
+  {
+   "de": 4.8,
+   "ate": 6.9,
+   "lado": "ESQ",
+   "video": "tools/video-recut/videos/2026-11-whatsapp/yt-C_9H_qcukHs.mp4",
+   "inicio": 44.0
+  },
+  {
+   "de": 5.2,
+   "ate": 6.9,
+   "lado": "DIR",
+   "url": "https://commons.wikimedia.org/wiki/File:WhatsApp icon.jpg"
+  },
+  {
+   "de": 22.2,
+   "ate": 23.8,
+   "lado": "DIR",
+   "url": "https://commons.wikimedia.org/wiki/File:Jan Koum - Whatsapp - 4 Years from Now (12791847664).jpg"
+  },
+  {
+   "de": 24.3,
+   "ate": 25.7,
+   "lado": "ESQ",
+   "url": "https://commons.wikimedia.org/wiki/File:Mark Zuckerberg em setembro de 2014 (cropped).jpg"
+  },
+  {
+   "de": 24.6,
+   "ate": 25.7,
+   "lado": "DIR",
+   "video": "tools/video-recut/videos/2026-11-whatsapp/yt-C_9H_qcukHs.mp4",
+   "inicio": 32.0
+  },
+  {
+   "de": 37.3,
+   "ate": 38.8,
+   "lado": "DIR",
+   "video": "tools/video-recut/videos/2026-11-whatsapp/yt-36TH33mAzrk.mp4",
+   "inicio": 9.0
+  },
+  {
+   "de": 37.6,
+   "ate": 38.8,
+   "lado": "ESQ",
+   "url": "https://commons.wikimedia.org/wiki/File:Mark Zuckerberg em setembro de 2014 (cropped).jpg"
+  },
+  {
+   "de": 43.0,
+   "ate": 45.0,
+   "lado": "ESQ",
+   "video": "tools/video-recut/videos/2026-11-whatsapp/yt-36TH33mAzrk.mp4",
+   "inicio": 66.0
+  },
+  {
+   "de": 43.4,
+   "ate": 45.0,
+   "lado": "DIR",
+   "video": "tools/video-recut/videos/2026-11-whatsapp/yt-C_9H_qcukHs.mp4",
+   "inicio": 8.0
+  }
+ ],
+ "legenda_estilo": "fina",
+ "musica": {
+  "arquivo": "docs/conteudo/maquina/02-Rascunhos/2026-11-02-ligacao-deus/final-v3.mp4",
+  "inicio": 0,
+  "volume": 0.45
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "titulo": "A teoria estranha do Peter Thiel",
+ "titulo_tam": 56,
+ "topo": {
+  "seq": [
+   {
+    "de": 0.0,
+    "url": "https://commons.wikimedia.org/wiki/File:Peter_Thiel_by_Gage_Skidmore.jpg"
+   },
+   {
+    "de": 2.68,
+    "video": "tools/video-recut/videos/2026-11-thiel/yt-DZe3HbV15yg.mp4",
+    "inicio": 2.3,
+    "crop": "1458:1080:231:0"
+   },
+   {
+    "de": 5.84,
+    "url": "https://commons.wikimedia.org/wiki/File:Stanford_University_Main_Quad_May_2011_005.jpg"
+   },
+   {
+    "de": 9.92,
+    "url": "https://commons.wikimedia.org/wiki/File:René_Girard.jpg"
+   },
+   {
+    "de": 26.84,
+    "video": "tools/video-recut/videos/2026-11-thiel/yt-4w3WUqzfXK4.mp4",
+    "inicio": 58,
+    "crop": "426:316:0:22"
+   },
+   {
+    "de": 30.52,
+    "video": "tools/video-recut/videos/2026-11-thiel/yt-obSPMRlhW_c.mp4",
+    "inicio": 109.5,
+    "crop": "900:666:450:20"
+   },
+   {
+    "de": 35.5,
+    "url": "https://commons.wikimedia.org/wiki/File:Peter_Thiel_2014_by_Heisenberg_Media.jpg"
+   },
+   {
+    "de": 37.08,
+    "video": "tools/video-recut/videos/2026-11-thiel/yt-psAujK1p5qw.mp4",
+    "inicio": 60,
+    "crop": "972:720:200:0"
+   },
+   {
+    "de": 39.38,
+    "video": "tools/video-recut/videos/2026-11-thiel/yt-obSPMRlhW_c.mp4",
+    "inicio": 1,
+    "crop": "1458:1080:0:0"
+   },
+   {
+    "de": 41.26,
+    "video": "tools/video-recut/videos/2026-11-thiel/yt-DNcB5CkWNW8.mp4",
+    "inicio": 13.5,
+    "crop": "1458:1080:231:0"
+   },
+   {
+    "de": 42.9,
+    "video": "tools/video-recut/videos/2026-11-thiel/yt-psAujK1p5qw.mp4",
+    "inicio": 0.5,
+    "crop": "972:720:154:0"
+   },
+   {
+    "de": 44.16,
+    "video": "tools/video-recut/videos/2026-11-thiel/yt-DNcB5CkWNW8.mp4",
+    "inicio": 16.5,
+    "crop": "1458:1080:231:0"
+   },
+   {
+    "de": 56.64,
+    "video": "tools/video-recut/videos/2026-11-thiel/yt-DZe3HbV15yg.mp4",
+    "inicio": 2.3,
+    "crop": "1458:1080:231:0"
+   },
+   {
+    "de": 59.84,
+    "url": "https://commons.wikimedia.org/wiki/File:Peter_Thiel_by_Gage_Skidmore.jpg"
+   },
+   {
+    "de": 63.4,
+    "url": "https://commons.wikimedia.org/wiki/File:Peter_Thiel_by_Gage_Skidmore.jpg"
+   }
+  ]
+ },
+ "laterais": [
+  {
+   "de": 2.9,
+   "ate": 5.6,
+   "lado": "DIR",
+   "video": "tools/video-recut/videos/2026-11-thiel/yt-DZe3HbV15yg.mp4",
+   "inicio": 11,
+   "crop": "860:1080:530:0"
+  },
+  {
+   "de": 46.5,
+   "ate": 48.3,
+   "lado": "ESQ",
+   "video": "tools/video-recut/videos/2026-11-thiel/yt-DNcB5CkWNW8.mp4",
+   "inicio": 16.5,
+   "crop": "860:1080:530:0"
+  },
+  {
+   "de": 46.7,
+   "ate": 48.3,
+   "lado": "DIR",
+   "video": "tools/video-recut/videos/2026-11-thiel/yt-DNcB5CkWNW8.mp4",
+   "inicio": 16.5,
+   "crop": "860:1080:530:0"
+  }
+ ],
+ "cheia": [
+  {
+   "de": 11.86,
+   "ate": 20.46,
+   "video": "tools/video-recut/videos/2026-11-thiel/cartao1.mp4",
+   "inicio": 0,
+   "modo": "cobrir"
+  },
+  {
+   "de": 48.44,
+   "ate": 56.64,
+   "video": "tools/video-recut/videos/2026-11-thiel/cartao2.mp4",
+   "inicio": 0,
+   "modo": "cobrir"
+  }
+ ],
+ "legenda_estilo": "fina",
+ "dividida": [
+  {
+   "de": 20.46,
+   "ate": 23.38,
+   "arquivo": "tools/video-recut/videos/2026-11-thiel/diagrama1.png"
+  },
+  {
+   "de": 23.38,
+   "ate": 26.84,
+   "arquivo": "tools/video-recut/videos/2026-11-thiel/diagrama2.png"
+  },
+  {
+   "de": 59.84,
+   "ate": 63.4,
+   "arquivo": "tools/video-recut/videos/2026-11-thiel/diagrama2.png"
+  }
+ ],
+ "dividida_y0": 800
+}

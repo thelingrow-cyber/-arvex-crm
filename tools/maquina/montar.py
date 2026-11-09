@@ -25,11 +25,15 @@ Chaves opcionais (todas retrocompatíveis: sem elas o vídeo sai como antes):
           "encaixe" (padrão): o quadro 16:9 inteiro na largura, sobre ele mesmo desfocado e escurecido, para não
           cortar a manchete do telejornal. "cobrir": recorta para preencher 1080x1920 (use "crop" para mirar).
           Entra e sai com dissolução de 0,2 s, para a volta à tela dividida não ser um corte seco.
+  "dividida": [{"de": 25.0, "ate": 27.9, "video": "tools/…/x.mp4" | "arquivo": "…", "inicio": 45, "crop": "w:h:x:y"}]
+          05/11 (pedido do Vitor): tela dividida RÁPIDA — cena em cima (1080x860), o take sobe pra baixo (recorte
+          a partir de "dividida_y0", padrão 640) com faixa escura de fusão, sem linha (receita do Instagram, 03/11).
+          Cobre topo e título nesse intervalo; não ponha lateral junto. A legenda continua por cima.
 Saída: <pasta>/final.mp4 + <pasta>/previa.jpg
 
 uso:  python tools/maquina/montar.py <pasta>
 """
-import hashlib, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import hashlib, json, math, os, re, shutil, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -43,6 +47,7 @@ BAIXO = (540, 1600)                      # 20/10: 3ª posição, embaixo da lege
 LARG, ALT = 310, 390
 Y_TIT_SEM_TOPO = 470                     # molde Regra: título acima da cabeça (em 1180 batia no rosto e na legenda, 16/10)
 TRIO, TGAP = 280, 24                     # 19/10: topo com 3 quadros lado a lado (referência do Vitor)
+DIV_A, DIV_FX = 860, 280                 # 05/11: tela dividida (altura da cena em cima, faixa de fusão)
 Y_LEG = 1300                             # 16/10: o Vitor pediu a legenda menor e mais perto do meio (era 1440, fonte 54)
 
 
@@ -103,7 +108,9 @@ def card_numero(ins, dur, dest):
             d.text(((W - d.textlength(l, font=fp)) / 2, 520 + 58 * i + 20 * (1 - a)), l, font=fp,
                    fill=tuple(int(c * a + 22 * (1 - a)) for c in (225, 225, 230)))
         im.save(os.path.join(quadros, f"{k:04d}.png"))
-    run(["-framerate", str(FPS), "-i", os.path.join(quadros, "%04d.png"), "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", dest])
+    # 05/11: o quadro é desenhado no dobro e reduzido pro tamanho da lateral (sem isso saía cortado na borda da tela)
+    run(["-framerate", str(FPS), "-i", os.path.join(quadros, "%04d.png"), "-vf", f"scale={LARG}:{ALT}:flags=lanczos",
+         "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", dest])
     shutil.rmtree(quadros, ignore_errors=True)
     return dest
 
@@ -201,9 +208,12 @@ def y_legenda(video, dur, work):
     return Y_LEG
 
 
-def legenda_mov(ws, dur, work, y_leg=Y_LEG):
-    fonte = ImageFont.truetype(MONT, 46)
-    fonte.set_variation_by_name("ExtraBold")
+def legenda_mov(ws, dur, work, y_leg=Y_LEG, estilo=None):
+    """04/11: estilo "fina" = Montserrat SemiBold, contorno fino e sombra macia (o Vitor pediu "um pouco mais sofisticada")."""
+    fino = estilo == "fina"
+    fonte = ImageFont.truetype(MONT, 44 if fino else 46)
+    fonte.set_variation_by_name("SemiBold" if fino else "ExtraBold")
+    sw, sh_w, sh_a = (2, 4, 140) if fino else (5, 7, 160)
     pasta = os.path.join(work, "leg"); shutil.rmtree(pasta, ignore_errors=True); os.makedirs(pasta)
     vazio = os.path.join(pasta, "vazio.png"); Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)).save(vazio)
     linhas, t = [], 0.0
@@ -216,9 +226,9 @@ def legenda_mov(ws, dur, work, y_leg=Y_LEG):
         img = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
         sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
         x = (1080 - ImageDraw.Draw(img).textlength(txt, font=fonte)) / 2
-        ImageDraw.Draw(sh).text((x, y_leg + 4), txt, font=fonte, fill=(0, 0, 0, 160), stroke_width=7, stroke_fill=(0, 0, 0, 160))
-        img = Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4)), img)
-        ImageDraw.Draw(img).text((x, y_leg), txt, font=fonte, fill="white", stroke_width=5, stroke_fill=(15, 15, 15))
+        ImageDraw.Draw(sh).text((x, y_leg + 4), txt, font=fonte, fill=(0, 0, 0, sh_a), stroke_width=sh_w, stroke_fill=(0, 0, 0, sh_a))
+        img = Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6 if fino else 4)), img)
+        ImageDraw.Draw(img).text((x, y_leg), txt, font=fonte, fill="white", stroke_width=sw, stroke_fill=(15, 15, 15))
         q = os.path.join(pasta, f"{i:03d}.png"); img.save(q)
         linhas.append((q, b - a)); t = b
     linhas.append((vazio, max(dur - t, 0) + 0.5))
@@ -338,13 +348,36 @@ def montar(pasta):
                    f"[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]")
         run(src + ["-filter_complex", fcc, "-map", "[v]", "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", q])
         cheias.append((q, e, s))
+    divs = []
+    for i, dv in enumerate(plano.get("dividida") or []):   # 05/11: tela dividida rápida (ver docstring)
+        e, s = float(dv["de"]), min(float(dv["ate"]), dur)
+        q = os.path.join(work, f"div{i}.mp4")
+        cr = f"crop={dv['crop']}," if dv.get("crop") else ""
+        if dv.get("video"):
+            src = ["-ss", str(dv.get("inicio", 0)), "-t", f"{s - e:.3f}", "-i", os.path.join(RAIZ, dv["video"])]
+        else:
+            src = ["-loop", "1", "-framerate", "30", "-t", f"{s - e:.3f}", "-i",
+                   os.path.join(RAIZ, dv["arquivo"]) if dv.get("arquivo") else baixar(dv["url"], os.path.join(work, f"div{i}-orig"))]
+        run(src + ["-vf", f"{cr}fps=30,scale=1080:{DIV_A}:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:{DIV_A},setsar=1",
+                   "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", q])
+        divs.append((q, e, s))
+    if divs:
+        fx = os.path.join(work, "faixa-div.png")
+        col = Image.new("RGBA", (1, DIV_FX), (0, 0, 0, 0))
+        for y in range(DIV_FX):
+            col.putpixel((0, y), (6, 6, 9, int(255 * 0.9 * (0.5 + 0.5 * math.cos(math.pi * (y - DIV_FX / 2) / (DIV_FX / 2))))))
+        col.resize((1080, DIV_FX)).save(fx)
     y_leg = y_legenda(video, dur, work)
     print(f"  legenda em y={y_leg}")
-    mov = legenda_mov(palavras(transc, dur), dur, work, y_leg)
+    mov = legenda_mov(palavras(transc, dur), dur, work, y_leg, plano.get("legenda_estilo"))
 
     FOLGA = 0.6                                       # 16/10: respiro depois da última palavra (o "torto" terminava cortado)
     dur += FOLGA
     ins, fc, ult, n = ["-i", video], [f"[0:v]fps=30,scale=1080:1920,format=yuv420p,tpad=stop_mode=clone:stop_duration={FOLGA}[b0]"], "b0", 1
+    if divs:   # o take sobe pra metade de baixo durante as divisões
+        y0 = int(plano.get("dividida_y0", 640))
+        jan = "+".join(f"between(t,{e:.3f},{s - 0.02:.3f})" for _, e, s in divs)
+        fc.append(f"[b0]split[bA][bB];[bB]crop=1080:{1920 - DIV_A}:0:{y0}[bx];[bA][bx]overlay=0:{DIV_A}:enable='{jan}'[b1]"); ult = "b1"
     if topo:
         ins += ["-i", topo] if topo.endswith(".mp4") else ["-loop", "1", "-framerate", "30", "-t", str(dur), "-i", topo]
         fc.append(f"[{n}:v]setpts=PTS-STARTPTS[tp];[{ult}][tp]overlay=x={(1080 - L) // 2}:y={Y}:eof_action=repeat[ot0]"); ult, n = "ot0", n + 1
@@ -366,6 +399,13 @@ def montar(pasta):
         fc.append(f"[{n}:v]format=rgba,fade=t=in:st={e}:d=0.15:alpha=1,fade=t=out:st={s - 0.15}:d=0.15:alpha=1[l{i}]")
         fc.append(f"[{ult}][l{i}]overlay=x={cx - LARG // 2}:y='{cy - ALT // 2}+28*max(0,1-(t-{e})/0.22)':enable='between(t,{e},{s})'[ol{i}]")
         ult, n = f"ol{i}", n + 1
+    for i, (q, e, s) in enumerate(divs):
+        ins += ["-i", q]
+        fc.append(f"[{n}:v]setpts=PTS-STARTPTS+{e}/TB[d{i}];[{ult}][d{i}]overlay=0:0:eof_action=pass:enable='between(t,{e},{s - 0.02})'[od{i}]")
+        ult, n = f"od{i}", n + 1
+    if divs:
+        ins += ["-loop", "1", "-framerate", "30", "-t", str(dur), "-i", fx]
+        fc.append(f"[{ult}][{n}:v]overlay=0:{DIV_A - DIV_FX // 2}:enable='{jan}'[odf]"); ult, n = "odf", n + 1
     for i, (q, e, s) in enumerate(cheias):   # tela inteira: por cima de tudo, menos da legenda
         ins += ["-i", q]
         fc.append(f"[{n}:v]setpts=PTS-STARTPTS+{e}/TB,format=rgba,fade=t=in:st={e}:d=0.2:alpha=1,"

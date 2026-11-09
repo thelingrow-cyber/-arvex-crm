@@ -413,3 +413,27 @@ Você muda uma linha no seu código e a sua conta de token vai a zero porque nad
 Se você quer o link do GitHub com o guia completo de instalação, comenta o código da legenda que eu te mando no direct
 ```
 
+
+---
+
+## 9. Formato 8 s sem voz (atualização 02/11/2026)
+
+**Base:** 150 reels via Apify (12/10 → 02/11), dos quais 41 no formato 8 s (take sem fala, andando ou trabalhando, frase em cima + linha entre parênteses, legenda longa com "Comente CÓDIGO"). Mediana do formato: ~6 mil views (perfil todo: ~11,6 mil). Os 3 curtos maiores são memes "Eu quando…" (61k, 38k, 22k), outro formato.
+
+**Tela:** frase branca pequena no terço de cima, 2 linhas + 1 linha entre parênteses menor. A 1ª linha da legenda repete a frase.
+
+**Os que funcionaram (8–14 mil, 1,4–2,3× a mediana):**
+- "O terminal de trading que custa R$ 10 mil por mês, de graça (com um aviso em letra miúda)" — 13,7k
+- "Levaram o GTA V pro navegador com IA, sem ter o código-fonte (o recado é pra quem acha o próprio software difícil de copiar)" — 13,1k
+- "Até R$ 32 mil você cobra sem advogado (e sem custas no primeiro grau)" — 12,2k
+- "8 aplicativos que você paga já têm clone gratuito" — 9,6k · "8 projetos substituem assinatura em dólar" — 9,1k
+- "IA que desmonta qualquer aplicativo sem ver o código" — 8,8k · "Não existe conector oficial do Instagram no Claude" — 8,2k
+- "O seu celular não te ouve, ele sabe com quem você estava (e isso é pior)" — 7,8k
+
+**Os que afundaram (<5 mil):** mod do Claude Code, nota 0–100 do site, 6 ajustes do Android, 17 regras de design da Apple, "27.721 comentários num vídeo de 26 s", 466 prompts, 11 repositórios, R$ 1.500 de nuvem.
+
+**Padrão dos que funcionam:**
+1. **Dinheiro ou coisa famosa na 1ª linha.** Valor em R$ que o leitor paga/ganha, ou nome que todo mundo conhece (GTA V, terminal de trading).
+2. **Contraste numa frase só:** caro × de graça, impossível × feito, crença × fato ("não te ouve, sabe com quem você estava").
+3. **Parêntese = virada ou aviso, não resumo.** "(com um aviso em letra miúda)", "(e isso é pior)", "(o recado é pra quem acha…)". Abre a dúvida que a legenda fecha.
+4. **Fala com o dono/pessoa comum, não com quem constrói.** O que é ferramenta de nicho técnico, lista de N itens sem aposta ou bastidor de marketing cai pra metade.

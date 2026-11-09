@@ -1,0 +1,180 @@
+{
+ "titulo": "A internet está morta",
+ "titulo_tam": 62,
+ "topo": {
+  "seq": [
+   {
+    "de": 0.0,
+    "video": "tools/video-recut/videos/2026-11-internet-morta/yt-LyCCEpRXkuY.mp4",
+    "inicio": 71,
+    "crop": "1120:660:40:60"
+   },
+   {
+    "de": 3.656,
+    "video": "tools/video-recut/videos/2026-11-internet-morta/yt-PaVjQFMg7L0.mp4",
+    "inicio": 187,
+    "crop": "960:711:160:0"
+   },
+   {
+    "de": 5.956,
+    "video": "tools/video-recut/videos/2026-11-internet-morta/yt-YZhlU2_YsPE.mp4",
+    "inicio": 43,
+    "crop": "1100:600:90:0"
+   },
+   {
+    "de": 10.056,
+    "video": "tools/video-recut/videos/2026-11-internet-morta/yt-YZhlU2_YsPE.mp4",
+    "inicio": 71,
+    "crop": "1100:600:90:0"
+   },
+   {
+    "de": 14.456,
+    "video": "tools/video-recut/videos/2026-11-internet-morta/yt-AzJBaBmtu0w.mp4",
+    "inicio": 94,
+    "crop": "1100:640:90:0"
+   },
+   {
+    "de": 18.956,
+    "video": "tools/video-recut/videos/2026-11-internet-morta/yt-AzJBaBmtu0w.mp4",
+    "inicio": 13,
+    "crop": "880:600:170:40"
+   },
+   {
+    "de": 25.456,
+    "video": "tools/video-recut/videos/2026-11-internet-morta/yt-AzJBaBmtu0w.mp4",
+    "inicio": 19.5,
+    "crop": "880:600:200:30"
+   },
+   {
+    "de": 35.556,
+    "video": "tools/video-recut/videos/2026-11-internet-morta/yt-AzJBaBmtu0w.mp4",
+    "inicio": 78,
+    "crop": "980:600:150:40"
+   },
+   {
+    "de": 42.956,
+    "video": "tools/video-recut/videos/2026-11-internet-morta/yt-YZhlU2_YsPE.mp4",
+    "inicio": 8,
+    "crop": "1100:600:90:0"
+   },
+   {
+    "de": 50.656,
+    "video": "tools/video-recut/videos/2026-11-internet-morta/yt-PaVjQFMg7L0.mp4",
+    "inicio": 37.5,
+    "crop": "900:666:190:30"
+   },
+   {
+    "de": 54.956,
+    "arquivo": "tools/video-recut/videos/2026-11-internet-morta/tweet-altman.png"
+   },
+   {
+    "de": 58.156,
+    "video": "tools/video-recut/videos/2026-11-internet-morta/yt-LyCCEpRXkuY.mp4",
+    "inicio": 57,
+    "crop": "1120:660:40:60"
+   },
+   {
+    "de": 61.156,
+    "video": "tools/video-recut/videos/2026-11-internet-morta/yt-PaVjQFMg7L0.mp4",
+    "inicio": 277,
+    "crop": "700:518:300:160"
+   },
+   {
+    "de": 66.156,
+    "video": "tools/video-recut/videos/2026-11-internet-morta/yt-PaVjQFMg7L0.mp4",
+    "inicio": 190,
+    "crop": "960:711:160:0"
+   }
+  ]
+ },
+ "laterais": [
+  {
+   "de": 1.482,
+   "ate": 3.556,
+   "lado": "DIR",
+   "video": "tools/video-recut/videos/2026-11-internet-morta/yt-LyCCEpRXkuY.mp4",
+   "inicio": 66,
+   "crop": "500:660:390:60"
+  },
+  {
+   "de": 10.156,
+   "ate": 11.956,
+   "lado": "ESQ",
+   "video": "tools/video-recut/videos/2026-11-internet-morta/yt-YZhlU2_YsPE.mp4",
+   "inicio": 72,
+   "crop": "500:640:390:0"
+  },
+  {
+   "de": 10.356,
+   "ate": 11.956,
+   "lado": "DIR",
+   "video": "tools/video-recut/videos/2026-11-internet-morta/yt-YZhlU2_YsPE.mp4",
+   "inicio": 44,
+   "crop": "500:640:390:0"
+  },
+  {
+   "de": 36.956,
+   "ate": 40.156,
+   "lado": "DIR",
+   "numero": 130,
+   "linhas": [
+    "PESSOAS MUDARAM",
+    "DE OPINIÃO"
+   ]
+  },
+  {
+   "de": 40.156,
+   "ate": 42.556,
+   "lado": "ESQ",
+   "video": "tools/video-recut/videos/2026-11-internet-morta/yt-AzJBaBmtu0w.mp4",
+   "inicio": 52,
+   "crop": "560:700:500:0"
+  },
+  {
+   "de": 46.556,
+   "ate": 50.556,
+   "lado": "DIR",
+   "numero": 51,
+   "sufixo": "%",
+   "linhas": [
+    "DO TRÁFEGO DA",
+    "INTERNET É ROBÔ"
+   ],
+   "cor": "vermelho"
+  },
+  {
+   "de": 46.856,
+   "ate": 50.556,
+   "lado": "ESQ",
+   "video": "tools/video-recut/videos/2026-11-internet-morta/yt-YZhlU2_YsPE.mp4",
+   "inicio": 44,
+   "crop": "500:640:390:0"
+  },
+  {
+   "de": 58.556,
+   "ate": 60.956,
+   "lado": "DIR",
+   "video": "tools/video-recut/videos/2026-11-internet-morta/yt-LyCCEpRXkuY.mp4",
+   "inicio": 61,
+   "crop": "500:660:390:60"
+  }
+ ],
+ "dividida": [
+  {
+   "de": 25.556,
+   "ate": 28.456,
+   "video": "tools/video-recut/videos/2026-11-internet-morta/yt-AzJBaBmtu0w.mp4",
+   "inicio": 49,
+   "crop": "1100:620:180:0"
+  },
+  {
+   "de": 61.156,
+   "ate": 65.356,
+   "video": "tools/video-recut/videos/2026-11-internet-morta/yt-PaVjQFMg7L0.mp4",
+   "inicio": 277,
+   "crop": "700:518:300:160"
+  }
+ ],
+ "dividida_y0": 700,
+ "legenda_estilo": "fina"
+}
