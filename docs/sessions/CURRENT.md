@@ -1,5 +1,27 @@
 # Ponto de retomada
 
+## ▶ RETOMAR AQUI — 03–09/11/2026 (Claude Code, Orion): gestão, Segundo Cérebro e oferta Viziom
+
+- **Missões escritas para as sessões de cada repositório:** `SAASOPTICO/docs/missoes/2026-11-03-contas-teste-onda1.md` (contas de teste e WhatsApp, com o gate de RLS) e `AIOX/lingrow-app/docs/missoes/2026-11-03-idiomas-e-pagamento.md` (pagamento e KO/ES).
+- **Segundo Cérebro** (`Documents/SecondBrain`, repo git local, commits feitos):
+  - Cada projeto tem 📍 Painel + 🧠 Inteligência.
+  - Projeto EUA criado. Placar 90 dias em `A02/🧭`.
+  - B03 e B04 divididos em subpastas por tema. Dr. Alex arquivado.
+  - Log: `C01 Claude Obsidian/logs/2026-11-05.md` e `2026-11-06.md`.
+- **Decisão do Vitor (06/11, "a princípio"):** o SaaS VIZIOM é a captação e a oferta é a implementação ARVEX na ótica. Registrada no vault e nas memórias.
+- **Oferta "Ótica Nativa"** em `SAASOPTICO/docs/comercial/oferta-ai-native-2026-11/` (01-mercado = Competitive Intel, 02-oferta = Offer Strategist):
+  - Degrau 1: SaaS a R$397/mês (Black: 1º mês R$1).
+  - Degrau 2: implantação R$2.500.
+  - Degrau 3: operação R$997/mês.
+  - Garantia de entrega: IA no ar em 48h e reativação em 7 dias.
+- **Pendentes do Vitor:**
+  - Oferta: (a) Black com trava de 20 vagas, (b) quem entrega (recomendação: IA + Vitor), (c) Cindy só no software, (d) divisão de receita VIZIOM × ARVEX.
+  - Revisão binária do conteúdo amplo marcada para 11/11.
+- **Próximo:**
+  - Construir as 3 peças que faltam (resumo da manhã → follow-up de orçamento → pós-venda), estimativa de 3–5 dias. Ofereci escrever a missão para a sessão do Viziom; ele ainda não respondeu.
+  - Em paralelo, 3 conversas de validação com donas de ótica.
+  - Pré-requisitos da Black até 20/11: falha de segurança fechada, API oficial testada, confirmação com o BSP.
+
 ## ▶ RETOMAR AQUI — 06–09/11/2026 (Claude Code, Orion → Karen): assistente pessoal
 
 - **Estado:** Karen (`/Pessoal:agents:karen`, `squads/pessoal`) no ar. Tarefas do Windows `Karen-radar` (30 min) e `Karen-passagens` (8h/14h/20h) rodando sem erro; log em `docs/pessoal/karen.log` (dados pessoais só em `docs/pessoal/`, gitignored).
