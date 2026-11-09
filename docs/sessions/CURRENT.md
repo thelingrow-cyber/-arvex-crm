@@ -1,5 +1,12 @@
 # Ponto de retomada
 
+## ▶ RETOMAR AQUI — 06–09/11/2026 (Claude Code, Orion → Karen): assistente pessoal
+
+- **Estado:** Karen (`/Pessoal:agents:karen`, `squads/pessoal`) no ar. Tarefas do Windows `Karen-radar` (30 min) e `Karen-passagens` (8h/14h/20h) rodando sem erro; log em `docs/pessoal/karen.log` (dados pessoais só em `docs/pessoal/`, gitignored).
+- **Ferramentas:** `tools/pessoal/passagens.py`, `hospedagem.py` (busca `rio-hostel` nova, com termos excluídos), `radar.py`; aviso por `tools/maquina/zap.py`.
+- **Limites:** Skyscanner e API do Hostelworld bloqueiam robô (não contornar); contas de milhas só consulta com o Vitor logado.
+- **Pendentes:** confirmar se o WhatsApp de queda do Canadá (20h de 06/11) chegou; Vitor ainda vai confirmar a "demanda real" (leitura: turnê EUA → Canadá → Europa com orçamento baixo + assistente da vida pessoal). Ele recusou, por ora, MCO e vigilância de hospedagem.
+
 ## ▶ RETOMAR AQUI — 06–09/11/2026 (Claude Code, Orion → Téo/editor): conteúdo da semana
 
 - **Publicados:**

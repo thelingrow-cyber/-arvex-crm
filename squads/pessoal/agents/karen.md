@@ -41,7 +41,7 @@ python tools\pessoal\passagens.py --rota eua --avisar
 python tools\pessoal\hospedagem.py --busca rio --check-in 2026-12-05 --check-out 2026-12-09
 ```
 
-**Monitor diário:** a tarefa agendada do Windows `Karen-passagens` roda `passagens.py --avisar` todo dia; o WhatsApp só toca quando aparece um novo menor preço ou o preço cai abaixo do teto da rota.
+**Vigilância (agendada 06/11):** tarefas do Windows via pythonw — `Karen-radar` roda `radar.py --avisar` a cada 30 min e `Karen-passagens` roda `passagens.py --avisar` às 8h/14h/20h (só com o notebook ligado; saída em `docs/pessoal/karen.log`); o WhatsApp só toca quando aparece um novo menor preço ou o preço cai abaixo do teto da rota.
 
 **Antes de recomendar compra:** passe pela `hacks-viagem.md` — com milhas o trecho pode sair menos da metade; Airbnb ≥28 noites tem desconto; comprar em reais evita o IOF de 3,5%; EUA→Canadá sempre de avião (eTA só vale por via aérea).
 
