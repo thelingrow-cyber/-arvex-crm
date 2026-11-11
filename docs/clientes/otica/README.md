@@ -1,8 +1,11 @@
 # Cliente: ótica (teste de anúncios editados)
 
 **Status:** em teste desde 11/11/2026. É o 2º teste de cliente da ARVEX AI native, no mesmo modelo do [amigo do carro](../amigo-carro/README.md).
-**Nome da ótica:** _pendente_. **Responsável:** _pendente_. **WhatsApp:** _pendente_. **@:** _pendente_.
-**Cidade:** _pendente_.
+**Ótica:** Refletto. **Responsável:** Nay (mentorada da Cindy; também em teste da VIZIOM até 24/11). **WhatsApp:** `556399343172` / `91890892468427@lid` na `maquina-vitor`. **@:** _pendente_.
+**Cidade:** Paraíso do Tocantins (TO).
+
+**Pedido (11/11):** anúncios de Black no molde que a Cindy passou na aula de 04/11 ("9 funis da Black"), com os vídeos dela segurando ou usando os óculos, sem fala. Prometido para 11/11 às 19h.
+**Perguntado a ela (11/11, 19h10):** logo, oferta/preço e dias da Black.
 
 ## O que a ARVEX entrega
 
