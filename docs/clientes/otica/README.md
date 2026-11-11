@@ -14,7 +14,7 @@
 | Pauta | pauteiro | `pautas.md` + `referencias.md` |
 | Roteiro na voz dela | roteirista | `voz.md` + `referencias.md` |
 | Gravação | ela, na loja, com o celular | — |
-| Edição | editor-video | `molde/camada.py` (molde A da Cindy refeito: fundo preto com brilho azul, vídeo à direita com moldura dourada, R$ grande, selo de prazo, endereço) |
+| Edição | editor-video | `molde/variacoes.py` (5 variações do molde A da Cindy, mais acabadas) + `molde/render.sh N...` |
 | Entrega | Drive `Otica/Prontos` | — |
 
 Escopo do teste (11/11): **vários anúncios editados** a partir dos vídeos que ela já tem, modelados nas referências de anúncio que o Vitor sobe em `Otica/Referencias`.
@@ -52,7 +52,7 @@ Os vídeos de 464p/576p parecem ter passado pelo WhatsApp. Se houver os originai
 
 | Data | Vídeo | Referência |
 |---|---|---|
-| 11/11 | 6 anúncios Black "Ofertas exclusivas" (`Otica/Prontos/refletto-black-01..06.mp4`), aguardando ok do Vitor antes de mandar à Nay | molde A da Cindy, melhorado |
+| 11/11 | 20 anúncios Black "Ofertas exclusivas": 5 variações × 4 vídeos (`Otica/Prontos/Variação N`), link enviado à Nay | molde A da Cindy, melhorado |
 
 ## Pendências para virar cliente de verdade
 
@@ -61,3 +61,9 @@ Os vídeos de 464p/576p parecem ter passado pelo WhatsApp. Se houver os originai
 - [ ] Escopo: quantos vídeos por semana; só edição ou pauta + roteiro também.
 - [ ] Molde visual definido e aprovado no 1º vídeo.
 - [ ] Preço. A tese só fica provada se ela pagar pelo resultado mais de uma vez.
+
+## Regras desta cliente
+
+- O **clip-on oval pequeno** (bordô, com lente solar por cima) NÃO está na oferta de 139,90: não usar em arte nem vídeo de oferta (vídeos `IMG_3801` e `IMG_3800`).
+- Fotos das armações da oferta: `nay/arm1..6.jpg` (mandadas em 11/11).
+- Prévia pelo WhatsApp (comprimida) + link do Drive para baixar em qualidade original.
