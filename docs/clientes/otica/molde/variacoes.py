@@ -30,6 +30,24 @@ def logo(cor, lw):
     return im
 
 
+def marca(img, cor, cor_black=None, y=170):
+    """Assinatura de campanha no molde da Cindy ("BLACK" sobre o nome da loja, entre filetes)."""
+    cor_black = cor_black or cor
+    d = ImageDraw.Draw(img)
+    l = Image.open(OT + "nay/img1.jpg").convert("L")
+    l = l.crop(l.point(lambda v: 255 if v < 200 else 0).getbbox())
+    wm = l.crop((0, 478, l.width, l.height))                       # só a palavra "Refletto"
+    wm = wm.crop(wm.point(lambda v: 255 if v < 200 else 0).getbbox())
+    a = ImageOps.invert(wm).point(lambda v: min(255, v * 2))
+    ww = 300; a = a.resize((ww, int(a.height * ww / a.width)), Image.LANCZOS)
+    f = fnt(MD, 104); tb = d.textlength("BLACK", font=f)
+    d.line(((W - 230) / 2, y, (W + 230) / 2, y), fill=cor, width=3)
+    d.text((W / 2, y + 18), "BLACK", font=f, fill=cor_black, anchor="mt")
+    yw = y + 140
+    im = Image.new("RGBA", a.size, cor); im.putalpha(a); img.alpha_composite(im, ((W - ww) // 2, yw))
+    d.line(((W - 230) / 2, yw + a.height + 22, (W + 230) / 2, yw + a.height + 22), fill=cor, width=3)
+
+
 def fundo(base, brilho=None, estrelas=True, pos=(-200, -420, 1280, 760)):
     img = Image.new("RGBA", (W, H), base)
     if brilho:
@@ -81,7 +99,7 @@ def v1():
     OURO = (226, 186, 112, 255)
     img = fundo((6, 8, 12, 255), (44, 86, 114, 150))
     d = ImageDraw.Draw(img)
-    img.alpha_composite(logo(BRANCO, 270), ((W - 270) // 2, 190))
+    marca(img, BRANCO)
     d.text((60, 482), "Ofertas", font=fnt(SB, 100), fill=OURO)
     d.text((64, 600), "exclusivas", font=fnt(MD, 60), fill=BRANCO)
     d.line((66, 700, 200, 700), fill=OURO, width=3)
@@ -101,7 +119,7 @@ def v2():
     AM, OURO = (250, 204, 21, 255), (214, 170, 92, 255)
     img = fundo((0, 0, 0, 255), (40, 40, 40, 160))
     d = ImageDraw.Draw(img)
-    img.alpha_composite(logo(BRANCO, 250), ((W - 250) // 2, 190))
+    marca(img, BRANCO)
     d.text((60, 480), "Ofertas", font=fnt(SB, 104), fill=OURO)
     d.text((62, 600), "exclusivas", font=fnt(SB, 64), fill=BRANCO)
     grade(img, 76, 730, 186, 200, 12, 14, card=BRANCO)
@@ -121,7 +139,7 @@ def v3():
     d = ImageDraw.Draw(img)
     d.text((W / 2, 1790), "BLACK", font=fnt(SB, 250), anchor="mm", fill=(0, 0, 0, 0),
            stroke_width=3, stroke_fill=(255, 255, 255, 40))
-    img.alpha_composite(logo(BRANCO, 230), ((W - 230) // 2, 190))
+    marca(img, BRANCO)
     d.text((60, 520), "Ofertas", font=fnt(SB, 96), fill=BRANCO)
     d.text((62, 632), "exclusivas", font=fnt(MD, 58), fill=(255, 255, 255, 200))
     grade(img, 60, 745, 200, 205, 14, 16, borda=(255, 255, 255, 50))
@@ -140,7 +158,7 @@ def v4():
     CREME, ESC = (245, 239, 230, 255), (40, 30, 24, 255)
     img = fundo(CREME, (226, 205, 180, 200), estrelas=False)
     d = ImageDraw.Draw(img)
-    img.alpha_composite(logo(MARROM, 260), ((W - 260) // 2, 190))
+    marca(img, MARROM)
     d.text((60, 480), "Ofertas", font=fnt(SB, 104), fill=MARROM)
     d.text((62, 600), "exclusivas", font=fnt(MD, 60), fill=ESC)
     d.text((62, 690), "BLACK REFLETTO", font=fnt(SB, 30), fill=(138, 90, 60, 200))
@@ -160,7 +178,7 @@ def v5():
     AZ, AM = (22, 44, 62, 255), (250, 204, 21, 255)
     img = fundo(AZ, (63, 106, 133, 200), pos=(-300, 200, 900, 1500))
     d = ImageDraw.Draw(img)
-    img.alpha_composite(logo(BRANCO, 250), ((W - 250) // 2, 190))
+    marca(img, BRANCO)
     d.text((60, 480), "Ofertas", font=fnt(SB, 100), fill=BRANCO)
     d.text((62, 596), "exclusivas", font=fnt(MD, 60), fill=(255, 255, 255, 210))
     f30 = fnt(SB, 30)

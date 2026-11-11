@@ -22,3 +22,10 @@ Dois moldes:
 ## Regra de modelagem
 
 Pegamos o **mecanismo** da referência (formato, tipo de gancho, ritmo dos cortes), nunca as frases.
+
+## Conferido em 11/11 (2ª passada)
+
+- **"BLACK" é a assinatura da campanha:** a logo do topo é "BLACK" sobre o nome da loja, entre filetes ("BLACK ÚNICA"). Na Refletto: "BLACK / Refletto".
+- **Música:** os vídeos sem fala (refs 7 e 8) vêm com música alta embutida (média -11 dB); os que têm fala ficam só com a voz.
+- Alguns vídeos têm texto dentro do próprio vídeo ("Quer levar 2 óculos e pagar somente por 1?", "Clique no link").
+- Rodapé com uma armação recortada (PNG) como enfeite: ainda falta na Refletto (precisa de foto de armação recortada).
