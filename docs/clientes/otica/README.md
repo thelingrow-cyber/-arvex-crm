@@ -1,4 +1,4 @@
-# Cliente: ótica (teste de edição)
+# Cliente: ótica (teste de anúncios editados)
 
 **Status:** em teste desde 11/11/2026. É o 2º teste de cliente da ARVEX AI native, no mesmo modelo do [amigo do carro](../amigo-carro/README.md).
 **Nome da ótica:** _pendente_. **Responsável:** _pendente_. **WhatsApp:** _pendente_. **@:** _pendente_.
@@ -12,15 +12,15 @@
 | Roteiro na voz dela | roteirista | `voz.md` + `referencias.md` |
 | Gravação | ela, na loja, com o celular | — |
 | Edição | editor-video | `molde/` (a definir no 1º vídeo) |
-| Entrega | Drive `<Ótica>/Prontos` | — |
+| Entrega | Drive `Otica/Prontos` | — |
 
-Escopo do teste: _pendente_ (só edição, ou pauta + roteiro + edição).
+Escopo do teste (11/11): **vários anúncios editados** a partir dos vídeos que ela já tem, modelados nas referências de anúncio que o Vitor sobe em `Otica/Referencias`.
 
 ## Fluxo de arquivos
 
-1. Ela sobe o bruto no **Drive → `<Ótica>/Crus`** (pasta a criar quando o nome estiver definido).
-2. O Vitor manda a referência, se houver.
-3. A ARVEX baixa (`rclone copy`), limpa (`tools/video-recut/limpar.cjs`), monta (cópia do molde em `tools/video-recut/work/AAAA-MM-DD-otica-<tema>/`) e entrega em **`<Ótica>/Prontos/AAAA-MM-DD tema.mp4`**.
+1. Referências de anúncio em **Drive → `Otica/Referencias`**; brutos em **`Otica/Crus`** (pastas criadas em 11/11).
+2. O Vitor avisa quando subir.
+3. A ARVEX baixa (`rclone copy`), limpa (`tools/video-recut/limpar.cjs`), monta (cópia do molde em `tools/video-recut/work/AAAA-MM-DD-otica-<tema>/`) e entrega em **`Otica/Prontos/AAAA-MM-DD anuncio-NN tema.mp4`**.
 4. Conferir o retorno dela no WhatsApp depois da entrega e incorporar os ajustes.
 
 Cuidados herdados do amigo do carro:
