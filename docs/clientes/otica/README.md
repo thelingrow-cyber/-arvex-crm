@@ -28,6 +28,23 @@ Cuidados herdados do amigo do carro:
 - PC com pouca RAM: montar em etapas, nunca overlay com `-loop` no vídeo inteiro.
 - Baixar só trechos curtos de referência (`yt-dlp --download-sections`).
 
+## Material recebido (11/11, `Otica/Crus`)
+
+Cópia local em `tools/video-recut/work/2026-11-11-otica/crus/` (prévias em `prev/`).
+
+| Arquivo | O que é | Dur. | Obs. |
+|---|---|---|---|
+| `IMG_3801.mov` | flat lay: armação oval + versão solar sobre cesto de palha | 20,5 s | 1080p HDR (tonemap) |
+| `IMG_3664.mp4` | selfie na loja, troca grau → solar | 13 s | 576p |
+| `fee33fd7…mp4` | selfie, armação oval preta, ajustando e falando | 16 s | 464p, tem áudio |
+| `IMG_3800.mp4` | selfie no espelho, oval grau → solar | 11,5 s | 576p, sem áudio |
+| `4379395e…mp4` | POV mão segurando armação dourada fina | 9,5 s | 464p |
+| `b5163d5c…mp4` | selfie no espelho com armação dourada | 10 s | 576p, sem áudio |
+| 5 fotos (`IMG_6363–6368`) | flat lay na mesa, selfies com armação, POV | — | — |
+| 2 fotos (`1889735f`, `85001daa`) | POV mão segurando armação | — | — |
+
+Os vídeos de 464p/576p parecem ter passado pelo WhatsApp. Se houver os originais do iPhone, a qualidade sobe.
+
 ## Entregues
 
 | Data | Vídeo | Referência |
