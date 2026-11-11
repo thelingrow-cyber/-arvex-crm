@@ -5,7 +5,7 @@
 **Cidade:** Paraíso do Tocantins (TO).
 
 **Pedido (11/11):** anúncios de Black no molde que a Cindy passou na aula de 04/11 ("9 funis da Black"), com os vídeos dela segurando ou usando os óculos, sem fala. Prometido para 11/11 às 19h.
-**Perguntado a ela (11/11, 19h10):** logo, oferta/preço e dias da Black.
+**Respostas dela (11/11):** logo (azul e marrom), oferta "Armações a partir de 139,90", prazo igual ao da Cindy (até sábado, 21/11; extensão até 30/11).
 
 ## O que a ARVEX entrega
 
@@ -14,7 +14,7 @@
 | Pauta | pauteiro | `pautas.md` + `referencias.md` |
 | Roteiro na voz dela | roteirista | `voz.md` + `referencias.md` |
 | Gravação | ela, na loja, com o celular | — |
-| Edição | editor-video | `molde/` (a definir no 1º vídeo) |
+| Edição | editor-video | `molde/camada.py` (molde A da Cindy refeito: fundo preto com brilho azul, vídeo à direita com moldura dourada, R$ grande, selo de prazo, endereço) |
 | Entrega | Drive `Otica/Prontos` | — |
 
 Escopo do teste (11/11): **vários anúncios editados** a partir dos vídeos que ela já tem, modelados nas referências de anúncio que o Vitor sobe em `Otica/Referencias`.
@@ -52,6 +52,7 @@ Os vídeos de 464p/576p parecem ter passado pelo WhatsApp. Se houver os originai
 
 | Data | Vídeo | Referência |
 |---|---|---|
+| 11/11 | 6 anúncios Black "Ofertas exclusivas" (`Otica/Prontos/refletto-black-01..06.mp4`), aguardando ok do Vitor antes de mandar à Nay | molde A da Cindy, melhorado |
 
 ## Pendências para virar cliente de verdade
 
