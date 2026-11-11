@@ -1,0 +1,42 @@
+# Cliente: ótica (teste de edição)
+
+**Status:** em teste desde 11/11/2026. É o 2º teste de cliente da ARVEX AI native, no mesmo modelo do [amigo do carro](../amigo-carro/README.md).
+**Nome da ótica:** _pendente_. **Responsável:** _pendente_. **WhatsApp:** _pendente_. **@:** _pendente_.
+**Cidade:** _pendente_.
+
+## O que a ARVEX entrega
+
+| Etapa | Quem faz | Base |
+|---|---|---|
+| Pauta | pauteiro | `pautas.md` + `referencias.md` |
+| Roteiro na voz dela | roteirista | `voz.md` + `referencias.md` |
+| Gravação | ela, na loja, com o celular | — |
+| Edição | editor-video | `molde/` (a definir no 1º vídeo) |
+| Entrega | Drive `<Ótica>/Prontos` | — |
+
+Escopo do teste: _pendente_ (só edição, ou pauta + roteiro + edição).
+
+## Fluxo de arquivos
+
+1. Ela sobe o bruto no **Drive → `<Ótica>/Crus`** (pasta a criar quando o nome estiver definido).
+2. O Vitor manda a referência, se houver.
+3. A ARVEX baixa (`rclone copy`), limpa (`tools/video-recut/limpar.cjs`), monta (cópia do molde em `tools/video-recut/work/AAAA-MM-DD-otica-<tema>/`) e entrega em **`<Ótica>/Prontos/AAAA-MM-DD tema.mp4`**.
+4. Conferir o retorno dela no WhatsApp depois da entrega e incorporar os ajustes.
+
+Cuidados herdados do amigo do carro:
+- Bruto de iPhone vem em HDR: fazer tonemap, senão o rosto sai branco.
+- PC com pouca RAM: montar em etapas, nunca overlay com `-loop` no vídeo inteiro.
+- Baixar só trechos curtos de referência (`yt-dlp --download-sections`).
+
+## Entregues
+
+| Data | Vídeo | Referência |
+|---|---|---|
+
+## Pendências para virar cliente de verdade
+
+- [ ] Nome da ótica, responsável, @ e WhatsApp.
+- [ ] Linha de base **antes** da ARVEX: seguidores e views médias, para medir depois.
+- [ ] Escopo: quantos vídeos por semana; só edição ou pauta + roteiro também.
+- [ ] Molde visual definido e aprovado no 1º vídeo.
+- [ ] Preço. A tese só fica provada se ela pagar pelo resultado mais de uma vez.
