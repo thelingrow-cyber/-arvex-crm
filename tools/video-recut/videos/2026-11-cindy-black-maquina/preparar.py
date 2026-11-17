@@ -15,7 +15,7 @@ ARQ = os.path.join(WORK, "arquivo")
 SHOTS = os.path.abspath(os.path.join(RAIZ, "..", "..", "videos", "cindy-black-b2", "assets"))
 B19 = os.path.join(WORK, "fontes", "B19.mp4")
 FOTO = os.path.abspath(os.path.join(RAIZ, "..", "..", "docs", "lancamento-black-maquina-optica", "pagina", "cindy-black.jpg"))
-VOZ = os.path.join(WORK, "voz-final.wav")
+VOZ = os.path.join(WORK, "voz-v2.wav")
 for d in (PUB, SEG): os.makedirs(d, exist_ok=True)
 
 def ff(args): subprocess.run(["ffmpeg", "-v", "error", "-y", *args], check=True)
@@ -87,35 +87,38 @@ def fundo_seg(out, d):
 SKY, B29 = "200465_Making_A_Skyscraper.mp4", "Birthoft1945.mp4"
 D_VOZ = dur(VOZ)
 # (início, fim, função, args) — cortes ancorados na fala (voz-final.wav)
+# v2 (17/11): sem a foto da Cindy (o Vitor achou que aparecia "do nada"); motion nos trechos de fundo;
+# gancho "DONO DE ÓTICA" em 0,9 s antes da fala; fim "clique no link e entre no grupo" mais curto (voz-v2.wav).
+O = 0.9  # deslocamento da fala
 PLANO = [
-    (0.00, 1.00, arq, (SKY, 600.0)),     # império: guindaste e prédio subindo
-    (1.00, 1.95, arq, (SKY, 432.0)),     # estrutura de aço
-    (1.95, 3.10, arq, (SKY, 132.0)),     # máquina
-    (3.10, 4.05, arq, (SKY, 578.0)),     # rebitadores (impacto "máquinas")
-    (4.05, 5.20, arq, (B29, 862.0)),     # guerra: bombardeiro no céu
-    (5.20, 6.20, arq, (B29, 1022.0)),    # avião de frente
-    (6.20, 6.85, arq, (B29, 582.0)),     # aviões enfileirados (impacto)
-    (6.85, 7.45, arq, (B29, 402.0)),     # indústria: hangar
-    (7.45, 8.00, arq, (B29, 442.0)),
-    (8.00, 8.55, arq, (B29, 482.0)),     # motores em fila (impacto)
-    (8.55, 9.15, arq, (B29, 602.0)),
-    (9.15, 10.80, arq, (B29, 642.0)),    # operárias: "e por que, para ter uma..."
-    (10.80, 11.90, loja, ("shot-00.mp4", 0.2)),            # VIRADA: a loja em cor
-    (11.90, 13.00, loja, ("shot-11.mp4", 0.3, 1.45, True)), # teto iluminado (só a parte de cima)
-    (13.00, 15.10, foto, (1.00, 1.07)),                    # "também?" + MÁQUINA ÓPTICA
-    (15.10, 16.90, cindy, (26.5,)),                        # a Cindy na mesa
-    (16.90, 17.35, arq, (SKY, 120.0)),                     # engrenagem (match)
-    (17.35, 18.10, loja, ("shot-06.mp4", 0.5, 1.3, True)), # posicionamento
-    (18.10, 18.70, loja, ("shot-08.mp4", 0.6)),            # venda
-    (18.70, 19.80, loja, ("shot-05.mp4", 0.4)),            # recompra
-    (19.80, 21.30, loja, ("shot-04.mp4", 1.0)),            # IA
-    (21.30, 23.70, mosaico, ([("shot-01.mp4", 0.3), ("shot-03.mp4", 0.5), ("shot-10.mp4", 0.3), ("B19", 27.0)],)),
-    (23.70, 26.10, foto, (1.06, 1.16, 0.45, 0.25)),        # imbatível / 2027
-    (26.10, 28.40, foto, (1.18, 1.26, 0.48, 0.22)),        # proposta inédita
-    (28.40, 29.90, cindy, (29.4,)),
-    (29.90, 32.75, foto, (1.02, 1.10)),                    # 25/11 + lockup
-    (32.75, 35.65, fundo_seg, ()),                         # "prepare-se… porque você não vai"
-    (35.65, D_VOZ, foto, (1.10, 1.16, 0.45, 0.30, 0.35)),  # CTA sobre a foto escurecida
+    (0.00, O, fundo_seg, ()),                      # GANCHO: DONO DE ÓTICA (motion)
+    (O + 0.00, O + 1.00, arq, (SKY, 600.0)),       # império: guindaste e prédio subindo
+    (O + 1.00, O + 1.95, arq, (SKY, 432.0)),       # estrutura de aço
+    (O + 1.95, O + 3.10, arq, (SKY, 132.0)),       # máquina
+    (O + 3.10, O + 4.05, arq, (SKY, 578.0)),       # rebitadores (impacto "máquinas")
+    (O + 4.05, O + 5.20, arq, (B29, 862.0)),       # guerra: bombardeiro no céu
+    (O + 5.20, O + 6.20, arq, (B29, 1022.0)),      # avião de frente
+    (O + 6.20, O + 6.85, arq, (B29, 582.0)),       # aviões enfileirados (impacto)
+    (O + 6.85, O + 7.45, arq, (B29, 402.0)),       # indústria: hangar
+    (O + 7.45, O + 8.00, arq, (B29, 442.0)),
+    (O + 8.00, O + 8.55, arq, (B29, 482.0)),       # motores em fila (impacto)
+    (O + 8.55, O + 9.15, arq, (B29, 602.0)),
+    (O + 9.15, O + 10.80, arq, (B29, 642.0)),      # operárias: "e por que, para ter uma..."
+    (O + 10.80, O + 11.90, loja, ("shot-00.mp4", 0.2)),             # VIRADA: a loja em cor
+    (O + 11.90, O + 13.00, loja, ("shot-11.mp4", 0.3, 1.45, True)), # teto iluminado
+    (O + 13.00, O + 15.10, fundo_seg, ()),         # "também?" + MÁQUINA ÓPTICA (motion)
+    (O + 15.10, O + 16.90, cindy, (26.5,)),        # a Cindy na mesa
+    (O + 16.90, O + 17.35, arq, (SKY, 120.0)),     # engrenagem (match)
+    (O + 17.35, O + 18.10, loja, ("shot-06.mp4", 0.5, 1.3, True)),  # posicionamento
+    (O + 18.10, O + 18.70, loja, ("shot-08.mp4", 0.6)),             # venda
+    (O + 18.70, O + 19.80, loja, ("shot-05.mp4", 0.4)),             # recompra
+    (O + 19.80, O + 21.30, loja, ("shot-04.mp4", 1.0)),             # IA
+    (O + 21.30, O + 23.70, mosaico, ([("shot-01.mp4", 0.3), ("shot-03.mp4", 0.5), ("shot-10.mp4", 0.3), ("B19", 27.0)],)),
+    (O + 23.70, O + 26.10, fundo_seg, ()),         # imbatível / 2026 → 2027 (motion)
+    (O + 26.10, O + 28.40, loja, ("shot-01.mp4", 0.5)),             # proposta inédita
+    (O + 28.40, O + 29.90, cindy, (29.4,)),
+    (O + 29.90, O + 32.70, fundo_seg, ()),         # 25/11 + lockup (motion)
+    (O + 32.70, D_VOZ, fundo_seg, ()),             # prepare-se… + CTA (motion)
 ]
 
 lista = []
