@@ -46,28 +46,49 @@ def fundo(out, shot, ss, d):
         "-frames:v", f"{n}", *ENC, out])
 
 D_VOZ = dur(VOZ)
-# (início, fim, tipo, args) — cortes nas pausas da fala (voz.wav)
-PLANO = [
-    (0.00, 2.40, cindy, (26.5,)),                                   # "Dono de ótica, se você acha que a minha Black Friday"
-    (2.40, 5.00, take, ("shot-09.mp4", 0.2, 1.05, 1.18, 0.5, 0.45)), # "só mais um curso com desconto…"
-    (5.00, 6.70, cindy, (28.9,)),                                   # "você não faz ideia do que eu estou preparando"
-    (6.70, 11.80, take, ("shot-04.mp4", 0.3, 1.0, 1.14)),            # "pegar uma das minhas formações"
-    (11.80, 13.90, take, ("shot-07.mp4", 0.3, 1.12, 1.0)),          # "reduzir o preço e chamar isso"
-    (13.90, 16.40, take, ("shot-02.mp4", 0.5, 1.0, 1.12, 0.5, 0.4)), # "de Black Friday, seria muito fácil"
-    (16.40, 19.45, take, ("shot-00.mp4", 0.1, 1.0, 1.1)),           # "Mas dessa vez… algo completamente novo"
-    (19.45, 22.10, take, ("shot-03.mp4", 0.2, 1.25, 1.1, 0.5, 0.0)), # "pra quem quer entrar em 2027"
-    (22.10, 25.05, take, ("shot-11.mp4", 0.4, 1.3, 1.45, 0.5, 0.0)), # "ótica muito mais forte e estruturada"
-    (25.05, 27.95, take, ("shot-05.mp4", 0.2, 1.0, 1.1)),           # "Uma máquina completa, que conecta quatro pontos"
-    (27.95, 28.98, take, ("shot-06.mp4", 0.4, 1.3, 1.36, 0.5, 0.0)), # posicionamento
-    (28.98, 29.52, take, ("shot-08.mp4", 0.6, 1.0, 1.06)),          # vendas
-    (29.52, 30.42, take, ("shot-10.mp4", 0.4, 1.0, 1.06)),          # recompra
-    (30.42, 32.12, take, ("shot-01.mp4", 0.4, 1.0, 1.08)),          # e você fora do balcão
-    (32.12, 34.90, take, ("shot-09.mp4", 1.0, 1.25, 1.1, 0.5, 0.6)), # "não é o desconto"
-    (34.90, 37.80, take, ("shot-08.mp4", 1.6, 1.12, 1.25, 0.5, 0.45)), # "é tudo o que eu vou entregar junto"
-    (37.80, 41.05, take, ("shot-11.mp4", 0.5, 1.0, 1.12, 0.5, 0.2)), # "não tome nenhuma decisão…"
-    (41.05, 44.85, take, ("shot-06.mp4", 0.6, 1.0, 1.1, 0.5, 0.3)), # "…antes de conhecer o que eu preparei"
-    (44.85, D_VOZ, fundo, ("shot-03.mp4", 0.0)),                   # EVENTO + CTA (motion)
+# cortes ancorados na fala (transcricao.json da voz final) — assim a edição acompanha qualquer regravação
+WORDS = json.load(open(os.path.join(WORK, "transcricao.json"), encoding="utf-8"))["words"]
+def norm(w): return w.lower().strip(".,:…").replace("...", "")
+def at(p, n=1):
+    k = 0
+    for x in WORDS:
+        if norm(x["word"]) == p:
+            k += 1
+            if k == n: return x["start"]
+    raise SystemExit(f"palavra não achada: {p} #{n}")
+def depois(p, n=1):  # início da palavra seguinte a p
+    alvo = at(p, n); i = next(i for i, x in enumerate(WORDS) if x["start"] == alvo)
+    return WORDS[i + 1]["start"]
+c = lambda t: round(t - 0.08, 2)
+EV = c(at("na", 2))
+K = [0, c(at("vai")), c(at("você", 2))]
+K += [min(K[-1] + 1.7, c(at("eu"))) if False else round(K[-1] + 1.7, 2)]   # a Cindy no B19 dura ~1,7 s limpo
+K += [c(at("reduzir")), c(at("black", 2) - 0.12), c(at("mas")), c(at("pra")), c(at("com", 2)), c(at("uma", 3)),
+      c(at("posicionamento")), c(at("vendas")), c(at("recompra")), c(depois("recompra")), c(depois("balcão")),
+      c(at("desconto", 2)), c(at("por")), c(at("na", 1)), EV, D_VOZ]
+TAKES = [
+    (cindy, (26.5,)),                                   # "Dono de ótica, se você acha que a minha Black Friday"
+    (take, ("shot-09.mp4", 0.2, 1.05, 1.18, 0.5, 0.45)), # "vai ser só mais um curso com desconto"
+    (cindy, (28.9,)),                                   # "você não faz ideia…"
+    (take, ("shot-04.mp4", 0.3, 1.0, 1.14)),            # "…do que eu estou preparando. Eu poderia pegar uma das minhas formações"
+    (take, ("shot-07.mp4", 0.3, 1.12, 1.0)),            # "reduzir o preço e chamar isso"
+    (take, ("shot-02.mp4", 0.5, 1.0, 1.12, 0.5, 0.4)), # "de Black Friday, seria muito fácil"
+    (take, ("shot-00.mp4", 0.1, 1.0, 1.1)),             # "Mas dessa vez… algo completamente novo"
+    (take, ("shot-03.mp4", 0.2, 1.25, 1.1, 0.5, 0.0)),  # "pra quem quer entrar em 2027"
+    (take, ("shot-11.mp4", 0.4, 1.3, 1.45, 0.5, 0.0)),  # "com uma ótica muito mais forte e estruturada"
+    (take, ("shot-05.mp4", 0.2, 1.0, 1.1)),             # "Uma máquina completa, que conecta quatro pontos"
+    (take, ("shot-06.mp4", 0.4, 1.3, 1.36, 0.5, 0.0)),  # posicionamento
+    (take, ("shot-08.mp4", 0.6, 1.0, 1.06)),            # vendas
+    (take, ("shot-10.mp4", 0.4, 1.0, 1.06)),            # recompra
+    (take, ("shot-01.mp4", 0.4, 1.0, 1.08)),            # e você fora do balcão
+    (take, ("shot-09.mp4", 1.0, 1.25, 1.1, 0.5, 0.6)),  # "E o que vai tornar essa Black histórica não é o"
+    (take, ("shot-08.mp4", 1.6, 1.12, 1.25, 0.5, 0.45)), # "desconto, é tudo o que eu vou entregar junto"
+    (take, ("shot-11.mp4", 0.5, 1.0, 1.12, 0.5, 0.2)),  # "Por isso, não tome nenhuma decisão…"
+    (take, ("shot-06.mp4", 0.6, 1.0, 1.1, 0.5, 0.3)),   # "…na sua ótica em 2027 antes de conhecer o que eu preparei"
+    (fundo, ("shot-03.mp4", 0.0)),                      # EVENTO + CTA (motion)
 ]
+assert len(K) == len(TAKES) + 1 and all(K[i] < K[i + 1] for i in range(len(K) - 1)), K
+PLANO = [(K[i], K[i + 1], fn, args) for i, (fn, args) in enumerate(TAKES)]
 
 lista = []
 for i, (a, b, fn, args) in enumerate(PLANO):
