@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Máquina Óptica — 26 de novembro, 20h · Cindy Batista</title>
+<meta name="description" content="A Black Friday que o mercado óptico nunca viu: a máquina completa para a sua ótica ser imbatível em 2027. Posicionamento, Venda, Recompra e você fora do balcão. Ao vivo, 26/11, às 20h.">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Black Máquina Óptica — Ao vivo com Cindy Batista">
+<meta property="og:description" content="Quinta, 26 de novembro, 20h. A Black Friday que o mercado óptico nunca viu.">
+<!-- TODO (og:image): subir cindy-black.jpg na Mídia do WordPress e trocar por essa URL absoluta. -->
+<meta property="og:image" content="URL_FOTO_WORDPRESS">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23C8372D'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   BLACK MÁQUINA ÓPTICA — Captura (Cindy Batista + VIZIOM) · v1
+   Visual no estilo da referência Luana Carolina (Black O Dobro):
+   hero preto com brilho vermelho, faixa preta, seção off-white, vermelho #C8372D,
+   Bebas Neue (marca e títulos) + Montserrat (texto). CTA verde WhatsApp (padrão da casa).
+   Estrutura herdada do Black Recorde: faixa → marca → headline → sub → CTA → foto → pilares → rodapé.
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --band:#0D0D0D; --band-2:#1A1A1A; --band-line:#2C2C2C; --band-fg:#F1EFEA; --band-mute:#A3A09A;
+  --paper:#F1EFEA; --paper-2:#FFFFFF; --ink:#1D1D1B; --ink-2:#4B4A47; --line:#DCD9D2;
+  --red:#C8372D; --red-lt:#E0564B; --red-glow:rgba(200,55,45,.45);
+  --wa:#25D366; --wa-dk:#1EB257; --wa-glow:rgba(37,211,102,.35);
+  --display:'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif;
+  --body:'Montserrat','Helvetica Neue',Arial,sans-serif;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--band);color:var(--band-fg);font-family:var(--body);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100vw;line-height:1.55}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* faixa correndo */
+.ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;
+  font-family:var(--display);font-size:17px;letter-spacing:2px;padding:7px 0 5px}
+.ticker-track{display:inline-flex;animation:tick 26s linear infinite}
+.ticker span{padding:0 16px}
+.ticker span::after{content:"◆";margin-left:32px;font-size:11px;vertical-align:2px;opacity:.85}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ========================= HERO ========================= */
+.hero{position:relative;overflow:hidden;
+  background:radial-gradient(70% 55% at 50% -10%, rgba(200,55,45,.42) 0%, rgba(200,55,45,.12) 40%, rgba(200,55,45,0) 70%),
+             radial-gradient(40% 30% at 50% 100%, rgba(200,55,45,.14) 0%, rgba(200,55,45,0) 70%), var(--band)}
+.hero-grid{display:flex;flex-direction:column;gap:30px;padding-top:26px;padding-bottom:44px}
+
+.seal{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.4px;
+  text-transform:uppercase;border:1px solid var(--band-line);background:rgba(255,255,255,.03);
+  border-radius:99px;padding:7px 14px;margin-bottom:20px}
+.seal .dot{width:7px;height:7px;border-radius:50%;background:var(--red-lt);box-shadow:0 0 10px var(--red-lt);animation:blink 1.6s ease-in-out infinite}
+.seal b{color:var(--red-lt);font-weight:900}
+.seal{white-space:nowrap}
+.seal .dw{display:none}
+@media(min-width:420px){.seal .dw{display:inline}}
+@keyframes blink{50%{opacity:.35}}
+
+.mark{display:flex;flex-direction:column;font-family:var(--display);line-height:.86;margin-bottom:20px}
+.mark .b1{font-size:clamp(58px,17vw,104px);letter-spacing:2px}
+.mark .b2{font-size:clamp(44px,13vw,80px);letter-spacing:1px;color:var(--red-lt)}
+
+.hero h1{font-size:clamp(22px,5.8vw,36px);font-weight:800;line-height:1.18;letter-spacing:-.6px;max-width:22ch;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--red-lt)}
+
+.subhead{font-size:clamp(15px,4vw,18px);font-weight:600;color:var(--band-mute);max-width:34ch;margin-bottom:24px}
+.subhead b{color:var(--band-fg);font-weight:800}
+
+.cta{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;max-width:420px;background:var(--wa);color:#0B2A16;font-weight:900;font-size:17px;letter-spacing:.2px;
+  padding:19px 28px;border-radius:12px;box-shadow:0 10px 36px var(--wa-glow);
+  animation:pulse 2.6s ease-in-out infinite;transition:transform .15s}
+.cta:hover{transform:translateY(-2px);background:var(--wa-dk)}
+@keyframes pulse{0%,100%{box-shadow:0 10px 36px var(--wa-glow)}50%{box-shadow:0 10px 54px rgba(37,211,102,.6)}}
+.cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.5) 50%,transparent 100%);transform:skewX(-20deg);
+  animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+.micro{font-size:13px;color:var(--band-mute);margin-top:12px}
+
+/* foto em moldura (peça do layout, sem recorte flutuando) */
+.photo{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--band-line);aspect-ratio:4/5;max-width:440px;width:100%;align-self:center}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:45% 18%;filter:contrast(1.05) saturate(1.02)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(13,13,13,.94) 100%)}
+.photo .tag{position:absolute;left:16px;bottom:16px;right:16px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.photo .who{font-weight:900;font-size:18px;line-height:1.15;color:#fff}
+.photo .who small{display:block;font-weight:600;font-size:13px;color:var(--band-mute)}
+.photo .date{background:var(--red);color:#fff;font-family:var(--display);font-size:16px;line-height:1;text-align:center;
+  border-radius:10px;padding:8px 10px 6px;letter-spacing:1px}
+.photo .date b{display:block;font-size:30px;font-weight:400}
+
+/* ================= PILARES (seção off-white) ================= */
+.pillars{background:var(--paper);color:var(--ink);padding:44px 0 48px}
+.pillars .kick{font-family:var(--display);font-size:18px;letter-spacing:3px;color:var(--red);margin-bottom:6px}
+.pillars h2{font-family:var(--display);font-size:clamp(36px,10vw,60px);line-height:.95;letter-spacing:.5px;margin-bottom:26px;max-width:16ch}
+.pillars h2 em{font-style:normal;color:var(--red)}
+.cards{display:grid;gap:12px}
+.card{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:20px 20px 20px 22px;border-left:4px solid var(--red)}
+.card .n{font-family:var(--display);font-size:15px;letter-spacing:2px;color:var(--ink-2)}
+.card h3{font-family:var(--display);font-size:34px;line-height:1;letter-spacing:1px;margin:2px 0 6px}
+.card p{font-size:15px;color:var(--ink-2);font-weight:500}
+.card.you{background:var(--band);color:var(--band-fg);border-color:var(--band);border-left-color:var(--red)}
+.card.you .n,.card.you p{color:var(--band-mute)}
+.card.you h3 em{font-style:normal;color:var(--red-lt)}
+.pillars .closer{font-family:var(--display);font-size:clamp(28px,8vw,40px);letter-spacing:1px;margin:28px 0 18px}
+.pillars .closer em{font-style:normal;color:var(--red)}
+.pillars .micro{color:var(--ink-2)}
+
+/* rodapé */
+.footer{text-align:center;padding:22px 20px 34px;border-top:1px solid var(--band-line)}
+.footer p{color:var(--band-mute);font-size:12px;line-height:1.8}
+.footer .brand{color:var(--band-fg);font-family:var(--display);font-size:16px;letter-spacing:2px}
+.footer a{text-decoration:underline;text-underline-offset:2px}
+
+/* ===================== DESKTOP (≥880px) ===================== */
+@media(min-width:880px){
+  .hero-grid{flex-direction:row;align-items:center;gap:56px;padding-top:56px;padding-bottom:70px}
+  .hero-text{flex:1.15}
+  .photo{flex:.85;align-self:auto}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .pillars{padding:70px 0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-label="Black Máquina Óptica: Posicionamento, Venda, Recompra. Ao vivo, 26 de novembro, 20h">
+  <div class="ticker-track" aria-hidden="true">
+    <span>Black Máquina Óptica</span><span>Posicionamento</span><span>Venda</span><span>Recompra</span><span>26/11 às 20h</span>
+    <span>Black Máquina Óptica</span><span>Posicionamento</span><span>Venda</span><span>Recompra</span><span>26/11 às 20h</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="seal"><span class="dot"></span><b>Inédito</b> · ao vivo · <span class="dw">quinta,&nbsp;</span>26/11, às 20h</p>
+
+      <div class="mark"><span class="b1">Black</span><span class="b2">Máquina Óptica</span></div>
+
+      <h1>A Black Friday que o mercado óptico <em>nunca viu</em>: a máquina completa para a sua ótica ser <em>imbatível em 2027</em>.</h1>
+
+      <p class="subhead"><b>Posicionamento, Venda, Recompra</b> e você fora do balcão. Ou nada mais.</p>
+
+      <!-- TODO (grupo): trocar LINK_GRUPO_VIP pelo link do grupo VIP da Black Máquina Óptica. -->
+      <a href="LINK_GRUPO_VIP" target="_blank" rel="noopener" class="cta" data-cta="hero"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/><path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Entrar no grupo VIP</a>
+      <p class="micro">O link da live e a condição da Black saem só no grupo.</p>
+    </div>
+
+    <figure class="photo">
+      <!-- TODO (foto): subir cindy-black.jpg na Mídia do WordPress e trocar o src pela URL absoluta antes de colar no Elementor. -->
+      <img src="cindy-black.jpg" alt="Cindy Batista" width="1015" height="1280" fetchpriority="high">
+      <figcaption class="tag">
+        <span class="who">Cindy Batista<small>Mentora de donos de ótica</small></span>
+        <span class="date"><b>26/11</b>20H</span>
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="pillars">
+  <div class="wrap">
+    <p class="kick">A máquina completa</p>
+    <h2>Tudo o que a sua ótica precisa <em>para 2027</em>.</h2>
+    <div class="cards">
+      <div class="card"><span class="n">01</span><h3>Posicionamento</h3><p>Sua ótica lembrada no Instagram, com estratégia e pauta pronta toda semana.</p></div>
+      <div class="card"><span class="n">02</span><h3>Venda</h3><p>Cada orçamento respondido na hora e conduzido com o meu script de vendas.</p></div>
+      <div class="card"><span class="n">03</span><h3>Recompra</h3><p>O cliente que comprou uma vez volta: pós-venda, aniversário e receita vencendo.</p></div>
+      <div class="card you"><span class="n">04</span><h3>E você <em>fora do balcão</em></h3><p>A ótica vendendo todos os dias, mesmo quando você não está nela.</p></div>
+    </div>
+    <p class="closer">Quinta, 26/11, às 20h. <em>Ou nada mais.</em></p>
+    <a href="LINK_GRUPO_VIP" target="_blank" rel="noopener" class="cta" data-cta="pilares">Quero entrar no grupo VIP</a>
+    <p class="micro">O link da live e a condição da Black saem só no grupo.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p><span class="brand">BLACK MÁQUINA ÓPTICA</span> · Cindy Batista + VIZIOM</p>
+  <!-- TODO (privacidade): trocar LINK_POLITICA_PRIVACIDADE. -->
+  <p>© Cindy Batista. Todos os direitos reservados. · <a href="LINK_POLITICA_PRIVACIDADE" target="_blank" rel="noopener">Política de privacidade</a></p>
+</footer>
+
+<script>
+/* ── Pixel da Meta ── TODO: trocar PIXEL_ID. Se o WordPress já injeta o Pixel, não inicializa de novo. */
+(function(){
+  var PIXEL = 'PIXEL_ID';
+  if (typeof fbq === 'function' || PIXEL === 'PIXEL_ID') return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL);
+  fbq('track', 'PageView');
+})();
+
+/* ── Clique no CTA ── */
+(function(){document.querySelectorAll('[data-cta]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var pos=b.getAttribute('data-cta');
+    if(typeof fbq==='function'){
+      fbq('track','Lead',{content_name:'Black Maquina Optica'});
+      fbq('trackCustom','ClickGrupoVIP',{pagina:'captura-black-maquina-optica',posicao:pos});
+    }
+    if(typeof gtag==='function')gtag('event','generate_lead',{event_label:'Black Maquina Optica',posicao:pos});
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:'click_grupo_vip',pagina:'captura-black-maquina-optica',posicao:pos});});});})();
+</script>
+</body>
+</html>
