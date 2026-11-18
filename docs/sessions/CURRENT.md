@@ -1,5 +1,13 @@
 # Ponto de retomada
 
+## Atualização — 18/11/2026 (Claude Code): criativos da Black Máquina Óptica (Cindy)
+
+- Live quarta 25/11 20h; página em `docs/lancamento-black-maquina-optica/pagina/` (sem VIZIOM por ora; adicionar depois).
+- 3 criativos em vídeo com voz clonada da Cindy, todos na pasta do Drive "Cindy - Black Máquina Óptica" e enviados ao grupo "Tráfego mentoria Cindy": (1) máquinas/cinejornal 39 s; (2) "só mais um curso com desconto" 57 s (copy do sócio); (3) "essa Black Friday é pra você" 43 s.
+- Molde do criativo 3 (`tools/video-recut/videos/2026-11-cindy-black-pra-voce/`): takes nativos sem upscale, push de câmera no render via `meta.json`, legenda frase a frase com quebras manuais. Commits e553ab2, 70d558c.
+- Bloqueio recorrente: disco C: e RAM (6 GB) no limite; render com `--workers 1`, rodar em primeiro plano e fechar o Chrome. Apagar o cache `hyperframes-extract-cache` força novo download do Chrome.
+- Pendente: Pixel e política de privacidade na página; confirmar com a Cindy a "condição que nunca ofereci antes".
+
 ## Atualização — 17/11/2026 (Claude Code): Ester abre a Viziom com a Cindy
 
 - Tarefa do Windows `ARVEX - Cindy Viziom` (17/11 09:00, desperta o PC da suspensão) roda `tools/maquina/cindy_viziom.py`: 3 mensagens espaçadas para a Cindy (pergunta quem cria a conta), vigia as respostas por ~35 h, repassa cada uma ao Vitor na conversa "Você" e, se vier um número (texto, áudio ou cartão de contato), agradece a Cindy e escreve para a pessoa indicada. Estado e log locais (`.cindy-viziom.json`, `cindy-viziom.log`, gitignored).
