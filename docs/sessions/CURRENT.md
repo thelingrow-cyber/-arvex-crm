@@ -1,5 +1,83 @@
 # Ponto de retomada
 
+## Atualização — 17/11/2026 (Claude Code): Ester abre a Viziom com a Cindy
+
+- Tarefa do Windows `ARVEX - Cindy Viziom` (17/11 09:00, desperta o PC da suspensão) roda `tools/maquina/cindy_viziom.py`: 3 mensagens espaçadas para a Cindy (pergunta quem cria a conta), vigia as respostas por ~35 h, repassa cada uma ao Vitor na conversa "Você" e, se vier um número (texto, áudio ou cartão de contato), agradece a Cindy e escreve para a pessoa indicada. Estado e log locais (`.cindy-viziom.json`, `cindy-viziom.log`, gitignored).
+- 11h03: Cindy respondeu "vai ser uma atendente" e mandou o cartão da Ótica Única (559293821887); a Ester já escreveu para ela. O script virou condutor (`claude -p` decide cada resposta: responder/aguardar/chamar o Vitor/concluído com nome+e-mail), roda ao logar, para ao concluir ou em 7 dias.
+- 18/11: atendente disse ontem que a loja estava sem internet; Ester mandou retorno às 13h03. Vigia segue rodando (PID muda a cada login).
+- 18/11: relatório de uso da Viziom (27 contas, 15 lojas novas desde 03/11, 9 ativas em 24 h) enviado ao grupo "Operação — VIZIOM" com planilha `SAASOPTICO/docs/relatorios/viziom-uso-2026-11-18.xlsx`. Achado: Josilene e Marinez vencidas em 17/11 seguem recebendo mensagens (bloqueio por vencimento a conferir); 5 vencem 18–19/11.
+- Pendente do dia anterior: vídeo do Drive `DA8FBFDD…mp4` (Rick Rubin, bom gosto) não baixou por falta de RAM; pasta `02-Rascunhos/2026-11-16-video-drive/`.
+
+## Atualização — 16/11/2026 (Codex): Evoque e Velar para o Amigo do Carro
+
+- Bruto `Carros/Crus/IMG_3286.MOV` editado no molde vertical do cliente. Pausas encurtadas, fala preservada, exposição tratada a partir do HDR, clipes dos dois modelos e nota visual sobre o início da produção global do Evoque.
+- MP4 de 51,87 s entregue em `Carros/Prontos/2026-11-16 Range Rover Evoque e Velar - fim de linha.mp4`. Conferidos quadros, fala, decodificação e MD5 remoto. Aviso de início e link final enviados pelo WhatsApp.
+- Montagem em `tools/video-recut/work/2026-11-16-amigo-carro/` e story `docs/stories/amigo-carro-3286-2026-11-16.story.md`. Alterações locais, sem commit. Próximo passo: acompanhar o retorno sobre a entrega.
+
+## Atualização — 13/11/2026 (Codex): Reel da BMW M4
+
+- Revisão de luz solicitada pelo cliente. A conversão dos originais HDR recuperou detalhe no exterior e manteve a cabine legível. Os flashes foram suavizados. Versão de 23,6 s verificada por quadros e decodificação, atualizada no mesmo link com MD5 conferido e reenviada pelo WhatsApp. O cliente respondeu positivamente à mensagem da revisão, sem novo pedido de alteração.
+- Briefing da venda verificado no WhatsApp. Reel vertical de 23,6 s com 18 planos dos 11 takes curtos, transições na batida, trilha instrumental e chamada para direct. O primeiro vídeo de 34 s foi deixado fora conforme o pedido.
+- Entregue em `Carros/Prontos/2026-11-13 BMW M4 - Reel.mp4`. Decodificação, amostragem visual, áudio e MD5 remoto conferidos. O link foi enviado ao cliente pelo WhatsApp.
+- Projeto editável em `tools/video-recut/work/2026-11-13-amigo-bmw/` e story `docs/stories/amigo-carro-bmw-2026-11-13.story.md`. Registro local, sem commit.
+- A automação local Retornos do Amigo do Carro consulta a conversa a cada 30 min nesta sessão. Próximo passo: incorporar eventual pedido, verificar a versão, atualizar o arquivo e responder pelo WhatsApp.
+
+## Atualização — 12/11/2026 (Codex): sistema de roteiros
+
+- Pesquisa, desenho e curadoria inicial em `docs/conteudo/maquina/SISTEMA-DE-ROTEIROS.md`. Reaproveitar Maestro, coletor, fichas de referência e checagem de voz.
+- Seis perfis para o piloto. O ranking histórico usa desempenho relativo ao próprio perfil e a seleção considera aderência a Negócios AI Native. Links enviados pelo WhatsApp têm prioridade editorial.
+- Trabalho local. `npm test` e `git diff --check` passaram na revisão inicial. O projeto não define `lint` nem `typecheck`.
+- Próximo passo: abrir story de implementação para ingestão de links e primeira leva de roteiros usando as referências salvas. Coleta diária e integração com WhatsApp ainda pendentes.
+
+## Atualização — 10/11/2026 (Codex): revisão do financiamento CDC para o Amigo do Carro
+
+- O cliente pediu a volta do exemplo de valores e da sequência de pagar a parcela do mês e antecipar a última. A revisão de 111,77 s preserva a fala completa e destaca os valores confirmados nas legendas originais.
+- O arquivo de `Carros/Prontos` foi atualizado no mesmo link. Quadros, decodificação completa e MD5 conferidos. A versão corrigida foi enviada por WhatsApp depois das atualizações de andamento.
+- Montagem em `tools/video-recut/work/2026-11-10-amigo-carro-2/revisao.py`, story e fluxo do cliente atualizados localmente, sem commit. Próximo passo: conferir o retorno no WhatsApp nas próximas revisões ou entregas.
+
+## Atualização — 10/11/2026 (Codex): primeira versão do financiamento CDC
+
+- Novo bruto de `Carros/Crus` editado no molde da Oroch, com transcrição local, clipes do acervo e cartões para o exemplo de antecipação. Foram cortadas as estimativas de desconto que variam por contrato.
+- MP4 de 30,83 s entregue em `Carros/Prontos/2026-11-10 Financiamento CDC - antecipar parcelas.mp4`. Validação por quadros, decodificação completa e comparação do MD5 local e remoto.
+- Aviso com o link enviado ao cliente pelo WhatsApp e localizado no histórico da conversa.
+- Montagem e mídia em `tools/video-recut/work/2026-11-10-amigo-carro-2/`. Story `docs/stories/amigo-carro-cdc-2026-11-10.story.md` e registro do cliente atualizados localmente, sem commit. Próximo passo: revisar a entrega se houver pedido de ajuste.
+
+## Atualização — 10/11/2026 (Codex): Oroch para o Amigo do Carro
+
+- `Carros/Crus/IMG_3121.MOV` editado com o molde GWM/Jetour. Transcrição local, legenda reconstruída e imagens oficiais da Oroch e da Niagara. A comparação com a Strada saiu para concentrar o corte na despedida da Oroch.
+- Entregue em `Carros/Prontos/2026-11-10 Renault Oroch - fim de linha.mp4`. MP4 de 40,10 s, vertical 1080 × 1920, conferido por quadros e decodificação completa. MD5 local e remoto coincidem.
+- Montagem e mídia em `tools/video-recut/work/2026-11-10-amigo-carro/`. Registro em `docs/clientes/amigo-carro/README.md` e story `docs/stories/amigo-carro-edicao-2026-11-10.story.md`. Alterações do repositório locais, sem commit.
+- O aviso com o link foi enviado pelo WhatsApp cadastrado e consta no histórico da conversa. Aguardar retorno.
+- Próximo passo: revisar a entrega no Drive se houver pedido de ajuste.
+
+## Atualização — 09/11/2026 (Codex): prioridades da Karen
+
+- O radar agora usa a ordem de grupos da configuração local antes de limitar o WhatsApp a seis resultados. As duas prioridades e a ficha ficam em `docs/pessoal/`, fora do Git.
+- A Karen passou a incluir o Skyscanner na comparação pelo navegador. Foram consultadas uma busca com datas e uma página pública de rota. Os alertas automáticos continuam usando as fontes já configuradas.
+- Validação: ordem e limite confirmados com envio simulado. O log de hoje registra as duas rotinas. Alterações locais, sem commit. Story `docs/stories/karen-prioridade-domestica.story.md`.
+- Próximo passo: definir origem, janela e tipo de viagem da segunda rota para monitorá-la por data.
+
+## Atualização — 09/11/2026 (Codex): automações sem sessões retomáveis
+
+- Objetivo: manter a Máquina de Conteúdo e o clone do WhatsApp em operação sem criar novas sessões automáticas para o Codex importar.
+- Aplicado localmente: `tools/maquina/maquina.py` e `tools/maquina/clone/clone.py` passam `--no-session-persistence` nas quatro chamadas `claude -p`. Story `docs/stories/automatic-claude-session-persistence.story.md` em Ready for Review. Sem commit ou publicação.
+- Validação: a CLI instalada reconhece a opção, os arquivos Python compilam e a simulação das quatro chamadas preservou os retornos, os demais argumentos e a repetição da pesquisa. `npm test` e `git diff --check` passaram. Os scripts npm `lint`, `typecheck` e `build` não existem no projeto.
+- Operação: as duas tarefas existentes do Windows foram reiniciadas fora de processamento com subprocessos e confirmadas em execução com novos processos. Não foi disparada rodada manual para teste.
+- Próximo passo: seguir usando os chats de trabalho e consultar os arquivos de saída ou os logs das automações quando necessário. Se reaparecerem entradas na lateral, conferir se são sessões históricas importadas ou se têm outra origem.
+
+## Diagnóstico — 09/11/2026 (Codex): sessões repetidas do clone
+
+- Objetivo: explicar as entradas repetidas no histórico mostradas pelo usuário.
+- Confirmado: `tools/maquina/clone/clone.py` inicia `claude -p` em `decidir`, `abertura` e `puxar_assunto`, sem desativar persistência ou retomar sessão. Os dois prefixos de prompt coincidem com os títulos da captura. `puxar_assunto` permite até três tentativas.
+- Validação somente de leitura: código e `claude --help` local; a CLI oferece `--no-session-persistence` para o modo print. Nenhuma automação ou envio foi executado nesta análise.
+- Decisão: somente diagnóstico solicitado; código e histórico preservados. Sem commit e sem bloqueio para a explicação.
+- Próximo passo possível: caso solicitado, desativar a persistência dessas chamadas automáticas para evitar novas entradas no histórico.
+- Complemento: o clone inicia o Claude na pasta temporária `clone-vitor`, fora de ARVEX. A inspeção local encontrou 95 arquivos de sessão nessa pasta de projeto no histórico do Claude. O seletor `/resume` filtra pelo diretório por padrão e `Ctrl+A` amplia a lista para todos os projetos, conforme a documentação oficial. Validação somente de leitura, sem alteração no clone.
+- Barra lateral do Codex: 41 entradas com título do clone e diretório `clone-vitor` foram arquivadas e conferidas no histórico arquivado. Os IDs foram gerados em uma janela de aproximadamente três segundos em 30/10, e há sessões posteriores só no Claude. A evidência é compatível com uma importação em lote. Sem alteração de código ou commit. Próximo passo apenas se novas entradas reaparecerem: investigar o gatilho de importação antes de mexer na persistência do clone.
+- Organização acordada para a continuidade: concentrar ajustes e acompanhamento no chat existente, renomeado para `Clone do WhatsApp` e conferido na seção de fixados do Codex. Usar o arquivo de log do clone para as execuções automáticas. Nenhuma mudança na automação.
+- Conferência após relato de itens ainda visíveis: a lista ativa do Codex tem apenas o chat fixado para o clone, as 41 entradas repetidas constam no arquivo e não há títulos correspondentes nos chats ativos do ChatGPT. A tela ainda não foi confirmada. Próximo passo: reabrir o aplicativo e, se persistir, identificar o título ou a seção que aparece na barra lateral.
+- Limpeza ampliada após novas capturas: arquivadas 179 rodadas importadas da Máquina de Conteúdo com o título `Quem executa esta etapa`, identificado em `tools/maquina/maquina.py`, e uma ativação vazia do AIOX. Oito chats importados com trabalho foram renomeados por assunto. Conferido no Codex: 180 arquivos, oito novos títulos, nenhum dos títulos genéricos na lista ativa e `Clone do WhatsApp` fixado. Sem alteração de código, automação ou commit. Se novas rodadas voltarem à lateral, investigar a importação e decidir se as chamadas automáticas precisam manter histórico no Claude.
+
 ## ▶ RETOMAR AQUI — 03–09/11/2026 (Claude Code, Orion): gestão, Segundo Cérebro e oferta Viziom
 
 - **Missões escritas para as sessões de cada repositório:** `SAASOPTICO/docs/missoes/2026-11-03-contas-teste-onda1.md` (contas de teste e WhatsApp, com o gate de RLS) e `AIOX/lingrow-app/docs/missoes/2026-11-03-idiomas-e-pagamento.md` (pagamento e KO/ES).

@@ -74,3 +74,5 @@ tools/maquina/clone/.clone.lock
 
 # Karen (assistente pessoal): dados pessoais do Vitor ficam só nesta máquina
 docs/pessoal/
+tools/maquina/.cindy-viziom.json
+tools/maquina/cindy-viziom.log
