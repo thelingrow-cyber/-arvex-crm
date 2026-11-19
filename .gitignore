@@ -76,3 +76,9 @@ tools/maquina/clone/.clone.lock
 docs/pessoal/
 tools/maquina/.cindy-viziom.json
 tools/maquina/cindy-viziom.log
+
+# radar de referências (estado local)
+docs/conteudo/maquina/07-Radar/fila.json
+docs/conteudo/maquina/07-Radar/alertas.json
+docs/conteudo/maquina/07-Radar/radar.log
+docs/conteudo/maquina/07-Radar/*.tmp

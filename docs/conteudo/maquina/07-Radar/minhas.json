@@ -1,0 +1,37 @@
+[
+ {
+  "sc": "Df3saLFzn4R",
+  "url": "https://www.instagram.com/p/Df3saLFzn4R/",
+  "perfil": "kamjam84",
+  "nome": "Kam",
+  "data": "2026-11-18",
+  "views": 346531,
+  "curtidas": 19012,
+  "recebido": "19/11 03:50",
+  "nota": "teste do radar",
+  "transcricao": "The dumbest people never lose an argument, and it's not because they're always right, it's because no matter how wrong they are, they'll never admit it. Think about it, when you argue with someone who's actually intelligent, and you show them evidence that they're wrong, they might genuinely reconsider their opinion, because to them, changing their mind means they learned something. But when you argue with someone who only cares about being right, you could show them a hundred studies, a signed confession, and a video of the event happening in 4K, and they'll still find a way to tell you you're wrong. Because at that point, they're not even trying to figure out what's true anymore, They're just trying to win. And that's the irony of it. The person who actually learned something walks away thinking they lost the argument. Meanwhile, the person who learned absolutely nothing thinks they won. Because you can't lose an argument if you refuse to admit you've lost.",
+  "linha": "identidade",
+  "assunto": "Quem nunca admite que errou acha que ganhou todas as discussões, e quem aprendeu acha que perdeu",
+  "chaves": [
+   "discussão",
+   "ego",
+   "admitir erro",
+   "identidade",
+   "inteligência"
+  ],
+  "gancho": "As pessoas mais burras nunca perdem uma discussão.",
+  "gancho_tipo": "paradoxo de identidade em confronto: afirmação que inverte o critério de quem 'ganha' e coloca o espectador num dos dois lados",
+  "por_que": "A frase de abertura vira o senso comum de cabeça para baixo (burro é quem nunca perde) e obriga o espectador a se perguntar em qual lado ele está. A tensão se resolve num fecho de espelho: quem aprendeu sai achando que perdeu, quem não aprendeu sai achando que ganhou.",
+  "estrutura": [
+   "Gancho paradoxal: afirma que os mais burros nunca perdem uma discussão",
+   "Virada: não é porque estão certos, é porque nunca admitem estar errados",
+   "Contraste: o inteligente reconsidera diante de evidência, porque mudar de ideia significa que aprendeu",
+   "Exagero: o outro tem cem estudos, confissão assinada e vídeo em 4K na frente e ainda assim diz que você está errado",
+   "Diagnóstico: ele já não busca a verdade, só quer vencer",
+   "Fecho em espelho: quem aprendeu sai achando que perdeu, quem não aprendeu sai achando que ganhou, e não se perde o que não se admite perder"
+  ],
+  "edicao": "Corte seco, sem música ou com uma trilha mínima. Imagem pequena no topo e frase curta em texto na tela, com poucas palavras, para sustentar a leitura enquanto a fala corre. Ritmo contínuo, sem efeito, para manter a atenção só na lógica.",
+  "angulo": "Levar o paradoxo para quem decide: o dono de negócio e o profissional liberal que nunca admite que o modelo dele ficou velho se sente vencedor enquanto atrasa. Quem aceita 'perder' a discussão para a realidade é quem aprende mais rápido. A IA entra, se entrar, só como prova no meio (a empresa que muda de ideia primeiro), nunca como assunto.",
+  "adaptavel": true
+ }
+]

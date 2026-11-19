@@ -1,0 +1,4171 @@
+{
+ "Deuwsn2pci3": {
+  "sc": "Deuwsn2pci3",
+  "linha": "negocio",
+  "assunto": "Volume de posts contra posts intencionais",
+  "chaves": [
+   "lula",
+   "nicolas ferreira",
+   "instagram",
+   "algoritmo",
+   "volume de posts"
+  ],
+  "gancho": "Lula tem 18 milhões de seguidores, Nicolas Ferreira tem 24 milhões. Em 14 dias, um postou 158 vezes e o outro 11.",
+  "gancho_tipo": "numero",
+  "por_que": "Dois nomes que todo mundo conhece, comparados em números, e a pergunta \"será que venceu mesmo?\" segura o espectador até a virada: quem posta menos ganha mais seguidores por post.",
+  "angulo": "Mostrar ao dono de negócio e ao profissional liberal que postar 10 vezes por dia só mostra o rosto, e que o ganho de posicionamento vem da intenção de cada peça. Usar um número de comparação como prova, não a política.",
+  "adaptavel": true
+ },
+ "DeuwmEqJogq": {
+  "sc": "DeuwmEqJogq",
+  "linha": "negocio",
+  "assunto": "Volume de posts contra posts intencionais",
+  "chaves": [
+   "lula",
+   "nicolas ferreira",
+   "instagram",
+   "algoritmo",
+   "volume de posts"
+  ],
+  "gancho": "Lula tem 18 milhões de seguidores, Nicolas Ferreira tem 24 milhões. Em 14 dias, um postou 158 vezes e o outro 11.",
+  "gancho_tipo": "numero",
+  "por_que": "É o mesmo vídeo do anterior, com 1,1 milhão de views (56x a mediana). A comparação numérica entre dois famosos e a virada \"será que venceu mesmo?\" confirmam que o mecanismo funciona.",
+  "angulo": "Pegar o mecanismo \"quem parece ganhar por volume perde em resultado por peça\" e aplicá-lo a empresas e profissionais liberais, com números de outro par de comparação e sem citar política.",
+  "adaptavel": true
+ },
+ "DeuJMFgSegv": {
+  "sc": "DeuJMFgSegv",
+  "linha": "outro",
+  "assunto": "Enquete sobre quem vence o segundo turno",
+  "chaves": [
+   "segundo turno",
+   "eleição",
+   "enquete"
+  ],
+  "gancho": "Quem leva no segundo turno? (só a legenda; sem fala transcrita)",
+  "gancho_tipo": "pergunta",
+  "por_que": "Sem fala transcrita, só dá para ler a pergunta eleitoral da legenda. Tem alcance modesto (3,9x a mediana) e o tema é político e datado.",
+  "angulo": "Não adaptar: é política partidária e não serve ao território Negócios AI Native.",
+  "adaptavel": false
+ },
+ "Dewr7pKO2JO": {
+  "sc": "Dewr7pKO2JO",
+  "linha": "noticia",
+  "assunto": "TikTok na China contra TikTok fora",
+  "chaves": [
+   "tiktok",
+   "douyin",
+   "bytedance",
+   "china",
+   "brain rot"
+  ],
+  "gancho": "O filho do brasileiro assiste mulher dançando no TikTok. O filho do chinês encontra outra coisa.",
+  "gancho_tipo": "confronto",
+  "por_que": "Contrasta dois filhos com o mesmo app e gera indignação. Rendeu 5,9x a mediana, bem abaixo dos vídeos de números e de identidade.",
+  "angulo": "Aproveitar o mecanismo \"mesma ferramenta, regra diferente, resultado diferente\" para falar de como o decisor usa a IA: quem a usa como ferramenta de guerra contra quem a usa como entretenimento. Evitar o tema geopolítico e infantil.",
+  "adaptavel": false
+ },
+ "De12ZgPylfS": {
+  "sc": "De12ZgPylfS",
+  "linha": "outro",
+  "assunto": "Enquete sobre quem ganha no segundo turno",
+  "chaves": [
+   "segundo turno",
+   "eleição",
+   "enquete"
+  ],
+  "gancho": "Quem ganha no segundo turno? (só a legenda; sem fala transcrita)",
+  "gancho_tipo": "pergunta",
+  "por_que": "É pergunta eleitoral sem fala transcrita e sem mecanismo reaproveitável. O alcance (3,5x a mediana) é modesto e o tema vence com a data.",
+  "angulo": "Não adaptar: política partidária fora da marca.",
+  "adaptavel": false
+ },
+ "De4gSd6S7Sy": {
+  "sc": "De4gSd6S7Sy",
+  "linha": "identidade",
+  "assunto": "Exercício de papel para decidir o voto",
+  "chaves": [
+   "lula",
+   "flávio",
+   "eleição",
+   "indeciso",
+   "exercício"
+  ],
+  "gancho": "Esquece, acabou. Um dia antes da eleição, vou te propor um exercício simples com papel e caneta.",
+  "gancho_tipo": "frase",
+  "por_que": "Fala direto ao indeciso, o respeita (\"você pensa por conta própria\") e propõe uma tarefa concreta. O tema eleitoral limitou o alcance a 6,2x a mediana.",
+  "angulo": "Aproveitar só o mecanismo: respeitar a identidade do espectador e propor um exercício de papel com duas colunas, aplicado a uma decisão de negócio (ficar ou sair de um sócio, contratar ou automatizar). Sem política.",
+  "adaptavel": true
+ },
+ "Df0ShWcSSx5": {
+  "sc": "Df0ShWcSSx5",
+  "linha": "outro",
+  "assunto": "Enquete sobre o uso do Instagram",
+  "chaves": [
+   "instagram",
+   "enquete",
+   "uso de redes"
+  ],
+  "gancho": "Você usa o Instagram para: (só a legenda; sem fala transcrita)",
+  "gancho_tipo": "pergunta",
+  "por_que": "Só há a pergunta da legenda. Com 1,3x a mediana, não houve tração e não dá para saber o que o vídeo mostra.",
+  "angulo": "Não adaptar: não há mecanismo identificável.",
+  "adaptavel": false
+ },
+ "Df0SBMFSlpD": {
+  "sc": "Df0SBMFSlpD",
+  "linha": "outro",
+  "assunto": "Enquete sobre o uso do Instagram",
+  "chaves": [
+   "instagram",
+   "enquete",
+   "uso de redes"
+  ],
+  "gancho": "Você usa o Instagram para: (só a legenda; sem fala transcrita)",
+  "gancho_tipo": "pergunta",
+  "por_que": "Fracassou (0,09x a mediana) e não tem fala transcrita. É o mesmo formato de enquete do anterior, sem tração.",
+  "angulo": "Não adaptar: sem mecanismo e com desempenho ruim.",
+  "adaptavel": false
+ },
+ "DfvKzCcpoJA": {
+  "sc": "DfvKzCcpoJA",
+  "linha": "ia",
+  "assunto": "Prada desenha à mão, Coca-Cola usa IA",
+  "chaves": [
+   "prada",
+   "coca-cola",
+   "john pomeroy",
+   "disney",
+   "inteligência artificial"
+  ],
+  "gancho": "Animação para os ricos, inteligência artificial para os pobres. O novo comercial da Prada revela uma tendência.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "A frase inverte o que se espera (feito à mão é luxo, IA é massa), usa duas marcas conhecidas como prova e rendeu 25x a mediana.",
+  "angulo": "Mostrar ao dono de negócio que, com a IA, o que é feito por humano vira diferencial de preço, e perguntar em que lado do mercado a empresa dele quer estar. A IA entra como prova, não como assunto solto, e sem bater em quem vendeu IA.",
+  "adaptavel": true
+ },
+ "DfvKbpxJQSO": {
+  "sc": "DfvKbpxJQSO",
+  "linha": "ia",
+  "assunto": "Prada desenha à mão, Coca-Cola usa IA",
+  "chaves": [
+   "prada",
+   "coca-cola",
+   "john pomeroy",
+   "disney",
+   "inteligência artificial"
+  ],
+  "gancho": "Animação para os ricos, inteligência artificial para os pobres. O novo comercial da Prada revela uma tendência.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "É o mesmo vídeo com outra legenda e rendeu bem menos (5,6x contra 25x), o que sugere que a legenda e a distribuição pesaram. O paradoxo do gancho se manteve.",
+  "angulo": "Mesmo ângulo do anterior: o trabalho humano como artigo de luxo e a IA como produção em massa, aplicado ao posicionamento de preço do público dele.",
+  "adaptavel": true
+ },
+ "DfsinhgSHTg": {
+  "sc": "DfsinhgSHTg",
+  "linha": "noticia",
+  "assunto": "Documentário da Netflix sobre redes sociais",
+  "chaves": [
+   "netflix",
+   "tristan harris",
+   "justin rosenstein",
+   "vale do silício",
+   "documentário"
+  ],
+  "gancho": "O filme mais importante da Netflix neste fim de semana não é sobre estocar comida nem sobre apagão cibernético.",
+  "gancho_tipo": "lista",
+  "por_que": "Nega três cenários de medo antes de revelar o filme e promete uma única saída (\"a única forma de se libertar\"). Rendeu 19,7x a mediana.",
+  "angulo": "Pegar o mecanismo de negar as opções óbvias antes de dar a certa, aplicado ao decisor que passa o dia na tela e acha que está atrasado. Sem recomendar o documentário em si.",
+  "adaptavel": true
+ },
+ "DfsiRwpy0M4": {
+  "sc": "DfsiRwpy0M4",
+  "linha": "noticia",
+  "assunto": "Documentário sobre o hábito de ver filmes",
+  "chaves": [
+   "filmes",
+   "hábito",
+   "documentário"
+  ],
+  "gancho": "Você tem o hábito de ver filmes? (só a legenda; sem fala transcrita)",
+  "gancho_tipo": "pergunta",
+  "por_que": "Parece a versão sem fala do vídeo anterior, e 0,16x a mediana mostra que a pergunta de enquete sozinha não segura.",
+  "angulo": "Não adaptar: sem conteúdo transcrito e com resultado fraco.",
+  "adaptavel": false
+ },
+ "Deu-AewiDxl": {
+  "sc": "Deu-AewiDxl",
+  "linha": "ia",
+  "assunto": "The Hugging Bay, torrent de modelos open source",
+  "chaves": [
+   "the hugging bay",
+   "the pirate bay",
+   "modelos open source",
+   "torrent",
+   "cli"
+  ],
+  "gancho": "Isso aqui é animal: apareceu o The Hugging Bay, versão amigável do The Pirate Bay para modelos de IA de código aberto.",
+  "gancho_tipo": "noticia",
+  "por_que": "Funcionou pela analogia instantânea com o Pirate Bay, que explica o produto em uma frase, mas é nicho técnico e rendeu pouco (5x).",
+  "angulo": "Não vale como notícia de ferramenta; só serviria se virasse prova de que a infraestrutura de IA está virando commodity aberta e o dono decide o que fazer com isso.",
+  "adaptavel": false
+ },
+ "DeuOC44lGLZ": {
+  "sc": "DeuOC44lGLZ",
+  "linha": "negocio",
+  "assunto": "Câmera com IA vigiando mesas de restaurante",
+  "chaves": [
+   "restaurante",
+   "câmera",
+   "mesas",
+   "cronômetro",
+   "alerta de garçom"
+  ],
+  "gancho": "Mais um ótimo uso de IA, dessa vez para restaurantes: uma câmera vigia as mesas, verde livre, vermelho ocupada com cronômetro.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "Mostra um problema operacional concreto resolvido com a câmera que o dono já tem no teto, e o ganho em giro de mesa é imediato de entender (56x).",
+  "angulo": "Usar como prova no meio de um vídeo sobre empresa AI Native: o negócio que enxerga o próprio operacional em tempo real decide antes do concorrente, sem trocar de estrutura.",
+  "adaptavel": true
+ },
+ "DeuHQYmCrE4": {
+  "sc": "DeuHQYmCrE4",
+  "linha": "ia",
+  "assunto": "Quatro truques de prompt do Karpathy",
+  "chaves": [
+   "asd-ste100",
+   "andrej karpathy",
+   "prompt",
+   "diagramas",
+   "html"
+  ],
+  "gancho": "Existe um truque estranho de prompt, o ASD-STE100, que veio dos manuais aeroespaciais e muda como você usa IA.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Combina origem inesperada (manual aeroespacial) com autoridade de um grande nome e promessa de lista de quatro truques, o que sustenta a retenção (10x).",
+  "angulo": "Pegar o mecanismo 'a restrição de linguagem gera clareza' e aplicar a como o dono de negócio dá ordens ao time, com a IA só como ponte.",
+  "adaptavel": true
+ },
+ "Dewy7HpgtsQ": {
+  "sc": "Dewy7HpgtsQ",
+  "linha": "ia",
+  "assunto": "Claude Code achou dentistas de São Paulo",
+  "chaves": [
+   "claude code",
+   "treg",
+   "dentistas",
+   "são paulo",
+   "leads"
+  ],
+  "gancho": "O Claude Code acabou de achar todos os dentistas de São Paulo com nome, e-mail e telefone em menos de 3 minutos.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "Resultado numérico concreto (mil dentistas, 3 minutos, 3 dólares) para uma profissão que o público entende, o que torna a prova tangível (12x).",
+  "angulo": "Usar a prospecção que antes era equipe inteira como prova de que o gargalo de uma empresa AI Native deixou de ser acesso a mercado e passou a ser decisão.",
+  "adaptavel": true
+ },
+ "Dezy5OGjCqF": {
+  "sc": "Dezy5OGjCqF",
+  "linha": "ia",
+  "assunto": "Claude constrói dashboard 3D animado do negócio",
+  "chaves": [
+   "claude",
+   "dashboard",
+   "3js",
+   "e-commerce",
+   "dados ao vivo"
+  ],
+  "gancho": "O Claude agora constrói dashboards totalmente animados para você ver ao vivo os dados de qualquer parte do seu negócio.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "O visual do dashboard clicável vende sozinho e o passo a passo em três etapas dá sensação de que é fácil replicar (8,6x).",
+  "angulo": "Pegar a ideia de o dono ver o negócio inteiro num só lugar e usar como contraste com quem decide no escuro, sem virar tutorial de ferramenta.",
+  "adaptavel": true
+ },
+ "De41455jyRR": {
+  "sc": "De41455jyRR",
+  "linha": "ia",
+  "assunto": "Claude Skills de trade automatizado",
+  "chaves": [
+   "claude",
+   "trader skill",
+   "trading",
+   "bloomberg",
+   "máquina do tempo"
+  ],
+  "gancho": "O Claude acabou de matar os traders: agora você faz trades automaticamente dentro dele, com uma skill grátis.",
+  "gancho_tipo": "confronto",
+  "por_que": "Frase de morte de profissão com ferramenta grátis e comparação com a Bloomberg gera curiosidade e cobiça, mas o assunto trade não é do público do Vitor (14x).",
+  "angulo": "Só serve o mecanismo 'simular 10 mil vezes antes de arriscar' aplicado a decisão de negócio, e mesmo assim é periférico à marca.",
+  "adaptavel": false
+ },
+ "De-GL3kEZfx": {
+  "sc": "De-GL3kEZfx",
+  "linha": "ia",
+  "assunto": "Fim dos MCPs e CodeMode da Cloudflare",
+  "chaves": [
+   "mcp",
+   "cloudflare",
+   "codemode",
+   "typescript",
+   "tokens"
+  ],
+  "gancho": "É o fim dos MCPs: as empresas estão saindo do MCP do jeito que a gente conhece para uma arquitetura completamente diferente.",
+  "gancho_tipo": "confronto",
+  "por_que": "Anuncia o fim de algo que todo mundo usa e explica o porquê com exemplo simples, mas é técnico demais para o público do Vitor (11x).",
+  "angulo": "Só como analogia: em vez de mandar o time fazer uma coisa por vez, dar o objetivo e deixar executar, mas o tema técnico não serve ao público de donos.",
+  "adaptavel": false
+ },
+ "De9qyrGD41e": {
+  "sc": "De9qyrGD41e",
+  "linha": "ia",
+  "assunto": "11 skills de day trade para o Claude",
+  "chaves": [
+   "claude",
+   "day trade",
+   "skills",
+   "máquina do tempo",
+   "stop loss"
+  ],
+  "gancho": "O Claude agora consegue testar o seu trade 10 mil vezes antes de você arriscar um real.",
+  "gancho_tipo": "numero",
+  "por_que": "O número 10 mil e a promessa de reduzir risco antes de gastar dinheiro prendem, mas é a mesma notícia do trader com outro ângulo, e o tema é fora da marca (11x).",
+  "angulo": "Não adaptar o trade; se aproveitar, só o princípio de simular a decisão antes de pôr dinheiro, mas é fraco para o público.",
+  "adaptavel": false
+ },
+ "De7hX3pAcZt": {
+  "sc": "De7hX3pAcZt",
+  "linha": "noticia",
+  "assunto": "Relatório de IA de Stanford 2026",
+  "chaves": [
+   "stanford",
+   "relatório de ia",
+   "commodity",
+   "172 bilhões",
+   "agentes"
+  ],
+  "gancho": "Stanford soltou o relatório de IA mais importante do ano, 425 páginas, e quem ler vai ler errado, então deixa eu ligar os pontos.",
+  "gancho_tipo": "noticia",
+  "por_que": "Promete interpretar um documento enorme em 60 segundos e a tese de que inteligência virou commodity mexe com quem se sente atrasado, mas rendeu menos (3,6x).",
+  "angulo": "Pegar a tese 'a inteligência virou commodity, o que sobra é quem decide e executa' e entregar como frase de identidade para o dono que sente que está atrasado.",
+  "adaptavel": true
+ },
+ "DfavoIGmWyH": {
+  "sc": "DfavoIGmWyH",
+  "linha": "ia",
+  "assunto": "Paperclip AI, empresa inteira de agentes",
+  "chaves": [
+   "paperclip ai",
+   "github",
+   "agentes de ia",
+   "ceo",
+   "cto"
+  ],
+  "gancho": "Todo bilionário do planeta está em pânico porque alguém criou um repositório que deixa você montar um exército de funcionários de IA.",
+  "gancho_tipo": "confronto",
+  "por_que": "Abre com pânico dos bilionários e a imagem de uma empresa inteira de agentes com CEO e CTO, fácil de visualizar, mas o exagero do gancho limita (5x).",
+  "angulo": "Usar a organização de agentes como prova de que a empresa AI Native é desenho de organização, não ferramenta, com o dono como quem define o objetivo.",
+  "adaptavel": true
+ },
+ "Dfaa5uhCGc1": {
+  "sc": "Dfaa5uhCGc1",
+  "linha": "noticia",
+  "assunto": "Cloudflare liga o código 402, agentes pagam",
+  "chaves": [
+   "cloudflare",
+   "coinbase",
+   "x402",
+   "erro 402",
+   "micropagamentos"
+  ],
+  "gancho": "A Cloudflare acabou de ligar algo que estava esquecido há 30 anos: o erro 402, pagamento necessário.",
+  "gancho_tipo": "historia",
+  "por_que": "Parte de um fato curioso e esquecido da internet (404 conhecido, 402 esquecido) e leva a uma oportunidade de dinheiro passivo, um bom arco de curiosidade (5,4x).",
+  "angulo": "Mostrar que o site e os dados da empresa podem virar ativo que cobra de agentes, e que o dono AI Native desenha o negócio para clientes que não são humanos.",
+  "adaptavel": true
+ },
+ "Df0fbGoHZpq": {
+  "sc": "Df0fbGoHZpq",
+  "linha": "outro",
+  "assunto": "Claude para casa inteligente, 10 usos",
+  "chaves": [
+   "claude",
+   "ipad",
+   "wi-fi",
+   "kindle",
+   "casa inteligente"
+  ],
+  "gancho": "O Claude agora consegue transformar o seu iPad velho num painel, tirar as propagandas da TV e deixar o Wi-Fi 8 vezes mais rápido.",
+  "gancho_tipo": "lista",
+  "por_que": "Lista de dez usos domésticos com ganhos concretos atrai pela curiosidade, mas é consumo pessoal e foge totalmente do público de donos de negócio (5,5x).",
+  "angulo": "Não serve à marca; é hobby de casa, sem ponte para decisão de empresa.",
+  "adaptavel": false
+ },
+ "Df0YlwFiNc1": {
+  "sc": "Df0YlwFiNc1",
+  "linha": "ia",
+  "assunto": "Claude organiza 17 mil fotos da galeria",
+  "chaves": [
+   "claude",
+   "galeria de fotos",
+   "17 mil fotos",
+   "pastas",
+   "duplicadas"
+  ],
+  "gancho": "Eram 17.233 arquivos misturados na galeria e o Claude separou tudo em 11 pastas sem eu arrastar nenhuma foto.",
+  "gancho_tipo": "numero",
+  "por_que": "Números exatos e uma bagunça que todo mundo reconhece geram prova imediata, e a palavra-chave nos comentários puxa o direct (3,45x a mediana).",
+  "angulo": "Não serve como tema solto de IA; só valeria como prova rápida dentro de um vídeo sobre tarefas que o dono adia há anos.",
+  "adaptavel": false
+ },
+ "Df0K4QoDY1X": {
+  "sc": "Df0K4QoDY1X",
+  "linha": "negocio",
+  "assunto": "Postar 100 reels de teste para divulgar projeto",
+  "chaves": [
+   "claude",
+   "plugin",
+   "100 reels",
+   "5 mil views",
+   "landing page"
+  ],
+  "gancho": "O que aconteceria se você usasse o Claude para postar 100 vídeos de teste divulgando o seu projeto?",
+  "gancho_tipo": "pergunta",
+  "por_que": "A pergunta hipotética abre uma conta fácil de visualizar (100 posts × 5 mil views = 10 estádios) e termina em um diagnóstico: se não vende, o problema é a landing.",
+  "angulo": "Usar o mecanismo de volume com conta simples e diagnóstico (muita visualização sem venda aponta para a oferta, não para o conteúdo) aplicado a quem decide e acha que precisa de um vídeo perfeito.",
+  "adaptavel": true
+ },
+ "Df0EJWkHSAF": {
+  "sc": "Df0EJWkHSAF",
+  "linha": "noticia",
+  "assunto": "Ferramenta grátis que renderiza vídeo mais rápido",
+  "chaves": [
+   "raea",
+   "render anything engine",
+   "hyperframes",
+   "remotion",
+   "renderização"
+  ],
+  "gancho": "Essa nova solução substitui o HyperFrames e o Remotion e renderiza até 5 vezes mais rápido.",
+  "gancho_tipo": "noticia",
+  "por_que": "Novidade de ferramenta com promessa de velocidade (5x) funcionou para o público técnico deste perfil, mas depende de quem já edita vídeo com código.",
+  "angulo": "Fora do público de donos de negócio e profissionais liberais; o assunto é ferramenta de produção de vídeo.",
+  "adaptavel": false
+ },
+ "Dfz9Cb9jil3": {
+  "sc": "Dfz9Cb9jil3",
+  "linha": "noticia",
+  "assunto": "Teste técnico do JPMorgan vazado no GitHub",
+  "chaves": [
+   "jpmorgan",
+   "github",
+   "teste técnico",
+   "engenharia de software",
+   "portfólio"
+  ],
+  "gancho": "26 mil cópias do teste técnico do JPMorgan estão no GitHub, e o programa que o oferecia saiu do ar.",
+  "gancho_tipo": "noticia",
+  "por_que": "Um dado concreto (26 mil cópias) e um nome de banco dão peso, mas o tema é carreira de programador e rendeu pouco (1,19x).",
+  "angulo": "Não serve à marca: fala com quem busca vaga em tecnologia, não com quem decide em um negócio.",
+  "adaptavel": false
+ },
+ "DfzvoP5FoQO": {
+  "sc": "DfzvoP5FoQO",
+  "linha": "ia",
+  "assunto": "Três ajustes iniciais para usar o Claude",
+  "chaves": [
+   "claude",
+   "memória",
+   "humanizer",
+   "setup",
+   "skills"
+  ],
+  "gancho": "Três coisas que você precisa fazer logo que começa a usar o Claude, a começar pela memória.",
+  "gancho_tipo": "lista",
+  "por_que": "Tutorial genérico de configuração para iniciantes, sem tensão nem novidade, e foi o pior do lote (0,51x).",
+  "angulo": "Não adaptar: é tutorial de ferramenta sem decisão de negócio nem identidade em jogo.",
+  "adaptavel": false
+ },
+ "DfzpBHQmSPF": {
+  "sc": "DfzpBHQmSPF",
+  "linha": "negocio",
+  "assunto": "E-mail com domínio próprio sem pagar Google",
+  "chaves": [
+   "google workspace",
+   "cloudflare",
+   "github",
+   "e-mail com domínio",
+   "open source"
+  ],
+  "gancho": "Você ainda paga o Google só para ter um e-mail que termina com o seu domínio?",
+  "gancho_tipo": "pergunta",
+  "por_que": "Abre com uma despesa recorrente que o espectador reconhece como sua e promete cortá-la de graça, o que gerou 3,37x a mediana.",
+  "angulo": "Mostrar para o dono que ele paga todo mês por coisas que já deveria ter montado, usando o corte de custo como prova de que o negócio é pesado demais.",
+  "adaptavel": true
+ },
+ "DfzT2LyE3Ce": {
+  "sc": "DfzT2LyE3Ce",
+  "linha": "noticia",
+  "assunto": "Hospedagem gratuita com 20 publicações por mês",
+  "chaves": [
+   "hospedagem",
+   "300 créditos",
+   "domínio próprio",
+   "ssl",
+   "plano gratuito"
+  ],
+  "gancho": "20 publicações por mês de graça, com domínio próprio e SSL, no plano gratuito de uma hospedagem.",
+  "gancho_tipo": "numero",
+  "por_que": "A conta de créditos é minuciosa demais e específica para quem constrói sites; teve alcance baixo (0,47x).",
+  "angulo": "Nicho de quem cria site com IA, longe do público de decisores.",
+  "adaptavel": false
+ },
+ "Dfx6rOGDuIn": {
+  "sc": "Dfx6rOGDuIn",
+  "linha": "noticia",
+  "assunto": "Plugin da Apple e plano de apps com Claude",
+  "chaves": [
+   "apple",
+   "claude",
+   "app store",
+   "greg isenberg",
+   "appfigures"
+  ],
+  "gancho": "A Apple lançou um plugin oficial para conectar com o Claude e agora dá para fazer aplicativo para a App Store.",
+  "gancho_tipo": "noticia",
+  "por_que": "Une um nome grande (Apple) a uma oportunidade de dinheiro com um plano de terceiro, e rendeu moderado (1,44x).",
+  "angulo": "Pouco ligado à marca: é receita de desenvolvedor de app e se apoia em plano de outro criador.",
+  "adaptavel": false
+ },
+ "DfxzvIXgP2I": {
+  "sc": "DfxzvIXgP2I",
+  "linha": "ia",
+  "assunto": "Claude organiza a galeria de fotos",
+  "chaves": [
+   "claude",
+   "galeria",
+   "fotos",
+   "pastas",
+   "prompt"
+  ],
+  "gancho": "Enquanto eu tomo café, o Claude olha a minha galeria foto por foto e separa tudo em pastas.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "A cena do café mostra a tarefa feita sozinha, mas é a mesma ideia do vídeo anterior de fotos e rendeu menos (1,33x).",
+  "angulo": "Não adaptar: IA como assunto solto, sem ponte para decisão de negócio.",
+  "adaptavel": false
+ },
+ "DfxwAVNDDdY": {
+  "sc": "DfxwAVNDDdY",
+  "linha": "negocio",
+  "assunto": "Mac mini custa R$ 5.752 a mais no Brasil",
+  "chaves": [
+   "mac mini",
+   "apple",
+   "preço no brasil",
+   "imposto",
+   "dólar"
+  ],
+  "gancho": "R$ 5.752 a mais pelo mesmo Mac mini, só por ser no Brasil.",
+  "gancho_tipo": "numero",
+  "por_que": "A diferença em reais é um número que dói e dá indignação imediata, mas o produto é de nicho e o resultado ficou na média (0,91x).",
+  "angulo": "Pegar o mecanismo da conta que expõe o preço de operar aqui e levar para a decisão de quem compra equipamento e ferramenta para o negócio.",
+  "adaptavel": true
+ },
+ "DfxmClclUoF": {
+  "sc": "DfxmClclUoF",
+  "linha": "ia",
+  "assunto": "Mod Prompt Master melhora prompts no Claude",
+  "chaves": [
+   "claude",
+   "mods",
+   "anthropic",
+   "prompt master",
+   "prompt"
+  ],
+  "gancho": "O Claude agora consegue melhorar os seus prompts na hora com um clique só, e você monta isso em 30 segundos.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "Promete ganho imediato (um clique, 30 segundos, grátis) ligado a um lançamento recente da Anthropic, o que levou a 3,17x.",
+  "angulo": "Pouco aproveitável: é truque de ferramenta para iniciante em IA, sem tensão de quem decide.",
+  "adaptavel": false
+ },
+ "Des3G9oRgfb": {
+  "sc": "Des3G9oRgfb",
+  "linha": "outro",
+  "assunto": "Conteúdo não identificável, sem fala útil",
+  "chaves": [
+   "jett franzen",
+   "sem legenda",
+   "sem transcrição"
+  ],
+  "gancho": "Sem abertura legível: a transcrição traz apenas \"Thank you\" e não há legenda.",
+  "gancho_tipo": "frase",
+  "por_que": "Apesar das 635 mil views (3,52x), faltam fala e legenda para dizer o que prendeu; o ganho pode ser puramente visual.",
+  "angulo": "Sem material para extrair mecanismo; só vale revisar o vídeo manualmente antes de decidir.",
+  "adaptavel": false
+ },
+ "DexAYGyxTs1": {
+  "sc": "DexAYGyxTs1",
+  "linha": "filosofia",
+  "assunto": "O bobo da corte como estrategista",
+  "chaves": [
+   "bobo da corte",
+   "jester",
+   "poder",
+   "manipulação",
+   "percepção"
+  ],
+  "gancho": "E se o bobo da corte for a pessoa mais inteligente da sala?",
+  "gancho_tipo": "pergunta",
+  "por_que": "Inverte um papel que todos subestimam (o bobo) e revela que a aparência inofensiva é o que dá acesso ao poder, o que cria curiosidade e releitura imediata.",
+  "angulo": "Mostrar como o concorrente ou sócio que parece pouco ameaçador, e que ninguém leva a sério, é quem está mais perto da decisão e observa tudo, e o que o dono de negócio deve fazer com isso.",
+  "adaptavel": true
+ },
+ "DfIiQvtoghL": {
+  "sc": "DfIiQvtoghL",
+  "linha": "identidade",
+  "assunto": "Nunca ser a pessoa favorita de alguém",
+  "chaves": [
+   "pessoa favorita",
+   "solidão",
+   "pertencimento",
+   "background",
+   "carência"
+  ],
+  "gancho": "Percebi que nunca fui a pessoa favorita de ninguém, só um personagem de fundo.",
+  "gancho_tipo": "historia",
+  "por_que": "Confissão vulnerável em primeira pessoa sobre uma dor universal (não ser prioridade de ninguém), que gera identificação emocional rápida.",
+  "angulo": "O founder que diz que não precisa de ninguém e carrega tudo sozinho, e o custo escondido de nunca ser a primeira ligação de ninguém, tratado sem melodrama e sem expor vida pessoal.",
+  "adaptavel": false
+ },
+ "DfFutXloQ_q": {
+  "sc": "DfFutXloQ_q",
+  "linha": "identidade",
+  "assunto": "Perder tudo como forma de liberdade",
+  "chaves": [
+   "perder",
+   "liberdade",
+   "demissão",
+   "obrigações",
+   "recomeço"
+  ],
+  "gancho": "Agora que eu estraguei tudo, estou livre.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Frase paradoxal que reformula perda como alívio, seguida de exemplos cotidianos (emprego, relacionamento) que o espectador reconhece na hora.",
+  "angulo": "O dono de negócio que trava por medo de perder o que construiu, e o que muda quando ele enxerga a obrigação que a estrutura atual lhe impõe.",
+  "adaptavel": true
+ },
+ "DfFZ0DcRd7P": {
+  "sc": "DfFZ0DcRd7P",
+  "linha": "filosofia",
+  "assunto": "Jogar pelo jogo, não pelo resultado",
+  "chaves": [
+   "jogo",
+   "recompensa",
+   "desempenho",
+   "dinheiro",
+   "desapego"
+  ],
+  "gancho": "O jogo fica mais divertido quanto menos importa, e quanto menos importa, melhor você joga.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Paradoxo que contraria a lógica de quem vive de meta e resultado, com explicação causal simples (cérebro viciado em recompensa) e fecho que devolve controle ao espectador. Maior ratio do lote (28x).",
+  "angulo": "Para o founder que mede tudo por faturamento: quem constrói pelo ofício aguenta o mês ruim, e quem depende só do número passa a odiar o trabalho que o gera.",
+  "adaptavel": true
+ },
+ "DfdAyuEoJl0": {
+  "sc": "DfdAyuEoJl0",
+  "linha": "filosofia",
+  "assunto": "Griffith, ambição e amizade verdadeira",
+  "chaves": [
+   "griffith",
+   "berserk",
+   "nietzsche",
+   "ambição",
+   "amizade"
+  ],
+  "gancho": "Para chamar alguém de amigo, ele precisa ser meu igual em tudo. Frase de Griffith, de Berserk.",
+  "gancho_tipo": "frase",
+  "por_que": "Parte de uma citação de anime e a liga a Nietzsche, mas depende de repertório de nicho (Berserk) e rendeu só 3x a mediana.",
+  "angulo": "Só aproveitar o mecanismo (frase de personagem + filósofo aplicado a quem decide) com uma referência que o público dele conheça, sobre quem segue o sonho de outro versus quem tem o próprio.",
+  "adaptavel": true
+ },
+ "Dfag6RbomVZ": {
+  "sc": "Dfag6RbomVZ",
+  "linha": "identidade",
+  "assunto": "Resistência interna antes de evoluir",
+  "chaves": [
+   "potencial",
+   "resistência",
+   "antigo eu",
+   "transformação",
+   "psique"
+  ],
+  "gancho": "Quanto mais perto do seu potencial, mais a sua mente luta para te arrastar de volta.",
+  "gancho_tipo": "frase",
+  "por_que": "Explica o desconforto da mudança como sinal de progresso, mas é uma tese genérica de autoajuda sem cena ou exemplo concreto, e rendeu pouco (3,4x).",
+  "angulo": "Dono de negócio que sente vontade de voltar ao modelo antigo quando começa a operar de outro jeito, e o que esse desconforto indica sobre a mudança.",
+  "adaptavel": true
+ },
+ "DfYPfioRsax": {
+  "sc": "DfYPfioRsax",
+  "linha": "identidade",
+  "assunto": "Paz é não precisar de validação",
+  "chaves": [
+   "paz",
+   "validação",
+   "osho",
+   "liberdade",
+   "aprovação"
+  ],
+  "gancho": "A forma mais alta de paz é não querer ser visto, validado nem compreendido por ninguém.",
+  "gancho_tipo": "frase",
+  "por_que": "Frase absoluta com citação de Osho e pergunta de confronto no fim ('vai continuar vivendo para os outros?'), o que mexe com identidade e rendeu 9x a mediana.",
+  "angulo": "Para o profissional liberal que decide pensando no que colegas e concorrentes vão achar: quanto da estratégia dele é feita para ser aprovada e não para funcionar.",
+  "adaptavel": true
+ },
+ "DfV2GejRHRK": {
+  "sc": "DfV2GejRHRK",
+  "linha": "identidade",
+  "assunto": "Isolamento: depressão ou evolução",
+  "chaves": [
+   "isolamento",
+   "depressão",
+   "evolução",
+   "solidão",
+   "pensamento"
+  ],
+  "gancho": "Depois de um longo isolamento, só uma de duas coisas acontece: depressão ou evolução.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Abre com uma bifurcação clara e usa relato pessoal, mas a virada é 'pensar positivo', que é fraca e rendeu só 3,1x.",
+  "angulo": "Usar só a bifurcação para a solidão de quem decide no negócio, sem relato de depressão e sem a tese do pensamento positivo.",
+  "adaptavel": false
+ },
+ "Df0qX3LRPU8": {
+  "sc": "Df0qX3LRPU8",
+  "linha": "outro",
+  "assunto": "Sem fala, conteúdo indeterminado",
+  "chaves": [
+   "sem fala",
+   "sem legenda",
+   "indeterminado"
+  ],
+  "gancho": "Sem fala nem legenda; não é possível identificar a abertura.",
+  "gancho_tipo": "frase",
+  "por_que": "Não há fala nem legenda para analisar, e o desempenho foi baixo (0,49x a mediana).",
+  "angulo": "Nenhum, não há material para modelar.",
+  "adaptavel": false
+ },
+ "Df0YRQjxUYJ": {
+  "sc": "Df0YRQjxUYJ",
+  "linha": "identidade",
+  "assunto": "Solidão como cura, não castigo",
+  "chaves": [
+   "solidão",
+   "paz",
+   "deus",
+   "cura",
+   "mudança"
+  ],
+  "gancho": "Isso é solidão, ou é a paz que eu pedi?",
+  "gancho_tipo": "pergunta",
+  "por_que": "Pergunta que reenquadra a solidão como resposta a uma oração, mas é um tema religioso e pessoal que rendeu perto da mediana (1,16x).",
+  "angulo": "Reenquadrar o afastamento de pessoas e hábitos ao crescer, mas sem o viés religioso, que não combina com a marca.",
+  "adaptavel": false
+ },
+ "Dfz53v7oYHQ": {
+  "sc": "Dfz53v7oYHQ",
+  "linha": "negocio",
+  "assunto": "Falácia do custo afundado na carreira",
+  "chaves": [
+   "custo afundado",
+   "avião",
+   "relacionamento",
+   "diploma",
+   "futuro"
+  ],
+  "gancho": "Se você soubesse que o avião vai cair, entraria só porque comprou a passagem?",
+  "gancho_tipo": "pergunta",
+  "por_que": "A analogia do avião é forte e concreta, mas o vídeo deixa o conceito sem nome e só chegou a 1,07x a mediana.",
+  "angulo": "Nomear o custo afundado para o dono que insiste em um modelo de negócio, um sócio ou uma operação só pelo que já investiu, com um caso concreto de decisão de empresa.",
+  "adaptavel": true
+ },
+ "DfycGpfRXhk": {
+  "sc": "DfycGpfRXhk",
+  "linha": "outro",
+  "assunto": "Sem fala, conteúdo indeterminado",
+  "chaves": [
+   "sem fala",
+   "sem legenda",
+   "indeterminado"
+  ],
+  "gancho": "Sem fala nem legenda; não é possível identificar a abertura.",
+  "gancho_tipo": "frase",
+  "por_que": "Não há fala nem legenda para analisar, e o desempenho foi muito baixo (0,13x a mediana).",
+  "angulo": "Nenhum, não há material para modelar.",
+  "adaptavel": false
+ },
+ "Dfx0YqzxZkD": {
+  "sc": "Dfx0YqzxZkD",
+  "linha": "outro",
+  "assunto": "Reel sem fala nem legenda",
+  "chaves": [
+   "jettfranzen",
+   "sem transcrição",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda disponível; abertura não identificável.",
+  "gancho_tipo": "frase",
+  "por_que": "Sem fala nem legenda, não dá para saber o mecanismo; as 124 mil views ficaram abaixo da mediana (0,69).",
+  "angulo": "Sem material para modelar; descartar até haver transcrição.",
+  "adaptavel": false
+ },
+ "DfxlAYvI2LF": {
+  "sc": "DfxlAYvI2LF",
+  "linha": "identidade",
+  "assunto": "Desculpa só vale com mudança de comportamento",
+  "chaves": [
+   "pedido de desculpas",
+   "comportamento",
+   "ação",
+   "performático"
+  ],
+  "gancho": "O único pedido de desculpas aceitável é comportamento mudado; senão, foi só performance.",
+  "gancho_tipo": "confronto",
+  "por_que": "Abre com uma regra categórica e um critério simples (ação em vez de palavra), e isso divide o público. Rendeu 3,27 vezes a mediana.",
+  "angulo": "Aplicar o critério à liderança: o dono que pede desculpa ao time ou ao cliente e não muda o processo está só sendo performático.",
+  "adaptavel": true
+ },
+ "DfwLGE5RS3g": {
+  "sc": "DfwLGE5RS3g",
+  "linha": "outro",
+  "assunto": "Reel sem fala nem legenda",
+  "chaves": [
+   "jettfranzen",
+   "sem transcrição",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda disponível; abertura não identificável.",
+  "gancho_tipo": "frase",
+  "por_que": "Sem texto para analisar; 142 mil views, ligeiramente abaixo da mediana (0,79).",
+  "angulo": "Sem material para modelar; descartar até haver transcrição.",
+  "adaptavel": false
+ },
+ "Dfv_jtlx09G": {
+  "sc": "Dfv_jtlx09G",
+  "linha": "outro",
+  "assunto": "Reel sem fala nem legenda",
+  "chaves": [
+   "jettfranzen",
+   "sem transcrição",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda disponível; abertura não identificável.",
+  "gancho_tipo": "frase",
+  "por_que": "Sem texto para analisar; 155 mil views, abaixo da mediana (0,86).",
+  "angulo": "Sem material para modelar; descartar até haver transcrição.",
+  "adaptavel": false
+ },
+ "DfvOPdBRd_5": {
+  "sc": "DfvOPdBRd_5",
+  "linha": "identidade",
+  "assunto": "Diversão como habilidade e identidade",
+  "chaves": [
+   "diversão",
+   "habilidade",
+   "adultos",
+   "rotina",
+   "identidade"
+  ],
+  "gancho": "Uma das habilidades mais simples e subestimadas é saber se divertir independentemente das circunstâncias.",
+  "gancho_tipo": "frase",
+  "por_que": "Reenquadra algo banal como habilidade treinável e fecha com uma virada de identidade (\"diversão não é o que você faz, é quem você é\"). Rendeu 1,46 vez a mediana.",
+  "angulo": "Reenquadrar uma característica que o dono trata como talento (disciplina, energia, lidar com a mudança) como habilidade que ele pode treinar no dia a dia.",
+  "adaptavel": true
+ },
+ "DftbIX6Ri_p": {
+  "sc": "DftbIX6Ri_p",
+  "linha": "outro",
+  "assunto": "Reel sem fala nem legenda",
+  "chaves": [
+   "jettfranzen",
+   "sem transcrição",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda disponível; abertura não identificável.",
+  "gancho_tipo": "frase",
+  "por_que": "Apenas 2,4 mil views (0,01 da mediana), então é um flop e não há texto para analisar.",
+  "angulo": "Sem aproveitamento.",
+  "adaptavel": false
+ },
+ "DftQe1nxSbf": {
+  "sc": "DftQe1nxSbf",
+  "linha": "identidade",
+  "assunto": "Otimismo delirante como código de trapaça",
+  "chaves": [
+   "otimismo",
+   "mentalidade",
+   "ambição",
+   "parecer bobo"
+  ],
+  "gancho": "O código de trapaça da vida é ser delirantemente otimista sobre até onde você pode chegar.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Promete um atalho (\"cheat code\") e assume o risco de \"parecer bobo\", o que dá permissão a quem tem uma ambição grande demais. Rendeu 1,69 vez a mediana.",
+  "angulo": "Mostrar que o empresário que parece exagerado hoje ao dizer que vai ser AI Native só parece bobo até o resultado aparecer.",
+  "adaptavel": true
+ },
+ "DfTDtZnq8vL": {
+  "sc": "DfTDtZnq8vL",
+  "linha": "negocio",
+  "assunto": "Instagram improvisado afasta clientes qualificados",
+  "chaves": [
+   "luana carolina",
+   "instagram",
+   "perfil",
+   "black friday o dobro",
+   "confiança"
+  ],
+  "gancho": "Você nunca mais vai desperdiçar seu potencial por comunicar mal uma profissão que exerce tão bem.",
+  "gancho_tipo": "confronto",
+  "por_que": "Nomeia a dor com precisão: o que é óbvio para o profissional é invisível para quem visita o perfil, e a decisão sai em segundos. Rendeu 3,24 vezes a mediana.",
+  "angulo": "Mostrar que o dono de clínica ou escritório é julgado em segundos pelo que o perfil parece, e não pelo que ele é. O contraste entre ser e parecer vira o fio do vídeo.",
+  "adaptavel": true
+ },
+ "DfsqIBiqgTB": {
+  "sc": "DfsqIBiqgTB",
+  "linha": "outro",
+  "assunto": "Oferta Black Friday O Dobro",
+  "chaves": [
+   "luana carolina",
+   "black friday o dobro",
+   "planner studies",
+   "oficina de conteúdos validados"
+  ],
+  "gancho": "Sem fala; a legenda apresenta a oferta com todos os cursos, planner e oficina.",
+  "gancho_tipo": "lista",
+  "por_que": "É anúncio de oferta, com valor só para quem já acompanha a criadora. Ficou em 0,61 da mediana.",
+  "angulo": "Não serve; é copy de venda do produto de terceiros.",
+  "adaptavel": false
+ },
+ "DfrwYlBKz3C": {
+  "sc": "DfrwYlBKz3C",
+  "linha": "outro",
+  "assunto": "Abertura de inscrições Black Friday O Dobro",
+  "chaves": [
+   "luana carolina",
+   "black friday o dobro",
+   "oficina de conteúdos validados",
+   "planner studies 2027"
+  ],
+  "gancho": "Sem fala; a legenda anuncia as inscrições abertas e a escassez dos planners.",
+  "gancho_tipo": "noticia",
+  "por_que": "É um aviso de oferta para quem já segue a criadora, sem tema que atraia público novo. Rendeu 0,34 da mediana.",
+  "angulo": "Não serve; é divulgação de produto alheio.",
+  "adaptavel": false
+ },
+ "DfpVwQ9KR_n": {
+  "sc": "DfpVwQ9KR_n",
+  "linha": "negocio",
+  "assunto": "Bastidores de uma live de um milhão",
+  "chaves": [
+   "luana carolina",
+   "lançamento",
+   "live",
+   "black friday o dobro",
+   "milhão em um dia"
+  ],
+  "gancho": "Como eu me preparo para vender mais de um milhão de reais em um único dia?",
+  "gancho_tipo": "pergunta",
+  "por_que": "A pergunta traz um número grande e promete bastidor, mas o vídeo termina em divulgação da oferta. Rendeu 1,10 vez a mediana, ou seja, só o gancho segurou.",
+  "angulo": "Pegar só o mecanismo do bastidor de uma operação grande, mas sem usar obras do Vitor como prova, conforme a regra atual.",
+  "adaptavel": false
+ },
+ "De3M4ECz1Hm": {
+  "sc": "De3M4ECz1Hm",
+  "linha": "noticia",
+  "assunto": "Walmart prepara compras por agentes de IA",
+  "chaves": [
+   "walmart",
+   "chatgpt",
+   "compras por agentes",
+   "estados unidos",
+   "matheus gomes"
+  ],
+  "gancho": "Meu Deus do céu, as pessoas vão ficar ricas no ano que vem. Quem entender esse jogo, cola comigo.",
+  "gancho_tipo": "promessa",
+  "por_que": "Mistura urgência, uma viagem real e um fato concreto (Walmart vendendo via agentes). Rendeu 4,49 vezes a mediana, a maior do lote.",
+  "angulo": "Usar o fato do Walmart como prova no meio. O ponto para o dono de negócio é que, quando o cliente pedir ao agente em vez de abrir o site, quem não estiver legível para a máquina deixa de vender. Sem promessa de ficar rico.",
+  "adaptavel": true
+ },
+ "De0ZcOGsxm5": {
+  "sc": "De0ZcOGsxm5",
+  "linha": "noticia",
+  "assunto": "Falha de segurança descoberta por IA",
+  "chaves": [
+   "falha de segurança",
+   "node.js",
+   "php",
+   "black october",
+   "hackers"
+  ],
+  "gancho": "Você vai ser hackeado nas próximas 72 horas se não fizer o que eu vou te falar agora.",
+  "gancho_tipo": "confronto",
+  "por_que": "Ameaça direta com prazo de 72 horas gera medo imediato e urgência, e a promessa de uma ação simples mantém o espectador até o fim.",
+  "angulo": "Mostrar que uma IA achando falhas em sistemas que todo mundo usa muda o risco de quem toca um negócio sem ter ninguém olhando a segurança, sem tom de pânico.",
+  "adaptavel": false
+ },
+ "Df0vhvIMQdy": {
+  "sc": "Df0vhvIMQdy",
+  "linha": "outro",
+  "assunto": "Sem fala transcrita, conteúdo indefinido",
+  "chaves": [
+   "matheusgomes",
+   "sem transcrição",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda, não dá para saber a abertura.",
+  "gancho_tipo": "frase",
+  "por_que": "Sem transcrição nem legenda não há como saber o que sustentou o vídeo; 0,69 da mediana indica desempenho abaixo do normal.",
+  "angulo": "Sem material para modelar, não há ângulo a extrair.",
+  "adaptavel": false
+ },
+ "DfyUpmiMXFZ": {
+  "sc": "DfyUpmiMXFZ",
+  "linha": "ia",
+  "assunto": "IA caçando créditos de programas de IA",
+  "chaves": [
+   "créditos",
+   "openai",
+   "anthropic",
+   "grok",
+   "gemini",
+   "prompt",
+   "github"
+  ],
+  "gancho": "Vou te ensinar a deixar a IA trabalhando e você acorda com 5, 10, 50 mil reais em crédito.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "Promessa de dinheiro ao acordar, com prova na tela e a negação do clickbait, ganha credibilidade e faz o espectador ficar para ver o resultado.",
+  "angulo": "Usar a ideia de agente que trabalha de madrugada para mostrar o que significa uma empresa que opera sem depender de horário humano, sem prometer dinheiro fácil.",
+  "adaptavel": false
+ },
+ "DfxH1W7T2PF": {
+  "sc": "DfxH1W7T2PF",
+  "linha": "outro",
+  "assunto": "Sem fala transcrita, conteúdo indefinido",
+  "chaves": [
+   "matheusgomes",
+   "sem transcrição",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda, não dá para saber a abertura.",
+  "gancho_tipo": "frase",
+  "por_que": "Sem transcrição nem legenda não há como saber o que sustentou o vídeo; 0,41 da mediana indica desempenho fraco.",
+  "angulo": "Sem material para modelar, não há ângulo a extrair.",
+  "adaptavel": false
+ },
+ "DfuoeSPT4mL": {
+  "sc": "DfuoeSPT4mL",
+  "linha": "outro",
+  "assunto": "Sem fala transcrita, conteúdo indefinido",
+  "chaves": [
+   "matheusgomes",
+   "sem transcrição",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda, não dá para saber a abertura.",
+  "gancho_tipo": "frase",
+  "por_que": "Sem transcrição nem legenda não há como saber o que sustentou o vídeo; 0,46 da mediana indica desempenho fraco.",
+  "angulo": "Sem material para modelar, não há ângulo a extrair.",
+  "adaptavel": false
+ },
+ "Dfs8fYmst1t": {
+  "sc": "Dfs8fYmst1t",
+  "linha": "outro",
+  "assunto": "Sem fala transcrita, conteúdo indefinido",
+  "chaves": [
+   "matheusgomes",
+   "sem transcrição",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda, não dá para saber a abertura.",
+  "gancho_tipo": "frase",
+  "por_que": "Sem transcrição nem legenda não há como saber o que sustentou o vídeo; 0,58 da mediana indica desempenho fraco.",
+  "angulo": "Sem material para modelar, não há ângulo a extrair.",
+  "adaptavel": false
+ },
+ "DfsNzWITpVS": {
+  "sc": "DfsNzWITpVS",
+  "linha": "outro",
+  "assunto": "Sem fala transcrita, conteúdo indefinido",
+  "chaves": [
+   "matheusgomes",
+   "sem transcrição",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda, não dá para saber a abertura.",
+  "gancho_tipo": "frase",
+  "por_que": "Sem transcrição nem legenda não há como saber o que sustentou o vídeo; 0,52 da mediana indica desempenho fraco.",
+  "angulo": "Sem material para modelar, não há ângulo a extrair.",
+  "adaptavel": false
+ },
+ "Dfqg261M4kp": {
+  "sc": "Dfqg261M4kp",
+  "linha": "outro",
+  "assunto": "Sem fala transcrita, conteúdo indefinido",
+  "chaves": [
+   "matheusgomes",
+   "sem transcrição",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda, não dá para saber a abertura.",
+  "gancho_tipo": "frase",
+  "por_que": "Sem transcrição nem legenda não há como saber o que sustentou o vídeo; 0,64 da mediana indica desempenho fraco.",
+  "angulo": "Sem material para modelar, não há ângulo a extrair.",
+  "adaptavel": false
+ },
+ "Dfn8aFvtHaG": {
+  "sc": "Dfn8aFvtHaG",
+  "linha": "negocio",
+  "assunto": "Colocar a empresa no ChatGPT Business",
+  "chaves": [
+   "chatgpt business",
+   "perfil da empresa",
+   "openai",
+   "business hub",
+   "google maps"
+  ],
+  "gancho": "Você já colocou sua empresa no ChatGPT? Já está vendendo esse serviço para outras empresas?",
+  "gancho_tipo": "pergunta",
+  "por_que": "A pergunta dupla faz o dono de negócio se sentir atrasado, e a comparação com o Google Maps torna a ideia fácil de entender; 1,54 da mediana mostra resultado moderado.",
+  "angulo": "Tratar a busca por IA como o novo lugar onde o cliente decide quem contratar, e mostrar o que muda para quem ainda depende só do Google.",
+  "adaptavel": true
+ },
+ "De1vrsNxFF9": {
+  "sc": "De1vrsNxFF9",
+  "linha": "identidade",
+  "assunto": "Frase de poeta sobre ciúme e posse",
+  "chaves": [
+   "sombra",
+   "frase de poeta",
+   "ciúme",
+   "posse"
+  ],
+  "gancho": "Escuta o que o Sombra escreveu: não quero que os filhos de outro homem tenham os olhos da menina que não esqueço.",
+  "gancho_tipo": "frase",
+  "por_que": "Uma frase curta e forte, de impacto emocional, sozinha rendeu 26,6 vezes a mediana do perfil, e o gancho é a própria frase.",
+  "angulo": "Pegar uma frase curta de autor que muda como o decisor se vê e deixar a frase carregar o vídeo, sem explicar demais.",
+  "adaptavel": true
+ },
+ "De94mbfvP1a": {
+  "sc": "De94mbfvP1a",
+  "linha": "outro",
+  "assunto": "Exercício de respiração para reset do sistema nervoso",
+  "chaves": [
+   "respiração",
+   "sistema nervoso",
+   "língua",
+   "ansiedade",
+   "bem-estar"
+  ],
+  "gancho": "Consegue colocar a língua no céu da boca assim? Respire fundo pelo nariz e solte.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "O espectador faz o exercício junto e o vídeo termina com a pergunta na legenda, o que gera comentário; o tema é bem-estar, fora do território da marca.",
+  "angulo": "Um exercício de pausa para quem decide sob pressão pode funcionar, mas está longe de negócios AI Native e arrisca diluir a marca.",
+  "adaptavel": false
+ },
+ "De9wu1Wx8EE": {
+  "sc": "De9wu1Wx8EE",
+  "linha": "filosofia",
+  "assunto": "Quem você acha que não vive sem",
+  "chaves": [
+   "indiferença",
+   "ar e água",
+   "leão e selva",
+   "importância",
+   "apego"
+  ],
+  "gancho": "Um humano precisa de ar para sobreviver, mas o ar não liga para quem está respirando.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "A sequência de analogias constrói um paradoxo e termina em uma verdade dura sobre importância, com fecho que convida a salvar o vídeo.",
+  "angulo": "Aplicar a ideia de indiferença do mercado ao dono de negócio: o mercado precisa de quem resolve o problema, mas não se importa com quem é, então a identidade não pode depender dele.",
+  "adaptavel": true
+ },
+ "De8ZhYhxsrd": {
+  "sc": "De8ZhYhxsrd",
+  "linha": "filosofia",
+  "assunto": "Dilema do porco-espinho de Schopenhauer aplicado a relações",
+  "chaves": [
+   "schopenhauer",
+   "porco-espinho",
+   "distância",
+   "relacionamentos",
+   "amor"
+  ],
+  "gancho": "Schopenhauer explicou todo relacionamento que você terá com porcos-espinhos: numa noite gelada eles se juntam por calor, mas os espinhos machucam.",
+  "gancho_tipo": "historia",
+  "por_que": "Uma metáfora filosófica concreta e visual explica um padrão que todo mundo reconhece em si, e fecha com uma tese simples (achar a distância onde ninguém sangra).",
+  "angulo": "Usar o dilema do porco-espinho para falar da distância certa entre sócio, equipe e dono: perto demais machuca, longe demais congela a empresa.",
+  "adaptavel": true
+ },
+ "Dfa_OjwsDsT": {
+  "sc": "Dfa_OjwsDsT",
+  "linha": "identidade",
+  "assunto": "Emoção é válida, reação é escolha",
+  "chaves": [
+   "raiva",
+   "reação",
+   "emoções",
+   "responsabilidade",
+   "relacionamento"
+  ],
+  "gancho": "Raiva não é o problema, gritar é. Decepção não é o problema, culpar o outro é.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "O paralelismo repetido separa sentimento de comportamento em frases curtas e fáceis de acompanhar, e cada par entrega uma mini-sacada.",
+  "angulo": "Aplicar a separação ao dono de negócio: sentir pressão do prejuízo é normal, o problema é descontar no time ou decidir no desespero.",
+  "adaptavel": true
+ },
+ "DfaaiE4BjCu": {
+  "sc": "DfaaiE4BjCu",
+  "linha": "identidade",
+  "assunto": "Homem lógico aprendendo a chorar",
+  "chaves": [
+   "chorar",
+   "intelectualização",
+   "emoção",
+   "homem",
+   "vulnerabilidade"
+  ],
+  "gancho": "Não acredito que vou dizer isso: há um ano eu teria vergonha, mas chorar é incrível.",
+  "gancho_tipo": "confronto",
+  "por_que": "Confissão vulnerável de alguém lógico que trata emoção como bug no código, com ganho real no fim; funciona pela identidade, mas é pessoal e longo.",
+  "angulo": "O founder que tenta resolver tudo com análise e planilha e descobre que há decisões que só se destravam sentindo; só serve se vier de vivência real do Vitor.",
+  "adaptavel": false
+ },
+ "DfYzX6DM_na": {
+  "sc": "DfYzX6DM_na",
+  "linha": "identidade",
+  "assunto": "Como revelar o caráter observando",
+  "chaves": [
+   "caráter",
+   "disciplina",
+   "lealdade",
+   "maturidade",
+   "observar"
+  ],
+  "gancho": "Quer ver a disciplina de alguém? Veja se faz o que disse que faria.",
+  "gancho_tipo": "lista",
+  "por_que": "Uma lista de pares traço/teste, curta e salvável, com cada item funcionando como um mini-gancho, o que explica o resultado muito acima da mediana.",
+  "angulo": "Montar a lista de testes para quem decide: como avaliar um sócio, um sênior ou um fornecedor pelo comportamento e não pelo currículo.",
+  "adaptavel": true
+ },
+ "DfXh4vONREe": {
+  "sc": "DfXh4vONREe",
+  "linha": "outro",
+  "assunto": "Por que pessoas com TDAH dormem tarde",
+  "chaves": [
+   "tdah",
+   "madrugada",
+   "cegueira do tempo",
+   "funções executivas",
+   "banho"
+  ],
+  "gancho": "Por que quem tem TDAH fica acordado até as 3h, não acorda e leva 20 minutos num banho de 5?",
+  "gancho_tipo": "pergunta",
+  "por_que": "Pergunta hiper-específica e reconhecível, com explicação clara (cegueira do tempo), mas o tema é saúde mental e termina em venda de call.",
+  "angulo": "Fora do território da marca; só caberia o mecanismo de pergunta de comportamento estranho com causa escondida, aplicado a negócio.",
+  "adaptavel": false
+ },
+ "Df09Cuvvyme": {
+  "sc": "Df09Cuvvyme",
+  "linha": "outro",
+  "assunto": "Vício em relacionamentos tóxicos",
+  "chaves": [
+   "relacionamento tóxico",
+   "vício",
+   "apego"
+  ],
+  "gancho": "Sem fala transcrita; a legenda pergunta por que somos viciados em relacionamentos tóxicos.",
+  "gancho_tipo": "pergunta",
+  "por_que": "Sem transcrição não dá para avaliar; o desempenho foi abaixo da mediana (0,83), então não há sinal de acerto.",
+  "angulo": "Sem material claro e fora do território de negócios; não vale perseguir.",
+  "adaptavel": false
+ },
+ "Df081nmBLkO": {
+  "sc": "Df081nmBLkO",
+  "linha": "outro",
+  "assunto": "Reel sem fala nem legenda",
+  "chaves": [
+   "sem transcrição",
+   "sem legenda",
+   "relacionamento"
+  ],
+  "gancho": "Sem fala nem legenda disponíveis para resumir a abertura.",
+  "gancho_tipo": "frase",
+  "por_que": "Não há conteúdo para analisar; o desempenho foi pouco acima da mediana (1,39), sem sinal relevante.",
+  "angulo": "Sem conteúdo para extrair mecanismo; descartar.",
+  "adaptavel": false
+ },
+ "Df08YKlO6jp": {
+  "sc": "Df08YKlO6jp",
+  "linha": "outro",
+  "assunto": "Reel sem fala nem legenda",
+  "chaves": [
+   "sem transcrição",
+   "sem legenda",
+   "relacionamento"
+  ],
+  "gancho": "Sem fala nem legenda disponíveis para resumir a abertura.",
+  "gancho_tipo": "frase",
+  "por_que": "Não há conteúdo para analisar; o ratio de 1,7 é modesto e não dá para saber o que o sustentou.",
+  "angulo": "Sem conteúdo para extrair mecanismo; descartar.",
+  "adaptavel": false
+ },
+ "Dfz2VzwOkwZ": {
+  "sc": "Dfz2VzwOkwZ",
+  "linha": "outro",
+  "assunto": "Reel sem fala nem legenda",
+  "chaves": [
+   "sem transcrição",
+   "sem legenda",
+   "relacionamento"
+  ],
+  "gancho": "Sem fala nem legenda disponíveis para resumir a abertura.",
+  "gancho_tipo": "frase",
+  "por_que": "Não há conteúdo para analisar e o desempenho ficou abaixo da mediana (0,74).",
+  "angulo": "Sem conteúdo para extrair mecanismo; descartar.",
+  "adaptavel": false
+ },
+ "Dfz1zpes8wA": {
+  "sc": "Dfz1zpes8wA",
+  "linha": "filosofia",
+  "assunto": "Heráclito e o rio: ninguém é o mesmo",
+  "chaves": [
+   "heráclito",
+   "rio",
+   "tempo",
+   "mudança",
+   "pessoas"
+  ],
+  "gancho": "Como dizia Heráclito, ninguém entra duas vezes no mesmo rio, porque a água já mudou.",
+  "gancho_tipo": "frase",
+  "por_que": "Frase histórica conhecida abre o vídeo e leva a uma conclusão emocional (aquilo que você sente falta já não existe), com ratio 2,43 acima da mediana.",
+  "angulo": "Usar Heráclito para o dono que quer voltar ao negócio de antes: o mercado, o cliente e ele mesmo já mudaram, então o modelo antigo não volta.",
+  "adaptavel": true
+ },
+ "Dfz1J08OEoI": {
+  "sc": "Dfz1J08OEoI",
+  "linha": "outro",
+  "assunto": "Raiva como informação",
+  "chaves": [
+   "raiva",
+   "informação",
+   "emoção"
+  ],
+  "gancho": "Sem fala transcrita; a legenda diz que raiva é informação.",
+  "gancho_tipo": "frase",
+  "por_que": "Sem transcrição só há a legenda, e o desempenho ficou abaixo da mediana (0,67).",
+  "angulo": "Sem material suficiente e fora do território de negócios; descartar.",
+  "adaptavel": false
+ },
+ "Dfz05a_NUKk": {
+  "sc": "Dfz05a_NUKk",
+  "linha": "filosofia",
+  "assunto": "Fé segundo Kierkegaard: Abraão e o cavaleiro",
+  "chaves": [
+   "kierkegaard",
+   "abraão",
+   "fé",
+   "cavaleiro da fé",
+   "prova"
+  ],
+  "gancho": "Abraão esperou a vida inteira por um filho, e quando ele chegou Deus mandou sacrificá-lo.",
+  "gancho_tipo": "historia",
+  "por_que": "História bíblica dramática e filósofo conhecido levam a uma definição clara (fé é crer quando tudo diz não) e a um fecho de ação; ratio 2,25.",
+  "angulo": "Aplicar o cavaleiro da fé ao founder que espera ter certeza e prova antes de mover: quem decide sem garantia é quem constrói; evitar o tom religioso.",
+  "adaptavel": true
+ },
+ "Dfz0fAWhAdt": {
+  "sc": "Dfz0fAWhAdt",
+  "linha": "outro",
+  "assunto": "coragem, legenda sem conteúdo",
+  "chaves": [
+   "coragem",
+   "pedro frey"
+  ],
+  "gancho": "Sem fala nem contexto: só a legenda \"sobre ser corajoso\".",
+  "gancho_tipo": "frase",
+  "por_que": "Não dá para saber o que sustentou o vídeo, porque não tem fala. O desempenho ficou na mediana (1,03x).",
+  "angulo": "Não serve de base: não há mecanismo para modelar.",
+  "adaptavel": false
+ },
+ "DfyL2j6tQ6J": {
+  "sc": "DfyL2j6tQ6J",
+  "linha": "outro",
+  "assunto": "escala do universo e o óvulo humano",
+  "chaves": [
+   "comprimento de planck",
+   "universo observável",
+   "óvulo",
+   "escala",
+   "pedro frey"
+  ],
+  "gancho": "Você está mais perto da maior coisa do universo ou da menor?",
+  "gancho_tipo": "pergunta",
+  "por_que": "A pergunta tem uma resposta contraintuitiva, e a conta com potências de 10 fecha num final poético: o óvulo fica no ponto médio de tudo.",
+  "angulo": "O mecanismo (pergunta cuja resposta o público erra) pode ser usado, mas o assunto, ciência pura, não tem ligação com a marca.",
+  "adaptavel": false
+ },
+ "DfyKee4urbk": {
+  "sc": "DfyKee4urbk",
+  "linha": "outro",
+  "assunto": "exercício de respiração para reiniciar o sistema nervoso",
+  "chaves": [
+   "respiração",
+   "sistema nervoso",
+   "ansiedade",
+   "língua",
+   "pedro frey"
+  ],
+  "gancho": "Consegue colocar a língua no céu da boca assim? Agora respire fundo pelo boca.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "O espectador faz o exercício junto durante o vídeo. Isso prende até o fim e gera comentário (\"como você se sentiu?\").",
+  "angulo": "O mecanismo de participação (fazer junto) é aproveitável, mas bem-estar não é território da marca.",
+  "adaptavel": false
+ },
+ "De0NjKzNtRL": {
+  "sc": "De0NjKzNtRL",
+  "linha": "outro",
+  "assunto": "voto político e crítica à elite",
+  "chaves": [
+   "flávio bolsonaro",
+   "erika hilton",
+   "magazine luiza",
+   "voto"
+  ],
+  "gancho": "Com vergonha, infelizmente, votarei no Flávio Bolsonaro, e não é pelo que você está pensando.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Começa com uma confissão polêmica e a ironia segura a tensão até a virada. Os 1,5M de views vêm da polarização política.",
+  "angulo": "Só o mecanismo (parecer assumir o lado errado e virar o argumento) serve. O tema é político e não combina com a marca.",
+  "adaptavel": false
+ },
+ "DexjNVnxQUT": {
+  "sc": "DexjNVnxQUT",
+  "linha": "identidade",
+  "assunto": "ódio a quem discorda deixa burro",
+  "chaves": [
+   "identidade",
+   "discordância",
+   "estudo universidade de ohio",
+   "vargas llosa",
+   "cérebro"
+  ],
+  "gancho": "A maior parte da galera muito de esquerda ou muito de direita não consegue nem conversar com quem discorda.",
+  "gancho_tipo": "confronto",
+  "por_que": "Confronta a identidade do espectador, apoia com um estudo e fecha com uma frase de autoridade (\"leia os inimigos\").",
+  "angulo": "Aplicar a ideia ao dono de negócio que só se cerca de quem concorda e perde a leitura do mercado, sem entrar em política.",
+  "adaptavel": true
+ },
+ "De7CTfcxuG-": {
+  "sc": "De7CTfcxuG-",
+  "linha": "filosofia",
+  "assunto": "dinheiro público não existe, só imposto",
+  "chaves": [
+   "estado",
+   "imposto",
+   "dinheiro público",
+   "thatcher",
+   "prosperidade"
+  ],
+  "gancho": "Nunca esqueça esta verdade fundamental: o Estado só tem o dinheiro que as pessoas ganham.",
+  "gancho_tipo": "frase",
+  "por_que": "Frase histórica de uma figura de autoridade, curta e fácil de repetir, que redefine uma ideia que todo mundo já tinha. Mesmo traduzida de modo tosco, rendeu 4x a mediana.",
+  "angulo": "Pegar uma frase histórica no mesmo formato e aplicá-la ao empresário, por exemplo \"o custo que você ignora é você quem paga\".",
+  "adaptavel": true
+ },
+ "DfZ6RtexdaK": {
+  "sc": "DfZ6RtexdaK",
+  "linha": "negocio",
+  "assunto": "controle em crise: governo versus seu negócio",
+  "chaves": [
+   "confisco da poupança",
+   "inflação",
+   "donos de empresa",
+   "social led growth",
+   "eficiência"
+  ],
+  "gancho": "Minha mãe foi ao banco e o dinheiro dela não estava mais lá. Era março de 1990.",
+  "gancho_tipo": "historia",
+  "por_que": "Abre com história pessoal e concreta que mostra o medo antes de pregar a tese. A virada (\"do governo não tenho controle, do meu negócio sim\") fala direto ao dono de empresa.",
+  "angulo": "Modelar o mecanismo (cena concreta, depois \"o que você controla e o que não controla\") para o empresário que se sente atrasado diante de uma mudança que não escolheu.",
+  "adaptavel": true
+ },
+ "Df0Z9pUxtqr": {
+  "sc": "Df0Z9pUxtqr",
+  "linha": "outro",
+  "assunto": "chamada para aula gratuita",
+  "chaves": [
+   "método vinci",
+   "aula gratuita",
+   "tay dantas"
+  ],
+  "gancho": "Sem fala: só a legenda convidando para a aula do dia 23/11.",
+  "gancho_tipo": "frase",
+  "por_que": "É um vídeo de chamada para evento, sem conteúdo próprio. O desempenho foi muito abaixo da mediana (0,11x).",
+  "angulo": "Não serve como pauta, é só promoção de produto de terceiro.",
+  "adaptavel": false
+ },
+ "DfxOzJpxA0L": {
+  "sc": "DfxOzJpxA0L",
+  "linha": "outro",
+  "assunto": "chamada para aula ao vivo",
+  "chaves": [
+   "social led growth",
+   "aula ao vivo",
+   "comente cavalo"
+  ],
+  "gancho": "Sem fala: legenda pede para comentar \"cavalo\" e ganhar acesso à aula.",
+  "gancho_tipo": "frase",
+  "por_que": "É um vídeo de captação por palavra-chave nos comentários, sem conteúdo. Ficou abaixo da mediana (0,73x).",
+  "angulo": "Não há conteúdo a adaptar.",
+  "adaptavel": false
+ },
+ "DfqgVITN-1H": {
+  "sc": "DfqgVITN-1H",
+  "linha": "noticia",
+  "assunto": "instabilidade e queda de alcance no Instagram",
+  "chaves": [
+   "instagram",
+   "alcance",
+   "reels",
+   "instabilidade"
+  ],
+  "gancho": "Sem fala: legenda relata queda de alcance acima de 80% desde quarta-feira.",
+  "gancho_tipo": "noticia",
+  "por_que": "Notícia de serviço sobre o algoritmo, genérica e fácil de ver em qualquer lugar. Foi mal (0,38x).",
+  "angulo": "Não encaixa: é notícia de plataforma batida e não leva à tese de empresa AI Native.",
+  "adaptavel": false
+ },
+ "DetrkGCjz1h": {
+  "sc": "DetrkGCjz1h",
+  "linha": "noticia",
+  "assunto": "modelos abertos dominaram as empresas",
+  "chaves": [
+   "modelos abertos",
+   "stripe",
+   "openrouter",
+   "nvidia",
+   "hugging face"
+  ],
+  "gancho": "Os modelos abertos já dominaram as empresas e você nem percebeu.",
+  "gancho_tipo": "noticia",
+  "por_que": "O gancho diz que o espectador está atrasado (\"você nem percebeu\") e liga duas aquisições a uma tese única. Foi 11x a mediana do perfil.",
+  "angulo": "Mostrar ao dono de negócio que inteligência virou commodity e que o ativo é ter o dado e o contexto da própria empresa, usando as aquisições como prova.",
+  "adaptavel": true
+ },
+ "De1Z2vHE5ni": {
+  "sc": "De1Z2vHE5ni",
+  "linha": "noticia",
+  "assunto": "pagam milhões pelos arquivos chatos da empresa",
+  "chaves": [
+   "handshake",
+   "micro1",
+   "dados da operação",
+   "inteligência contextual",
+   "documentação"
+  ],
+  "gancho": "A turma está pagando até 4 milhões de dólares pelos arquivos mais chatos da sua empresa.",
+  "gancho_tipo": "numero",
+  "por_que": "Número alto ligado a algo que o dono já tem em casa e acha sem valor, com a pergunta \"quanto vale o seu?\" que o faz olhar para a própria empresa.",
+  "angulo": "Mostrar que o passo a passo documentado da operação é o ativo de uma empresa AI Native, sem tom de venda de IA.",
+  "adaptavel": true
+ },
+ "Dey1KN3DNtB": {
+  "sc": "Dey1KN3DNtB",
+  "linha": "ia",
+  "assunto": "Bastidores de editar vídeos com IA",
+  "chaves": [
+   "edição de vídeo",
+   "ia",
+   "bastidores",
+   "criador de conteúdo"
+  ],
+  "gancho": "O que precisei fazer para a IA editar meus vídeos.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "Promete o bastidor de um processo real e deixa a curiosidade sobre o que foi preciso fazer; sem fala transcrita, o pico vem da promessa da legenda.",
+  "angulo": "Mostrar o processo que o Vitor usa para a IA fazer o trabalho repetitivo no negócio, com a IA como prova no meio e não como assunto principal.",
+  "adaptavel": true
+ },
+ "De-avV0ERNy": {
+  "sc": "De-avV0ERNy",
+  "linha": "noticia",
+  "assunto": "Surto coletivo no Vale do Silício",
+  "chaves": [
+   "vale do silício",
+   "surto coletivo",
+   "ia",
+   "mercado de trabalho"
+  ],
+  "gancho": "Surto coletivo no Vale do Silício.",
+  "gancho_tipo": "frase",
+  "por_que": "Título curto e estranho gera curiosidade, mas sem fala transcrita não dá para saber o que sustenta o vídeo, e rendeu bem menos que a parte 5 da mesma série.",
+  "angulo": "Usar a ideia de que quem decide está mudando de papel por causa da IA para falar da identidade do dono de negócio que ainda age como se nada mudou.",
+  "adaptavel": true
+ },
+ "De9IJ3qAEnM": {
+  "sc": "De9IJ3qAEnM",
+  "linha": "outro",
+  "assunto": "Revogar chaves API por segurança",
+  "chaves": [
+   "chaves api",
+   "segurança",
+   "desenvolvimento de software",
+   "revogação"
+  ],
+  "gancho": "A gente revogou todas as nossas chaves API, porque construir software rápido exige proteger também.",
+  "gancho_tipo": "noticia",
+  "por_que": "Funcionou por ser um relato interno e específico de uma empresa, mas é um assunto técnico demais para quem decide no negócio.",
+  "angulo": "Só serviria como exemplo rápido de que velocidade de construção cria um risco novo, o que pede uma ponte forte para o dono de negócio.",
+  "adaptavel": false
+ },
+ "De7drxRDQEe": {
+  "sc": "De7drxRDQEe",
+  "linha": "negocio",
+  "assunto": "Founder-led growth e posicionamento de marca",
+  "chaves": [
+   "founder-led growth",
+   "bernardo precht",
+   "nizan",
+   "category of one",
+   "joe calloway"
+  ],
+  "gancho": "O brasileiro é ótimo em prostituir algumas palavras, e founder-led growth é uma delas.",
+  "gancho_tipo": "confronto",
+  "por_que": "Abre batendo num termo da moda que o público usa, o que gera identificação imediata, e depois sustenta com a própria história de 2018 como prova.",
+  "angulo": "Confrontar o jargão de quem dá nome em inglês ao que já tinha valor e mostrar, pelo mecanismo, que a marca pessoal vem antes do produto.",
+  "adaptavel": true
+ },
+ "De_s10pAieW": {
+  "sc": "De_s10pAieW",
+  "linha": "noticia",
+  "assunto": "Estratégia do Codex da OpenAI",
+  "chaves": [
+   "codex",
+   "openai",
+   "anthropic",
+   "chatgpt",
+   "distribuição"
+  ],
+  "gancho": "O Codex traz uma das histórias de produto mais importantes da era da IA e você pode aplicar no seu negócio.",
+  "gancho_tipo": "frase",
+  "por_que": "Cola uma lição de negócio ('time que está ganhando não se mexe') numa notícia de IA, e a série numerada (episódio 2) dá hábito de retorno.",
+  "angulo": "Pegar o mecanismo de quem já tem distribuição e leva produto novo para a base que tem, e aplicar ao dono de negócio que ainda não olhou a própria base.",
+  "adaptavel": true
+ },
+ "DfE2gTbj_0R": {
+  "sc": "DfE2gTbj_0R",
+  "linha": "negocio",
+  "assunto": "Serviços de IA engolem o mercado de software",
+  "chaves": [
+   "sequoia",
+   "gartner",
+   "serviços de ia",
+   "deployment",
+   "vale do silício"
+  ],
+  "gancho": "Você já viu o estudo da Sequoia dizendo que serviço engole software; o que não viu é este gráfico da Gartner.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Parte de algo que o público já viu e entrega o dado que falta, com um gráfico concreto e uma oportunidade clara no fim.",
+  "angulo": "Dizer que a oportunidade está em entregar o resultado fundo para um cliente e só depois transformar em produto, sem vender IA ao empresário como assunto.",
+  "adaptavel": true
+ },
+ "DfDX01DCkhd": {
+  "sc": "DfDX01DCkhd",
+  "linha": "ia",
+  "assunto": "IA mudou o go-to-market para clínicas",
+  "chaves": [
+   "go-to-market",
+   "google maps",
+   "clínicas",
+   "niterói",
+   "scraper"
+  ],
+  "gancho": "Estou falando muito que a IA mudou o go-to-market, e vou te dar um exemplo de como isso funciona.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "Dá um exemplo concreto e passo a passo, com cidade e nicho reais, e ainda defende não automatizar 100% da venda, o que passa credibilidade.",
+  "angulo": "Mostrar como a IA tirou o trabalho braçal de achar o cliente certo, mas a abordagem continua sendo humana; IA como prova no meio, com o profissional liberal no centro.",
+  "adaptavel": true
+ },
+ "DfcIemBlWH7": {
+  "sc": "DfcIemBlWH7",
+  "linha": "ia",
+  "assunto": "Manifesto de engenharia do CTO da Proton",
+  "chaves": [
+   "proton",
+   "bart butler",
+   "manifesto",
+   "engenharia",
+   "llm"
+  ],
+  "gancho": "Essa foi a melhor articulação que vi de como pensar o time de engenharia para a era da IA.",
+  "gancho_tipo": "lista",
+  "por_que": "Promete a melhor síntese de um tema e entrega três pontos claros, mas o público é de engenharia e rendeu menos que os de negócio.",
+  "angulo": "Traduzir 'você não constrói mais o sistema, constrói o sistema que constrói o sistema' para o dono que ainda opera tudo no braço.",
+  "adaptavel": true
+ },
+ "DfW-93kiD-U": {
+  "sc": "DfW-93kiD-U",
+  "linha": "negocio",
+  "assunto": "Uma pessoa gerindo 1.200 creators",
+  "chaves": [
+   "viktor ai",
+   "creators",
+   "growth",
+   "run rate",
+   "business development"
+  ],
+  "gancho": "Precisamos ser mais ambiciosos com IA: o que exigia dezenas de agências hoje cabe num exército de um homem só.",
+  "gancho_tipo": "numero",
+  "por_que": "Números fortes (1.200 creators, 300 novos por mês, US$ 50 milhões em 7 meses) mostram o salto de escala que um único operador alcança.",
+  "angulo": "Mostrar que uma pessoa com um sistema operacional próprio faz o que antes pedia equipe e agências, e provocar o dono: o que você ainda contrata que um sistema resolveria?",
+  "adaptavel": true
+ },
+ "DfUaGf1E7ae": {
+  "sc": "DfUaGf1E7ae",
+  "linha": "negocio",
+  "assunto": "Empresas médias sofrem na era da IA",
+  "chaves": [
+   "vale do silício",
+   "empresas médias",
+   "nvidia",
+   "big techs",
+   "ruptura"
+  ],
+  "gancho": "Nas conversas de corredor do Vale está rolando uma teoria da conspiração sobre para onde vai o dinheiro na era da IA.",
+  "gancho_tipo": "historia",
+  "por_que": "Termina com uma pergunta que provoca quem está no meio, e 'em cima do muro é um lugar ruim' dá identidade e confronto ao mesmo tempo.",
+  "angulo": "Falar direto ao dono de empresa média que não é grande para inovar nem pequeno para virar rápido, e que precisa escolher um lado.",
+  "adaptavel": true
+ },
+ "DfSEZIODbgp": {
+  "sc": "DfSEZIODbgp",
+  "linha": "noticia",
+  "assunto": "Tendências de IA direto de Stanford",
+  "chaves": [
+   "stanford",
+   "bernardo precht",
+   "maurício benvenutti",
+   "assistentes pessoais",
+   "agent to agent"
+  ],
+  "gancho": "Nada mais propício do que, em Stanford, discutir o que está para chegar ao Brasil em tendências e inovações.",
+  "gancho_tipo": "pergunta",
+  "por_que": "É uma conversa entre dois convidados com a pergunta 'qual tendência transforma os negócios primeiro?', mas a abertura é fraca e rendeu menos que os formatos de fala direta.",
+  "angulo": "Pegar só a ideia de que os clientes passarão a ter agentes que decidem a compra por eles, e perguntar ao dono se o negócio está preparado para vender a uma máquina.",
+  "adaptavel": true
+ },
+ "DfSNSD-DJew": {
+  "sc": "DfSNSD-DJew",
+  "linha": "identidade",
+  "assunto": "Diretores virando contribuidores individuais",
+  "chaves": [
+   "vale do silício",
+   "high impact individual contributor",
+   "helena verne",
+   "mike krieger",
+   "vp"
+  ],
+  "gancho": "Está rolando um surto coletivo no Vale: VPs e diretores querem virar contribuidores individuais.",
+  "gancho_tipo": "noticia",
+  "por_que": "Mexe com a identidade de quem decide ao dizer que a escada corporativa perdeu o apelo, e explica efeitos de segunda e terceira ordem; foi o maior alcance da lista (50x a mediana).",
+  "angulo": "Dizer ao profissional e ao dono que, com IA, quem executa de ponta a ponta vale mais que quem gerencia equipe, e que isso muda quem deve ser contratado e como se posicionar.",
+  "adaptavel": true
+ },
+ "DfR1WgNkU2x": {
+  "sc": "DfR1WgNkU2x",
+  "linha": "noticia",
+  "assunto": "Google perde meio trilhão e dilema do inovador",
+  "chaves": [
+   "google",
+   "ai mode",
+   "dilema do inovador",
+   "anúncios",
+   "valor de mercado"
+  ],
+  "gancho": "A IA evaporou meio trilhão de dólares do Google em uma semana, e isso é uma aula do dilema do inovador.",
+  "gancho_tipo": "noticia",
+  "por_que": "Número enorme logo na abertura, e a notícia vira um conceito de negócio (canibalizar o próprio produto) que o espectador leva para a própria empresa.",
+  "angulo": "Usar o Google como espelho: o dono de negócio que tem medo de canibalizar o próprio serviço vai ser canibalizado por quem fizer isso primeiro.",
+  "adaptavel": true
+ },
+ "DfPQmPoj_Bq": {
+  "sc": "DfPQmPoj_Bq",
+  "linha": "ia",
+  "assunto": "Festa surpresa organizada com agente de IA",
+  "chaves": [
+   "grokbot",
+   "stanford",
+   "festa surpresa",
+   "agente pessoal",
+   "produto favorito"
+  ],
+  "gancho": "Organizei uma festa surpresa para minha esposa em Stanford, com churrasco brasileiro, usando o GrokBot.",
+  "gancho_tipo": "historia",
+  "por_que": "História pessoal com escala concreta (80 pessoas, mudança de local) mostra a IA entregando até o fim, e rendeu 16x a mediana.",
+  "angulo": "Pegar só o mecanismo de prova: a IA que leva uma operação caótica até o fim, mostrada em um caso do próprio Vitor. A festa e o produto não entram.",
+  "adaptavel": false
+ },
+ "DflOKhtPGaZ": {
+  "sc": "DflOKhtPGaZ",
+  "linha": "outro",
+  "assunto": "Surto coletivo, sem fala disponível",
+  "chaves": [
+   "surto coletivo",
+   "vale do silício"
+  ],
+  "gancho": "Pergunta sobre chamar de surto coletivo os vários cases que estão aparecendo.",
+  "gancho_tipo": "pergunta",
+  "por_que": "A legenda é só uma pergunta curta, sem fala transcrita, então não dá para saber o mecanismo. Os 6x vieram provavelmente da série sobre o surto coletivo.",
+  "angulo": "Sem conteúdo suficiente para modelar. Se for usar, ver o vídeo antes.",
+  "adaptavel": false
+ },
+ "Dfj3Ej7jzG7": {
+  "sc": "Dfj3Ej7jzG7",
+  "linha": "noticia",
+  "assunto": "Atenção como única moeda que a IA não imprime",
+  "chaves": [
+   "atenção",
+   "youtube",
+   "instagram",
+   "short form",
+   "stanford"
+  ],
+  "gancho": "A atenção é a única moeda que a IA não consegue imprimir.",
+  "gancho_tipo": "frase",
+  "por_que": "Frase de tese curta e contraintuitiva em tempos de IA, sustentada por um bastidor com gente de peso (CEO do YouTube).",
+  "angulo": "Aplicar a tese a quem decide: em um mercado onde todo mundo produz com IA, o ativo escasso do dono de negócio é a atenção que ele consegue ganhar.",
+  "adaptavel": true
+ },
+ "Df0k5dTiJGk": {
+  "sc": "Df0k5dTiJGk",
+  "linha": "noticia",
+  "assunto": "Token Maxing: vício em construir com IA",
+  "chaves": [
+   "token maxing",
+   "palo alto",
+   "vale do silício",
+   "terminal",
+   "ai predictions 2027"
+  ],
+  "gancho": "Fui a 5 cafés para conseguir sentar: o Vale do Silício está num surto coletivo chamado Token Maxing.",
+  "gancho_tipo": "historia",
+  "por_que": "Cena observada e fácil de visualizar, mais um nome para o fenômeno, mas ficou abaixo da mediana, provavelmente porque a abertura tem CTA e o assunto é nicho de quem vive no Vale.",
+  "angulo": "Levar a pergunta de fundo: a IA prometeu tempo livre e entregou mais trabalho. O dono de negócio está usando IA para ter mais tempo ou para trabalhar mais?",
+  "adaptavel": true
+ },
+ "Df0bqxSnN1i": {
+  "sc": "Df0bqxSnN1i",
+  "linha": "ia",
+  "assunto": "Quest, agente pessoal com celular próprio",
+  "chaves": [
+   "quest",
+   "agente pessoal",
+   "android",
+   "whatsapp",
+   "memória"
+  ],
+  "gancho": "Você já ouviu falar de Muse e GrokBot, mas desse agente ainda não ouviu: o Quest.",
+  "gancho_tipo": "noticia",
+  "por_que": "Abre com ferramentas conhecidas e promete uma desconhecida, com dois diferenciais concretos (celular próprio, memória). Funciona com público que já acompanha o tema.",
+  "angulo": "Só serve como ponte, não como review: um agente que tem o próprio celular mostra o que acontece quando a operação deixa de depender de você.",
+  "adaptavel": false
+ },
+ "Df0HwnxgVPr": {
+  "sc": "Df0HwnxgVPr",
+  "linha": "outro",
+  "assunto": "Comentário pessoal sobre próximos passos",
+  "chaves": [
+   "próximos passos",
+   "ai predictions 2027"
+  ],
+  "gancho": "Animado pelos próximos passos, sem conteúdo falado disponível.",
+  "gancho_tipo": "frase",
+  "por_que": "Sem fala e com legenda genérica, só empurra o evento. Ficou abaixo da mediana.",
+  "angulo": "Não há mecanismo a modelar.",
+  "adaptavel": false
+ },
+ "Dfx2AwrNd_6": {
+  "sc": "Dfx2AwrNd_6",
+  "linha": "outro",
+  "assunto": "Google bloqueia agenda de reuniões de vendas",
+  "chaves": [
+   "google",
+   "google agenda",
+   "bloqueio",
+   "reuniões",
+   "go to market"
+  ],
+  "gancho": "O Google bloqueou a conta inteira, achando que tínhamos um agente marcando reuniões, e não tinha agente nenhum.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Ironia: acusados de usar IA quando era trabalho humano. Mas o vídeo é um bastidor da empresa dele fechando em convite de venda.",
+  "angulo": "O mecanismo (ser tratado como robô sendo humano) é inviável sem a história própria, e o vídeo vira venda de serviço.",
+  "adaptavel": false
+ },
+ "DfxiDjHDxPP": {
+  "sc": "DfxiDjHDxPP",
+  "linha": "negocio",
+  "assunto": "Diretores virando contribuidores individuais com IA",
+  "chaves": [
+   "individual contributor",
+   "vp",
+   "vale do silício",
+   "mike krieger",
+   "estrutura organizacional"
+  ],
+  "gancho": "No Vale do Silício, VPs e diretores querem virar contribuidores individuais de alto impacto.",
+  "gancho_tipo": "noticia",
+  "por_que": "Mostra uma inversão de carreira (liderar time deixa de compensar), com efeitos de segunda ordem. Rendeu pouco, provavelmente por ser longo e voltado a quem vive em grande empresa.",
+  "angulo": "Para o dono de negócio: se um executivo faz sozinho o que antes pedia um time, a pergunta é qual time você ainda precisa contratar.",
+  "adaptavel": true
+ },
+ "DfxVY42jc5Y": {
+  "sc": "DfxVY42jc5Y",
+  "linha": "outro",
+  "assunto": "Formato diferente, sem fala disponível",
+  "chaves": [
+   "formato",
+   "ai predictions 2027"
+  ],
+  "gancho": "Um formato diferente por aqui, sem conteúdo falado disponível.",
+  "gancho_tipo": "frase",
+  "por_que": "Sem fala e com legenda genérica, não dá para apontar o que funcionou. Ficou abaixo da mediana.",
+  "angulo": "Não há mecanismo a modelar.",
+  "adaptavel": false
+ },
+ "Dfwu60_guJy": {
+  "sc": "Dfwu60_guJy",
+  "linha": "negocio",
+  "assunto": "Nova profissão: produtos feitos para agentes",
+  "chaves": [
+   "agentes de ia",
+   "monid",
+   "stripe",
+   "twilio",
+   "pay per use"
+  ],
+  "gancho": "Na revolução mobile surgiu o desenvolvedor iOS e Android; agora surge o profissional de produtos para agentes de IA.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Analogia histórica (mobile) aplicada ao presente, com lista de empresas reais que prova a tese. Rendeu 12x a mediana.",
+  "angulo": "Usar a analogia histórica para quem decide: quem montou negócio pensando em celular ganhou a década, e agora a pergunta é para quem o seu negócio está sendo desenhado.",
+  "adaptavel": true
+ },
+ "DfvansKld2N": {
+  "sc": "DfvansKld2N",
+  "linha": "ia",
+  "assunto": "Festa surpresa com agente de IA, sem fala",
+  "chaves": [
+   "grokbot",
+   "festa surpresa",
+   "stanford",
+   "operação de conteúdo"
+  ],
+  "gancho": "Organizei a festa surpresa da Gabi em Stanford usando o GrokBot.",
+  "gancho_tipo": "historia",
+  "por_que": "É o mesmo tema do outro vídeo, mas sem fala disponível e com 0,7x a mediana, então o formato não sustentou sozinho.",
+  "angulo": "Repete o caso da festa e não traz mecanismo novo.",
+  "adaptavel": false
+ },
+ "DfvMVCoD-DZ": {
+  "sc": "DfvMVCoD-DZ",
+  "linha": "noticia",
+  "assunto": "Google perde meio trilhão e o dilema do inovador",
+  "chaves": [
+   "google",
+   "ai mode",
+   "dilema do inovador",
+   "receita de anúncios",
+   "valor de mercado"
+  ],
+  "gancho": "O Google perdeu meio trilhão de dólares em valor de mercado depois de divulgar o resultado.",
+  "gancho_tipo": "noticia",
+  "por_que": "Teve pouco alcance (164 views, 0,09 da mediana). É manchete de resultado trimestral sem rosto nem confronto, e o mecanismo bom, a empresa que precisa canibalizar o que a sustenta, ficou enterrado na legenda.",
+  "angulo": "Usar o dilema do inovador como espelho para o dono de negócio: o produto que paga a conta hoje é o que ele precisa ter coragem de canibalizar antes que outro o faça.",
+  "adaptavel": true
+ },
+ "DfvEqMDDCuo": {
+  "sc": "DfvEqMDDCuo",
+  "linha": "noticia",
+  "assunto": "Suposto escândalo da Nvidia que ninguém comenta",
+  "chaves": [
+   "nvidia",
+   "escândalo",
+   "bastidores"
+  ],
+  "gancho": "O que ninguém está falando sobre o escândalo da Nvidia.",
+  "gancho_tipo": "pergunta",
+  "por_que": "Teve só 1 view. A promessa de revelação é vaga, sem fato datado nem número, e a legenda não entrega nada concreto.",
+  "angulo": "Não serve como está: não há fato conferível nem lição para quem decide, e pegar carona em escândalo de empresa de chips não leva ao território AI Native.",
+  "adaptavel": false
+ },
+ "Dfu9B-pnDvs": {
+  "sc": "Dfu9B-pnDvs",
+  "linha": "negocio",
+  "assunto": "Começar pelo serviço e virar produto",
+  "chaves": [
+   "sequoia",
+   "gartner",
+   "serviços de ia",
+   "caso de uso",
+   "produto"
+  ],
+  "gancho": "O que o estudo da Sequoia e o gráfico da Gartner dizem sobre serviços de IA e a oportunidade de virar produto.",
+  "gancho_tipo": "noticia",
+  "por_que": "Teve alcance baixo (126 views, 0,07 da mediana). Cita duas fontes de peso, mas não mostra o número nem o gráfico, e a oportunidade vira opinião em vez de prova.",
+  "angulo": "Mostrar o caminho para o profissional liberal ou dono de clínica: começar entregando como serviço, aprofundar em um único caso de uso e só então empacotar o que repete, com a fonte primária conferida antes de citar.",
+  "adaptavel": true
+ },
+ "DfuwWSMD5FA": {
+  "sc": "DfuwWSMD5FA",
+  "linha": "ia",
+  "assunto": "Troca de assinatura de IA e três motivos",
+  "chaves": [
+   "anthropic",
+   "openai",
+   "opus 5",
+   "fable",
+   "gpt 5.6 sol"
+  ],
+  "gancho": "Cancelei meu plano mais caro da Anthropic e migrei para o da OpenAI; explico os três motivos e o raciocínio.",
+  "gancho_tipo": "confronto",
+  "por_que": "Foi o único perto da mediana (1.590 views, 0,91). A decisão pessoal, com custo real e três motivos anunciados, prende, mas o tema é de nicho técnico.",
+  "angulo": "Só o mecanismo serve: mostrar uma decisão cara tomada com critério explícito. O assunto, comparar modelos de IA, fica de fora porque IA solta não rende e fala ao público técnico, não ao dono de negócio.",
+  "adaptavel": false
+ },
+ "Df5eKzxyGCO": {
+  "sc": "Df5eKzxyGCO",
+  "linha": "negocio",
+  "assunto": "live de venda como canal de vendas",
+  "chaves": [
+   "live de venda",
+   "venda ao vivo",
+   "live commerce",
+   "elias maman"
+  ],
+  "gancho": "Você já assistiu alguma live de venda?",
+  "gancho_tipo": "pergunta",
+  "por_que": "Sem fala transcrita e com pergunta genérica, o vídeo rendeu só 15% da mediana do perfil, então o gancho sozinho não prendeu.",
+  "angulo": "Mostrar o que uma live de venda faz que a loja online não faz, e o que isso diz sobre quem decide como vender hoje.",
+  "adaptavel": false
+ },
+ "Df5d7-Wy4Zg": {
+  "sc": "Df5d7-Wy4Zg",
+  "linha": "negocio",
+  "assunto": "live de vendas, repostagem fraca",
+  "chaves": [
+   "live de vendas",
+   "venda ao vivo",
+   "live commerce",
+   "elias maman"
+  ],
+  "gancho": "Você já assistiu alguma live de vendas?",
+  "gancho_tipo": "pergunta",
+  "por_que": "Tem 323 views e quase nenhum alcance. É a mesma pergunta aberta do outro vídeo, sem promessa nem tensão.",
+  "angulo": "Não vale como molde; aproveitar o tema só se vier de um caso concreto de venda ao vivo.",
+  "adaptavel": false
+ },
+ "Df204k5S0Dl": {
+  "sc": "Df204k5S0Dl",
+  "linha": "negocio",
+  "assunto": "live de venda como canal de vendas",
+  "chaves": [
+   "live de venda",
+   "venda ao vivo",
+   "live commerce",
+   "elias maman"
+  ],
+  "gancho": "Você já assistiu alguma live de venda?",
+  "gancho_tipo": "pergunta",
+  "por_que": "Desempenho de 14% da mediana. A pergunta é fácil de ignorar porque não promete nada e o vídeo não tem fala.",
+  "angulo": "Usar a live de venda como exemplo de mudança de canal, sem fazer da live o assunto principal.",
+  "adaptavel": false
+ },
+ "Df20n4vyLcQ": {
+  "sc": "Df20n4vyLcQ",
+  "linha": "noticia",
+  "assunto": "lives de venda dos chineses",
+  "chaves": [
+   "lives de venda",
+   "china",
+   "chineses",
+   "live commerce",
+   "elias maman"
+  ],
+  "gancho": "Você já assistiu as lives de venda dos chineses?",
+  "gancho_tipo": "pergunta",
+  "por_que": "É a versão com mais curiosidade, porque o recorte dos chineses cria um fora-do-comum. Mesmo assim ficou em 1% da mediana, sem fala e com poucas views.",
+  "angulo": "Se for usar, partir do que o modelo chinês de venda ao vivo ensina a quem decide vender no Brasil, com um fato concreto na abertura.",
+  "adaptavel": false
+ },
+ "Df50l5_B6It": {
+  "sc": "Df50l5_B6It",
+  "linha": "outro",
+  "assunto": "piada sobre zerar GTA VI",
+  "chaves": [
+   "gta vi",
+   "zerar",
+   "piada",
+   "games"
+  ],
+  "gancho": "Vou ser o primeiro a zerar o GTA VI, confia.",
+  "gancho_tipo": "frase",
+  "por_que": "É uma piada pessoal de nicho, com ratio 0,41. Funciona pelo carisma do perfil, não por um mecanismo que dê para modelar.",
+  "angulo": "Não serve à marca; é humor de games sem ligação com quem decide negócio.",
+  "adaptavel": false
+ },
+ "Df5pCOhmYuP": {
+  "sc": "Df5pCOhmYuP",
+  "linha": "ia",
+  "assunto": "dicas de design de interface com código",
+  "chaves": [
+   "borda arredondada",
+   "oklch",
+   "raio",
+   "design",
+   "agente"
+  ],
+  "gancho": "Borda arredondada dentro de borda arredondada não deve ter o mesmo raio.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "Chegou perto da mediana (0,98) com uma regra técnica por frase e CTA de comentar a palavra-código. Segura quem é de design e front-end.",
+  "angulo": "O público do Vitor não é designer; só vale pegar o mecanismo de lista de microajustes com um código para comentar.",
+  "adaptavel": false
+ },
+ "Df5iIxFAHnD": {
+  "sc": "Df5iIxFAHnD",
+  "linha": "ia",
+  "assunto": "organizar fotos de viagem com Claude",
+  "chaves": [
+   "claude code",
+   "fotos",
+   "viagem",
+   "iphone",
+   "tags"
+  ],
+  "gancho": "Toda viagem termina com centenas de fotos misturadas com print e comprovante.",
+  "gancho_tipo": "historia",
+  "por_que": "Mostra uma dor doméstica e a solução com IA, mas rendeu 21% da mediana. A dor é de uso pessoal e não pesa para quem decide negócio.",
+  "angulo": "Não serve; é produtividade pessoal sem conexão com decisão de empresa.",
+  "adaptavel": false
+ },
+ "Df5UkHsgm61": {
+  "sc": "Df5UkHsgm61",
+  "linha": "ia",
+  "assunto": "escudo contra deepfake da pesquisa do MIT",
+  "chaves": [
+   "deepfake",
+   "mit",
+   "foto",
+   "instagram",
+   "escudo"
+  ],
+  "gancho": "Alguém pode pegar uma única foto do seu Instagram e fazer uma foto falsa sua.",
+  "gancho_tipo": "confronto",
+  "por_que": "O medo concreto de ser falsificado é um bom gancho, mas ficou em 11% da mediana. A explicação técnica logo em seguida (pixels como números) deve ter esfriado o vídeo.",
+  "angulo": "Só vale se virar risco de reputação para o dono de negócio que aparece em vídeo, sem virar tutorial.",
+  "adaptavel": false
+ },
+ "Df5NquOjIoQ": {
+  "sc": "Df5NquOjIoQ",
+  "linha": "ia",
+  "assunto": "celular Android velho vira painel de mesa",
+  "chaves": [
+   "phonebox",
+   "android velho",
+   "github",
+   "claude",
+   "painel"
+  ],
+  "gancho": "Não joga fora o seu Android velho, transforma ele num painel de mesa pro computador.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "Foi o melhor do lote (1,25 da mediana): dá uma ordem direta, promete reaproveitar o que já está parado e fecha com um número concreto (113 widgets).",
+  "angulo": "Pegar o mecanismo \"o ativo parado que você já tem vira instrumento de decisão\" e aplicar à operação do dono, com a IA como prova no meio.",
+  "adaptavel": true
+ },
+ "Df5GlicjHsj": {
+  "sc": "Df5GlicjHsj",
+  "linha": "noticia",
+  "assunto": "benchmark do novo modelo do Google",
+  "chaves": [
+   "google",
+   "modelo novo",
+   "benchmark",
+   "14 de 16 testes",
+   "anúncio"
+  ],
+  "gancho": "O modelo novo do Google ganhou 14 dos 16 testes que ele mesmo escolheu.",
+  "gancho_tipo": "numero",
+  "por_que": "A crítica a uma tabela de resultados é o ângulo certo, mas ficou em 12% da mediana. A notícia de modelo é batida e o perfil entrega o gancho só na legenda.",
+  "angulo": "Usar como lição de leitura de dados para quem decide: quem escolhe os testes escolhe o resultado, e vale o mesmo para qualquer relatório que chega na sua mesa.",
+  "adaptavel": true
+ },
+ "Df45MsMoEqa": {
+  "sc": "Df45MsMoEqa",
+  "linha": "ia",
+  "assunto": "10 usos do Claude em aparelhos velhos",
+  "chaves": [
+   "claude",
+   "ipad velho",
+   "wi-fi",
+   "kindle",
+   "painel"
+  ],
+  "gancho": "O Claude agora transforma seu iPad velho num painel, tira propaganda da TV e deixa o Wi-Fi mais rápido.",
+  "gancho_tipo": "lista",
+  "por_que": "A lista de usos soltos dilui a promessa, e o vídeo ficou em 29% da mediana. Cada item é diferente e o espectador não sabe qual levar.",
+  "angulo": "Não serve; é curiosidade doméstica de gadget, sem relação com o negócio do público.",
+  "adaptavel": false
+ },
+ "Df4yaQ4AVC8": {
+  "sc": "Df4yaQ4AVC8",
+  "linha": "ia",
+  "assunto": "skills do Claude para vídeos explicativos",
+  "chaves": [
+   "claude",
+   "skills",
+   "zach-d-films",
+   "vídeo explicativo",
+   "stick-figure"
+  ],
+  "gancho": "Digite zach-d-films no Claude e ele transforma uma pergunta \"e se?\" num vídeo explicativo em 3D.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "Alcançou 44% da mediana, com a demonstração visual de uma skill que produz um vídeo a partir de uma pergunta. Fica restrito a quem já usa Claude.",
+  "angulo": "Só aproveitável como prova no meio de um vídeo sobre produzir conteúdo sem equipe; como assunto, é tutorial de ferramenta.",
+  "adaptavel": false
+ },
+ "Df4dZ42j3NS": {
+  "sc": "Df4dZ42j3NS",
+  "linha": "noticia",
+  "assunto": "Instagram prioriza original sobre cópia",
+  "chaves": [
+   "instagram",
+   "conteúdo original",
+   "recomendação",
+   "cópia",
+   "etiqueta de autor"
+  ],
+  "gancho": "Sem fala nem texto de abertura disponíveis. A legenda explica que o Instagram troca a cópia pela original na recomendação.",
+  "gancho_tipo": "noticia",
+  "por_que": "Não funcionou (0,11x da mediana): é um assunto de criador sobre regra de plataforma, e o gancho depende de um comentário-isca em vez de uma tensão própria.",
+  "angulo": "Não serve de ponte para o dono de negócio; no máximo vira uma nota curta sobre originalidade como ativo.",
+  "adaptavel": false
+ },
+ "Df3ES7Qjb_A": {
+  "sc": "Df3ES7Qjb_A",
+  "linha": "outro",
+  "assunto": "Truque do ponto e do mais no Gmail",
+  "chaves": [
+   "gmail",
+   "e-mail",
+   "cloudflare",
+   "spam",
+   "sinal de mais"
+  ],
+  "gancho": "Se esse é o seu e-mail, o mesmo e-mail com ponto em outro lugar também é seu.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "Revela um truque cotidiano que quase ninguém conhece, e o espectador percebe o ganho na hora (7,7x da mediana). O fim ainda rastreia quem vazou seus dados.",
+  "angulo": "Usar o mecanismo de dar um e-mail diferente para cada cadastro e descobrir quem vendeu seu dado, aplicado a quem tem empresa e lida com dados de clientes.",
+  "adaptavel": true
+ },
+ "Df29VUQic0_": {
+  "sc": "Df29VUQic0_",
+  "linha": "ia",
+  "assunto": "Claude organizando fotos em pastas",
+  "chaves": [
+   "claude",
+   "fotos",
+   "11 pastas",
+   "prompt",
+   "organização"
+  ],
+  "gancho": "Sem fala disponível. A legenda diz que o Claude separou as fotos em 11 pastas.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "Foi mal (0,21x): é uso pessoal de IA, sem ligação com decisão ou dinheiro, e o resultado só aparece na legenda.",
+  "angulo": "Só serviria como prova rápida dentro de um vídeo sobre organizar a operação, nunca como assunto.",
+  "adaptavel": false
+ },
+ "Df22mGTDSZG": {
+  "sc": "Df22mGTDSZG",
+  "linha": "outro",
+  "assunto": "Lista de efeitos de edição de vídeo",
+  "chaves": [
+   "efeitos",
+   "edição de vídeo",
+   "live cursor",
+   "dolly zoom",
+   "paper tear"
+  ],
+  "gancho": "Sem fala disponível. A legenda lista 21 efeitos de edição com nomes em inglês.",
+  "gancho_tipo": "lista",
+  "por_que": "Rendimento mediano-baixo (0,62x): é nicho de editores e vende um material, não uma ideia.",
+  "angulo": "Não serve; o público do Vitor é dono de negócio, não editor.",
+  "adaptavel": false
+ },
+ "Df3akZ1oXBf": {
+  "sc": "Df3akZ1oXBf",
+  "linha": "outro",
+  "assunto": "Conteúdo sem fala nem legenda",
+  "chaves": [
+   "jettfranzen",
+   "sem transcrição"
+  ],
+  "gancho": "Sem fala nem legenda coletadas, então a abertura é desconhecida.",
+  "gancho_tipo": "frase",
+  "por_que": "Abaixo da mediana (0,3x). Sem transcrição ou legenda não dá para dizer o motivo com segurança.",
+  "angulo": "Rever o vídeo manualmente antes de decidir qualquer ângulo.",
+  "adaptavel": false
+ },
+ "Df3IQSyo22R": {
+  "sc": "Df3IQSyo22R",
+  "linha": "filosofia",
+  "assunto": "Jung, anima e enantiodromia",
+  "chaves": [
+   "carl jung",
+   "anima",
+   "enantiodromia",
+   "inconsciente",
+   "gregos"
+  ],
+  "gancho": "Carl Jung disse que o homem mais masculino tem alma feminina, e a mulher mais feminina, alma masculina.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Abre com um paradoxo de autoridade e depois entrega uma lógica simples (o extremo reprimido volta), com exemplo que o espectador reconhece. Rendeu 2,6x.",
+  "angulo": "Aplicar a enantiodromia ao decisor que sustenta uma imagem extrema (o que nunca erra, o que sempre diz que está bem) e ao que isso acumula por baixo.",
+  "adaptavel": true
+ },
+ "Df27nMoojcE": {
+  "sc": "Df27nMoojcE",
+  "linha": "outro",
+  "assunto": "Conteúdo sem fala nem legenda",
+  "chaves": [
+   "jettfranzen",
+   "sem transcrição"
+  ],
+  "gancho": "Sem fala nem legenda coletadas, então a abertura é desconhecida.",
+  "gancho_tipo": "frase",
+  "por_que": "Metade da mediana (0,51x). Sem texto não dá para apontar a causa.",
+  "angulo": "Rever o vídeo manualmente antes de decidir qualquer ângulo.",
+  "adaptavel": false
+ },
+ "Df2rBkcoOjU": {
+  "sc": "Df2rBkcoOjU",
+  "linha": "outro",
+  "assunto": "Conteúdo sem fala nem legenda",
+  "chaves": [
+   "jettfranzen",
+   "sem transcrição"
+  ],
+  "gancho": "Sem fala nem legenda coletadas, então a abertura é desconhecida.",
+  "gancho_tipo": "frase",
+  "por_que": "Praticamente não rodou (0,02x), e a falta de texto impede qualquer leitura do motivo.",
+  "angulo": "Nenhum; o desempenho não justifica nem revisar o vídeo.",
+  "adaptavel": false
+ },
+ "Df2c7AbTjgD": {
+  "sc": "Df2c7AbTjgD",
+  "linha": "outro",
+  "assunto": "Vídeo sem texto, só menção ao perfil",
+  "chaves": [
+   "matheusgomes",
+   "sem transcrição"
+  ],
+  "gancho": "Sem fala coletada. A legenda traz apenas a menção ao perfil @matheusgomes.",
+  "gancho_tipo": "frase",
+  "por_que": "Abaixo da mediana (0,33x). Sem fala nem legenda útil, não dá para dizer o que o vídeo tentou.",
+  "angulo": "Rever o vídeo manualmente antes de decidir qualquer ângulo.",
+  "adaptavel": false
+ },
+ "Df6b35ftZ_g": {
+  "sc": "Df6b35ftZ_g",
+  "linha": "identidade",
+  "assunto": "Quando você vai se permitir ser feliz",
+  "chaves": [
+   "felicidade",
+   "permissão",
+   "pedronfrey"
+  ],
+  "gancho": "Quando você vai se permitir ser feliz?",
+  "gancho_tipo": "pergunta",
+  "por_que": "Não funcionou (15 views): a pergunta é genérica e emocional, sem ligação com decisão, dinheiro ou negócio.",
+  "angulo": "Só valeria a pergunta de identidade se fosse virada para o dono de negócio que adia a própria vitória até o próximo resultado.",
+  "adaptavel": false
+ },
+ "Df6bh9NhSum": {
+  "sc": "Df6bh9NhSum",
+  "linha": "outro",
+  "assunto": "Conteúdo sem fala nem legenda",
+  "chaves": [
+   "pedronfrey",
+   "sem transcrição"
+  ],
+  "gancho": "Sem fala nem legenda coletadas, então a abertura é desconhecida.",
+  "gancho_tipo": "frase",
+  "por_que": "Quase sem alcance (37 views), e a falta de texto impede qualquer leitura.",
+  "angulo": "Nenhum; o desempenho não justifica nem revisar o vídeo.",
+  "adaptavel": false
+ },
+ "Df5QbmPS27N": {
+  "sc": "Df5QbmPS27N",
+  "linha": "outro",
+  "assunto": "Conteúdo sem fala nem legenda",
+  "chaves": [
+   "pedronfrey",
+   "sem transcrição"
+  ],
+  "gancho": "Sem fala nem legenda coletadas, então a abertura é desconhecida.",
+  "gancho_tipo": "frase",
+  "por_que": "Alcance baixo (974 views) e sem texto para analisar.",
+  "angulo": "Nenhum; o desempenho não justifica nem revisar o vídeo.",
+  "adaptavel": false
+ },
+ "Df5QUHsyigt": {
+  "sc": "Df5QUHsyigt",
+  "linha": "outro",
+  "assunto": "reel sem fala nem legenda",
+  "chaves": [
+   "pedronfrey",
+   "sem legenda",
+   "sem fala"
+  ],
+  "gancho": "Sem fala nem legenda disponível; abertura não identificada.",
+  "gancho_tipo": "frase",
+  "por_que": "Teve só 2,3 mil views e não há texto nem fala para identificar o mecanismo.",
+  "angulo": "Sem material para modelar; descartar até haver transcrição.",
+  "adaptavel": false
+ },
+ "Df5QNhZy2VM": {
+  "sc": "Df5QNhZy2VM",
+  "linha": "outro",
+  "assunto": "reel sem fala nem legenda",
+  "chaves": [
+   "pedronfrey",
+   "sem legenda",
+   "sem fala"
+  ],
+  "gancho": "Sem fala nem legenda disponível; abertura não identificada.",
+  "gancho_tipo": "frase",
+  "por_que": "Teve cerca de 5 mil views, bem abaixo da mediana do perfil, e não há texto para analisar.",
+  "angulo": "Sem material para modelar; descartar até haver transcrição.",
+  "adaptavel": false
+ },
+ "Df5QF7eykr_": {
+  "sc": "Df5QF7eykr_",
+  "linha": "identidade",
+  "assunto": "autoconhecimento que vira espiral de identidade",
+  "chaves": [
+   "autoconhecimento",
+   "identidade",
+   "espiral",
+   "pedronfrey"
+  ],
+  "gancho": "Se conhecer é ótimo, mas não transforme isso numa espiral que define quem você é.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "A legenda tem uma boa tensão (virtude que vira armadilha), mas o vídeo teve só 1,3 mil views, então a execução não pegou.",
+  "angulo": "Dá para tensionar a ideia de que o dono se define pelo cargo ou pelo negócio, sem usar a estrutura desse vídeo.",
+  "adaptavel": false
+ },
+ "Df3oXrmB_XF": {
+  "sc": "Df3oXrmB_XF",
+  "linha": "outro",
+  "assunto": "reel sem fala nem legenda",
+  "chaves": [
+   "pedronfrey",
+   "sem legenda",
+   "sem fala"
+  ],
+  "gancho": "Sem fala nem legenda disponível; abertura não identificada.",
+  "gancho_tipo": "frase",
+  "por_que": "Teve cerca de 2,4 mil views e não há texto para identificar o mecanismo.",
+  "angulo": "Sem material para modelar; descartar até haver transcrição.",
+  "adaptavel": false
+ },
+ "Df3molxP4L4": {
+  "sc": "Df3molxP4L4",
+  "linha": "filosofia",
+  "assunto": "quem você acha que não vive sem você",
+  "chaves": [
+   "ar",
+   "água",
+   "semente",
+   "leão",
+   "importância",
+   "pedronfrey"
+  ],
+  "gancho": "O humano precisa do ar para sobreviver, mas o ar não liga para quem respira.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Empilha analogias da natureza com a mesma estrutura (precisa de X, X não liga) e termina numa verdade dura sobre dependência. Fez 1,2 milhão de views, 1,59x a mediana do perfil.",
+  "angulo": "Aplicar o mecanismo (dependência assimétrica) ao dono que depende de um único cliente, canal ou plataforma que nem sabe que ele existe, com exemplos próprios do mundo dos negócios.",
+  "adaptavel": true
+ },
+ "Df3iyUuvMhN": {
+  "sc": "Df3iyUuvMhN",
+  "linha": "outro",
+  "assunto": "reel sem fala nem legenda",
+  "chaves": [
+   "pedronfrey",
+   "sem legenda",
+   "sem fala"
+  ],
+  "gancho": "Sem fala nem legenda disponível; abertura não identificada.",
+  "gancho_tipo": "frase",
+  "por_que": "Teve cerca de 3,3 mil views e não há texto para identificar o mecanismo.",
+  "angulo": "Sem material para modelar; descartar até haver transcrição.",
+  "adaptavel": false
+ },
+ "Df23ZkvSQQo": {
+  "sc": "Df23ZkvSQQo",
+  "linha": "identidade",
+  "assunto": "pergunta sobre o que você teme",
+  "chaves": [
+   "medo",
+   "pergunta",
+   "identidade",
+   "pedronfrey"
+  ],
+  "gancho": "Do que você tem medo?",
+  "gancho_tipo": "pergunta",
+  "por_que": "A pergunta é genérica e sem contexto no texto, e o vídeo teve só 4,4 mil views.",
+  "angulo": "Não há mecanismo claro para modelar; a pergunta solta não confronta ninguém.",
+  "adaptavel": false
+ },
+ "Df5txosxozN": {
+  "sc": "Df5txosxozN",
+  "linha": "negocio",
+  "assunto": "usar GTA para vender mais",
+  "chaves": [
+   "gta",
+   "vender mais",
+   "setor",
+   "tay dantas",
+   "comentário"
+  ],
+  "gancho": "Comente seu setor e eu mostro como usar o GTA no seu negócio para vender mais.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "É um formato de comentar para receber, que gera engajamento. Teve 47 mil views, só 0,07x a mediana, porque o tema é um truque de nicho.",
+  "angulo": "O formato é ligado ao jogo e a uma isca de comentário; não serve à tese AI Native.",
+  "adaptavel": false
+ },
+ "Df4WMwnxSXP": {
+  "sc": "Df4WMwnxSXP",
+  "linha": "filosofia",
+  "assunto": "maestria contra mediocridade, escolha de vida",
+  "chaves": [
+   "maestria",
+   "mediocridade",
+   "morrer",
+   "tay dantas"
+  ],
+  "gancho": "É melhor morrer perseguindo a maestria do que viver aceitando a mediocridade.",
+  "gancho_tipo": "frase",
+  "por_que": "Frase forte que coloca o espectador numa escolha de identidade; fez 80 mil views, mas só 0,11x a mediana do perfil.",
+  "angulo": "Pegar o mecanismo de frase-confronto e aplicar a quem decide, trazendo o custo de ficar medíocre num mercado que já se reorganizou em torno da IA.",
+  "adaptavel": true
+ },
+ "Df2KbW2R4aN": {
+  "sc": "Df2KbW2R4aN",
+  "linha": "negocio",
+  "assunto": "fazer o que ninguém cobra nem aplaude",
+  "chaves": [
+   "aula gratuita",
+   "redes sociais",
+   "receita orgânica",
+   "tay dantas"
+  ],
+  "gancho": "Tem coisa que ninguém cobra e ninguém aplaude, e eu faço com o mesmo tesão.",
+  "gancho_tipo": "frase",
+  "por_que": "A frase de abertura é boa (esforço invisível), mas o vídeo serve para captar inscrição numa aula; fez 236 mil views, 0,33x a mediana.",
+  "angulo": "O gancho de trabalho invisível rende, mas sem a venda de aula; só vale como pano de fundo de uma ideia própria.",
+  "adaptavel": false
+ },
+ "Df5u-B4FSH-": {
+  "sc": "Df5u-B4FSH-",
+  "linha": "ia",
+  "assunto": "gurus prometendo transformação com IA",
+  "chaves": [
+   "gurus",
+   "transformação com ia",
+   "ai predictions 2027",
+   "beprecht"
+  ],
+  "gancho": "Só essa semana vi uns 4 gurus prometendo transformação de IA na empresa dos outros, sem profundidade.",
+  "gancho_tipo": "confronto",
+  "por_que": "Confronta quem vende IA sem profundidade e capta inscrição para evento; teve só 900 views.",
+  "angulo": "Bate em quem vende IA para empresário, o que a marca não faz; não serve.",
+  "adaptavel": false
+ },
+ "Df5otr9vYyb": {
+  "sc": "Df5otr9vYyb",
+  "linha": "noticia",
+  "assunto": "algo assustador, sem detalhe disponível",
+  "chaves": [
+   "assustador",
+   "beprecht",
+   "notícia"
+  ],
+  "gancho": "Assustador (literalmente).",
+  "gancho_tipo": "noticia",
+  "por_que": "Teve 10 mil views, 0,61x a mediana do perfil, o que sugere gancho de curiosidade, mas não há fala nem contexto para confirmar o tema.",
+  "angulo": "Só dá para avaliar depois de ver o vídeo ou a transcrição; sem isso não há mecanismo para modelar.",
+  "adaptavel": false
+ },
+ "Df5Q3RMjJTX": {
+  "sc": "Df5Q3RMjJTX",
+  "linha": "outro",
+  "assunto": "chamada para evento AI Predictions 2027",
+  "chaves": [
+   "ai predictions 2027",
+   "evento ao vivo",
+   "conflito de interesse",
+   "beprecht"
+  ],
+  "gancho": "O vídeo mais sem conflito de interesse que você vai ver na internet.",
+  "gancho_tipo": "frase",
+  "por_que": "Não funcionou: 127 views, com legenda que só promete e CTA de evento, sem assunto claro para segurar quem assiste.",
+  "angulo": "Não serve; é divulgação de evento de terceiro, sem mecanismo para modelar.",
+  "adaptavel": false
+ },
+ "Df40l1tiKyA": {
+  "sc": "Df40l1tiKyA",
+  "linha": "outro",
+  "assunto": "pedido de opinião nos comentários",
+  "chaves": [
+   "ai predictions 2027",
+   "comentários",
+   "engajamento",
+   "beprecht"
+  ],
+  "gancho": "Manda o que você acha aqui nos comentários.",
+  "gancho_tipo": "pergunta",
+  "por_que": "Flop com 106 views: a legenda não diz o assunto e o único apelo é comentar para receber o link do evento.",
+  "angulo": "Não serve; não há tese nem mecanismo, só captação para evento de terceiro.",
+  "adaptavel": false
+ },
+ "Df4zhQXAZle": {
+  "sc": "Df4zhQXAZle",
+  "linha": "ia",
+  "assunto": "agente de IA liga para o hotel",
+  "chaves": [
+   "grok bot",
+   "agente de ia",
+   "check-out",
+   "hotel",
+   "ligação"
+  ],
+  "gancho": "Meu sócio saiu cedo do hotel e ninguém confirmou o check-out, então pedi para o meu bot ligar.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "Mostra uma tarefa chata que ninguém quer fazer sendo resolvida de verdade em 47 segundos, com nome da atendente e transcrição como prova concreta.",
+  "angulo": "Usar a burocracia delegada como prova no meio de um vídeo sobre o que o dono de negócio ainda faz na mão e não deveria, sem virar vídeo sobre a ferramenta.",
+  "adaptavel": true
+ },
+ "Df3Jl8mj2RQ": {
+  "sc": "Df3Jl8mj2RQ",
+  "linha": "outro",
+  "assunto": "dica de apresentação profissional B2B",
+  "chaves": [
+   "apresentações",
+   "propostas b2b",
+   "ai predictions 2027",
+   "beprecht"
+  ],
+  "gancho": "Vale para apresentações em ambiente profissional e envio de propostas B2B.",
+  "gancho_tipo": "frase",
+  "por_que": "Não funcionou: 120 views, e a legenda descreve onde se aplica sem dizer qual é a ideia ou o ganho.",
+  "angulo": "Não serve; sem conteúdo identificável e sem tese ligada a decisão ou identidade.",
+  "adaptavel": false
+ },
+ "Df2saoNj6C-": {
+  "sc": "Df2saoNj6C-",
+  "linha": "filosofia",
+  "assunto": "impossível aprender o que já julga saber",
+  "chaves": [
+   "aprendizado",
+   "ego",
+   "humildade",
+   "julgar saber"
+  ],
+  "gancho": "É impossível aprender algo que você já julga saber.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "A frase é um paradoxo curto de filosofia aplicada, mas o reel teve só 120 views e sem fala não dá para saber o que sustentava a ideia.",
+  "angulo": "O tema serve ao público, mas este reel não tem mecanismo comprovado; se for usado, o ângulo é o dono que acha que já sabe como a empresa funciona.",
+  "adaptavel": false
+ },
+ "Df2QSrHkXJ7": {
+  "sc": "Df2QSrHkXJ7",
+  "linha": "identidade",
+  "assunto": "encontrar o seu lugar",
+  "chaves": [
+   "pertencimento",
+   "identidade",
+   "lugar",
+   "beprecht"
+  ],
+  "gancho": "Acho que você encontrou o seu lugar.",
+  "gancho_tipo": "frase",
+  "por_que": "Fraco: 1.172 views e uma legenda genérica que parece reação a uma cena, sem tese que dê para extrair.",
+  "angulo": "Não serve; sem conteúdo visível, o único traço aproveitável é o tema de identidade, que já tem formatos melhores.",
+  "adaptavel": false
+ },
+ "Df14mLVmY82": {
+  "sc": "Df14mLVmY82",
+  "linha": "noticia",
+  "assunto": "IA prevê thumbnail melhor que humanos",
+  "chaves": [
+   "clickhunt",
+   "claude",
+   "gpt",
+   "gemini",
+   "thumbnail",
+   "benchmark"
+  ],
+  "gancho": "Criaram um benchmark público para ver quem prevê melhor qual thumbnail vai ser mais clicada: IA ou humanos.",
+  "gancho_tipo": "numero",
+  "por_que": "Placar concreto (Claude 117, GPT 102, Gemini 95, humanos 83) e o autor expondo o próprio resultado ruim (77) tornam a tese de que IA virou mínimo fácil de acreditar.",
+  "angulo": "Pegar a lógica de que a barra default subiu para todo mundo e trazer para o dono de negócio: quem não opera com IA agora compete contra um padrão mais alto.",
+  "adaptavel": true
+ },
+ "DfpjAOhq2Kx": {
+  "sc": "DfpjAOhq2Kx",
+  "linha": "ia",
+  "assunto": "hábito que multiplica produção sem contratar",
+  "chaves": [
+   "10x output",
+   "headcount",
+   "loop",
+   "produtividade"
+  ],
+  "gancho": "Este hábito é como empresas conseguem 10x de produção sem aumentar o time.",
+  "gancho_tipo": "numero",
+  "por_que": "Promete 10x sem contratar, mas só teve 1.996 views e a legenda esconde o hábito atrás de um comentário para receber material.",
+  "angulo": "A tese de produzir mais sem crescer o time cabe na marca, mas o reel não revela o mecanismo; só vale reconstruir do zero com um caso real.",
+  "adaptavel": false
+ },
+ "Df2v65lTKoU": {
+  "sc": "Df2v65lTKoU",
+  "linha": "ia",
+  "assunto": "Google Photos monta guarda-roupa com IA",
+  "chaves": [
+   "google photos",
+   "clueless",
+   "guarda-roupa",
+   "ia pessoal",
+   "allie miller"
+  ],
+  "gancho": "Se você cresceu querendo o armário computadorizado da Cher em As Patricinhas de Beverly Hills, comece pelo rolo da câmera.",
+  "gancho_tipo": "historia",
+  "por_que": "A referência nostálgica a um filme e a demonstração visual funcionam para o público dela, mas o uso é de consumo pessoal.",
+  "angulo": "Não serve; é IA de uso pessoal e moda, sem relação com decisão ou negócio.",
+  "adaptavel": false
+ },
+ "Dfp7HX8zkbH": {
+  "sc": "Dfp7HX8zkbH",
+  "linha": "outro",
+  "assunto": "kit de emergência após notícias de ciberataque",
+  "chaves": [
+   "go bag",
+   "cibersegurança",
+   "kit de emergência",
+   "allie miller"
+  ],
+  "gancho": "Quando sai uma manchete assustadora, respondo com uma coisa pequena que posso fazer naquela semana.",
+  "gancho_tipo": "frase",
+  "por_que": "Teve só 156 views; a ideia de responder ao medo com uma ação pequena é boa, mas o assunto (kit de emergência) não prende o público.",
+  "angulo": "Não serve como vídeo; o princípio de responder à manchete com uma ação concreta pode aparecer solto em outro roteiro.",
+  "adaptavel": false
+ },
+ "Dfp6bkWzkk_": {
+  "sc": "Dfp6bkWzkk_",
+  "linha": "noticia",
+  "assunto": "preparar-se para ficar sem internet e energia",
+  "chaves": [
+   "go bag",
+   "fortune 500",
+   "apagão",
+   "ataque cibernético",
+   "pentágono"
+  ],
+  "gancho": "Muitas das empresas da Fortune 500 que aconselho já planejam um mês sem internet nem energia.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Inverte o medo esperado: o risco de IA que ela prepara é a falta de energia e internet, e sustenta com fatos concretos (geladeiras a 122 graus, bases com 90 dias de autonomia).",
+  "angulo": "Levar o paradoxo para o dono de negócio: quanto mais a operação roda por IA, mais vale saber o que continua funcionando sem ela.",
+  "adaptavel": true
+ },
+ "DfpkrvSz164": {
+  "sc": "DfpkrvSz164",
+  "linha": "ia",
+  "assunto": "gravar uma skill para delegar tarefa chata",
+  "chaves": [
+   "record a skill",
+   "claude",
+   "codex",
+   "delegar tarefas",
+   "prompt"
+  ],
+  "gancho": "Muita gente nunca delega a tarefa mais chata para a IA porque ela é a mais difícil de explicar em um prompt.",
+  "gancho_tipo": "confronto",
+  "por_que": "A dor é real (tarefa difícil de explicar), mas virou tutorial de recurso e ficou em 11 mil views, abaixo da mediana do perfil.",
+  "angulo": "Só serve como ponte dentro de outro vídeo; sozinho é IA como assunto solto, que o perfil não segura.",
+  "adaptavel": false
+ },
+ "Dfh68-LTgit": {
+  "sc": "Dfh68-LTgit",
+  "linha": "ia",
+  "assunto": "Configurações de privacidade do ChatGPT",
+  "chaves": [
+   "chatgpt",
+   "privacidade",
+   "vazamento",
+   "openai",
+   "passkey"
+  ],
+  "gancho": "Se você usa o ChatGPT, mude quatro coisas hoje para proteger mais a sua vida privada.",
+  "gancho_tipo": "lista",
+  "por_que": "Dois vazamentos reais e uma lista numerada de ações de 5 minutos dão utilidade imediata e motivo para compartilhar.",
+  "angulo": "Só serve se virar o risco do dono que cola dados da empresa e dos clientes numa IA pessoal, como ponte e não como tutorial de configuração.",
+  "adaptavel": false
+ },
+ "DfK11M1T-bU": {
+  "sc": "DfK11M1T-bU",
+  "linha": "noticia",
+  "assunto": "Preparar-se para ficar sem energia e internet",
+  "chaves": [
+   "allie miller",
+   "apagão",
+   "supermercados franceses",
+   "pentágono",
+   "plano de contingência"
+  ],
+  "gancho": "O risco de IA para o qual estou me preparando é ficar sem energia e sem internet.",
+  "gancho_tipo": "noticia",
+  "por_que": "Um caso concreto e bizarro (geladeiras de supermercados franceses a 50 °C) mais o medo de ficar sem tudo deram 14x a mediana.",
+  "angulo": "Uma empresa AI native depende de energia e internet; pergunte ao dono o que roda se tudo isso cair por uma semana, em vez de falar de kit de sobrevivência.",
+  "adaptavel": true
+ },
+ "Df59dnJERRX": {
+  "sc": "Df59dnJERRX",
+  "linha": "outro",
+  "assunto": "Chamada para episódio de podcast",
+  "chaves": [
+   "podcast",
+   "comente mav",
+   "bitterbuilds"
+  ],
+  "gancho": "Sem fala aproveitável; só a legenda pedindo para comentar 'mav' e receber o link do podcast.",
+  "gancho_tipo": "frase",
+  "por_que": "É um corte de podcast que serve só de isca de comentário, sem gancho próprio, e rendeu 0,24x a mediana.",
+  "angulo": "Não há mecanismo de vídeo para modelar, só a mecânica de comentar uma palavra para receber o link.",
+  "adaptavel": false
+ },
+ "Df52r7AGfyK": {
+  "sc": "Df52r7AGfyK",
+  "linha": "outro",
+  "assunto": "Chamada para podcast completo",
+  "chaves": [
+   "podcast",
+   "comente mav",
+   "bitterbuilds"
+  ],
+  "gancho": "Sem fala aproveitável; a legenda manda comentar 'mav' para receber o link do podcast completo.",
+  "gancho_tipo": "frase",
+  "por_que": "Foi o pior desempenho do lote (0,08x): promoção de episódio sem gancho nem ideia que se sustente sozinha.",
+  "angulo": "Não serve; é divulgação de conteúdo de terceiros, sem tese que o Vitor possa tratar.",
+  "adaptavel": false
+ },
+ "Df5pPbmCVbk": {
+  "sc": "Df5pPbmCVbk",
+  "linha": "identidade",
+  "assunto": "Hobbies não são distração",
+  "chaves": [
+   "hobbies",
+   "distração",
+   "identidade"
+  ],
+  "gancho": "Seus hobbies não são uma distração (só a legenda; sem fala transcrita).",
+  "gancho_tipo": "confronto",
+  "por_que": "A frase contraria a culpa comum, mas sem fala para sustentar a tese rendeu só 0,28x a mediana.",
+  "angulo": "Dá para trabalhar a ideia de que o dono que só trabalha perde o repertório que decide bem, mas só com tese e argumento próprios.",
+  "adaptavel": false
+ },
+ "Df5bLK8lH8Z": {
+  "sc": "Df5bLK8lH8Z",
+  "linha": "filosofia",
+  "assunto": "Metacognição como preditor de sucesso",
+  "chaves": [
+   "metacognição",
+   "mit",
+   "carl jung",
+   "autoimagem",
+   "subconsciente"
+  ],
+  "gancho": "É preciso uma pessoa rara para conseguir pensar sobre os próprios pensamentos; isso se chama metacognição.",
+  "gancho_tipo": "frase",
+  "por_que": "Combina um termo desconhecido, o aval do MIT e a citação de Jung com um exemplo simples (\"sou ruim nisso\"), e o resultado foi 1,6x a mediana.",
+  "angulo": "Aplicar ao dono de negócio: o pensamento \"estou atrasado\" vira decisão, e quem o submete a um teste de credibilidade decide diferente.",
+  "adaptavel": true
+ },
+ "Df5UWfsAfIk": {
+  "sc": "Df5UWfsAfIk",
+  "linha": "outro",
+  "assunto": "Chamada para episódio completo",
+  "chaves": [
+   "podcast",
+   "episódio completo",
+   "comente mav"
+  ],
+  "gancho": "Sem fala aproveitável; só a legenda pedindo 'mav' nos comentários para receber o link do episódio.",
+  "gancho_tipo": "frase",
+  "por_que": "Corte de podcast sem gancho e só com chamada para comentar rendeu 0,03x a mediana.",
+  "angulo": "Não há ideia a modelar.",
+  "adaptavel": false
+ },
+ "Df5KOy3pLil": {
+  "sc": "Df5KOy3pLil",
+  "linha": "filosofia",
+  "assunto": "Viver no piloto automático versus consciência",
+  "chaves": [
+   "carl jung",
+   "piloto automático",
+   "inconsciente",
+   "destino",
+   "otimismo delirante"
+  ],
+  "gancho": "Jung disse: até você tornar o inconsciente consciente, ele dirige sua vida e você o chamará de destino.",
+  "gancho_tipo": "frase",
+  "por_que": "Abre com uma citação histórica forte e vira confissão pessoal (fugir de algo versus perseguir uma visão), o que rendeu 1,9x a mediana.",
+  "angulo": "Mostrar o dono que decide por reação, fugindo do que o incomoda, e a virada para decidir por uma visão do que quer construir.",
+  "adaptavel": true
+ },
+ "Df5B-h8BPTf": {
+  "sc": "Df5B-h8BPTf",
+  "linha": "filosofia",
+  "assunto": "Lei dos grandes números e volume",
+  "chaves": [
+   "lei dos grandes números",
+   "alex hormozi",
+   "volume",
+   "sorte",
+   "repetição"
+  ],
+  "gancho": "Vou escolher um termo de um livro de psicologia e pesquisá-lo na hora, com cronômetro rodando.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "O formato de pesquisar um conceito ao vivo contra o relógio prende, e a ligação com 'volume anula a sorte' dá uma ponte imediata para quem constrói (6,7x a mediana).",
+  "angulo": "Pegar um conceito de ciência ou estatística e mostrar como ele explica por que o dono que repete mais vezes chega antes, sem usar as frases do player.",
+  "adaptavel": true
+ },
+ "Df5AASZjHse": {
+  "sc": "Df5AASZjHse",
+  "linha": "outro",
+  "assunto": "Chamada para podcast completo",
+  "chaves": [
+   "podcast",
+   "comente mav",
+   "bitterbuilds"
+  ],
+  "gancho": "Sem fala aproveitável; a legenda manda comentar 'mav' para receber o podcast completo.",
+  "gancho_tipo": "frase",
+  "por_que": "Divulgação sem gancho próprio, 0,04x a mediana.",
+  "angulo": "Não serve à marca; não há mecanismo a modelar.",
+  "adaptavel": false
+ },
+ "Df41WHkk4qx": {
+  "sc": "Df41WHkk4qx",
+  "linha": "outro",
+  "assunto": "Indicação de artigos sobre metacognição",
+  "chaves": [
+   "metacognição",
+   "artigos",
+   "comente read"
+  ],
+  "gancho": "Sem fala transcrita; a legenda diz para começar pelo artigo de metacognição e comentar 'read' para receber os artigos.",
+  "gancho_tipo": "lista",
+  "por_que": "Isca de lista de leitura sem fala visível, só na mediana (1,0x), sem sinal de ideia própria.",
+  "angulo": "Dá para pegar a ideia de entregar um material em troca de comentário, mas não há tese de vídeo.",
+  "adaptavel": false
+ },
+ "Df4rM3kAjDh": {
+  "sc": "Df4rM3kAjDh",
+  "linha": "outro",
+  "assunto": "Chamada para episódio de podcast",
+  "chaves": [
+   "podcast",
+   "comente mav",
+   "bitterbuilds"
+  ],
+  "gancho": "Sem fala aproveitável; só a legenda pedindo para comentar 'mav' e receber o link do podcast.",
+  "gancho_tipo": "frase",
+  "por_que": "Corte de podcast sem gancho nem tese própria rendeu 0,04x a mediana.",
+  "angulo": "Não há ideia a adaptar.",
+  "adaptavel": false
+ },
+ "Df2pE7HAVq9": {
+  "sc": "Df2pE7HAVq9",
+  "linha": "filosofia",
+  "assunto": "hobbies não são perda de tempo",
+  "chaves": [
+   "hobbies",
+   "tempo",
+   "lazer",
+   "bitterbuilds"
+  ],
+  "gancho": "Pare de tratar seus hobbies como se fossem perda de tempo.",
+  "gancho_tipo": "confronto",
+  "por_que": "Confronta uma crença culpada que o público já carrega (produtividade acima de tudo), mas sem fala nem prova na amostra, então a análise vem só da legenda e o resultado ficou na mediana.",
+  "angulo": "Mostrar ao dono de negócio que o hobby é onde ele treina o olhar que decide melhor, ligando descanso a qualidade de decisão em vez de culpa.",
+  "adaptavel": true
+ },
+ "Df2be1slBLU": {
+  "sc": "Df2be1slBLU",
+  "linha": "outro",
+  "assunto": "lista de recursos por comentário",
+  "chaves": [
+   "stack",
+   "recursos",
+   "bitterbuilds",
+   "isca de comentário"
+  ],
+  "gancho": "Isso mudou de verdade como eu penso; comente \"stack\" e eu envio.",
+  "gancho_tipo": "lista",
+  "por_que": "Com 17 views, o vídeo não rodou e o apelo é só uma isca de comentário sem promessa concreta do que se ganha.",
+  "angulo": "Não serve como pauta; só vale lembrar que a isca precisa dizer o que o público recebe.",
+  "adaptavel": false
+ },
+ "Df50sAdxwpF": {
+  "sc": "Df50sAdxwpF",
+  "linha": "outro",
+  "assunto": "pedido vago de atualização",
+  "chaves": [
+   "atualizar",
+   "caiomktviral",
+   "dúvida"
+  ],
+  "gancho": "Alguém pode me atualizar?",
+  "gancho_tipo": "pergunta",
+  "por_que": "A legenda é uma pergunta solta sem fala nem contexto, então não dá para saber o que prendeu quem assistiu; o resultado ficou na média.",
+  "angulo": "Sem conteúdo identificável para modelar; descartar como pauta.",
+  "adaptavel": false
+ },
+ "Df48X1mi2S1": {
+  "sc": "Df48X1mi2S1",
+  "linha": "outro",
+  "assunto": "isca de produtos por comentário",
+  "chaves": [
+   "black",
+   "produtos",
+   "caiomktviral",
+   "isca de comentário"
+  ],
+  "gancho": "Comente \"BLACK\" para ter acesso a mais de 8 produtos.",
+  "gancho_tipo": "lista",
+  "por_que": "Foi 3,5 vezes a mediana, mas o ganho vem da isca de produtos (Black Friday) e da trilha, não de uma ideia que dê para modelar.",
+  "angulo": "Não é a linha da marca; o aproveitável é só o mecanismo de entregar uma lista em troca de comentário, sem o tema de produtos.",
+  "adaptavel": false
+ },
+ "Df3ckcDpJqW": {
+  "sc": "Df3ckcDpJqW",
+  "linha": "outro",
+  "assunto": "reel sem conteúdo identificável",
+  "chaves": [
+   "caiomktviral",
+   "sem fala",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda útil; só o pedido para seguir o perfil.",
+  "gancho_tipo": "frase",
+  "por_que": "Não há fala nem texto que explique o vídeo, então não dá para dizer por que rendeu 1,3 vez a mediana.",
+  "angulo": "Sem material para adaptar; revisar o vídeo original antes de decidir algo.",
+  "adaptavel": false
+ },
+ "Df2999PJW1h": {
+  "sc": "Df2999PJW1h",
+  "linha": "outro",
+  "assunto": "reel sem conteúdo identificável",
+  "chaves": [
+   "caiomktviral",
+   "sem fala",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda útil; só o pedido para seguir o perfil.",
+  "gancho_tipo": "frase",
+  "por_que": "Não há fala nem texto, e o resultado abaixo da mediana não ensina nada.",
+  "angulo": "Sem material para adaptar.",
+  "adaptavel": false
+ },
+ "Df2gvV8t67_": {
+  "sc": "Df2gvV8t67_",
+  "linha": "outro",
+  "assunto": "reel sem conteúdo identificável",
+  "chaves": [
+   "fabia.ecom",
+   "caiomktviral",
+   "sem fala"
+  ],
+  "gancho": "Sem fala; a legenda só marca o perfil @fabia.ecom.",
+  "gancho_tipo": "frase",
+  "por_que": "Foi um post de marcação de terceiro, sem fala nem texto, e rendeu 0,44 da mediana.",
+  "angulo": "Sem material para adaptar.",
+  "adaptavel": false
+ },
+ "Df2fmXYpcPT": {
+  "sc": "Df2fmXYpcPT",
+  "linha": "outro",
+  "assunto": "reel sem conteúdo identificável",
+  "chaves": [
+   "caiomktviral",
+   "sem fala",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda útil; só o pedido para seguir o perfil.",
+  "gancho_tipo": "frase",
+  "por_que": "Não há fala nem texto, e o resultado abaixo da mediana não ensina nada.",
+  "angulo": "Sem material para adaptar.",
+  "adaptavel": false
+ },
+ "Df2fYFJJoCS": {
+  "sc": "Df2fYFJJoCS",
+  "linha": "ia",
+  "assunto": "jovem vende IA high ticket",
+  "chaves": [
+   "inteligência artificial",
+   "high ticket",
+   "audiência",
+   "empresário mais velho",
+   "caiomktviral"
+  ],
+  "gancho": "O único mercado em que jovem de 18 a 25 anos vende serviço de 40 a 100 mil é o de inteligência artificial.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Abre com uma exceção surpreendente (jovem vendendo caro) e explica o motivo na hora: o empresário mais velho vê autoridade em quem domina tecnologia; rendeu 3,1 vezes a mediana.",
+  "angulo": "Inverter o ponto de vista do comprador: o dono de negócio que se sente atrasado em IA decide por quem ele enxerga como autoridade, e a prova vem de quem já opera assim, sem falar de vender para ele.",
+  "adaptavel": true
+ },
+ "Df2efcqpN8a": {
+  "sc": "Df2efcqpN8a",
+  "linha": "outro",
+  "assunto": "reel sem conteúdo identificável",
+  "chaves": [
+   "caiomktviral",
+   "sem fala",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda útil; só o pedido para seguir o perfil.",
+  "gancho_tipo": "frase",
+  "por_que": "Não há fala nem texto, e o resultado na mediana não ensina nada.",
+  "angulo": "Sem material para adaptar.",
+  "adaptavel": false
+ },
+ "Df2ZxVFxpcQ": {
+  "sc": "Df2ZxVFxpcQ",
+  "linha": "outro",
+  "assunto": "reel sem conteúdo identificável",
+  "chaves": [
+   "caiomktviral",
+   "sem fala",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda útil; só o pedido para seguir o perfil.",
+  "gancho_tipo": "frase",
+  "por_que": "Não há fala nem texto, e o resultado abaixo da mediana não ensina nada.",
+  "angulo": "Sem material para adaptar.",
+  "adaptavel": false
+ },
+ "Df2Y_aiRxo3": {
+  "sc": "Df2Y_aiRxo3",
+  "linha": "outro",
+  "assunto": "reel sem conteúdo identificável",
+  "chaves": [
+   "caiomktviral",
+   "sem fala",
+   "sem legenda"
+  ],
+  "gancho": "Sem fala nem legenda útil; só o pedido para seguir o perfil.",
+  "gancho_tipo": "frase",
+  "por_que": "Rendeu 1,5 vez a mediana, mas sem fala nem texto não dá para dizer o que funcionou.",
+  "angulo": "Sem material para adaptar; rever o vídeo original antes de decidir algo.",
+  "adaptavel": false
+ },
+ "Df2NF26hS_9": {
+  "sc": "Df2NF26hS_9",
+  "linha": "outro",
+  "assunto": "Hábitos de casal para viajar mais",
+  "chaves": [
+   "viagem",
+   "caixinha conjunta",
+   "cartão de pontos",
+   "casal",
+   "Itaú Skyline"
+  ],
+  "gancho": "3 hábitos que criamos juntos para viajar mais.",
+  "gancho_tipo": "lista",
+  "por_que": "Não funcionou: lista de lifestyle pessoal, sem tensão nem conflito, e com views abaixo da mediana do perfil.",
+  "angulo": "Não serve à marca; o único fio aproveitável seria 'dinheiro com destino fixo', mas isso é finanças pessoais, fora do território.",
+  "adaptavel": false
+ },
+ "Df0yXDexbFO": {
+  "sc": "Df0yXDexbFO",
+  "linha": "negocio",
+  "assunto": "Canal publica um vídeo por hora",
+  "chaves": [
+   "youtube",
+   "volume de conteúdo",
+   "vídeo por hora",
+   "Ormose",
+   "reaproveitamento"
+  ],
+  "gancho": "A coisa mais bizarra que vi na internet em 2026: um canal que posta um vídeo por hora.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "Funcionou (2,75x a mediana): mostra o canal na tela, número absurdo (mais de 8 mil vídeos) e o autor se coloca como 'neném' perto, gerando comparação imediata.",
+  "angulo": "Mostrar que volume só escala quando existe um sistema por trás (um negócio AI Native produz como uma operação, não como uma pessoa) e que quem decide precisa montar esse sistema antes de achar que está atrasado.",
+  "adaptavel": true
+ },
+ "DfuLW_8IMh6": {
+  "sc": "DfuLW_8IMh6",
+  "linha": "filosofia",
+  "assunto": "Medo virando arrependimento no futuro",
+  "chaves": [
+   "medo",
+   "arrependimento",
+   "citação",
+   "decisão"
+  ],
+  "gancho": "Faz tempo que uma frase não reorganizava algo na minha cabeça. Não deixe o medo virar arrependimento.",
+  "gancho_tipo": "frase",
+  "por_que": "Views altas em números absolutos, mas ratio de 0,02 indica que o resultado vem do tamanho do perfil, não da força do formato; a frase é genérica de motivacional.",
+  "angulo": "Pegar o mecanismo 'frase que muda a decisão' e aplicar a uma decisão concreta de empresário que adia mudar o negócio, com frase própria e histórica, nunca a do vídeo.",
+  "adaptavel": true
+ },
+ "Df2YPEZSLUt": {
+  "sc": "Df2YPEZSLUt",
+  "linha": "outro",
+  "assunto": "Reflexão genérica sem contexto",
+  "chaves": [
+   "reflexão",
+   "pergunta",
+   "pensamento"
+  ],
+  "gancho": "Já parou pra pensar nisso?",
+  "gancho_tipo": "pergunta",
+  "por_que": "Não funcionou (0,42x): a pergunta aponta para algo que só existe no visual, sem promessa nem tensão verbal, e a legenda não dá nenhuma pista do assunto.",
+  "angulo": "Sem conteúdo verbal suficiente para modelar; descartar.",
+  "adaptavel": false
+ },
+ "DfsFLCbRrZu": {
+  "sc": "DfsFLCbRrZu",
+  "linha": "outro",
+  "assunto": "Despedida com pinguim, sem conteúdo",
+  "chaves": [
+   "pinguim",
+   "despedida",
+   "meme"
+  ],
+  "gancho": "Legenda de despedida 'See you soon' com emoji de pinguim, sem mensagem verbal.",
+  "gancho_tipo": "frase",
+  "por_que": "Não funcionou (0,52x): conteúdo de meme sem fala nem argumento, nada a extrair para um público de decisores.",
+  "angulo": "Não serve à marca.",
+  "adaptavel": false
+ },
+ "Df5wnKbsWBi": {
+  "sc": "Df5wnKbsWBi",
+  "linha": "identidade",
+  "assunto": "Seu valor não depende da opinião alheia",
+  "chaves": [
+   "valor pessoal",
+   "gentileza",
+   "opinião dos outros",
+   "seguidores",
+   "garyvee"
+  ],
+  "gancho": "Se você é uma pessoa gentil que não tenta machucar ninguém, dê crédito a si mesmo.",
+  "gancho_tipo": "frase",
+  "por_que": "Ratio 0,0 e 7,6 mil views: acolhimento genérico, sem confronto nem especificidade; funciona para a base do Gary, não para quem decide.",
+  "angulo": "Só serviria invertido, em confronto: o dono de negócio que mede o próprio valor pelo faturamento ou pela opinião do mercado; ainda assim é fraco.",
+  "adaptavel": false
+ },
+ "Df5giH1MJwp": {
+  "sc": "Df5giH1MJwp",
+  "linha": "negocio",
+  "assunto": "Quem entrega mais valor vence",
+  "chaves": [
+   "valor",
+   "redes sociais",
+   "negócios",
+   "garyvee"
+  ],
+  "gancho": "Quem entrega mais valor vence, nas redes, nos negócios, na vida.",
+  "gancho_tipo": "frase",
+  "por_que": "Poucas views (2,7 mil) e ratio 0,0: máxima batida que todo mundo já ouviu, sem prova nem exemplo.",
+  "angulo": "Não adaptar; a ideia é o clichê do mercado e não traz tensão nova para o empresário.",
+  "adaptavel": false
+ },
+ "Df5ZhHsgYJX": {
+  "sc": "Df5ZhHsgYJX",
+  "linha": "identidade",
+  "assunto": "Ser você mesmo, sem alternativa",
+  "chaves": [
+   "autenticidade",
+   "identidade",
+   "ser você mesmo",
+   "garyvee"
+  ],
+  "gancho": "Acho que sou só eu mesmo, e não sei ser outra coisa.",
+  "gancho_tipo": "frase",
+  "por_que": "Fraco (2,7 mil views, ratio 0,0): autenticidade como slogan, sem situação nem conflito.",
+  "angulo": "Sem ângulo útil; autenticidade solta não aponta para decisão de quem comanda negócio.",
+  "adaptavel": false
+ },
+ "Df5QuQ8gbZH": {
+  "sc": "Df5QuQ8gbZH",
+  "linha": "identidade",
+  "assunto": "Largar emprego para perseguir algo",
+  "chaves": [
+   "emprego",
+   "salto",
+   "humildade",
+   "paciência",
+   "garyvee"
+  ],
+  "gancho": "Post para os milhões que querem perseguir algo mas estão presos a um emprego.",
+  "gancho_tipo": "frase",
+  "por_que": "Teve 4,6 mil views e ratio 0,0: fala com o CLT que quer sair, público diferente do dono de negócio, e o conselho é genérico.",
+  "angulo": "Dá para modelar o mecanismo 'se falhar, sempre há outro emprego' como quebra de medo do profissional liberal que hesita em abrir a própria operação, mas é um ângulo secundário.",
+  "adaptavel": false
+ },
+ "Df5FEF4AF_e": {
+  "sc": "Df5FEF4AF_e",
+  "linha": "outro",
+  "assunto": "Continue postando, você impacta alguém",
+  "chaves": [
+   "conteúdo",
+   "constância",
+   "impacto",
+   "garyvee"
+  ],
+  "gancho": "Continue produzindo conteúdo, você nunca sabe quem vai impactar e quando.",
+  "gancho_tipo": "frase",
+  "por_que": "Só 1,4 mil views e ratio 0,0: conselho para criador de conteúdo, não para quem decide num negócio.",
+  "angulo": "Não serve à marca.",
+  "adaptavel": false
+ },
+ "Df47D5oAhUE": {
+  "sc": "Df47D5oAhUE",
+  "linha": "filosofia",
+  "assunto": "Paciência com os primeiros dias solitários",
+  "chaves": [
+   "paciência",
+   "processo",
+   "início",
+   "chegar lá",
+   "garyvee"
+  ],
+  "gancho": "Seja paciente consigo mesmo, aproveite os dias iniciais e solitários, ame o 'chegar lá'.",
+  "gancho_tipo": "frase",
+  "por_que": "Ratio 0,0 e 2,5 mil views: conselho de paciência sem situação concreta, tom motivacional que não confronta ninguém.",
+  "angulo": "Contraponto possível para quem sente que está sempre atrasado: o atraso percebido nasce de olhar o 'estar lá' dos outros, mas falta peso para virar vídeo.",
+  "adaptavel": false
+ },
+ "Df4yPmlMALV": {
+  "sc": "Df4yPmlMALV",
+  "linha": "identidade",
+  "assunto": "Ninguém tem a vida resolvida",
+  "chaves": [
+   "vida resolvida",
+   "idade",
+   "40 anos",
+   "incerteza",
+   "garyvee"
+  ],
+  "gancho": "Querer ter a vida resolvida aos 18, 28 ou 36 anos é ridículo. Não conheço um quarentão que tenha.",
+  "gancho_tipo": "confronto",
+  "por_que": "Melhor do lote em views (25 mil), embora ratio 0,01: nomeia uma ansiedade comum e desmonta a expectativa de ter tudo definido, o que confronta a crença do espectador.",
+  "angulo": "Aplicar ao sentimento de estar sempre atrasado: ninguém que decide tem o jogo resolvido, e quem espera clareza total antes de mudar o negócio nunca muda.",
+  "adaptavel": true
+ },
+ "Df4sbXggU06": {
+  "sc": "Df4sbXggU06",
+  "linha": "identidade",
+  "assunto": "parar de ligar para opinião alheia",
+  "chaves": [
+   "garyvee",
+   "opinião dos outros",
+   "foco em si",
+   "autoconfiança"
+  ],
+  "gancho": "Pare de se importar com o que os outros pensam de você e foque em você. Chegou a hora.",
+  "gancho_tipo": "confronto",
+  "por_que": "Frase de ordem direta e universal, mas só 0,2x da mediana do perfil: é o conselho genérico que o Gary repete sempre.",
+  "angulo": "Mostrar que o dono que decide pelo que o mercado vai achar adia a decisão que o deixaria à frente, sem usar a frase do Gary.",
+  "adaptavel": false
+ },
+ "Df4ovJ3gyjR": {
+  "sc": "Df4ovJ3gyjR",
+  "linha": "identidade",
+  "assunto": "paciência e insegurança nos jovens",
+  "chaves": [
+   "garyvee",
+   "paciência",
+   "insegurança",
+   "medo",
+   "decisões de curto prazo"
+  ],
+  "gancho": "Se você tem menos de 30, assista isso 20 vezes antes que a falta de paciência se fixe na sua alma.",
+  "gancho_tipo": "confronto",
+  "por_que": "Promete corrigir um defeito de identidade (pressa, insegurança) e pede repetição, o que gera salvamento e envio. Mesmo assim ficou em 0,26x da mediana.",
+  "angulo": "Levar a tese de que a insegurança e a pressa por provar algo levam a decisões de curto prazo para o empresário que se sente atrasado, sem falar de idade.",
+  "adaptavel": true
+ },
+ "DfwA_1LttRt": {
+  "sc": "DfwA_1LttRt",
+  "linha": "outro",
+  "assunto": "irmandade verdadeira entre amigos",
+  "chaves": [
+   "herman.1ind",
+   "irmandade",
+   "amizade"
+  ],
+  "gancho": "Sem fala nem contexto identificável; a legenda diz apenas: irmandade de verdade.",
+  "gancho_tipo": "frase",
+  "por_que": "Apenas 4,6 mil views (0,01x) e sem fala: conteúdo emocional de nicho, sem mecanismo claro nem relação com decisão de negócio.",
+  "angulo": "Sem ângulo útil para o público de donos de negócio.",
+  "adaptavel": false
+ },
+ "Df5fHGgoAfg": {
+  "sc": "Df5fHGgoAfg",
+  "linha": "negocio",
+  "assunto": "roteiro personalizado para escalar empresa",
+  "chaves": [
+   "hormozi",
+   "scaling roadmap",
+   "escala",
+   "isca de comentário"
+  ],
+  "gancho": "Sem fala disponível; a legenda é uma chamada para comentar MAP e receber um roteiro de escala grátis.",
+  "gancho_tipo": "frase",
+  "por_que": "Só temos a legenda de CTA, então o motivo real do desempenho (0,35x) não aparece; é um vídeo que alimenta a isca de lead.",
+  "angulo": "Sem fala não dá para modelar o mecanismo; só vale reaproveitar a ideia de oferecer um mapa de escala em troca do comentário.",
+  "adaptavel": false
+ },
+ "Df47unjuoLK": {
+  "sc": "Df47unjuoLK",
+  "linha": "negocio",
+  "assunto": "treinamento de times de vendas",
+  "chaves": [
+   "hormozi",
+   "times de vendas",
+   "vendas",
+   "$100M"
+  ],
+  "gancho": "Sem fala disponível; a legenda chama para comentar SALES e receber o treinamento de times de vendas.",
+  "gancho_tipo": "frase",
+  "por_que": "Chegou a 0,77x da mediana, um bom resultado para o perfil, mas sem transcrição o gancho real é desconhecido.",
+  "angulo": "Depois de ver a fala, trazer o que faz um time de vendas render ao dono que ainda vende sozinho, sem citar os números do Hormozi.",
+  "adaptavel": false
+ },
+ "Df49hAloSR1": {
+  "sc": "Df49hAloSR1",
+  "linha": "negocio",
+  "assunto": "roteiro de escala empresarial (sem conteúdo)",
+  "chaves": [
+   "hormozi",
+   "scaling roadmap",
+   "escala"
+  ],
+  "gancho": "Sem fala disponível; legenda de chamada para comentar MAP e receber o roteiro de escala.",
+  "gancho_tipo": "frase",
+  "por_que": "Apenas 20 mil views (0,03x) e sem conteúdo legível; o formato de CTA não explica nada do que o vídeo diz.",
+  "angulo": "Não há material para modelar.",
+  "adaptavel": false
+ },
+ "Df3SUd3oVhP": {
+  "sc": "Df3SUd3oVhP",
+  "linha": "negocio",
+  "assunto": "roteiro de escala empresarial",
+  "chaves": [
+   "hormozi",
+   "scaling roadmap",
+   "escala",
+   "lead por comentário"
+  ],
+  "gancho": "Sem fala disponível; legenda convida a comentar MAP para receber o roteiro de escala personalizado.",
+  "gancho_tipo": "frase",
+  "por_que": "0,66x da mediana, desempenho razoável, mas sem fala não dá para saber qual abertura segurou a atenção.",
+  "angulo": "Recuperar a fala antes de decidir; se for sobre gargalo de crescimento, o ângulo é mostrar ao dono onde a empresa trava.",
+  "adaptavel": false
+ },
+ "Df2ZGHFTED1": {
+  "sc": "Df2ZGHFTED1",
+  "linha": "negocio",
+  "assunto": "treinamento de times de vendas",
+  "chaves": [
+   "hormozi",
+   "times de vendas",
+   "vendas",
+   "$100M"
+  ],
+  "gancho": "Sem fala disponível; legenda chama para comentar SALES e ganhar o treinamento de times de vendas.",
+  "gancho_tipo": "frase",
+  "por_que": "É o vídeo na mediana do perfil (1,0x) e provavelmente funcionou pelo tema de vendas, mas sem fala o mecanismo fica invisível.",
+  "angulo": "Só vale reavaliar depois da transcrição; o tema vendas e time interessa ao dono, mas o mecanismo ainda não é conhecido.",
+  "adaptavel": false
+ },
+ "Df2M8MQu127": {
+  "sc": "Df2M8MQu127",
+  "linha": "outro",
+  "assunto": "conteúdo sem legenda nem fala",
+  "chaves": [
+   "hormozi",
+   "sem dados"
+  ],
+  "gancho": "Sem fala nem legenda disponíveis; não foi possível identificar a abertura.",
+  "gancho_tipo": "frase",
+  "por_que": "Só 3,2 mil views (0,01x) e nada de texto; não dá para afirmar o que aconteceu no vídeo.",
+  "angulo": "Sem dados para propor um ângulo.",
+  "adaptavel": false
+ },
+ "Df2M9wVO9lP": {
+  "sc": "Df2M9wVO9lP",
+  "linha": "outro",
+  "assunto": "conteúdo sem legenda nem fala",
+  "chaves": [
+   "hormozi",
+   "sem dados"
+  ],
+  "gancho": "Sem fala nem legenda disponíveis; não foi possível identificar a abertura.",
+  "gancho_tipo": "frase",
+  "por_que": "20 mil views (0,03x) e nenhum texto; o baixo resultado e a falta de dados impedem qualquer leitura.",
+  "angulo": "Sem dados para propor um ângulo.",
+  "adaptavel": false
+ },
+ "Df2M40yOZIa": {
+  "sc": "Df2M40yOZIa",
+  "linha": "outro",
+  "assunto": "conteúdo sem legenda nem fala",
+  "chaves": [
+   "hormozi",
+   "sem dados"
+  ],
+  "gancho": "Sem fala nem legenda disponíveis; não foi possível identificar a abertura.",
+  "gancho_tipo": "frase",
+  "por_que": "26 mil views (0,04x) e nenhum texto; sem material para explicar o desempenho.",
+  "angulo": "Sem dados para propor um ângulo.",
+  "adaptavel": false
+ },
+ "Df2M5leOGQn": {
+  "sc": "Df2M5leOGQn",
+  "linha": "outro",
+  "assunto": "conteúdo sem legenda nem fala",
+  "chaves": [
+   "hormozi",
+   "sem dados"
+  ],
+  "gancho": "Sem fala nem legenda disponíveis; não foi possível identificar a abertura.",
+  "gancho_tipo": "frase",
+  "por_que": "Só 2,3 mil views (0,0x), o pior do lote, e nenhum texto para analisar.",
+  "angulo": "Sem dados para propor um ângulo.",
+  "adaptavel": false
+ },
+ "Df3dvaAPute": {
+  "sc": "Df3dvaAPute",
+  "linha": "identidade",
+  "assunto": "extraordinário é ter várias dimensões",
+  "chaves": [
+   "extraordinário",
+   "dimensões",
+   "identidade",
+   "versatilidade"
+  ],
+  "gancho": "Você não se torna extraordinário virando dez pessoas diferentes, mas desenvolvendo dez dimensões da mesma pessoa.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "A frase desfaz a ideia de que quem faz muitas coisas está disperso e dá ao espectador uma identidade que ele quer assumir; rendeu abaixo da mediana do perfil.",
+  "angulo": "O dono que toca negócio, conteúdo e tecnologia ao mesmo tempo não está disperso, é uma só pessoa com várias dimensões, e é assim que se constrói uma empresa AI Native.",
+  "adaptavel": true
+ },
+ "Df26JqkPjC7": {
+  "sc": "Df26JqkPjC7",
+  "linha": "identidade",
+  "assunto": "mente feita para visões maiores",
+  "chaves": [
+   "visão",
+   "mentalidade",
+   "ambição",
+   "identidade"
+  ],
+  "gancho": "Sua mente simplesmente foi feita para visões maiores, meu amigo.",
+  "gancho_tipo": "frase",
+  "por_que": "É afago genérico sem tensão nem prova, e teve só 4% da mediana do perfil.",
+  "angulo": "Não vale um vídeo próprio. Se o tema voltar, só como ponto de identidade dentro de outra pauta.",
+  "adaptavel": false
+ },
+ "Df2uIjnv0e6": {
+  "sc": "Df2uIjnv0e6",
+  "linha": "outro",
+  "assunto": "o que importa é como usa a habilidade",
+  "chaves": [
+   "habilidade",
+   "uso",
+   "capacidade"
+  ],
+  "gancho": "Tudo depende de como você usa a habilidade.",
+  "gancho_tipo": "frase",
+  "por_que": "Sem fala nem contexto na legenda, o alcance veio provavelmente do visual do vídeo e não dá para saber o mecanismo.",
+  "angulo": "Não dá para modelar sem ver o vídeo. Descartar até alguém assistir e identificar a habilidade mostrada.",
+  "adaptavel": false
+ },
+ "Df2tdwfPOYt": {
+  "sc": "Df2tdwfPOYt",
+  "linha": "filosofia",
+  "assunto": "ambição lenta num mundo apressado",
+  "chaves": [
+   "ambição lenta",
+   "paciência",
+   "constância",
+   "velocidade"
+  ],
+  "gancho": "A característica quase inexistente hoje: ambição lenta. Devagar é suave, suave é rápido.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Junta duas ideias que parecem opostas, ambição e lentidão, mas rendeu só 18% da mediana, então o mecanismo é fraco sozinho.",
+  "angulo": "Para quem se sente sempre atrasado: a pressa de adotar tudo ao mesmo tempo é o que atrasa, e quem constrói base devagar acelera depois.",
+  "adaptavel": true
+ },
+ "DfyANOrBr46": {
+  "sc": "DfyANOrBr46",
+  "linha": "identidade",
+  "assunto": "mente feita para visões maiores",
+  "chaves": [
+   "visão",
+   "mentalidade",
+   "ambição",
+   "identidade"
+  ],
+  "gancho": "Sua mente simplesmente foi feita para visões maiores, meu amigo.",
+  "gancho_tipo": "frase",
+  "por_que": "É o mesmo afago genérico do outro post e rendeu um pouco mais, mas segue sem tensão nem prova.",
+  "angulo": "Não vale um vídeo próprio, pelos mesmos motivos do primeiro post com essa legenda.",
+  "adaptavel": false
+ },
+ "DfqeuHztjsQ": {
+  "sc": "DfqeuHztjsQ",
+  "linha": "filosofia",
+  "assunto": "empatia radical segundo Walt Whitman",
+  "chaves": [
+   "walt whitman",
+   "empatia",
+   "liderança",
+   "citação"
+  ],
+  "gancho": "Não pergunto ao ferido como ele se sente. Eu mesmo me torno o ferido.",
+  "gancho_tipo": "frase",
+  "por_que": "A citação histórica é forte e vira uma regra de conduta; ficou acima da mediana (1,2x) por esse peso de frase.",
+  "angulo": "Quem decide e quer entender o cliente precisa ocupar o lugar dele em vez de pesquisar o que ele sente, e hoje dá para fazer isso em escala com a IA como ponte.",
+  "adaptavel": true
+ },
+ "Dfp3ppZvBY5": {
+  "sc": "Dfp3ppZvBY5",
+  "linha": "identidade",
+  "assunto": "quem nunca se contenta com uma coisa só",
+  "chaves": [
+   "multipotencial",
+   "esporte",
+   "negócios",
+   "arte",
+   "identidade"
+  ],
+  "gancho": "Escuta isso: existe um tipo de pessoa que nunca vai se satisfazer fazendo uma coisa só da vida.",
+  "gancho_tipo": "frase",
+  "por_que": "Descreve a trajetória do espectador passo a passo (esporte, negócio, arte) até ele se reconhecer; chegou a 3x a mediana e a legenda diz que é para quem se encaixa.",
+  "angulo": "Descrever o caminho do dono de negócio que nunca coube em uma função só e mostrar que a IA é o que finalmente o deixa operar em várias frentes.",
+  "adaptavel": true
+ },
+ "Dfn452HhT2Z": {
+  "sc": "Dfn452HhT2Z",
+  "linha": "identidade",
+  "assunto": "virar outra pessoa ou voltar a si",
+  "chaves": [
+   "personagem",
+   "identidade",
+   "autenticidade",
+   "transformação"
+  ],
+  "gancho": "Aconteça o que acontecer, não saia do personagem. Você está virando outra pessoa ou voltando a quem realmente é?",
+  "gancho_tipo": "pergunta",
+  "por_que": "A pergunta final reenquadra a mudança como retorno e obriga o espectador a se posicionar; rendeu 29% da mediana.",
+  "angulo": "Contestar a ideia de que o empresário precisa virar outra pessoa para se adaptar à IA: o ponto é voltar ao que ele já sabia fazer, só que com alavanca nova.",
+  "adaptavel": true
+ },
+ "Df4yMylBRzf": {
+  "sc": "Df4yMylBRzf",
+  "linha": "negocio",
+  "assunto": "contar a história da empresa",
+  "chaves": [
+   "história da empresa",
+   "identidade",
+   "trajetória",
+   "marca"
+  ],
+  "gancho": "Toda empresa tem uma história, com sonhos, decisões, renúncias e conquistas.",
+  "gancho_tipo": "frase",
+  "por_que": "É texto institucional sem conflito, número ou ponto de vista, e quase ninguém viu (1.758 views).",
+  "angulo": "Não serve: é genérico, sem tensão e fora da tese AI Native.",
+  "adaptavel": false
+ },
+ "Df2wrR1hRuk": {
+  "sc": "Df2wrR1hRuk",
+  "linha": "negocio",
+  "assunto": "Wollner e a construção de uma marca",
+  "chaves": [
+   "alexandre wollner",
+   "design",
+   "identidade visual",
+   "marca"
+  ],
+  "gancho": "Alexandre Wollner, pioneiro do design moderno no Brasil, passou mais de três anos criando uma identidade visual.",
+  "gancho_tipo": "historia",
+  "por_que": "Fica na biografia e na homenagem, sem consequência para o espectador, e teve só 200 views.",
+  "angulo": "Não serve: o tema é design e história, longe de decisão de negócio ou do território da marca.",
+  "adaptavel": false
+ },
+ "Dfzs00hhqId": {
+  "sc": "Dfzs00hhqId",
+  "linha": "noticia",
+  "assunto": "primeiro voo do avião elétrico chinês",
+  "chaves": [
+   "china",
+   "ce-25a",
+   "avião elétrico",
+   "aviação"
+  ],
+  "gancho": "A China fez o primeiro voo tripulado do CE-25A, avião comercial totalmente elétrico para 19 passageiros.",
+  "gancho_tipo": "noticia",
+  "por_que": "É novidade com número concreto (19 passageiros, 300 km/h) e 86 mil views, mas fica no fato, sem leitura para quem decide.",
+  "angulo": "Só valeria como prova num vídeo sobre quem chega primeiro a uma tecnologia nova, e aviação elétrica não se liga à tese.",
+  "adaptavel": false
+ },
+ "DfxF-jWOseq": {
+  "sc": "DfxF-jWOseq",
+  "linha": "noticia",
+  "assunto": "Starship da SpaceX capturada no ar",
+  "chaves": [
+   "spacex",
+   "starship",
+   "starlink",
+   "foguete"
+  ],
+  "gancho": "A SpaceX entrou para a história com o 15º voo da Starship, o maior foguete já feito.",
+  "gancho_tipo": "noticia",
+  "por_que": "É espetáculo com números grandes (14 voltas, 26 satélites) e chegou a 171 mil views, mas é notícia que todo mundo já cobriu.",
+  "angulo": "Só entraria como ponte numa tese sobre empresa que reutiliza o que construiu, mas como notícia é batida e sem ligação com o público.",
+  "adaptavel": false
+ },
+ "Dfug3TZuJ8b": {
+  "sc": "Dfug3TZuJ8b",
+  "linha": "filosofia",
+  "assunto": "Karnal contra a democracia Benetton",
+  "chaves": [
+   "karnal",
+   "cortella",
+   "pondé",
+   "café filosófico",
+   "democracia benetton"
+  ],
+  "gancho": "Está faltando mulher nesse debate. Mas e se a ausência de jovens também for um ataque aos jovens?",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Karnal vira a pergunta contra ela mesma com lógica simples e cunha o termo 'democracia Benetton', frase que dá identidade a quem pensa diferente; 871 mil views vieram do embate, do trio famoso e de um tema polêmico.",
+  "angulo": "Usar o mecanismo de reduzir ao absurdo uma regra de composição, aplicado a quem escolhe sócio ou time só pela aparência de diversidade em vez de pela competência que o negócio precisa.",
+  "adaptavel": false
+ },
+ "Dfr7JrdPPyZ": {
+  "sc": "Dfr7JrdPPyZ",
+  "linha": "noticia",
+  "assunto": "McDonald's TableToGo embalagem vira mesa",
+  "chaves": [
+   "mcdonald's",
+   "tabletogo",
+   "leo burnett",
+   "milão",
+   "embalagem"
+  ],
+  "gancho": "Sem fala; a legenda apresenta o McDonald's transformando embalagem em solução criativa na Semana de Design de Milão.",
+  "gancho_tipo": "noticia",
+  "por_que": "Não funcionou: 11 mil views, sem fala, é cobertura de ação de marketing sem tensão nem conflito, e a legenda só descreve.",
+  "angulo": "Só serviria como exemplo rápido de produto que resolve um incômodo do cliente, e não sustenta um vídeo próprio.",
+  "adaptavel": false
+ },
+ "DfpYKnnuBai": {
+  "sc": "DfpYKnnuBai",
+  "linha": "outro",
+  "assunto": "Kimi Antonelli campeão de Fórmula 1",
+  "chaves": [
+   "kimi antonelli",
+   "fórmula 1",
+   "mercedes",
+   "gp do méxico",
+   "título mundial"
+  ],
+  "gancho": "Sem fala; a legenda anuncia que Antonelli, aos 20 anos, é campeão mundial de 2026 pela Mercedes.",
+  "gancho_tipo": "noticia",
+  "por_que": "Não funcionou: 6,5 mil views, é notícia de esporte sem relação com negócio e sem ângulo de decisão.",
+  "angulo": "Não serve à marca; não há ponte honesta com quem toca um negócio.",
+  "adaptavel": false
+ },
+ "Dfa34zGRPVI": {
+  "sc": "Dfa34zGRPVI",
+  "linha": "identidade",
+  "assunto": "leis da marca pessoal em lista",
+  "chaves": [
+   "marca pessoal",
+   "mila sokolskiy",
+   "inimigo comum",
+   "polaridade",
+   "consistência"
+  ],
+  "gancho": "Lista de leis da marca pessoal: lei do espelho, lei do futuro eu, lei da mensagem, lei do inimigo.",
+  "gancho_tipo": "lista",
+  "por_que": "Rendeu 4,85 vezes a mediana porque dá nome de 'lei' a cada ideia, o que torna a lista fácil de salvar e compartilhar, além de falar direto de identidade.",
+  "angulo": "Pegar o mecanismo de nomear princípios como leis curtas, mas para quem decide: leis de quem dirige uma empresa que precisa se tornar AI Native, com a voz e os exemplos do Vitor.",
+  "adaptavel": true
+ },
+ "Df6Q5vxkltm": {
+  "sc": "Df6Q5vxkltm",
+  "linha": "outro",
+  "assunto": "comprar GTA 6 como dinheiro",
+  "chaves": [
+   "gta 6",
+   "dinheiro",
+   "moneymindnews"
+  ],
+  "gancho": "Sem fala; legenda sugere que você deveria simplesmente comprar GTA 6.",
+  "gancho_tipo": "frase",
+  "por_que": "Não funcionou: 3 mil views, sem fala e sem contexto que explique a tese.",
+  "angulo": "Sem aproveitamento; o tema é consumo de entretenimento e não toca a decisão do empresário.",
+  "adaptavel": false
+ },
+ "Df51SxTlBYR": {
+  "sc": "Df51SxTlBYR",
+  "linha": "outro",
+  "assunto": "o paradoxo do larping",
+  "chaves": [
+   "larping",
+   "paradoxo",
+   "moneymindnews"
+  ],
+  "gancho": "Sem fala; a legenda apresenta 'o paradoxo do larping' como tema.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Não funcionou: 3 mil views, o nome do paradoxo não explica nada sem a fala e o gancho fica abstrato.",
+  "angulo": "A ideia de fingir ser alguém para chegar lá pode render uma conversa sobre identidade, mas não há conteúdo no reel para modelar.",
+  "adaptavel": false
+ },
+ "Df5adRmkQA0": {
+  "sc": "Df5adRmkQA0",
+  "linha": "outro",
+  "assunto": "método do domínio Tuvalu",
+  "chaves": [
+   "tuvalu",
+   "domínio .tv",
+   "método",
+   "moneymindnews"
+  ],
+  "gancho": "Sem fala; a legenda cita o método do domínio de Tuvalu.",
+  "gancho_tipo": "frase",
+  "por_que": "Não funcionou: 3,5 mil views, o tema é curiosidade de internet sem conflito e sem fala para sustentar.",
+  "angulo": "Serve no máximo como curiosidade de ativo digital, que não é o assunto da marca.",
+  "adaptavel": false
+ },
+ "Df5BJRjibeo": {
+  "sc": "Df5BJRjibeo",
+  "linha": "negocio",
+  "assunto": "preço do Uber muda conforme pagamento",
+  "chaves": [
+   "uber",
+   "preço dinâmico",
+   "forma de pagamento",
+   "cartão"
+  ],
+  "gancho": "Sem fala; a pergunta na legenda questiona se o preço do Uber muda conforme a forma de pagamento.",
+  "gancho_tipo": "pergunta",
+  "por_que": "Rendeu 23 mil views (0,32 da mediana): a pergunta mexe com desconfiança do consumidor, mas sem fala fica raso e abaixo do que o perfil costuma fazer.",
+  "angulo": "Mostrar como preço personalizado por dados é o que um negócio AI Native já pode fazer, e o que o dono precisa decidir sobre isso.",
+  "adaptavel": true
+ },
+ "Df4_JC7Geme": {
+  "sc": "Df4_JC7Geme",
+  "linha": "noticia",
+  "assunto": "Satoshi Nakamoto rico que não pode gastar",
+  "chaves": [
+   "satoshi nakamoto",
+   "bitcoin",
+   "governos",
+   "blockchain",
+   "114 bilhões"
+  ],
+  "gancho": "E se você fosse a pessoa mais rica do mundo, mas nunca pudesse tocar no seu dinheiro?",
+  "gancho_tipo": "pergunta",
+  "por_que": "Rendeu 1,74 vez a mediana porque a pergunta hipotética cria um paradoxo imediato, e o fecho 'muito rico, mas também muito pobre' entrega a virada.",
+  "angulo": "Usar a estrutura de riqueza que não se converte em nada para falar do dono que tem empresa grande mas não consegue sair da operação, sem depender de cripto.",
+  "adaptavel": true
+ },
+ "Df4pt3mDsgN": {
+  "sc": "Df4pt3mDsgN",
+  "linha": "outro",
+  "assunto": "método do Whopper mofado",
+  "chaves": [
+   "whopper",
+   "burger king",
+   "método",
+   "moneymindnews"
+  ],
+  "gancho": "Sem fala; a legenda cita o método do Whopper mofado.",
+  "gancho_tipo": "frase",
+  "por_que": "Não funcionou: 10 mil views (0,14 da mediana), a legenda curta não explica o que seria o método.",
+  "angulo": "Só serviria como lembrete de que uma campanha de marca ousada pode se voltar contra a empresa, e não há material para modelar.",
+  "adaptavel": false
+ },
+ "Df3yfP8DSbJ": {
+  "sc": "Df3yfP8DSbJ",
+  "linha": "outro",
+  "assunto": "o 'Batman' dos cartões de crédito",
+  "chaves": [
+   "cartão de crédito",
+   "batman",
+   "moneymindnews"
+  ],
+  "gancho": "Sem fala; a legenda chama um cartão de crédito de 'o Batman' dos cartões.",
+  "gancho_tipo": "frase",
+  "por_que": "Rendeu 20 mil views (0,28 da mediana): a metáfora chama atenção, mas finanças pessoais ficam fora do foco, e sem fala não há o que aproveitar.",
+  "angulo": "Não serve; o tema é produto financeiro para consumidor, não decisão de dono de negócio.",
+  "adaptavel": false
+ },
+ "Df3l6OADykV": {
+  "sc": "Df3l6OADykV",
+  "linha": "negocio",
+  "assunto": "paradoxo do chaveiro: valor percebido",
+  "chaves": [
+   "paradoxo do chaveiro",
+   "valor percebido",
+   "preço",
+   "esforço",
+   "serviço"
+  ],
+  "gancho": "O paradoxo do chaveiro: se você é ruim, reclamam da demora; se é bom, reclamam do preço.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Rendeu 2,66 vezes a mediana porque o paradoxo cabe numa frase e todo prestador de serviço se reconhece, com a virada de que o cliente paga pelo esforço que enxerga e não pelo que o serviço vale.",
+  "angulo": "Levar o paradoxo para o profissional liberal e o dono de clínica que cobra caro por algo que faz rápido, e mostrar como IA e processo deixam o trabalho bom parecer fácil, então o valor precisa estar na percepção e não no tempo gasto.",
+  "adaptavel": true
+ },
+ "Df3KNgDmegE": {
+  "sc": "Df3KNgDmegE",
+  "linha": "negocio",
+  "assunto": "multa como preço para bilionário",
+  "chaves": [
+   "jeff bezos",
+   "multa",
+   "mansão beverly hills",
+   "cerca viva",
+   "preço"
+  ],
+  "gancho": "Quando a multa por fazer algo ilegal é pequena, bilionário faz mesmo assim. Exemplo: Jeff Bezos e sua mansão de US$ 168 milhões.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Abre com uma regra contraintuitiva (multa vira preço) e segura a atenção com uma pista visual (o que é ilegal na mansão?) antes de revelar que a ilegalidade é só uma cerca viva.",
+  "angulo": "Mostrar que o dono de negócio que decide rápido trata a regra e o risco como custo a precificar, enquanto quem trava por medo da multa fica para trás.",
+  "adaptavel": true
+ },
+ "Df28bBZCQ9l": {
+  "sc": "Df28bBZCQ9l",
+  "linha": "noticia",
+  "assunto": "método de ganhar US$ 800 mil com vários empregos",
+  "chaves": [
+   "overemployment",
+   "800k",
+   "vários empregos",
+   "trabalho remoto"
+  ],
+  "gancho": "O método de overemployment que rende US$ 800 mil por ano (inferido da legenda; o reel não tem fala transcrita).",
+  "gancho_tipo": "numero",
+  "por_que": "O número alto na legenda atrai curiosidade e ficou 1,45x acima da mediana, mas sem fala não dá para saber se o mecanismo é a promessa ou a história.",
+  "angulo": "Só vale se virar contraste: quem acumula empregos vende tempo, e o AI Native constrói um ativo que trabalha sem ele.",
+  "adaptavel": false
+ },
+ "Df2n8C-AE0g": {
+  "sc": "Df2n8C-AE0g",
+  "linha": "noticia",
+  "assunto": "bilionário ético e jatinho da Taylor Swift",
+  "chaves": [
+   "taylor swift",
+   "jatinho particular",
+   "bilionário",
+   "emissões"
+  ],
+  "gancho": "Existe bilionário ético? As milhas de jatinho particular da Taylor Swift foram expostas.",
+  "gancho_tipo": "pergunta",
+  "por_que": "Junta uma pergunta moral com uma celebridade, mas o resultado ficou na mediana (1,0x): é notícia de fofoca que todo mundo já viu.",
+  "angulo": "Não serve: é notícia de celebridade e moral de bilionário, sem ponte para quem decide num negócio.",
+  "adaptavel": false
+ },
+ "Df2bpLzEx1-": {
+  "sc": "Df2bpLzEx1-",
+  "linha": "outro",
+  "assunto": "encolhimento de produto no supermercado",
+  "chaves": [
+   "shrinkflation",
+   "molho de tomate",
+   "receita alterada",
+   "embalagem"
+  ],
+  "gancho": "Mesmo pote, menos molho, e ainda mudaram a receita.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "Foi mal porque é uma queixa de consumidor sem tensão nem personagem, e ficou em 0,08x da mediana do perfil.",
+  "angulo": "Só serviria se virasse lição de precificação, mas fica longe do território AI Native.",
+  "adaptavel": false
+ },
+ "Df5od9_MUdD": {
+  "sc": "Df5od9_MUdD",
+  "linha": "identidade",
+  "assunto": "toda crença pode mudar",
+  "chaves": [
+   "crença",
+   "mentor",
+   "manifestação",
+   "viniciusareb"
+  ],
+  "gancho": "Uma lição de vida que veio ao gravar um vídeo: toda crença pode mudar.",
+  "gancho_tipo": "frase",
+  "por_que": "A frase curta sobre crença é forte, mas este post é uma legenda de terceiro vendendo curso de manifestação, e ficou na mediana (0,94x).",
+  "angulo": "A frase 'toda crença pode mudar' serve como ideia, aplicada à crença do empresário de que é tarde demais para a IA, sem o tom de manifestação.",
+  "adaptavel": false
+ },
+ "Df5ft1IzjG3": {
+  "sc": "Df5ft1IzjG3",
+  "linha": "outro",
+  "assunto": "pergunta de engajamento sem contexto",
+  "chaves": [
+   "viniciusareb",
+   "alguém já passou por isso"
+  ],
+  "gancho": "Alguém já passou por isso?",
+  "gancho_tipo": "pergunta",
+  "por_que": "A legenda é só uma pergunta genérica e não há fala para ler; ficou na mediana (1,05x) sem mecanismo identificável.",
+  "angulo": "Sem conteúdo identificável para modelar.",
+  "adaptavel": false
+ },
+ "Df3vW4RuXmc": {
+  "sc": "Df3vW4RuXmc",
+  "linha": "outro",
+  "assunto": "post pessoal sem conteúdo identificável",
+  "chaves": [
+   "viniciusareb",
+   "post pessoal"
+  ],
+  "gancho": "Sem fala nem texto; legenda só com um coração.",
+  "gancho_tipo": "frase",
+  "por_que": "Não há fala nem legenda para explicar o desempenho abaixo da mediana (0,89x).",
+  "angulo": "Nada a aproveitar.",
+  "adaptavel": false
+ },
+ "Df2ChIPxgdT": {
+  "sc": "Df2ChIPxgdT",
+  "linha": "filosofia",
+  "assunto": "ancorar momentos importantes em música",
+  "chaves": [
+   "âncora emocional",
+   "música",
+   "momento importante",
+   "viniciusareb"
+  ],
+  "gancho": "Quando sei que estou vivendo um dos momentos mais importantes da vida, eu ancoro esse momento numa música.",
+  "gancho_tipo": "frase",
+  "por_que": "Revela um hábito pessoal e concreto (música como âncora de memória), o que o deixou em 1,72x, acima da mediana.",
+  "angulo": "Dá para trazer o mecanismo 'marcar o momento que importa' para o founder que vive correndo atrás e não registra o que construiu, sem o tom pessoal e familiar.",
+  "adaptavel": false
+ },
+ "Df0ILw2z41u": {
+  "sc": "Df0ILw2z41u",
+  "linha": "outro",
+  "assunto": "pergunta sobre como te conheceu",
+  "chaves": [
+   "viniciusareb",
+   "como você me conheceu",
+   "engajamento"
+  ],
+  "gancho": "Como você me conheceu?",
+  "gancho_tipo": "pergunta",
+  "por_que": "É um post de engajamento com a audiência dele; foi um pouco acima da mediana (1,24x), mas só funciona com audiência já formada.",
+  "angulo": "Não gera vídeo de conteúdo; no máximo uma enquete de story.",
+  "adaptavel": false
+ },
+ "DfufzhkpK4x": {
+  "sc": "DfufzhkpK4x",
+  "linha": "outro",
+  "assunto": "evento de bem-estar do clube",
+  "chaves": [
+   "clube legacy",
+   "centro olímpico de golfe",
+   "wellness",
+   "rio"
+  ],
+  "gancho": "Ontem vivemos uma experiência de bem-estar no Centro Olímpico de Golfe, no Rio, com o Clube Legacy.",
+  "gancho_tipo": "historia",
+  "por_que": "É divulgação de evento de terceiro, de público restrito, e ficou em 0,3x da mediana.",
+  "angulo": "Não serve à marca.",
+  "adaptavel": false
+ },
+ "DfsSF9izfP_": {
+  "sc": "DfsSF9izfP_",
+  "linha": "outro",
+  "assunto": "convite para passeio de barco",
+  "chaves": [
+   "passeio de barco",
+   "rio de janeiro",
+   "viniciusareb"
+  ],
+  "gancho": "Quer estar com a gente? Daqui a pouco tem passeio de barco no mar do Rio de Janeiro.",
+  "gancho_tipo": "pergunta",
+  "por_que": "É convite para evento ao vivo, sem conteúdo reaproveitável; ficou em 0,74x.",
+  "angulo": "Não serve à marca.",
+  "adaptavel": false
+ },
+ "Dfidq-MRAs_": {
+  "sc": "Dfidq-MRAs_",
+  "linha": "identidade",
+  "assunto": "problema de quem já chegou lá",
+  "chaves": [
+   "ferrari",
+   "bolsa",
+   "problema que eu quero ter",
+   "viniciusareb"
+  ],
+  "gancho": "Dizem que não cabe nada na Ferrari. Eu pensei: o problema vai ser a bolsa. Que tipo de problema eu quero ter.",
+  "gancho_tipo": "paradoxo",
+  "por_que": "Reenquadra um problema de luxo como orgulho, de forma leve e curta, e foi o melhor do perfil (3,3x da mediana).",
+  "angulo": "Usar o mecanismo 'o problema que eu quero ter' com problemas de quem cresce, como contratar demais ou demanda demais, sem exibir carro nem luxo.",
+  "adaptavel": true
+ },
+ "DfdesG8u4Fj": {
+  "sc": "DfdesG8u4Fj",
+  "linha": "outro",
+  "assunto": "playlist de música de alta frequência",
+  "chaves": [
+   "playlist",
+   "alta frequência",
+   "música",
+   "viniciusareb",
+   "comentários"
+  ],
+  "gancho": "Chamada para a Gabi cantar uma música de alta frequência, com trecho cantado e convite para pedir a playlist nos comentários.",
+  "gancho_tipo": "demonstracao",
+  "por_que": "Funcionou pelo clima leve de música ao vivo e pela isca de comentário (\"playlist\"), mas o alcance vem do entretenimento e do perfil, não de uma ideia de negócio.",
+  "angulo": "Não serve ao território; o único aproveitável é o mecanismo de pedir uma palavra nos comentários para entregar um material, que dá para usar em outro tema.",
+  "adaptavel": false
+ },
+ "Df0O4zEI0jJ": {
+  "sc": "Df0O4zEI0jJ",
+  "linha": "outro",
+  "assunto": "publicidade de ERP Bling com cupom",
+  "chaves": [
+   "bling",
+   "vitormguerrero",
+   "cupom",
+   "3 meses grátis",
+   "publicidade"
+  ],
+  "gancho": "Sem fala captada; a legenda só oferece 3 meses grátis de Bling com cupom, marcada como publicidade.",
+  "gancho_tipo": "frase",
+  "por_que": "Foi mal porque é publicidade paga de ferramenta, com 0,54 da mediana do perfil e sem gancho de ideia ou de identidade.",
+  "angulo": "Não serve; é anúncio de terceiro e não traz mecanismo de ideia para modelar.",
+  "adaptavel": false
+ }
+}

@@ -1,6 +1,6 @@
 """Máquina de conteúdo, etapas 1 e 3: puxa os reels dos concorrentes e atualiza o banco de ganchos.
 
-Rodar a cada 2 dias. Para cada perfil de 05-Concorrentes/concorrentes.json: puxa os reels recentes
+Rodar todo dia (tarefa "ARVEX Radar - diario"; o radar roda logo depois). Para cada perfil de 05-Concorrentes/concorrentes.json: puxa os reels recentes
 (Apify), transcreve os de mais views (Groq) e grava a coleta do dia. Depois reconstrói, a partir de
 todas as coletas, o painel (05-Concorrentes/painel.html) e o banco de ganchos (06-Ganchos/ganchos.md),
 ordenado por views.
@@ -99,7 +99,7 @@ body{{font:14px system-ui;background:#f4f1ea;color:#1d1d1b;margin:0;padding:24px
 .g{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}}
 .c{{background:#fff;border-radius:8px;padding:12px}}.c small{{display:block;color:#777;font-size:11px;text-transform:uppercase}}
 .c b{{font-size:20px}}table{{width:100%;border-collapse:collapse;background:#fff}}td,th{{padding:8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}}
-</style></head><body><h1>Painel dos concorrentes</h1><div>coleta de {dia} · a cada 2 dias</div><div class="g">
+</style></head><body><h1>Painel dos concorrentes</h1><div>coleta de {dia} · coleta diária</div><div class="g">
 {card("reels puxados", len(ultima))}{card("views somadas", fmt(sum(r["views"] or 0 for r in ultima)))}
 {card("conta top", "@" + top[0])}{card("gancho top", html.escape((gancho or {}).get("abertura", "—")[:60]))}
 </div><table><tr><th>Views</th><th>Perfil</th><th>Data</th><th>Abertura</th><th></th></tr>{linhas}</table></body></html>"""

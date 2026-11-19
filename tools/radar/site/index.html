@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Radar de Referências</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1b1b19;--mute:#6f6c64;--line:#e6e2d8;--acc:#b8860b;--fogo:#c2410c;--sobe:#15803d;--azul:#1d4ed8;--chip:#efebe2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--card:#1c1c1a;--ink:#f0eee8;--mute:#9c988e;--line:#2c2b28;--acc:#d4a72c;--fogo:#fb923c;--sobe:#4ade80;--azul:#93c5fd;--chip:#26251f}}
+:root[data-theme="dark"]{--bg:#121211;--card:#1c1c1a;--ink:#f0eee8;--mute:#9c988e;--line:#2c2b28;--acc:#d4a72c;--fogo:#fb923c;--sobe:#4ade80;--azul:#93c5fd;--chip:#26251f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 16px 0}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;max-width:1100px;margin:0 auto}
+h1{font-size:18px;margin:0;letter-spacing:.02em}h1 b{color:var(--acc)}
+.meta{color:var(--mute);font-size:12px}
+nav{display:flex;gap:4px;max-width:1100px;margin:10px auto 0;overflow-x:auto}
+nav button{border:0;background:none;color:var(--mute);font:inherit;font-weight:600;padding:8px 12px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--ink);border-color:var(--acc)}
+nav .n{font-weight:400;font-size:12px;margin-left:4px}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.filtros{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+input[type=search]{flex:1;min-width:200px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 12px;font:inherit}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.l1{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.l1 a{color:var(--ink);font-weight:600;text-decoration:none}
+.badges{display:flex;flex-wrap:wrap;gap:5px}
+.b{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--mute)}
+.b.viral{background:color-mix(in srgb,var(--fogo) 16%,transparent);color:var(--fogo)}
+.b.subindo{background:color-mix(in srgb,var(--sobe) 16%,transparent);color:var(--sobe)}
+.b.inedito,.b.quente{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
+.b.batida{text-decoration:line-through}
+.assunto{font-weight:700;font-size:15.5px}
+.gancho{font-style:italic;border-left:3px solid var(--acc);padding-left:9px}
+.k{font-size:13.5px}.k span{color:var(--mute);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;display:block}
+.est{margin:0;padding-left:18px;font-size:13.5px}
+.num{display:flex;gap:12px;font-size:12px;color:var(--mute);margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+.abrir{margin-left:auto;color:var(--azul);font-weight:600;text-decoration:none}
+.vazio{color:var(--mute);padding:40px 0;text-align:center}
+.vazio code{background:var(--chip);padding:2px 6px;border-radius:4px}
+.fraco{opacity:.6}
+@media (max-width:520px){.grade{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>Radar <b>de referências</b></h1><span class="meta" id="meta">carregando…</span></div>
+  <nav role="tablist" id="abas"></nav>
+</header>
+<main>
+  <div class="filtros" id="filtros"></div>
+  <div class="grade" id="lista"></div>
+</main>
+<script>
+const ABAS=[
+  {id:"hoje",nome:"Virais",vazio:"Nenhum viral nos últimos 14 dias ainda. O radar precisa de algumas coletas para conhecer a mediana de cada perfil."},
+  {id:"noticias",nome:"Notícias",vazio:"Nenhuma notícia nos últimos 7 dias."},
+  {id:"minhas",nome:"Minhas",vazio:"Manda um link de reel no WhatsApp (conversa “Você”) e ele aparece aqui, mapeado."},
+  {id:"banco",nome:"Banco",vazio:"Nada no banco com esse filtro."}];
+const LINHA={identidade:"Identidade",ia:"IA",negocio:"Negócio",filosofia:"Filosofia",noticia:"Notícia",outro:"Outro"};
+const FRESCOR={inedito:"inédito no BR",ja_no_br:"já chegou ao BR",quente:"quente",batida:"batida"};
+let D=null,aba="hoje",fLinha="",fPais="",busca="";
+try{const s=JSON.parse(localStorage.getItem("radar")||"{}");aba=s.aba||aba;fPais=s.pais||"";}catch(e){}
+const guardar=()=>{try{localStorage.setItem("radar",JSON.stringify({aba,pais:fPais}))}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>n>=1e6?(n/1e6).toFixed(1).replace(".",",")+" mi":n>=1e3?Math.round(n/1e3)+" mil":String(n||0);
+const quando=d=>d===0?"hoje":d===1?"ontem":d<999?`há ${d} dias`:"";
+
+function card(i){
+  const b=[];
+  if(i.status==="viral")b.push(`<span class="b viral">🔥 ${String(i.ratio).replace(".",",")}× a mediana</span>`);
+  else if(i.status==="subindo")b.push(`<span class="b subindo">↗ subindo ${String(i.ratio).replace(".",",")}×</span>`);
+  if(i.linha)b.push(`<span class="b">${LINHA[i.linha]||i.linha}</span>`);
+  if(i.frescor)b.push(`<span class="b ${i.frescor}">${FRESCOR[i.frescor]}${i.no_br&&i.frescor!=="inedito"?" · "+i.no_br+" BR":""}</span>`);
+  if(i.gancho_tipo)b.push(`<span class="b">gancho: ${esc(i.gancho_tipo)}</span>`);
+  const est=Array.isArray(i.estrutura)&&i.estrutura.length?`<div class="k"><span>Estrutura</span><ol class="est">${i.estrutura.map(e=>`<li>${esc(e)}</li>`).join("")}</ol></div>`:"";
+  return `<article class="card${i.adaptavel===false?" fraco":""}">
+    <div class="l1"><a href="https://instagram.com/${esc(i.perfil)}" target="_blank" rel="noopener">@${esc(i.perfil)}</a><span>${i.pais||""} · ${quando(i.idade??999)||esc(i.data)}</span></div>
+    <div class="badges">${b.join("")}</div>
+    ${i.assunto?`<div class="assunto">${esc(i.assunto)}</div>`:""}
+    ${i.gancho?`<div class="gancho">${esc(i.gancho)}</div>`:""}
+    ${i.nota?`<div class="k"><span>Sua nota</span>${esc(i.nota)}</div>`:""}
+    ${i.por_que?`<div class="k"><span>Por que funcionou</span>${esc(i.por_que)}</div>`:""}
+    ${est}
+    ${i.edicao?`<div class="k"><span>Edição</span>${esc(i.edicao)}</div>`:""}
+    ${i.angulo?`<div class="k"><span>Seu ângulo</span>${esc(i.angulo)}</div>`:""}
+    <div class="num"><span>${fmt(i.views)} views</span>${i.mediana?`<span>mediana ${fmt(i.mediana)}</span>`:""}<a class="abrir" href="${esc(i.url)}" target="_blank" rel="noopener">abrir ↗</a></div>
+  </article>`;
+}
+
+function filtros(){
+  const L=Object.keys(LINHA).filter(k=>k!=="outro");
+  const c=(v,t,ativo,attr)=>`<button class="chip" data-${attr}="${v}" aria-pressed="${ativo}">${t}</button>`;
+  document.getElementById("filtros").innerHTML=
+    c("","Todas",fLinha==="","linha")+L.map(k=>c(k,LINHA[k],fLinha===k,"linha")).join("")+
+    `<span class="sep"></span>`+c("","BR + EUA",fPais==="","pais")+c("EUA","EUA",fPais==="EUA","pais")+c("BR","BR",fPais==="BR","pais")+
+    (aba==="banco"?`<input type="search" id="q" placeholder="Buscar assunto, perfil, gancho…" value="${esc(busca)}">`:"");
+  document.querySelectorAll("[data-linha]").forEach(b=>b.onclick=()=>{fLinha=b.dataset.linha;render()});
+  document.querySelectorAll("[data-pais]").forEach(b=>b.onclick=()=>{fPais=b.dataset.pais;guardar();render()});
+  const q=document.getElementById("q");if(q)q.oninput=()=>{busca=q.value;lista()};
+}
+function lista(){
+  const qq=busca.toLowerCase();
+  const it=(D[aba]||[]).filter(i=>(!fLinha||i.linha===fLinha)&&(!fPais||i.pais===fPais||(aba==="minhas"&&!i.pais))&&
+    (!qq||[i.perfil,i.assunto,i.gancho,i.angulo,i.por_que].join(" ").toLowerCase().includes(qq)));
+  const a=ABAS.find(x=>x.id===aba);
+  document.getElementById("lista").innerHTML=it.length?it.map(card).join(""):`<p class="vazio">${a.vazio}</p>`;
+}
+function render(){
+  document.getElementById("abas").innerHTML=ABAS.map(a=>`<button role="tab" aria-selected="${a.id===aba}" data-aba="${a.id}">${a.nome}<span class="n">${(D[a.id]||[]).length}</span></button>`).join("");
+  document.querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>{aba=b.dataset.aba;guardar();render()});
+  filtros();lista();
+}
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{D=d;
+  document.getElementById("meta").textContent=`atualizado ${d.gerado} · ${d.perfis} perfis`;render();
+}).catch(()=>{document.getElementById("meta").textContent="sem dados ainda";D={};render()});
+</script>
+</body>
+</html>

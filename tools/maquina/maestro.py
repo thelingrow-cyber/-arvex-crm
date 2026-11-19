@@ -6,6 +6,7 @@ A cada 30 s lê o que ele escreveu (ou gravou em áudio) na conversa "Você":
              · "cancela" tira da fila · quando o post sai, arquiva sozinho · "postei" arquiva · outra coisa vira ajuste
 A resposta é ligada ao item pela mensagem em cima da qual ele respondeu; sem isso, pelo código (R3) no texto;
 sem código, pelo único item esperando resposta. Se ficar ambíguo, pergunta.
+Link de reel do Instagram = referência: vai para a fila do radar (tools/radar/radar.py), que mapeia e responde.
 
 A cada 2 min olha a raiz da pasta "Vídeos claude" no Drive: vídeo novo é baixado, reconhecido pela fala (qual roteiro é),
 cortado (limpar.cjs), planejado (edicao), montado (montar.py) e a prévia vai para o WhatsApp.
@@ -188,11 +189,39 @@ def arquivar(mid, item):
 
 
 # ---------- uma mensagem dele ----------
+# ---------- referência para o radar (link de reel que ele manda) ----------
+FILA_RADAR = os.path.join(RAIZ, "docs", "conteudo", "maquina", "07-Radar", "fila.json")
+LINK_IG = re.compile(r"https?://(?:www\.)?instagram\.com/(?:reels?|p)/[\w-]+")
+
+
+def guardar_referencia(m, texto):
+    """Link de Instagram = referência para mapear: entra na fila do radar e o radar estuda em segundo plano."""
+    try:
+        fila = json.load(open(FILA_RADAR, encoding="utf-8"))
+    except (OSError, ValueError):
+        fila = []
+    nota = re.sub(r"https?://\S+", "", texto).strip(" \n-:")
+    for url in dict.fromkeys(LINK_IG.findall(texto)):
+        if not any(f["url"] == url for f in fila):
+            fila.append({"url": url, "nota": nota, "msg_id": m["id"], "recebido": f"{datetime.datetime.now():%d/%m %H:%M}"})
+    os.makedirs(os.path.dirname(FILA_RADAR), exist_ok=True)
+    json.dump(fila, open(FILA_RADAR, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    zap.texto("📥 Referência anotada. Vou mapear (gancho, estrutura, edição, seu ângulo) e te aviso em uns minutos.",
+              citando=m["id"])
+    em_segundo_plano("mapa da referência", lambda: subprocess.run(
+        [sys.executable, os.path.join(RAIZ, "tools", "radar", "radar.py"), "--so-fila", "--avisar", "--publicar"],
+        cwd=RAIZ, check=False, timeout=1800))
+
+
 def tratar(m):
     if m["audio"] and not m["texto"]:
         m["texto"] = zap.transcrever_audio(m["id"])
         log(f"áudio transcrito: {m['texto']}")
     texto = (m["texto"] or "").strip()
+    if LINK_IG.search(texto):
+        log(f"ele: referência {texto!r}")
+        guardar_referencia(m, texto)
+        return
     itens = zap.estado()["itens"]
     mid = alvo(m, itens)
     log(f"ele: {texto!r} → {itens[mid]['codigo'] + ' ' + itens[mid]['tipo'] if mid else 'sem alvo'}")
