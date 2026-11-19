@@ -1,5 +1,11 @@
 # Ponto de retomada
 
+## Atualização — 19/11/2026 (Claude Code, Orion → @analyst): 5 aulas de IA estudadas
+- Vídeos do Alan Nicolas (sites com IA 28/10, parar de pagar software 09/11, segurança 11/11) e do Léo Soares (Black Friday com IA 04/11, IA no time comercial 11/11).
+- Transcrições completas em `docs/aprendizados-ia/inbox/2026-11-19/` (yt-dlp, legenda automática). Resumos em `docs/aprendizados-ia/aulas/` (molde da aula do REA). Frames usados em segurança e software; nos outros 3 o download travou.
+- Segundo Cérebro: 5 RESUMO em `B03/IA`, 5 TRANSCRIÇÃO em `B04/<autor> (transcrições)`, painel e log de 19/11 (commits do vault `b5164c2` → `fbf0a9a`).
+- Ações sugeridas, nenhuma executada: (1) Black Máquina Óptica até 25/11: reativar base, plantão noturno no WhatsApp, mais ganchos nos criativos, auditoria mobile da página; (2) segurança: ataque simulado no arvex-crm/Viziom + trocar chaves da Railway + teto de gasto; (3) gatilho da Carol e recuperar perdidos de 90 dias; (4) prompt "Auditor da fatura".
+
 ## Atualização — 19/11/2026 (Claude Code, Orion → @dev): Radar de referências
 
 - Pedido do Vitor: acompanhar todo dia os virais americanos e brasileiros por linha editorial, puxar os produtores de notícia, avisar notícia quente, mapear as referências que ele manda e mostrar tudo num site.
