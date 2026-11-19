@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import zap
 
 GRUPO = "120363423528116211@g.us"   # Tráfego mentoria Cindy
-MSGS = ["Fala, pessoal! A página já está atualizada. Vamos ver se melhora agora.",   # 3 balões, não um bloco só
+MSGS = ["A página já está atualizada. Vamos ver se melhora agora.",   # 3 balões, não um bloco só
         "Ainda pela manhã vamos mandar mais 5 criativos aqui.",
         "Hoje temos que ir com tudo. Máximo de criativos possíveis. Bora pra cima!"]
 AQUI = os.path.dirname(os.path.abspath(__file__))
