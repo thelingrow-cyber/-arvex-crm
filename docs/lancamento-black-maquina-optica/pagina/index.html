@@ -13,146 +13,126 @@
 <meta property="og:image" content="https://cindybatista.com/wp-content/uploads/2026/11/cindy-black.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0D0D0D">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23C8372D'/></svg>">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23FFD000'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 /* ============================================================
-   BLACK MÁQUINA ÓPTICA — Captura (Cindy Batista + VIZIOM) · v1
-   Visual no estilo da referência Luana Carolina (Black O Dobro):
-   hero preto com brilho vermelho, faixa preta, seção off-white, vermelho #C8372D,
-   Inter 900 em tudo, vermelho #D2213C e CTA vermelho: mesmo sistema da Black Recorde (20/11). Página de uma dobra só.
-   Estrutura herdada do Black Recorde: faixa → marca → headline → sub → CTA → foto → pilares → rodapé.
+   BLACK MÁQUINA ÓPTICA — Captura (Cindy Batista + VIZIOM) · v3 "capa" (20/11)
+   Uma dobra só: a foto da Cindy é o fundo da capa, texto e CTA por cima.
+   Preto + amarelo #FFD000 + branco. Títulos em Archivo extra-larga 900, texto em Inter.
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --band:#0B0B0C; --band-2:#141416; --band-line:#2C2C2C; --band-fg:#F1EFEA; --band-mute:#A3A09A;
-  --paper:#F1EFEA; --paper-2:#FFFFFF; --ink:#1D1D1B; --ink-2:#4B4A47; --line:#DCD9D2;
-  --red:#D2213C; --red-lt:#E3304B; --red-dk:#A3152F; --red-glow:rgba(210,33,60,.45);
-  --wa:#25D366; --wa-dk:#1EB257; --wa-glow:rgba(37,211,102,.35);
-  --display:'Inter','Helvetica Neue',Arial,sans-serif;
+  --bg:#0A0A0A; --fg:#FFFFFF; --mute:#BDBAB2; --line:rgba(255,255,255,.14);
+  --y:#FFD000; --y-dk:#E6BB00; --y-glow:rgba(255,208,0,.38);
+  --display:'Archivo','Arial Black',Impact,sans-serif;
   --body:'Inter','Helvetica Neue',Arial,sans-serif;
 }
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{background:var(--band);color:var(--band-fg);font-family:var(--body);
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100vw;line-height:1.55}
+html{overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100vw;line-height:1.5}
 img{display:block;max-width:100%}
 a{text-decoration:none;color:inherit}
-.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
 
 /* faixa correndo */
-.ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;
-  font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase;padding:9px 0}
+.ticker{background:var(--y);color:#0A0A0A;overflow:hidden;white-space:nowrap;font-family:var(--display);font-stretch:125%;
+  font-size:12px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;padding:9px 0}
 .ticker-track{display:inline-flex;animation:tick 26s linear infinite}
 .ticker span{padding:0 16px}
-.ticker span::after{content:"◆";margin-left:32px;font-size:11px;vertical-align:2px;opacity:.85}
+.ticker span::after{content:"●";margin-left:32px;font-size:8px;vertical-align:2px}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* ========================= HERO ========================= */
-.hero{position:relative;overflow:hidden;
-  background:radial-gradient(70% 55% at 50% -10%, rgba(210,33,60,.42) 0%, rgba(210,33,60,.12) 40%, rgba(210,33,60,0) 70%),
-             radial-gradient(40% 30% at 50% 100%, rgba(210,33,60,.14) 0%, rgba(210,33,60,0) 70%), var(--band)}
-.hero-grid{display:flex;flex-direction:column;gap:30px;padding-top:26px;padding-bottom:44px}
-
-.seal{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.4px;
-  text-transform:uppercase;border:1px solid var(--band-line);background:rgba(255,255,255,.03);
-  border-radius:99px;padding:7px 14px;margin-bottom:20px}
-.seal .dot{width:7px;height:7px;border-radius:50%;background:var(--red-lt);box-shadow:0 0 10px var(--red-lt);animation:blink 1.6s ease-in-out infinite}
-.seal b{color:var(--red-lt);font-weight:900}
-.seal{white-space:nowrap}
-.seal .dw{display:none}
-@media(min-width:420px){.seal .dw{display:inline}}
+/* ========================= CAPA ========================= */
+.cover{position:relative;overflow:hidden;background:var(--bg)}
+.cover .bgimg{position:absolute;top:0;left:0;height:62%;width:100%;max-width:none;object-fit:cover;object-position:50% 12%}
+.cover::before{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 12%,rgba(10,10,10,0) 30%,rgba(10,10,10,.88) 50%,var(--bg) 62%)}
+.cover-in{position:relative;z-index:2;width:100%;max-width:1120px;margin:0 auto;padding:18px 20px 30px;display:flex;flex-direction:column;min-height:calc(100svh - 34px)}
+.seal{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1.4px;
+  text-transform:uppercase;border:1px solid var(--line);background:rgba(10,10,10,.55);backdrop-filter:blur(6px);
+  border-radius:99px;padding:7px 13px;white-space:nowrap}
+.seal .dot{width:7px;height:7px;border-radius:50%;background:var(--y);box-shadow:0 0 10px var(--y);animation:blink 1.6s ease-in-out infinite}
+.seal b{color:var(--y);font-weight:900}
 @keyframes blink{50%{opacity:.35}}
+.spacer{flex:1;min-height:34vh}
+.who{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.who b{color:var(--fg)}
 
-.mark{display:flex;flex-direction:column;font-family:var(--display);line-height:.92;margin-bottom:20px}
-.mark .b1,.mark .b2{font-size:clamp(46px,14vw,84px);font-weight:900;letter-spacing:-3px;text-transform:uppercase}
-.mark .b2{font-size:clamp(34px,10.5vw,64px);letter-spacing:-2px;color:var(--red)}
+.mark{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-1px;margin-bottom:16px}
+.mark .b1{display:block;font-size:clamp(44px,13vw,92px);color:var(--y)}
+.mark .b2{display:block;font-size:clamp(22px,6.6vw,46px);color:var(--fg)}
 
-.hero h1{font-size:clamp(28px,8vw,46px);font-weight:900;line-height:1.1;letter-spacing:-.8px;max-width:16ch;margin-bottom:14px}
-.promise{font-size:clamp(17px,4.6vw,22px);font-weight:700;line-height:1.3;color:var(--band-fg);max-width:30ch;margin-bottom:12px}
-.promise b{color:var(--red-lt);font-weight:800}
-.proof{display:inline-block;font-size:clamp(14px,3.8vw,16px);font-weight:700;color:var(--band-fg);border-left:3px solid var(--red-lt);padding:2px 0 2px 10px;margin-bottom:24px}
-.hero h1 em{font-style:normal;color:var(--red-lt)}
+h1{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(20px,5.6vw,34px);line-height:1.12;letter-spacing:-.5px;max-width:22ch;margin-bottom:10px}
+h1 em{font-style:normal;color:var(--y)}
+.promise{font-size:clamp(15px,4.2vw,19px);font-weight:600;line-height:1.35;color:var(--mute);max-width:34ch;margin-bottom:12px}
+.promise b{color:var(--fg);font-weight:800}
+.proof{align-self:flex-start;font-size:clamp(13px,3.6vw,15px);font-weight:800;color:#0A0A0A;background:var(--y);border-radius:6px;padding:6px 10px;margin-bottom:20px;text-wrap:balance}
 
-.subhead{font-size:clamp(15px,4vw,18px);font-weight:600;color:var(--band-mute);max-width:34ch;margin-bottom:24px}
-.subhead b{color:var(--band-fg);font-weight:800}
-
-.cta{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:10px;
-  width:100%;max-width:420px;background:var(--red);color:#fff;font-weight:900;font-size:17px;letter-spacing:.2px;
-  padding:19px 28px;border-radius:12px;box-shadow:0 10px 36px var(--red-glow);
-  animation:pulse 2.6s ease-in-out infinite;transition:transform .15s}
-.cta:hover{transform:translateY(-2px);background:var(--red-dk)}
-@keyframes pulse{0%,100%{box-shadow:0 10px 36px var(--red-glow)}50%{box-shadow:0 10px 54px rgba(210,33,60,.65)}}
+.act{display:flex;gap:10px;align-items:stretch;max-width:480px}
+.cta{position:relative;overflow:hidden;isolation:isolate;flex:1;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--y);color:#0A0A0A;font-weight:900;font-size:17px;letter-spacing:.2px;padding:18px 20px;border-radius:12px;
+  box-shadow:0 10px 36px var(--y-glow);animation:pulse 2.6s ease-in-out infinite;transition:transform .15s}
+.cta:hover{transform:translateY(-2px);background:var(--y-dk)}
+@keyframes pulse{0%,100%{box-shadow:0 10px 36px var(--y-glow)}50%{box-shadow:0 10px 54px rgba(255,208,0,.6)}}
 .cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;z-index:-1;pointer-events:none;
-  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.5) 50%,transparent 100%);transform:skewX(-20deg);
-  animation:shine 3s ease-in-out infinite}
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.6) 50%,transparent 100%);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
 @keyframes shine{0%{left:-60%}55%,100%{left:130%}}
-.micro{font-size:13px;color:var(--band-mute);margin-top:12px}
-
-/* foto em moldura (peça do layout, sem recorte flutuando) */
-.photo{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--band-line);aspect-ratio:4/5;max-width:440px;width:100%;align-self:center}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:45% 18%;filter:contrast(1.05) saturate(1.02)}
-.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(13,13,13,.94) 100%)}
-.photo .tag{position:absolute;left:16px;bottom:16px;right:16px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
-.photo .who{font-weight:900;font-size:18px;line-height:1.15;color:#fff}
-.photo .who small{display:block;font-weight:600;font-size:13px;color:var(--band-mute)}
-.photo .date{background:var(--red);color:#fff;font-weight:900;font-size:12px;line-height:1;text-align:center;
-  border-radius:10px;padding:8px 10px;letter-spacing:.5px;text-transform:uppercase}
-.photo .date b{display:block;font-size:24px;font-weight:900;letter-spacing:-1px}
+.date{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--y);border-radius:12px;
+  padding:6px 12px;font-family:var(--display);font-stretch:125%;font-weight:900;color:var(--y);line-height:1;text-transform:uppercase}
+.date b{font-size:22px;letter-spacing:-.5px}
+.date small{font-size:11px;letter-spacing:1px;margin-top:3px;color:var(--fg)}
+.micro{font-size:12px;color:var(--mute);margin-top:10px}
 
 /* rodapé */
-.footer{text-align:center;padding:22px 20px 34px;border-top:1px solid var(--band-line)}
-.footer p{color:var(--band-mute);font-size:12px;line-height:1.8}
-.footer .brand{color:var(--band-fg);font-weight:900;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.footer{text-align:center;padding:18px 20px 28px;border-top:1px solid var(--line)}
+.footer p{color:var(--mute);font-size:12px;line-height:1.8}
+.footer .brand{color:var(--fg);font-family:var(--display);font-stretch:125%;font-weight:900;font-size:12px;letter-spacing:1px}
 .footer a{text-decoration:underline;text-underline-offset:2px}
 
 /* ===================== DESKTOP (≥880px) ===================== */
 @media(min-width:880px){
-  .hero-grid{flex-direction:row;align-items:center;gap:56px;padding-top:56px;padding-bottom:70px}
-  .hero-text{flex:1.15}
-  .photo{flex:.85;align-self:auto}
+  .cover .bgimg{left:auto;right:0;height:100%;width:50%;object-position:50% 20%}
+  .cover::before{background:linear-gradient(90deg,var(--bg) 50%,rgba(10,10,10,.6) 58%,rgba(10,10,10,0) 72%)}
+  .cover-in{justify-content:center;padding:48px 40px;min-height:calc(100vh - 34px)}
+  .spacer{display:none}
+  .seal{margin-bottom:28px}
+  .cover-in>*{max-width:600px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="ticker" aria-label="Black Máquina Óptica: Posicionamento, Venda, Recompra. Ao vivo, 25 de novembro, 20h">
+<div class="ticker" aria-label="Black Máquina Óptica. Ao vivo, 25 de novembro, 20h">
   <div class="ticker-track" aria-hidden="true">
-    <span>Black Máquina Óptica</span><span>Posicionamento</span><span>Venda</span><span>Recompra</span><span>25/11 às 20h</span>
-    <span>Black Máquina Óptica</span><span>Posicionamento</span><span>Venda</span><span>Recompra</span><span>25/11 às 20h</span>
+    <span>Black Máquina Óptica</span><span>A maior Black do mercado óptico</span><span>25/11 às 20h</span>
+    <span>Black Máquina Óptica</span><span>A maior Black do mercado óptico</span><span>25/11 às 20h</span>
   </div>
 </div>
 
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <p class="seal"><span class="dot"></span><b>Inédito</b> · ao vivo · <span class="dw">quarta,&nbsp;</span>25/11, às 20h</p>
+<header class="cover">
+  <!-- TODO (foto): subir cindy-black.jpg na Mídia do WordPress (o gerar-embed.cjs troca o src). -->
+  <img class="bgimg" src="cindy-black.jpg" alt="Cindy Batista" width="1015" height="1280" fetchpriority="high">
+  <div class="cover-in">
+    <p class="seal"><span class="dot"></span><b>Ao vivo</b> · quarta, 25/11, às 20h</p>
+    <div class="spacer"></div>
 
-      <div class="mark"><span class="b1">Black</span><span class="b2">Máquina Óptica</span></div>
+    <p class="who"><b>Cindy Batista</b> · mentora de donos de ótica</p>
+    <div class="mark"><span class="b1">Black</span><span class="b2">Máquina Óptica</span></div>
 
-      <h1>A <em>maior Black Friday</em> do mercado óptico.</h1>
+    <h1>A <em>maior Black Friday</em> do mercado óptico.</h1>
+    <p class="promise">Vou liberar a máquina completa para a sua ótica ficar <b>imbatível em 2027</b>.</p>
+    <p class="proof">Uma condição que eu nunca ofereci. Pela primeira e última vez.</p>
 
-      <p class="promise">Vou liberar a máquina completa para a sua ótica ficar <b>imbatível em 2027</b>.</p>
-
-      <p class="proof">Uma condição que eu nunca ofereci. Pela primeira e última vez.</p>
-
+    <div class="act">
       <!-- Grupo VIP Black Máquina Óptica (link sem os parâmetros de rastreio do WhatsApp). -->
       <a href="https://chat.whatsapp.com/CplObMxQqgz0cL3DECT8ct" target="_blank" rel="noopener" class="cta" data-cta="hero"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/><path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Entrar no grupo VIP</a>
-      <p class="micro">O link da live e a condição da Black saem só no grupo.</p>
+      <span class="date"><b>25/11</b><small>20h</small></span>
     </div>
-
-    <figure class="photo">
-      <!-- TODO (foto): subir cindy-black.jpg na Mídia do WordPress e trocar o src pela URL absoluta antes de colar no Elementor. -->
-      <img src="cindy-black.jpg" alt="Cindy Batista" width="1015" height="1280" fetchpriority="high">
-      <figcaption class="tag">
-        <span class="who">Cindy Batista<small>Mentora de donos de ótica</small></span>
-        <span class="date"><b>25/11</b>20H</span>
-      </figcaption>
-    </figure>
+    <p class="micro">O link da live e a condição da Black saem só no grupo.</p>
   </div>
 </header>
 
