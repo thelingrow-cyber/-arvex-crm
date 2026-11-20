@@ -47,21 +47,19 @@ a{text-decoration:none;color:inherit}
 
 /* ========================= CAPA ========================= */
 .cover{position:relative;overflow:hidden;background:var(--bg)}
-.cover .bgimg{position:absolute;top:0;left:0;height:62%;width:100%;max-width:none;object-fit:cover;object-position:50% 12%}
+.cover .bgimg{position:absolute;top:0;left:0;height:52%;width:100%;max-width:none;object-fit:cover;object-position:50% 12%}
 .cover::before{content:"";position:absolute;inset:0;z-index:1;
-  background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 12%,rgba(10,10,10,0) 30%,rgba(10,10,10,.88) 50%,var(--bg) 62%)}
-.cover-in{position:relative;z-index:2;width:100%;max-width:1120px;margin:0 auto;padding:18px 20px 30px;display:flex;flex-direction:column;min-height:calc(100svh - 34px)}
+  background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 12%,rgba(10,10,10,0) 24%,rgba(10,10,10,.88) 42%,var(--bg) 52%)}
+.cover-in{position:relative;z-index:2;width:100%;max-width:1120px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-direction:column}
 .seal{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1.4px;
   text-transform:uppercase;border:1px solid var(--line);background:rgba(10,10,10,.55);backdrop-filter:blur(6px);
   border-radius:99px;padding:7px 13px;white-space:nowrap}
 .seal .dot{width:7px;height:7px;border-radius:50%;background:var(--y);box-shadow:0 0 10px var(--y);animation:blink 1.6s ease-in-out infinite}
 .seal b{color:var(--y);font-weight:900}
 @keyframes blink{50%{opacity:.35}}
-.spacer{flex:1;min-height:34vh}
-.who{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
-.who b{color:var(--fg)}
+.spacer{height:22vh}
 
-.mark{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-1px;margin-bottom:16px}
+.mark{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-1px;margin-bottom:12px}
 .mark .b1{display:block;font-size:clamp(44px,13vw,92px);color:var(--y)}
 .mark .b2{display:block;font-size:clamp(22px,6.6vw,46px);color:var(--fg)}
 
@@ -69,7 +67,7 @@ h1{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(
 h1 em{font-style:normal;color:var(--y)}
 .promise{font-size:clamp(15px,4.2vw,19px);font-weight:600;line-height:1.35;color:var(--mute);max-width:34ch;margin-bottom:12px}
 .promise b{color:var(--fg);font-weight:800}
-.proof{align-self:flex-start;font-size:clamp(13px,3.6vw,15px);font-weight:800;color:#0A0A0A;background:var(--y);border-radius:6px;padding:6px 10px;margin-bottom:20px;text-wrap:balance}
+.proof{align-self:flex-start;font-size:clamp(13px,3.6vw,15px);font-weight:800;color:#0A0A0A;background:var(--y);border-radius:6px;padding:6px 10px;margin-bottom:16px;text-wrap:balance}
 
 .act{display:flex;gap:10px;align-items:stretch;max-width:480px}
 .cta{position:relative;overflow:hidden;isolation:isolate;flex:1;display:flex;align-items:center;justify-content:center;gap:10px;
@@ -80,10 +78,6 @@ h1 em{font-style:normal;color:var(--y)}
 .cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;z-index:-1;pointer-events:none;
   background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.6) 50%,transparent 100%);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
 @keyframes shine{0%{left:-60%}55%,100%{left:130%}}
-.date{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--y);border-radius:12px;
-  padding:6px 12px;font-family:var(--display);font-stretch:125%;font-weight:900;color:var(--y);line-height:1;text-transform:uppercase}
-.date b{font-size:22px;letter-spacing:-.5px}
-.date small{font-size:11px;letter-spacing:1px;margin-top:3px;color:var(--fg)}
 .micro{font-size:12px;color:var(--mute);margin-top:10px}
 
 /* rodapé */
@@ -120,7 +114,6 @@ h1 em{font-style:normal;color:var(--y)}
     <p class="seal"><span class="dot"></span><b>Ao vivo</b> · quarta, 25/11, às 20h</p>
     <div class="spacer"></div>
 
-    <p class="who"><b>Cindy Batista</b> · mentora de donos de ótica</p>
     <div class="mark"><span class="b1">Black</span><span class="b2">Máquina Óptica</span></div>
 
     <h1>A <em>maior Black Friday</em> do mercado óptico.</h1>
@@ -130,7 +123,6 @@ h1 em{font-style:normal;color:var(--y)}
     <div class="act">
       <!-- Grupo VIP Black Máquina Óptica (link sem os parâmetros de rastreio do WhatsApp). -->
       <a href="https://chat.whatsapp.com/CplObMxQqgz0cL3DECT8ct" target="_blank" rel="noopener" class="cta" data-cta="hero"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/><path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Entrar no grupo VIP</a>
-      <span class="date"><b>25/11</b><small>20h</small></span>
     </div>
     <p class="micro">O link da live e a condição da Black saem só no grupo.</p>
   </div>
