@@ -9,7 +9,7 @@
 ## Atualização — 19/11/2026 (Claude Code, Orion → @dev): Radar de referências
 
 - Pedido do Vitor: acompanhar todo dia os virais americanos e brasileiros por linha editorial, puxar os produtores de notícia, avisar notícia quente, mapear as referências que ele manda e mostrar tudo num site.
-- No ar: https://radar-vs-9o8ca3.vercel.app (abas Virais, Notícias, Minhas, Banco; filtros de linha e de país). Story `docs/stories/radar-referencias.story.md` (AC1–AC8 feitos).
+- No ar: https://radar-vs.vercel.app (abas Virais, Notícias, Minhas, Banco; filtros de linha e de país). Story `docs/stories/radar-referencias.story.md` (AC1–AC8 feitos).
 - Peças: `concorrentes.json` com 26 perfis (13 BR, 13 EUA; campos pais/papel/linha) → `coletar.py` diário → `tools/radar/radar.py` (score = views ÷ mediana do perfil, classificação via `claude -p` sonnet, frescor inédito/batida, alerta WhatsApp máx. 2/dia, deploy Vercel). Tarefa `ARVEX Radar - diario` às 05:00. O maestro grava link de reel do Vitor em `07-Radar/fila.json` e o radar mapeia e responde.
 - Próximo: AC9 (gerador: referência escolhida → roteiro no roteiro da manhã); acompanhar o 1º alerta real; Vitor corta ou acrescenta perfis.
 - Disco C: com 3,9 GB livres. O radar apaga a mídia da coleta com mais de 3 dias.

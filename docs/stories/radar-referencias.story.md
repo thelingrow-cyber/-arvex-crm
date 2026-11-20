@@ -33,7 +33,7 @@ mostrar tudo num site para ele (Vercel, link privado).
 
 ## Dev Notes (19/11/2026)
 
-- Site: https://radar-vs-9o8ca3.vercel.app (projeto Vercel `radar-vs-9o8ca3`, time viziom1, noindex + robots). `radar.py --publicar` faz o deploy.
+- Site: https://radar-vs.vercel.app (projeto Vercel `radar-vs`, conta da ARVEX (a mesma do arvex-crm), noindex + robots). `radar.py --publicar` faz o deploy.
 - Tarefa do Windows `ARVEX Radar - diario` às 05:00 (acorda o PC): `coletar.py` → `radar.py --publicar --avisar`. Log em `07-Radar/radar.log`.
 - Classificação via `claude -p --model sonnet` em lotes de 12 (assinatura, sem API key). Cache em `07-Radar/classificados.json`.
 - Mediana do perfil ignora reels com < 3% do teto (trial reels inflavam o score para 280×).
