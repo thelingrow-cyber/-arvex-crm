@@ -1,0 +1,20 @@
+{
+ "titulo": "5.100 MILIONÁRIOS DE UM DIA PRO OUTRO",
+ "titulo_tam": 48,
+ "topo": null,
+ "dividida": [
+  {"de": 2.56, "ate": 4.54, "video": "docs/conteudo/maquina/02-Rascunhos/2026-11-20-anthropic-barco/ref/cnn.mp4", "inicio": 25.0, "crop": "1080:960:0:220"},
+  {"de": 4.54, "ate": 5.76, "video": "docs/conteudo/maquina/02-Rascunhos/2026-11-20-anthropic-barco/ref/cnn.mp4", "inicio": 10.0, "crop": "1080:1000:0:120"},
+  {"de": 17.64, "ate": 19.82, "video": "docs/conteudo/maquina/02-Rascunhos/2026-11-20-anthropic-barco/ref/cnn.mp4", "inicio": 26.5, "crop": "1080:960:0:220"},
+  {"de": 19.82, "ate": 23.86, "arquivo": "docs/conteudo/maquina/02-Rascunhos/2026-11-20-anthropic-barco/img/escritorio.jpg"},
+  {"de": 24.96, "ate": 27.36, "arquivo": "docs/conteudo/maquina/02-Rascunhos/2026-11-20-anthropic-barco/img/veleiro2.jpg"},
+  {"de": 31.28, "ate": 33.84, "arquivo": "docs/conteudo/maquina/02-Rascunhos/2026-11-20-anthropic-barco/img/remadores.jpg"},
+  {"de": 33.84, "ate": 36.2, "arquivo": "docs/conteudo/maquina/02-Rascunhos/2026-11-20-anthropic-barco/img/veleiro.jpg"},
+  {"de": 50.49, "ate": 53.53, "arquivo": "docs/conteudo/maquina/02-Rascunhos/2026-11-20-anthropic-barco/img/veleiro.jpg"}
+ ],
+ "laterais": [
+  {"de": 5.8, "ate": 10.5, "lado": "ESQ", "numero": 5.3, "sufixo": " mil", "linhas": ["FUNCIONÁRIOS"]},
+  {"de": 7.56, "ate": 10.5, "lado": "DIR", "numero": 5.1, "sufixo": " mil", "linhas": ["COM MAIS DE", "US$ 1 MILHÃO"]},
+  {"de": 10.54, "ate": 12.74, "lado": "DIR", "numero": 600, "linhas": ["COM MAIS DE", "US$ 100 MILHÕES"]}
+ ]
+}
