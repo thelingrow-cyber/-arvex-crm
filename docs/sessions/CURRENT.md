@@ -1,5 +1,13 @@
 # Ponto de retomada
 
+
+## ▶ RETOMAR AQUI — 23/11/2026 (Claude Code): página nova + trailer da Black Máquina Óptica
+
+- **Página** (`docs/lancamento-black-maquina-optica/pagina/`): virou capa de uma dobra, preto + amarelo #FFD000, Archivo larga na logo e Inter na headline, foto da Cindy de fundo. H1 "A maior Black Friday do mercado óptico." · sub "Vou liberar a máquina completa para a sua ótica ficar imbatível em 2027." · prova "Uma condição que eu nunca ofereci. Pela primeira e última vez." Vitor cola o `embed-elementor.html` no Elementor (cópia em Desktop/BLACK-CAPA-AMARELA-v3.txt). Commits 3ef4e1c → 14cfb88. Aviso de página nova mandado no grupo "Tráfego mentoria Cindy" (20/11).
+- **Trailer de antecipação** (para grupos de lançamentos antigos; live quarta 25/11 20h): pasta `tools/video-recut/videos/2026-11-cindy-black-trailer/` (copy.txt + tts.cjs). Texto do Vitor, lapidado: "Existe uma razão pra algumas óticas venderem o ano inteiro… e a maioria dos donos nunca vai descobrir qual é. Até agora. Nessa quarta-feira, eu vou abrir essa máquina… [pilares só em cartela] completa, pela primeira vez. Algo que eu nunca entreguei… uma Black nunca antes vista, que você nunca mais vai ver." Fim = contagem regressiva até QUARTA · 25/11 · 20H + "entre no grupo VIP". Direção: suspense (3 atos: segredo → revelação → clímax), letterbox, preto/amarelo, grão, silêncio de 1 s antes do "nunca mais vai ver".
+- **Bloqueios:** (1) ElevenLabs recusou por pagamento pendente → pagar ou Cindy grava o áudio; Vitor vai mandar novos cortes da Cindy. (2) Disco C: ~1,5 GB livres → limpar Temp/caches antes de renderizar. (3) Higgsfield (3 dias grátis, conector https://claude-mcp.higgsfield.ai/mcp) não autenticou: erros "Server not found" e "incompatibilidade de conta"; Claude Code agora na conta Lingrow, login feito em janela anônima; falta reconectar pelo /mcp ou reiniciar. Plano B: gerar planos de cinema pelo Kie.ai.
+- **Próximo:** confirmar Higgsfield → gerar plano de teste (lente macro no escuro) → voz → montar trailer → prévia ao Vitor antes de mandar nos grupos (BLACK RECORDE #04, IMERSÃO BLACK 100K, BLACK Tiger Liberada x2, CAMPANHA BLACK FRIDAY — ele decide quais).
+
 ## Atualização — 19/11/2026 (Claude Code, Orion → @analyst): 5 aulas de IA estudadas
 - Vídeos do Alan Nicolas (sites com IA 28/10, parar de pagar software 09/11, segurança 11/11) e do Léo Soares (Black Friday com IA 04/11, IA no time comercial 11/11).
 - Transcrições completas em `docs/aprendizados-ia/inbox/2026-11-19/` (yt-dlp, legenda automática). Resumos em `docs/aprendizados-ia/aulas/` (molde da aula do REA). Frames usados em segurança e software; nos outros 3 o download travou.
