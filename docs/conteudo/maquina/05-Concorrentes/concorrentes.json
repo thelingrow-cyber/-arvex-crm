@@ -26,7 +26,8 @@
     {"usuario": "mila.sokolskiy",     "nome": "Mila",               "lang": "en", "pais": "EUA", "papel": "referencia", "linha": "identidade", "por_que": "2 envios do Vitor"},
     {"usuario": "herman.1ind",        "nome": "Herman Lind",        "lang": "en", "pais": "EUA", "papel": "referencia", "linha": "identidade", "por_que": "manifesto, confronto"},
     {"usuario": "alexbsidhu",         "nome": "Alex Sidhu",         "lang": "en", "pais": "EUA", "papel": "referencia", "linha": "ia",         "por_que": "mecanismo de IA na operação"},
-    {"usuario": "alliekmiller",       "nome": "Allie K. Miller",    "lang": "en", "pais": "EUA", "papel": "referencia", "linha": "ia",         "por_que": "IA para negócio, demo de tela"},
+    {"usuario": "nick_saraev",        "nome": "Nick Saraev",        "lang": "en", "pais": "EUA", "papel": "referencia", "linha": "ia",         "por_que": "automação com IA para negócio (indicado pelo Vitor 24/11)"},
+    {"usuario": "alliekmiller",      "nome": "Allie K. Miller",    "lang": "en", "pais": "EUA", "papel": "referencia", "linha": "ia",         "por_que": "IA para negócio, demo de tela"},
     {"usuario": "garyvee",            "nome": "Gary Vaynerchuk",    "lang": "en", "pais": "EUA", "papel": "referencia", "linha": "negocio",    "por_que": "volume, opinião"},
     {"usuario": "moneymindnews",      "nome": "Money Mind",         "lang": "en", "pais": "EUA", "papel": "noticia",    "linha": "noticia",    "por_que": "notícia de negócio"}
   ]

@@ -81,6 +81,7 @@ tools/maquina/cindy-viziom.log
 docs/conteudo/maquina/07-Radar/fila.json
 docs/conteudo/maquina/07-Radar/alertas.json
 docs/conteudo/maquina/07-Radar/radar.log
+docs/conteudo/maquina/07-Radar/diario.out
 docs/conteudo/maquina/07-Radar/*.tmp
 
 tools/maquina/.trafego-black.json
