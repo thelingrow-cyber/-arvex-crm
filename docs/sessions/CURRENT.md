@@ -1,7 +1,14 @@
 # Ponto de retomada
 
 
-## ▶ RETOMAR AQUI — 23/11/2026 (Claude Code): página nova + trailer da Black Máquina Óptica
+## ▶ RETOMAR AQUI — 23/11/2026 noite (Claude Code): trailer da Black PRONTO e ENVIADO
+
+- **Trailer feito e mandado pelo Vitor nos grupos** (23/11 ~22h). Arquivo final no Drive: `Cindy - Black Máquina Óptica/TRAILER BLACK MAQUINA OPTICA.mp4` (50,5 s; o `TRAILER-BLACK-PREVIA.mp4` lá é a versão velha, sem legenda).
+- Montagem: `tools/video-recut/videos/2026-11-cindy-black-trailer/build.cjs` (HyperFrames; `node build.cjs` → `render.sh` em 4 pedaços, ~14 min, RAM no limite → `node build.cjs --mix`). Voz = "Audio Cindy cinema .m4a" do Drive recortada em 8 falas (tabela V). Planos de IA gerados pelo Vitor no Higgsfield (claude.ai) com foto de referência da Cindy, em `ia/`; trilha e efeitos sintetizados no próprio build (Kie.ai está com saldo 0). Legenda de cinema palavra a palavra, título BLACK dourado, relógio regressivo com tique-taque, ENTRE NO GRUPO VIP + setas "TOQUE NO LINK ABAIXO".
+- **Grupos:** 74 grupos "AULA: OS NOVOS DONOS" (4.050 pessoas únicas) mapeados em `docs/lancamento-black-maquina-optica/grupos-novos-donos.json`; 72 renomeados para "🔒 A MÁQUINA ABRE QUARTA · 20H" (`tools/maquina/renomear_black.py`). Ficou de fora "OS NOVOS DONOS - OFICIAL" (23, pode ser de alunos — perguntar).
+- **Pendências:** depois da live, renomear os grupos de volta/novo nome se ele quiser; Pixel e política de privacidade da página.
+
+## 23/11/2026 (Claude Code): página nova + trailer da Black Máquina Óptica (planejamento)
 
 - **Página** (`docs/lancamento-black-maquina-optica/pagina/`): virou capa de uma dobra, preto + amarelo #FFD000, Archivo larga na logo e Inter na headline, foto da Cindy de fundo. H1 "A maior Black Friday do mercado óptico." · sub "Vou liberar a máquina completa para a sua ótica ficar imbatível em 2027." · prova "Uma condição que eu nunca ofereci. Pela primeira e última vez." Vitor cola o `embed-elementor.html` no Elementor (cópia em Desktop/BLACK-CAPA-AMARELA-v3.txt). Commits 3ef4e1c → 14cfb88. Aviso de página nova mandado no grupo "Tráfego mentoria Cindy" (20/11).
 - **Trailer de antecipação** (para grupos de lançamentos antigos; live quarta 25/11 20h): pasta `tools/video-recut/videos/2026-11-cindy-black-trailer/` (copy.txt + tts.cjs). Texto do Vitor, lapidado: "Existe uma razão pra algumas óticas venderem o ano inteiro… e a maioria dos donos nunca vai descobrir qual é. Até agora. Nessa quarta-feira, eu vou abrir essa máquina… [pilares só em cartela] completa, pela primeira vez. Algo que eu nunca entreguei… uma Black nunca antes vista, que você nunca mais vai ver." Fim = contagem regressiva até QUARTA · 25/11 · 20H + "entre no grupo VIP". Direção: suspense (3 atos: segredo → revelação → clímax), letterbox, preto/amarelo, grão, silêncio de 1 s antes do "nunca mais vai ver".
