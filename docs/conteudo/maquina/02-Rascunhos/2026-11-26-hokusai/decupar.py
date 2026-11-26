@@ -11,7 +11,8 @@ KEEP = json.load(open(os.path.join(RAIZ, "tools", "video-recut", "work", "novo-2
 
 # o Vitor repetiu: fica a 2ª, sai a 1ª
 FORA = [
-    (0.0, 3.10),     # "Nada antes dos 70 anos prestava para esse cara." (gancho refeito logo depois)
+    (9.0, 13.0),     # 26/11 v2: o gancho "Nada antes dos 70 anos prestava para esse cara" FICA; sai a repetição dele
+                     # "achava que nada do que ele tinha desenhado antes dos 70 prestava"
     (56.0, 58.75),   # "o interessante aqui é que ele não achava" → "o mais louco que eu acho aqui…"
     (77.40, 81.50),  # "porque achava que ainda tinha muito" → "porque tinha acabado de começar"
     (83.15, 999),    # "Obrigado." (alucinação no fim)

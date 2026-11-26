@@ -3,27 +3,96 @@
  "titulo_tam": 42,
  "topo": {
   "seq": [
-   {"de": 0.0, "url": "https://commons.wikimedia.org/wiki/File:Tsunami by hokusai 19th century.jpg"},
-   {"de": 2.7, "url": "https://commons.wikimedia.org/wiki/File:Hokusai as an old man.jpg"},
-   {"de": 6.1, "url": "https://commons.wikimedia.org/wiki/File:Katsushika Hokusai - Thirty-Six Views of Mount Fuji- The Great Wave Off the Coast of Kanagawa - Google Art Project.jpg"},
-   {"de": 9.4, "url": "https://commons.wikimedia.org/wiki/File:Hokusai Manga 02.jpg"},
-   {"de": 11.3, "url": "https://commons.wikimedia.org/wiki/File:Hokusai One Hundred Views of Mt.Fuji（富嶽百景） Into the Window(窗中).jpg"},
-   {"de": 16.9, "url": "https://commons.wikimedia.org/wiki/File:Bird page from The Manga - Vanderbilt Fine Arts Gallery - 1974.030.tif"},
-   {"de": 20.3, "url": "https://commons.wikimedia.org/wiki/File:Hokusai, Tiger in the Snow.jpg"},
-   {"de": 26.5, "url": "https://commons.wikimedia.org/wiki/File:Katsushika Hokusai - Fine Wind, Clear Morning (Gaifū kaisei) - Google Art Project.jpg"},
-   {"de": 31.9, "url": "https://commons.wikimedia.org/wiki/File:Siemens train 772M departing Platform 2 at Sunshine Railway Station running a Down service to Sunbury.jpg"},
-   {"de": 36.8, "url": "https://commons.wikimedia.org/wiki/File:Hokusai as an old man.jpg"},
-   {"de": 39.6, "url": "https://commons.wikimedia.org/wiki/File:Tsunami by hokusai 19th century.jpg"}
+   {
+    "de": 0.0,
+    "url": "https://commons.wikimedia.org/wiki/File:Hokusai as an old man.jpg"
+   },
+   {
+    "de": 3.1,
+    "url": "https://commons.wikimedia.org/wiki/File:Tsunami by hokusai 19th century.jpg"
+   },
+   {
+    "de": 9.1,
+    "url": "https://commons.wikimedia.org/wiki/File:Hokusai Manga 02.jpg"
+   },
+   {
+    "de": 11.0,
+    "url": "https://commons.wikimedia.org/wiki/File:Hokusai One Hundred Views of Mt.Fuji（富嶽百景） Into the Window(窗中).jpg"
+   },
+   {
+    "de": 16.6,
+    "url": "https://commons.wikimedia.org/wiki/File:Bird page from The Manga - Vanderbilt Fine Arts Gallery - 1974.030.tif"
+   },
+   {
+    "de": 20.0,
+    "url": "https://commons.wikimedia.org/wiki/File:Hokusai, Tiger in the Snow.jpg"
+   },
+   {
+    "de": 26.0,
+    "url": "https://commons.wikimedia.org/wiki/File:Katsushika Hokusai - Fine Wind, Clear Morning (Gaifū kaisei) - Google Art Project.jpg"
+   },
+   {
+    "de": 31.6,
+    "url": "https://commons.wikimedia.org/wiki/File:Siemens train 772M departing Platform 2 at Sunshine Railway Station running a Down service to Sunbury.jpg"
+   },
+   {
+    "de": 36.5,
+    "url": "https://commons.wikimedia.org/wiki/File:Hokusai as an old man.jpg"
+   },
+   {
+    "de": 39.3,
+    "url": "https://commons.wikimedia.org/wiki/File:Tsunami by hokusai 19th century.jpg"
+   }
   ]
  },
  "laterais": [
-  {"de": 6.6, "ate": 9.0, "lado": "ESQ", "url": "https://commons.wikimedia.org/wiki/File:Hokusai portrait.png"},
-  {"de": 9.6, "ate": 11.2, "lado": "DIR", "url": "https://commons.wikimedia.org/wiki/File:Hokusai Manga 04.jpg"},
-  {"de": 12.0, "ate": 13.9, "lado": "ESQ", "url": "https://commons.wikimedia.org/wiki/File:Hokusai-sketches---hokusai-manga-vol6-crop.jpg"},
-  {"de": 17.0, "ate": 19.9, "lado": "ESQ", "url": "https://commons.wikimedia.org/wiki/File:Animal page from The Manga - Vanderbilt Fine Arts Gallery - 1974.029.tif"},
-  {"de": 18.2, "ate": 19.9, "lado": "DIR", "url": "https://commons.wikimedia.org/wiki/File:Page from The Manga - Vanderbilt Fine Arts Gallery - 1972.074.tif"},
-  {"de": 22.9, "ate": 25.9, "lado": "DIR", "url": "https://commons.wikimedia.org/wiki/File:Hokusai-fuji-koryuu.png"},
-  {"de": 28.9, "ate": 31.8, "lado": "ESQ", "url": "https://commons.wikimedia.org/wiki/File:Red Fuji southern wind clear morning.jpg"},
-  {"de": 33.9, "ate": 36.7, "lado": "DIR", "url": "https://commons.wikimedia.org/wiki/File:Train departing platform 2 - geograph.org.uk - 7894503.jpg"}
+  {
+   "de": 6.3,
+   "ate": 8.7,
+   "lado": "ESQ",
+   "url": "https://commons.wikimedia.org/wiki/File:Hokusai portrait.png"
+  },
+  {
+   "de": 9.3,
+   "ate": 10.9,
+   "lado": "DIR",
+   "url": "https://commons.wikimedia.org/wiki/File:Hokusai Manga 04.jpg"
+  },
+  {
+   "de": 11.7,
+   "ate": 13.6,
+   "lado": "ESQ",
+   "url": "https://commons.wikimedia.org/wiki/File:Hokusai-sketches---hokusai-manga-vol6-crop.jpg"
+  },
+  {
+   "de": 16.7,
+   "ate": 19.6,
+   "lado": "ESQ",
+   "url": "https://commons.wikimedia.org/wiki/File:Animal page from The Manga - Vanderbilt Fine Arts Gallery - 1974.029.tif"
+  },
+  {
+   "de": 17.9,
+   "ate": 19.6,
+   "lado": "DIR",
+   "url": "https://commons.wikimedia.org/wiki/File:Page from The Manga - Vanderbilt Fine Arts Gallery - 1972.074.tif"
+  },
+  {
+   "de": 22.6,
+   "ate": 25.6,
+   "lado": "DIR",
+   "url": "https://commons.wikimedia.org/wiki/File:Hokusai-fuji-koryuu.png"
+  },
+  {
+   "de": 28.6,
+   "ate": 31.5,
+   "lado": "ESQ",
+   "url": "https://commons.wikimedia.org/wiki/File:Red Fuji southern wind clear morning.jpg"
+  },
+  {
+   "de": 33.6,
+   "ate": 36.4,
+   "lado": "DIR",
+   "url": "https://commons.wikimedia.org/wiki/File:Train departing platform 2 - geograph.org.uk - 7894503.jpg"
+  }
  ]
 }
