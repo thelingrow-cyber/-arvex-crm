@@ -1,0 +1,140 @@
+{
+ "titulo": "VOCÊ AINDA VENDE PEIXE SECO?",
+ "titulo_tam": 42,
+ "topo": {
+  "seq": [
+   {
+    "de": 0.0,
+    "url": "https://commons.wikimedia.org/wiki/File:DZ6 2383 An old fishing boat weathered and rusted resting quietly at the harbor as evening settles in.jpg"
+   },
+   {
+    "de": 2.4,
+    "url": "https://commons.wikimedia.org/wiki/File:Samsung headquarters.jpg"
+   },
+   {
+    "de": 4.6,
+    "url": "https://commons.wikimedia.org/wiki/File:Korea-Busan-Haeundae Market-Dried fish-01.jpg"
+   },
+   {
+    "de": 6.4,
+    "url": "https://commons.wikimedia.org/wiki/File:Lee Byung-chul.jpg"
+   },
+   {
+    "de": 12.1,
+    "url": "https://commons.wikimedia.org/wiki/File:Samsung Galaxy S20.jpg"
+   },
+   {
+    "de": 14.9,
+    "url": "https://commons.wikimedia.org/wiki/File:Nintendo headquarters (1930).jpg"
+   },
+   {
+    "de": 17.6,
+    "url": "https://commons.wikimedia.org/wiki/File:Nintendo Hanafuda.jpg"
+   },
+   {
+    "de": 19.0,
+    "url": "https://commons.wikimedia.org/wiki/File:Nintendo 1889.jpg"
+   },
+   {
+    "de": 23.4,
+    "url": "https://commons.wikimedia.org/wiki/File:Famicom game console.jpg"
+   },
+   {
+    "de": 24.9,
+    "url": "https://commons.wikimedia.org/wiki/File:Game Boy and Tetris.jpg"
+   },
+   {
+    "de": 25.9,
+    "url": "https://commons.wikimedia.org/wiki/File:Dried Anchovies in Busan Korea Market.jpg"
+   },
+   {
+    "de": 29.0,
+    "url": "https://commons.wikimedia.org/wiki/File:Hanafuda Koi-Koi Setup 2.jpg"
+   },
+   {
+    "de": 31.7,
+    "url": "https://commons.wikimedia.org/wiki/File:DZ6 2410 Fishing boats rest at dusk as the last light paints the harbor in shades of blue.jpg"
+   },
+   {
+    "de": 33.9,
+    "url": "https://commons.wikimedia.org/wiki/File:BalticServers data center.jpg"
+   },
+   {
+    "de": 37.9,
+    "url": "https://commons.wikimedia.org/wiki/File:Boat Abandoned On The Beach - Flickr - A Guy Taking Pictures.jpg"
+   },
+   {
+    "de": 42.3,
+    "url": "https://commons.wikimedia.org/wiki/File:Korea-Busan-Haeundae Market-Dried fish-01.jpg"
+   }
+  ]
+ },
+ "laterais": [
+  {
+   "de": 7.0,
+   "ate": 10.4,
+   "lado": "ESQ",
+   "url": "https://commons.wikimedia.org/wiki/File:삼성상회.jpg"
+  },
+  {
+   "de": 7.6,
+   "ate": 10.4,
+   "lado": "DIR",
+   "url": "https://commons.wikimedia.org/wiki/File:Korea-Busan-Haeundae Market-Dried fish-02.jpg"
+  },
+  {
+   "de": 10.7,
+   "ate": 11.9,
+   "lado": "DIR",
+   "url": "https://commons.wikimedia.org/wiki/File:Korean.cuisine-Geoneopo-01.jpg"
+  },
+  {
+   "de": 12.6,
+   "ate": 14.7,
+   "lado": "ESQ",
+   "url": "https://commons.wikimedia.org/wiki/File:SAMSUNG Galaxy S24 Ultra.jpg"
+  },
+  {
+   "de": 13.2,
+   "ate": 14.7,
+   "lado": "DIR",
+   "url": "https://commons.wikimedia.org/wiki/File:Samsung headquarters.jpg"
+  },
+  {
+   "de": 15.5,
+   "ate": 18.8,
+   "lado": "ESQ",
+   "url": "https://commons.wikimedia.org/wiki/File:Nintendo headquarters in 1930s.jpg"
+  },
+  {
+   "de": 16.4,
+   "ate": 18.8,
+   "lado": "DIR",
+   "url": "https://commons.wikimedia.org/wiki/File:Hanafuda - DSCN4658.JPG"
+  },
+  {
+   "de": 19.4,
+   "ate": 23.2,
+   "lado": "DIR",
+   "url": "https://commons.wikimedia.org/wiki/File:Hanafuda - DSCN4656.JPG"
+  },
+  {
+   "de": 23.6,
+   "ate": 25.8,
+   "lado": "ESQ",
+   "url": "https://commons.wikimedia.org/wiki/File:Game-Boy-Original.jpg"
+  },
+  {
+   "de": 24.2,
+   "ate": 25.8,
+   "lado": "DIR",
+   "url": "https://commons.wikimedia.org/wiki/File:HVC-SM cassette face 20090828.jpg"
+  },
+  {
+   "de": 38.4,
+   "ate": 41.9,
+   "lado": "ESQ",
+   "url": "https://commons.wikimedia.org/wiki/File:DZ6 2416 An old wooden boat rests quietly at the harbor as the evening light shimmers on the water and the pier hums in the distance.jpg"
+  }
+ ]
+}
