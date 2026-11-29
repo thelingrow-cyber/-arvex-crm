@@ -86,3 +86,10 @@ docs/conteudo/maquina/07-Radar/*.tmp
 
 tools/maquina/.trafego-black.json
 tools/maquina/trafego-black.log
+
+# Cindy de Bolso: transcrições das aulas pagas da Cindy (conteúdo dela, fora do git)
+tools/cindy-de-bolso/base/
+tools/cindy-de-bolso/destilado/
+tools/cindy-de-bolso/conhecimento/
+supabase/functions/cindy-de-bolso/conhecimento.ts
+tools/cindy-de-bolso/testes/

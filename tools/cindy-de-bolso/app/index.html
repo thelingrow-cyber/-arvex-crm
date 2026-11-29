@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cindy de Bolso · Máquina Óptica</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="cindy.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#0A0A0A; --painel:#141414; --painel2:#1C1C1C; --linha:#2A2A2A;
+  --amarelo:#FFD000; --texto:#F2F2F2; --suave:#A3A3A3; --erro:#FF6B6B;
+  --raio:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--preto);color:var(--texto);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+.marca{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;letter-spacing:.02em;line-height:1}
+.marca b{color:var(--amarelo);font-weight:900}
+.oculto{display:none!important}
+
+/* Entrada */
+#entrada{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px 16px;
+  background:radial-gradient(60% 45% at 50% 0%,rgba(255,208,0,.14),transparent 70%),var(--preto)}
+.cartao{width:100%;max-width:400px;text-align:center}
+.cartao img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--amarelo);margin-bottom:20px}
+.cartao .marca{font-size:28px}
+.cartao h1{font-size:15px;font-weight:600;color:var(--suave);margin:10px 0 28px;letter-spacing:.04em;text-transform:uppercase}
+.cartao p{color:var(--suave);font-size:15px;margin-bottom:16px}
+.campo{width:100%;padding:15px 16px;border-radius:12px;border:1px solid var(--linha);background:var(--painel);font-size:16px;outline:none}
+.campo:focus{border-color:var(--amarelo)}
+.botao{width:100%;margin-top:12px;padding:15px;border:0;border-radius:12px;background:var(--amarelo);color:#0A0A0A;font-weight:800;font-size:16px;cursor:pointer}
+.botao:disabled{opacity:.6;cursor:wait}
+.aviso{min-height:22px;margin-top:12px;font-size:14px;color:var(--erro)}
+
+/* Chat */
+#app{height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linha);background:rgba(10,10,10,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:2}
+header img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--amarelo)}
+header .titulo{flex:1;min-width:0}
+header .titulo strong{display:block;font-size:16px}
+header .titulo span{font-size:12px;color:var(--suave)}
+.icone{background:none;border:1px solid var(--linha);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--suave);cursor:pointer;white-space:nowrap}
+.icone:hover{border-color:var(--amarelo);color:var(--texto)}
+main{flex:1;overflow-y:auto;padding:20px 16px 8px}
+.coluna{max-width:760px;margin:0 auto}
+.boasvindas{text-align:center;padding:12px 0 8px}
+.boasvindas .marca{font-size:22px;margin-bottom:10px}
+.boasvindas p{color:var(--suave);font-size:15px;max-width:520px;margin:0 auto 22px}
+.funcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
+.funcao{background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio);padding:16px;cursor:pointer;transition:border-color .15s,transform .15s}
+.funcao:hover{border-color:var(--amarelo);transform:translateY(-1px)}
+.funcao .em{font-size:22px;display:block;margin-bottom:6px}
+.funcao strong{display:block;font-size:15px}
+.funcao span{font-size:13px;color:var(--suave)}
+.msg{display:flex;margin:14px 0}
+.msg.eu{justify-content:flex-end}
+.bolha{max-width:88%;padding:12px 15px;border-radius:var(--raio);word-wrap:break-word;overflow-wrap:anywhere}
+.eu .bolha{background:var(--amarelo);color:#0A0A0A;border-bottom-right-radius:4px}
+.ela .bolha{background:var(--painel);border:1px solid var(--linha);border-bottom-left-radius:4px}
+.ela .bolha p{margin:0 0 10px}.ela .bolha p:last-child{margin-bottom:0}
+.ela .bolha ul,.ela .bolha ol{margin:0 0 10px 20px}
+.ela .bolha li{margin:3px 0}
+.ela .bolha h3{font-size:15px;color:var(--amarelo);margin:12px 0 6px}
+.ela .bolha strong{color:#fff}
+.miniaturas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.miniaturas img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.acoes{margin-top:8px;display:flex;gap:8px}
+.acoes button{background:none;border:0;color:var(--suave);font-size:12px;cursor:pointer;padding:2px 0}
+.acoes button:hover{color:var(--amarelo)}
+.digitando span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--suave);animation:pulo 1.2s infinite}
+.digitando span:nth-child(2){animation-delay:.15s}.digitando span:nth-child(3){animation-delay:.3s}
+@keyframes pulo{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.erro .bolha{border-color:var(--erro);color:var(--erro)}
+
+/* Barra de envio */
+footer{border-top:1px solid var(--linha);background:var(--preto);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.anexos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.anexo{position:relative}
+.anexo img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--linha)}
+.anexo button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:#333;color:#fff;font-size:12px;cursor:pointer;line-height:20px}
+.barra{display:flex;align-items:flex-end;gap:8px}
+.clip{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--linha);background:var(--painel);cursor:pointer;font-size:19px}
+.clip:hover{border-color:var(--amarelo)}
+textarea{flex:1;min-width:0;resize:none;max-height:160px;padding:11px 14px;border-radius:12px;border:1px solid var(--linha);background:var(--painel);outline:none;font-size:16px;line-height:1.4}
+textarea:focus{border-color:var(--amarelo)}
+.enviar{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--amarelo);color:#0A0A0A;font-size:20px;font-weight:800;cursor:pointer}
+.enviar:disabled{opacity:.45;cursor:not-allowed}
+.rodape{font-size:11px;color:#6B6B6B;text-align:center;margin-top:8px}
+@media (max-width:480px){.funcoes{grid-template-columns:1fr}.bolha{max-width:94%}header .titulo span{display:none}}
+</style>
+</head>
+<body>
+
+<section id="entrada">
+  <div class="cartao">
+    <img src="cindy.jpg" alt="Cindy Batista">
+    <div class="marca"><b>MÁQUINA</b> ÓPTICA</div>
+    <h1>Cindy de Bolso</h1>
+    <p>Entre com o e-mail que você usou na compra.</p>
+    <form id="formEntrar">
+      <input class="campo" id="email" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" required>
+      <button class="botao" id="btnEntrar" type="submit">Entrar</button>
+    </form>
+    <div class="aviso" id="avisoEntrada"></div>
+  </div>
+</section>
+
+<section id="app" class="oculto">
+  <header>
+    <img src="cindy.jpg" alt="">
+    <div class="titulo"><strong>Cindy de Bolso</strong><span>O método da Cindy, a qualquer hora</span></div>
+    <button class="icone" id="btnNova" type="button">Nova conversa</button>
+    <button class="icone" id="btnSair" type="button">Sair</button>
+  </header>
+  <main id="rolagem"><div class="coluna" id="conversa"></div></main>
+  <footer>
+    <div class="coluna">
+      <div class="anexos" id="anexos"></div>
+      <div class="barra">
+        <button class="clip" id="btnClip" type="button" title="Enviar prints" aria-label="Enviar prints">📎</button>
+        <input type="file" id="arquivo" accept="image/*" multiple hidden>
+        <textarea id="texto" rows="1" placeholder="Pergunte para a Cindy…"></textarea>
+        <button class="enviar" id="btnEnviar" type="button" aria-label="Enviar">➤</button>
+      </div>
+      <div class="rodape">IA treinada com as aulas da Cindy. Confira números e decisões importantes. As conversas podem ser revisadas pela equipe para melhorar as respostas.</div>
+    </div>
+  </footer>
+</section>
+
+<script>
+const API = "https://sgeoikzyahhdrncesbpn.supabase.co/functions/v1/cindy-de-bolso";
+const FUNCOES = [
+  { id: "diagnostico", em: "🔎", titulo: "Diagnóstico do meu Instagram", sub: "Mande prints do perfil e receba o que ajustar",
+    texto: "Quero um diagnóstico do Instagram da minha ótica." },
+  { id: "calendario", em: "📅", titulo: "Monte meu calendário", sub: "Campanhas e datas dos próximos meses",
+    texto: "Monta o calendário de campanhas da minha ótica para os próximos meses." },
+  { id: "roteiro", em: "🎬", titulo: "Roteiro de vídeo", sub: "Gancho, conteúdo e chamada prontos para gravar",
+    texto: "Preciso de um roteiro de vídeo para a minha ótica." },
+  { id: "legenda", em: "✍️", titulo: "Legenda", sub: "Legenda pronta para o seu post",
+    texto: "Escreve uma legenda para um post da minha ótica." },
+];
+
+const $ = (id) => document.getElementById(id);
+let email = "";
+let historico = [];       // [{role, content, funcao?, mini?}]
+let anexos = [];          // [{media_type, data, url}]
+let funcaoAtual = "livre";
+let ocupado = false;
+
+const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+const ler = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+const apagar = (k) => { try { localStorage.removeItem(k); } catch (_) {} };
+const chaveHist = () => "cdb_hist_" + email;
+const salvarHist = () => guardar(chaveHist(), JSON.stringify(historico.slice(-40).map(({ role, content, funcao }) => ({ role, content, funcao }))));
+
+function esc(s) { return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function inline(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[\s(])\*(?!\s)(.+?)\*(?=[\s).,!?:;]|$)/g, "$1<strong>$2</strong>")
+    .replace(/(^|[\s(])_(?!\s)(.+?)_(?=[\s).,!?:;]|$)/g, "$1<em>$2</em>");
+}
+function markdown(md) {
+  const linhas = md.replace(/\r/g, "").split("\n");
+  let html = "", lista = null, par = [];
+  const fecharPar = () => { if (par.length) { html += "<p>" + par.map(inline).join("<br>") + "</p>"; par = []; } };
+  const fecharLista = () => { if (lista) { html += `</${lista}>`; lista = null; } };
+  for (const l of linhas) {
+    const t = l.trim();
+    let m;
+    if (!t) { fecharPar(); fecharLista(); continue; }
+    if ((m = t.match(/^#{1,4}\s+(.*)/))) { fecharPar(); fecharLista(); html += `<h3>${inline(m[1])}</h3>`; continue; }
+    if ((m = t.match(/^[-•]\s+(.*)/))) { fecharPar(); if (lista !== "ul") { fecharLista(); html += "<ul>"; lista = "ul"; } html += `<li>${inline(m[1])}</li>`; continue; }
+    if ((m = t.match(/^\d+[.)]\s+(.*)/))) { fecharPar(); if (lista !== "ol") { fecharLista(); html += "<ol>"; lista = "ol"; } html += `<li>${inline(m[1])}</li>`; continue; }
+    if (/^---+$/.test(t)) { fecharPar(); fecharLista(); continue; }
+    fecharLista(); par.push(t);
+  }
+  fecharPar(); fecharLista();
+  return html;
+}
+
+function rolarFim() { const r = $("rolagem"); r.scrollTop = r.scrollHeight; }
+
+function boasVindas() {
+  const nome = "";
+  const div = document.createElement("div");
+  div.className = "boasvindas";
+  div.innerHTML = `<div class="marca"><b>OI${nome}!</b> EU SOU A CINDY DE BOLSO</div>
+    <p>Tudo o que eu ensino na Máquina Óptica, na palma da sua mão. Escolha por onde começar ou me pergunte o que quiser sobre a sua ótica.</p>
+    <div class="funcoes">${FUNCOES.map((f) => `<button class="funcao" type="button" data-f="${f.id}"><span class="em">${f.em}</span><strong>${f.titulo}</strong><span>${f.sub}</span></button>`).join("")}</div>`;
+  div.querySelectorAll(".funcao").forEach((b) => b.addEventListener("click", () => {
+    const f = FUNCOES.find((x) => x.id === b.dataset.f);
+    funcaoAtual = f.id;
+    enviar(f.texto);
+  }));
+  return div;
+}
+
+function bolha(role, conteudo, minis) {
+  const linha = document.createElement("div");
+  linha.className = "msg " + (role === "user" ? "eu" : "ela");
+  const b = document.createElement("div");
+  b.className = "bolha";
+  if (minis && minis.length) {
+    const g = document.createElement("div"); g.className = "miniaturas";
+    minis.forEach((u) => { const i = document.createElement("img"); i.src = u; i.alt = "print"; g.appendChild(i); });
+    b.appendChild(g);
+  }
+  const corpo = document.createElement("div");
+  if (role === "user") corpo.textContent = conteudo; else corpo.innerHTML = markdown(conteudo);
+  b.appendChild(corpo);
+  linha.appendChild(b);
+  $("conversa").appendChild(linha);
+  return { linha, b, corpo };
+}
+
+function acoesCopiar(b, getTexto) {
+  const a = document.createElement("div"); a.className = "acoes";
+  const c = document.createElement("button"); c.type = "button"; c.textContent = "Copiar";
+  c.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(getTexto()); c.textContent = "Copiado ✓"; } catch (_) { c.textContent = "Não deu para copiar"; }
+    setTimeout(() => (c.textContent = "Copiar"), 1800);
+  });
+  a.appendChild(c); b.appendChild(a);
+}
+
+function renderizar() {
+  const conv = $("conversa");
+  conv.innerHTML = "";
+  if (!historico.length) { conv.appendChild(boasVindas()); return; }
+  historico.forEach((m) => {
+    const { b } = bolha(m.role, m.content, m.mini);
+    if (m.role === "assistant") acoesCopiar(b, () => m.content);
+  });
+  rolarFim();
+}
+
+async function enviar(textoForcado) {
+  if (ocupado) return;
+  const texto = (textoForcado ?? $("texto").value).trim();
+  if (!texto && !anexos.length) return;
+  ocupado = true; atualizarBotao();
+  if (!historico.length) $("conversa").innerHTML = "";
+  const minis = anexos.map((a) => a.url);
+  const imagens = anexos.map(({ media_type, data }) => ({ media_type, data }));
+  const conteudo = texto || "Analise os prints que enviei.";
+  historico.push({ role: "user", content: imagens.length ? conteudo + `\n[${imagens.length} print(s) enviado(s)]` : conteudo, mini: minis });
+  bolha("user", conteudo, minis);
+  $("texto").value = ""; ajustarAltura(); anexos = []; desenharAnexos();
+
+  const { linha, b, corpo } = bolha("assistant", "");
+  corpo.innerHTML = '<div class="digitando"><span></span><span></span><span></span></div>';
+  rolarFim();
+
+  const msgs = historico.map((m, i) => i === historico.length - 1
+    ? { role: m.role, content: conteudo, imagens }
+    : { role: m.role, content: m.content });
+  let resposta = "", erro = "";
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ acao: "chat", email, funcao: funcaoAtual, messages: msgs }) });
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      erro = j.erro === "limite" ? "Você chegou ao limite de mensagens de hoje. Amanhã a gente continua! 💛"
+        : j.erro === "acesso" ? "Seu acesso não está ativo. Fale com o suporte da Máquina Óptica."
+        : "Não consegui responder agora. Tenta de novo em instantes.";
+    } else {
+      const leitor = r.body.getReader(); const dec = new TextDecoder(); let buf = "";
+      for (;;) {
+        const { value, done } = await leitor.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let k;
+        while ((k = buf.indexOf("\n\n")) >= 0) {
+          const bloco = buf.slice(0, k); buf = buf.slice(k + 2);
+          if (!bloco.startsWith("data: ")) continue;
+          const ev = JSON.parse(bloco.slice(6));
+          if (ev.t) { resposta += ev.t; corpo.innerHTML = markdown(resposta); rolarFim(); }
+          if (ev.erro) erro = ev.erro;
+        }
+      }
+    }
+  } catch (_) { erro = "Sem conexão. Confira sua internet e tente de novo."; }
+
+  if (erro && !resposta) {
+    linha.classList.add("erro"); corpo.textContent = erro;
+    historico.pop();
+  } else {
+    historico.push({ role: "assistant", content: resposta, funcao: funcaoAtual });
+    acoesCopiar(b, () => resposta);
+    salvarHist();
+  }
+  ocupado = false; atualizarBotao(); rolarFim();
+}
+
+function atualizarBotao() { $("btnEnviar").disabled = ocupado || (!$("texto").value.trim() && !anexos.length); }
+function ajustarAltura() { const t = $("texto"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 160) + "px"; atualizarBotao(); }
+
+function reduzir(arquivo) {
+  return new Promise((ok, falha) => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 1568, esc = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * esc); c.height = Math.round(img.height * esc);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      const url = c.toDataURL("image/jpeg", 0.85);
+      URL.revokeObjectURL(img.src);
+      ok({ media_type: "image/jpeg", data: url.split(",")[1], url });
+    };
+    img.onerror = falha;
+    img.src = URL.createObjectURL(arquivo);
+  });
+}
+function desenharAnexos() {
+  const box = $("anexos"); box.innerHTML = "";
+  anexos.forEach((a, i) => {
+    const d = document.createElement("div"); d.className = "anexo";
+    d.innerHTML = `<img src="${a.url}" alt="print"><button type="button" aria-label="Remover">×</button>`;
+    d.querySelector("button").addEventListener("click", () => { anexos.splice(i, 1); desenharAnexos(); });
+    box.appendChild(d);
+  });
+  atualizarBotao();
+}
+
+function abrirApp() {
+  $("entrada").classList.add("oculto"); $("app").classList.remove("oculto");
+  try { historico = JSON.parse(ler(chaveHist()) || "[]"); } catch (_) { historico = []; }
+  renderizar(); $("texto").focus();
+}
+
+$("formEntrar").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const valor = $("email").value.trim().toLowerCase();
+  $("btnEntrar").disabled = true; $("avisoEntrada").textContent = "";
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ acao: "entrar", email: valor }) });
+    const j = await r.json();
+    if (j.ok) { email = valor; guardar("cdb_email", email); abrirApp(); }
+    else $("avisoEntrada").textContent = "Não encontrei esse e-mail. Use o mesmo e-mail da compra.";
+  } catch (_) { $("avisoEntrada").textContent = "Sem conexão. Tente de novo."; }
+  $("btnEntrar").disabled = false;
+});
+$("btnSair").addEventListener("click", () => { apagar("cdb_email"); email = ""; historico = []; $("app").classList.add("oculto"); $("entrada").classList.remove("oculto"); });
+$("btnNova").addEventListener("click", () => { if (ocupado) return; historico = []; funcaoAtual = "livre"; apagar(chaveHist()); renderizar(); });
+$("btnEnviar").addEventListener("click", () => enviar());
+$("texto").addEventListener("input", ajustarAltura);
+$("texto").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(pointer:fine)").matches) { e.preventDefault(); enviar(); } });
+$("btnClip").addEventListener("click", () => $("arquivo").click());
+$("arquivo").addEventListener("change", async (e) => {
+  for (const f of [...e.target.files].slice(0, 4 - anexos.length)) {
+    if (!f.type.startsWith("image/")) continue;
+    try { anexos.push(await reduzir(f)); } catch (_) {}
+  }
+  e.target.value = ""; desenharAnexos();
+});
+
+const salvo = ler("cdb_email");
+if (salvo) { email = salvo; abrirApp(); }
+</script>
+</body>
+</html>

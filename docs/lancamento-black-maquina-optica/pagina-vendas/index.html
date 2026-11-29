@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Máquina Óptica · Black Friday · Cindy Batista</title>
+<meta name="description" content="A máquina completa para a sua ótica ficar imbatível em 2027: treinamentos vitalícios, 6 semanas de acompanhamento ao vivo, IA atendendo 24h, armações e UGC para vender.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23FFD000'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MÁQUINA ÓPTICA — Página de vendas da Black (Cindy Batista + VIZIOM) · 26/11
+   Mesmo sistema da captura e do slide: preto, amarelo #FFD000, branco;
+   Archivo extra-larga 900 nos títulos, Inter no texto. Conteúdo = OFERTA.md.
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0A0A; --bg2:#121212; --fg:#FFFFFF; --mute:#BDBAB2; --dim:#8A877F; --line:rgba(255,255,255,.12);
+  --y:#FFD000; --y-dk:#E6BB00; --red:#FF3B30;
+  --display:'Archivo','Arial Black',Impact,sans-serif;
+  --body:'Inter','Helvetica Neue',Arial,sans-serif;
+}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100vw;line-height:1.55}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+
+/* faixa */
+.ticker{background:var(--y);color:#0A0A0A;overflow:hidden;white-space:nowrap;font-family:var(--display);font-stretch:125%;font-size:12px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;padding:9px 0}
+.ticker-track{display:inline-flex;animation:tick 28s linear infinite}
+.ticker span{padding:0 16px}
+.ticker span::after{content:"●";margin-left:32px;font-size:8px;vertical-align:2px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* tipografia de seção (anatomia do slide: etiqueta, título em 2 linhas) */
+.k{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--y);margin-bottom:14px}
+.k::before{content:"";width:28px;height:2px;background:var(--y)}
+h2{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(28px,7.4vw,52px);line-height:1.02;letter-spacing:-.5px;margin-bottom:18px}
+h2 .y{display:block;color:var(--y)}
+.lead{font-size:clamp(16px,4.2vw,19px);color:var(--mute);max-width:60ch}
+.lead b{color:var(--fg)}
+
+/* CTA */
+.cta{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:480px;
+  background:var(--y);color:#0A0A0A;font-weight:900;font-size:17px;letter-spacing:.2px;padding:19px 20px;border-radius:12px;text-align:center;transition:transform .15s,background .15s}
+.cta:hover{transform:translateY(-2px);background:var(--y-dk)}
+.cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.6) 50%,transparent 100%);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+.micro{font-size:13px;color:var(--mute);margin-top:12px}
+.micro b{color:var(--fg)}
+
+/* ===== capa ===== */
+.cover{position:relative;overflow:hidden;border-top:0;padding:0}
+.cover .bgimg{position:absolute;top:0;left:0;height:54%;width:100%;max-width:none;object-fit:cover;object-position:50% 12%}
+.cover::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,10,10,.5) 0%,rgba(10,10,10,0) 12%,rgba(10,10,10,0) 26%,rgba(10,10,10,.9) 44%,var(--bg) 54%)}
+.cover-in{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:16px 20px 44px;display:flex;flex-direction:column}
+.seal{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;border:1px solid var(--line);background:rgba(10,10,10,.6);backdrop-filter:blur(6px);border-radius:99px;padding:7px 13px}
+.seal .dot{width:7px;height:7px;border-radius:50%;background:var(--y);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.spacer{height:24vh}
+.mark{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-1px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.mark .b1{display:block;font-size:clamp(44px,13vw,96px);color:var(--y)}
+.mark .b2{display:block;font-size:clamp(17px,5vw,34px);letter-spacing:3px;margin-top:4px}
+h1{font-weight:800;font-size:clamp(24px,6.4vw,40px);line-height:1.12;letter-spacing:-.8px;text-wrap:balance;max-width:22ch;margin-bottom:12px}
+h1 em{font-style:normal;color:var(--y)}
+.promise{font-size:clamp(15px,4.2vw,19px);font-weight:600;line-height:1.4;color:var(--mute);max-width:36ch;margin-bottom:16px}
+.promise b{color:var(--fg);font-weight:800}
+.proof{align-self:flex-start;font-size:clamp(13px,3.6vw,15px);font-weight:800;color:#0A0A0A;background:var(--y);border-radius:6px;padding:6px 10px;margin-bottom:20px}
+.hero-price{font-size:15px;color:var(--mute);margin-top:14px}
+.hero-price s{color:var(--dim)}
+.hero-price b{color:var(--y);font-size:17px}
+
+/* ===== 4 engrenagens ===== */
+.gears{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
+.gear{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px}
+.gear .n{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:13px;color:var(--y);letter-spacing:2px}
+.gear b{display:block;font-size:19px;font-weight:800;margin:6px 0 4px}
+.gear p{color:var(--mute);font-size:15px}
+
+/* ===== lista de entregas (anatomia do slide) ===== */
+.block{margin-top:40px}
+.block-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--y);padding-bottom:10px;margin-bottom:4px}
+.block-h h3{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(17px,4.6vw,22px);letter-spacing:.5px}
+.block-h span{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.it{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.it b{display:block;font-size:17px;font-weight:800}
+.it p{font-size:15px;color:var(--mute);margin-top:3px}
+.it .v{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:15px;color:var(--y);white-space:nowrap;padding-top:2px}
+.vz{height:26px;width:auto;margin-top:10px}
+
+/* ===== você já sai vendendo ===== */
+.sell{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;margin-top:28px}
+.print{transform:rotate(-1.5deg)}
+.print img{width:100%;border-radius:14px;border:3px solid var(--y)}
+.print figcaption{text-align:center;font-size:14px;color:var(--mute);margin-top:14px}
+.print figcaption b{color:var(--y)}
+
+/* ===== bônus ===== */
+.bonus{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+.bn{position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px}
+.bn .tag{display:inline-block;background:var(--y);color:#0A0A0A;font-size:12px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;padding:6px 10px;border-radius:6px;margin-bottom:14px}
+.bn .num{position:absolute;right:14px;top:4px;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:76px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,208,0,.22)}
+.bn b{display:block;font-size:20px;font-weight:800;margin-bottom:6px}
+.bn p{color:var(--mute);font-size:15px}
+
+/* ===== preço ===== */
+.price{background:radial-gradient(700px 360px at 50% 0%,rgba(255,208,0,.12),transparent 70%),var(--bg)}
+.box{max-width:620px;margin:28px auto 0;background:var(--bg2);border:2px solid var(--y);border-radius:20px;padding:30px 22px;text-align:center}
+.sum{display:flex;justify-content:space-between;font-size:15px;color:var(--mute);padding:8px 0;border-bottom:1px solid var(--line);text-align:left}
+.sum span:last-child{white-space:nowrap;font-weight:700}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 6px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:13px}
+.tot s{font-family:var(--display);font-stretch:125%;font-size:22px;color:var(--dim);text-decoration-color:var(--red);text-decoration-thickness:3px;letter-spacing:0}
+.por{margin-top:22px;font-size:13px;font-weight:800;letter-spacing:4px;text-transform:uppercase}
+.big{font-family:var(--display);font-stretch:125%;font-weight:900;color:var(--y);font-size:clamp(52px,15vw,92px);line-height:1;letter-spacing:-2px;margin:8px 0}
+.big sup{font-size:.36em;vertical-align:top;position:relative;top:.35em;margin-right:6px;letter-spacing:0}
+.parc{font-size:17px;font-weight:700;color:var(--mute);margin-bottom:22px}
+.box .cta{margin:0 auto}
+.safe{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--dim);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+
+/* ===== garantia ===== */
+.guar{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;max-width:760px}
+.shield{width:92px;height:92px;border-radius:50%;border:3px solid var(--y);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display);font-stretch:125%;font-weight:900;color:var(--y);line-height:1}
+.shield b{font-size:36px}.shield span{font-size:11px;letter-spacing:1px}
+
+/* ===== para quem ===== */
+.fit{display:grid;grid-template-columns:1fr;gap:14px;margin-top:24px}
+.fit div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px}
+.fit h4{font-size:14px;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.fit .yes h4{color:var(--y)} .fit .no h4{color:var(--dim)}
+.fit li{list-style:none;position:relative;padding:6px 0 6px 26px;font-size:16px;color:var(--mute)}
+.fit .yes li::before{content:"✓";position:absolute;left:0;color:var(--y);font-weight:900}
+.fit .no li::before{content:"✕";position:absolute;left:0;color:var(--dim);font-weight:900}
+
+/* ===== FAQ ===== */
+.faq{margin-top:20px;max-width:760px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-size:17px;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--y);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mute);font-size:15px;margin-top:10px}
+
+/* ===== fecho ===== */
+.final{text-align:center}
+.final h2{margin-left:auto;margin-right:auto}
+.final .cta{margin:26px auto 0}
+
+.footer{text-align:center;padding:22px 20px 32px;border-top:1px solid var(--line)}
+.footer p{color:var(--mute);font-size:12px;line-height:1.8}
+.footer .brand{color:var(--fg);font-family:var(--display);font-stretch:125%;font-weight:900;font-size:12px;letter-spacing:1px}
+.footer a{text-decoration:underline;text-underline-offset:2px}
+
+/* barra fixa no celular */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,10,10,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s}
+.sticky.on{transform:none}
+.sticky .p{font-size:12px;color:var(--mute);line-height:1.25;white-space:nowrap}
+.sticky .p b{display:block;color:var(--y);font-size:16px}
+.sticky .cta{padding:14px 12px;font-size:15px}
+
+@media(min-width:760px){
+  .gears{grid-template-columns:1fr 1fr}
+  .bonus{grid-template-columns:repeat(3,1fr)}
+  .fit{grid-template-columns:1fr 1fr}
+  .sell{grid-template-columns:1.1fr .9fr}
+}
+@media(min-width:880px){
+  section{padding:88px 0}
+  .cover .bgimg{left:auto;right:0;height:100%;width:50%;object-position:50% 20%}
+  .cover::before{background:linear-gradient(90deg,var(--bg) 50%,rgba(10,10,10,.6) 58%,rgba(10,10,10,0) 72%)}
+  .cover-in{justify-content:center;padding:56px 40px;min-height:calc(100vh - 34px)}
+  .cover-in>*{max-width:600px}
+  .spacer{display:none}
+  .seal{margin-bottom:28px}
+  .sticky{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-label="Máquina Óptica, Black Friday">
+  <div class="ticker-track" aria-hidden="true">
+    <span>Máquina Óptica</span><span>A maior Black do mercado óptico</span><span>Inscrições abertas</span>
+    <span>Máquina Óptica</span><span>A maior Black do mercado óptico</span><span>Inscrições abertas</span>
+  </div>
+</div>
+
+<!-- ===================== CAPA ===================== -->
+<header class="cover">
+  <img class="bgimg" src="cindy-black.jpg" alt="Cindy Batista" width="1015" height="1280" fetchpriority="high">
+  <div class="cover-in">
+    <p class="seal"><span class="dot"></span>Black Friday · inscrições abertas</p>
+    <div class="spacer"></div>
+    <div class="mark"><span class="b1">Máquina</span><span class="b2">Óptica · Cindy Batista</span></div>
+    <h1>A <em>maior Black Friday</em> do mercado óptico.</h1>
+    <p class="promise">A máquina completa para a sua ótica ficar <b>imbatível em 2027</b>: método, acompanhamento ao vivo, IA trabalhando por você e peças para já sair vendendo.</p>
+    <p class="proof">10 óticas garantiram a vaga na primeira noite.</p>
+    <a href="#oferta" class="cta" data-cta="hero">Quero a Máquina Óptica</a>
+    <p class="hero-price">De <s>R$ 15.736</s> por <b>R$ 2.697</b> ou em até 12x no cartão</p>
+  </div>
+</header>
+
+<!-- ===================== A PROPOSTA ===================== -->
+<section>
+  <div class="wrap">
+    <p class="k">A proposta</p>
+    <h2>Uma máquina.<span class="y">Completa.</span></h2>
+    <p class="lead">Não é mais um curso para assistir e esquecer. É tudo o que a sua ótica precisa para vender mais em 2027, <b>junto, num lugar só</b>.</p>
+    <div class="gears">
+      <div class="gear"><span class="n">01</span><b>Treinamentos para sempre</b><p>Restart Óptico, Máquina Óptica, os 7 Desafios e todas as gravações, com acesso vitalício.</p></div>
+      <div class="gear"><span class="n">02</span><b>6 semanas ao seu lado</b><p>Encontros ao vivo com a Cindy, com a vendedora dela, com o gestor de tráfego e de IA na prática.</p></div>
+      <div class="gear"><span class="n">03</span><b>IA trabalhando na sua ótica</b><p>VIZIOM atendendo o seu WhatsApp 24 horas e a Cindy de Bolso com você a qualquer hora.</p></div>
+      <div class="gear"><span class="n">04</span><b>Você já sai vendendo</b><p>6 armações na sua casa e 5 rostos de UGC prontos para postar e anunciar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TUDO O QUE VOCÊ RECEBE ===================== -->
+<section id="entregas">
+  <div class="wrap">
+    <p class="k">Tudo o que você recebe</p>
+    <h2>O que tem<span class="y">dentro da máquina.</span></h2>
+
+    <div class="block">
+      <div class="block-h"><h3>Treinamentos</h3><span>Acesso vitalício</span></div>
+      <div class="it"><div><b>Restart Óptico</b><p>Treinamento específico, com área de membros exclusiva.</p></div><span class="v">R$ 1.500</span></div>
+      <div class="it"><div><b>Máquina Óptica</b><p>Treinamento completo, com acesso vitalício.</p></div><span class="v">R$ 1.497</span></div>
+      <div class="it"><div><b>Os 7 Desafios</b><p>Todos os desafios da Cindy, com acesso vitalício.</p></div><span class="v">R$ 679</span></div>
+      <div class="it"><div><b>Gravações de todos os encontros</b><p>Tudo o que já foi gravado, com acesso vitalício.</p></div><span class="v">R$ 997</span></div>
+    </div>
+
+    <div class="block">
+      <div class="block-h"><h3>Acompanhamento ao vivo</h3><span>6 semanas</span></div>
+      <div class="it"><div><b>6 encontros com a Cindy</b><p>Um por semana, ao vivo, para aplicar e tirar dúvidas.</p></div><span class="v">R$ 2.997</span></div>
+      <div class="it"><div><b>2 encontros "IA na prática na ótica"</b><p>Com Vitor e Gabriel: a IA trabalhando dentro da sua loja.</p></div><span class="v">R$ 997</span></div>
+      <div class="it"><div><b>Encontro com a vendedora da Cindy</b><p>Comercial ao vivo: como ela atende e fecha.</p></div><span class="v">R$ 497</span></div>
+      <div class="it"><div><b>Encontro com o gestor de tráfego</b><p>Em grupo, ao vivo.</p></div><span class="v">R$ 497</span></div>
+    </div>
+
+    <div class="block">
+      <div class="block-h"><h3>Tecnologia</h3><span>IA na sua ótica</span></div>
+      <div class="it"><div><b>VIZIOM por 2 meses</b><p>Atendente de IA no WhatsApp da sua ótica, 24 horas, com o script de vendas da Cindy. Responde, qualifica e conduz o cliente até a loja. Com CRM para acompanhar cada cliente.</p><img class="vz" src="viziom-logo.png" alt="VIZIOM"></div><span class="v">R$ 794</span></div>
+      <div class="it"><div><b>Cindy de Bolso</b><p>Chat com a Cindy por IA dentro da área de membros: diagnóstico do seu Instagram, calendário, roteiros e legendas. E a pauta da semana toda segunda, no grupo das alunas.</p></div><span class="v">R$ 997</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VOCÊ JÁ SAI VENDENDO ===================== -->
+<section>
+  <div class="wrap">
+    <p class="k">Para vender</p>
+    <h2>Você já sai<span class="y">vendendo.</span></h2>
+    <div class="sell">
+      <div>
+        <div class="it"><div><b>6 armações na sua casa</b><p>Peças para você começar a vender na hora.</p></div><span class="v">R$ 534</span></div>
+        <div class="it"><div><b>5 rostos de UGC</b><p>Vídeos e imagens prontos para o Instagram e para anúncio, sem precisar produzir nada.</p></div><span class="v">R$ 3.750</span></div>
+      </div>
+      <figure class="print"><img src="ugc.jpg" alt="Orçamento de UGC: pacote de R$ 750" loading="lazy"><figcaption>Orçamento real: <b>1 rosto = R$ 750</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BÔNUS ===================== -->
+<section>
+  <div class="wrap">
+    <p class="k">E não para por aqui</p>
+    <h2>3 bônus<span class="y">para poucos.</span></h2>
+    <div class="bonus">
+      <div class="bn"><span class="num">01</span><span class="tag">Só os 2 primeiros</span><b>O site da sua ótica</b><p>Um site para a sua ótica, feito para você.</p></div>
+      <div class="bn"><span class="num">02</span><span class="tag">Só os 5 primeiros</span><b>Gestor de tráfego por 1 mês</b><p>Um gestor cuidando dos anúncios da sua ótica por 30 dias. Uma ótica por cidade.</p></div>
+      <div class="bn"><span class="num">03</span><span class="tag">Turma da Black</span><b>Treinamento da sua equipe</b><p>Treinamento comercial com a sua equipe, conduzido pela vendedora da Cindy.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PREÇO ===================== -->
+<section class="price" id="oferta">
+  <div class="wrap">
+    <p class="k" style="justify-content:center">Investimento</p>
+    <h2 style="text-align:center">A máquina<span class="y">completa.</span></h2>
+    <div class="box">
+      <div class="sum"><span>Treinamentos vitalícios</span><span>R$ 4.673</span></div>
+      <div class="sum"><span>Acompanhamento ao vivo</span><span>R$ 4.988</span></div>
+      <div class="sum"><span>VIZIOM + Cindy de Bolso</span><span>R$ 1.791</span></div>
+      <div class="sum"><span>Armações + 5 rostos de UGC</span><span>R$ 4.284</span></div>
+      <div class="tot"><span>Valor total</span><s>R$ 15.736</s></div>
+      <p class="por">Por apenas</p>
+      <p class="big"><sup>R$</sup>2.697</p>
+      <p class="parc">à vista ou em até 12x no cartão</p>
+      <!-- TODO: trocar LINK_CHECKOUT pelo link que o Vitor enviar (aparece 3 vezes na página). -->
+      <a href="LINK_CHECKOUT" target="_blank" rel="noopener" class="cta" data-cta="oferta">Quero entrar na Máquina Óptica</a>
+      <div class="safe"><span>🔒 Compra segura</span><span>🛡️ Garantia de 7 dias</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GARANTIA ===================== -->
+<section>
+  <div class="wrap">
+    <div class="guar">
+      <div class="shield"><b>7</b><span>DIAS</span></div>
+      <div>
+        <p class="k">Garantia</p>
+        <h2 style="margin-bottom:10px">Risco zero.</h2>
+        <p class="lead">Entrou e achou que não é para você? Em até <b>7 dias</b> você pede e recebe <b>100% do valor de volta</b>. Sem pergunta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARA QUEM É ===================== -->
+<section>
+  <div class="wrap">
+    <p class="k">Para quem é</p>
+    <h2>É para você<span class="y">se…</span></h2>
+    <div class="fit">
+      <div class="yes"><h4>É para você se</h4><ul>
+        <li>Você perde cliente no WhatsApp por demora ou falta de resposta</li>
+        <li>O Instagram da sua ótica está parado ou sem estratégia</li>
+        <li>Você quer entrar em 2027 com plano, e não no improviso</li>
+      </ul></div>
+      <div class="no"><h4>Não é para você se</h4><ul>
+        <li>Você não vai separar tempo para aplicar</li>
+        <li>Você procura fórmula mágica</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section>
+  <div class="wrap">
+    <p class="k">Dúvidas</p>
+    <h2>Perguntas<span class="y">frequentes.</span></h2>
+    <div class="faq">
+      <details><summary>Posso parcelar?</summary><p>Sim. R$ 2.697 à vista ou em até 12x no cartão.</p></details>
+      <details><summary>Os encontros ao vivo ficam gravados?</summary><p>Sim. Todos os encontros ficam gravados e você tem acesso vitalício às gravações.</p></details>
+      <details><summary>Quando começam os encontros?</summary><p>Em dezembro. O calendário completo é enviado no grupo da turma.</p></details>
+      <details><summary>A verba dos anúncios está inclusa no bônus do gestor de tráfego?</summary><p>Não. O gestor cuida dos seus anúncios por 30 dias; o valor investido em anúncio é seu.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional: pede e recebe 100% do valor de volta.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FECHO ===================== -->
+<section class="final">
+  <div class="wrap">
+    <h2>A máquina<span class="y">está aberta.</span></h2>
+    <p class="lead" style="margin:0 auto">2027 começa agora. A pergunta é de que lado a sua ótica vai estar.</p>
+    <a href="LINK_CHECKOUT" target="_blank" rel="noopener" class="cta" data-cta="final">Quero entrar na Máquina Óptica</a>
+    <p class="micro"><b>R$ 2.697</b> à vista ou em até 12x · garantia de 7 dias</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p><span class="brand">MÁQUINA ÓPTICA</span> · Cindy Batista + VIZIOM</p>
+  <!-- TODO (privacidade): trocar LINK_POLITICA_PRIVACIDADE. -->
+  <p>© Cindy Batista. Todos os direitos reservados. · <a href="LINK_POLITICA_PRIVACIDADE" target="_blank" rel="noopener">Política de privacidade</a></p>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div class="p">Por apenas<b>R$ 2.697</b></div>
+  <a href="LINK_CHECKOUT" target="_blank" rel="noopener" class="cta" data-cta="sticky">Quero entrar</a>
+</div>
+
+<script>
+/* barra fixa no celular: aparece depois da capa */
+(function(){var s=document.getElementById('sticky'),c=document.querySelector('.cover');
+ if(!s||!c||!('IntersectionObserver' in window))return;
+ new IntersectionObserver(function(e){s.classList.toggle('on',!e[0].isIntersecting)}).observe(c);})();
+
+/* ── Pixel da Meta ── TODO: trocar PIXEL_ID. Se o WordPress já injeta o Pixel, não inicializa de novo. */
+(function(){
+  var PIXEL = 'PIXEL_ID';
+  if (typeof fbq === 'function' || PIXEL === 'PIXEL_ID') return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL);
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', {content_name:'Maquina Optica', value:2697, currency:'BRL'});
+})();
+
+/* ── Clique no CTA de compra ── */
+(function(){document.querySelectorAll('[data-cta]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var pos=b.getAttribute('data-cta'); if(pos==='hero') return;
+    if(typeof fbq==='function') fbq('track','InitiateCheckout',{content_name:'Maquina Optica',value:2697,currency:'BRL'});
+    if(typeof gtag==='function') gtag('event','begin_checkout',{event_label:'Maquina Optica',posicao:pos});
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:'click_checkout',pagina:'vendas-maquina-optica',posicao:pos});});});})();
+</script>
+</body>
+</html>
