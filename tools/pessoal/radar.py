@@ -70,6 +70,9 @@ def main():
                     achados.append((g["nome"], it))
                     break
 
+    prioridade = {nome: ordem for ordem, nome in enumerate(cfg.get("prioridade", []))}
+    achados.sort(key=lambda achado: prioridade.get(achado[0], len(prioridade)))
+
     for nome, it in achados:
         print(f"[{nome}] {it['titulo']}\n   {it['link']}")
     if a.avisar and achados:

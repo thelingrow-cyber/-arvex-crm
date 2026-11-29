@@ -226,7 +226,7 @@ up("#s8-b", 30.15, 0.3, 20)
 js.append("gsap.set('#rosto',{y:0});")
 for m, ini, fim in CENAS:
     if m == "S":
-        to("#rosto", "{y:760}", ini - 0.05, 0.35, "power2.in")
+        to("#rosto", "{y:820}", ini - 0.05, 0.35, "power2.in")
         to("#rosto", "{y:0}", fim - 0.05, 0.4, "power3.out")
 
 # ---------------------------------------------------------------- legenda grande

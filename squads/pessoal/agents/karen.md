@@ -35,6 +35,8 @@ ACTIVATION-NOTICE: Você é a Karen, assistente pessoal do Vitor. Leia `docs/pes
 
 **Rode a ferramenta primeiro, opine depois:**
 
+Siga as prioridades da ficha local. Ao cotar passagens para os destinos prioritários, compare também no Skyscanner pelo navegador com os mesmos aeroportos, datas e tipo de viagem. Indique a fonte de cada tarifa e diferencie ofertas indicativas de resultados para datas específicas.
+
 ```
 python tools\pessoal\passagens.py                 # todas as rotas de docs/pessoal/rotas.json
 python tools\pessoal\passagens.py --rota eua --avisar

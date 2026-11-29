@@ -1,5 +1,13 @@
 # Ponto de retomada
 
+## Atualização — 26–28/11/2026 (Claude Code): edições no molde da casa (Hokusai e peixe seco)
+
+- **Hokusai** (`docs/conteudo/maquina/02-Rascunhos/2026-11-26-hokusai/`): decupagem em `decupar.py` (keep do limpar.cjs menos as repetições). Na v2 o gancho "nada antes dos 70" ficou e saiu a reformulação dele. Título "VOCÊ ACHA QUE PERDEU O BONDE?", 41,4 s. Enviado no WhatsApp e salvo no Drive Prontos. **Não postado.**
+- **Peixe seco (Samsung/Nintendo)** (`2026-11-27-peixe-seco/`): título "VOCÊ AINDA VENDE PEIXE SECO?", topo seq com imagens do Wikimedia em alta. **Publicado em 27/11** com aprovação: https://www.instagram.com/reel/DgP7CsPp_6G/
+- **Fluxo usado:** limpar.cjs → `decupar.py` (FORA = 1ª versão das repetições) → re-transcrição large-v3 do limpo para conferir → `montar.py` (10–15 min, rodar em background).
+- **Pendente:** frames do reel do Fabiano (DgLPNrQtesA) precisam de login. O Chrome está sem a extensão conectada e o banco de cookies está travado, então é preciso conectar a extensão ou fechar o Chrome. A versão APInex com rosto centralizado só sai se ele pedir.
+- **Bloqueio:** disco C: com cerca de 2 GB livres.
+
 ## ▶ Radar de referências — 28/11/2026 (Claude Code): saída do Apify pela API oficial do Instagram
 
 - **Problema:** o crédito grátis do Apify (US$ 5/mês) acabou em 21/11 e a coleta dá 403 até 01/12. O Vitor não quer pagar agora.

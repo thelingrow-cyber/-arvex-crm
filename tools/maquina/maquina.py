@@ -1,7 +1,7 @@
 """Máquina de conteúdo: orquestra as etapas que usam IA. Um Claude por etapa, uma página por trabalho.
 
-Cada etapa é uma chamada nova de `claude -p`, que só enxerga a página dela (docs/conteudo/maquina/_paginas/)
-e os arquivos que a mensagem aponta. As etapas não conversam: cada uma deixa um arquivo para a próxima.
+Cada etapa é uma chamada nova de `claude -p` sem histórico de sessão. A etapa enxerga a página dela
+(docs/conteudo/maquina/_paginas/) e os arquivos que a mensagem aponta. Cada etapa deixa um arquivo para a próxima.
 
 uso:
   python tools/maquina/maquina.py temas                       # 2 · lista temas novos em 01-Ideias
@@ -80,7 +80,8 @@ def claude(pagina, mensagem, web=False, modelo="opus"):
               "Abra com a ferramenta Read todos os arquivos que a página e a mensagem apontam antes de responder. "
               "Responda só com o conteúdo pedido, sem comentário antes ou depois.")
     ferramentas = ["Read", "Glob", "Grep"] + (["WebSearch", "WebFetch"] if web else [])
-    r = subprocess.run(["claude.cmd", "-p", "--model", modelo, "--allowedTools", *ferramentas],
+    r = subprocess.run(["claude.cmd", "-p", "--no-session-persistence", "--model", modelo,
+                        "--allowedTools", *ferramentas],
                        input=prompt, capture_output=True, text=True, encoding="utf-8", cwd=RAIZ, timeout=1800)
     saida = r.stdout.strip()
     if r.returncode or not saida:

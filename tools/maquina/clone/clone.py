@@ -142,7 +142,7 @@ Responda SÓ com um JSON, sem texto em volta:
 Em "responder", 1 a {cfg['max_msgs']} mensagens (uma só é o mais comum), curtas como as dele, sem ponto final.
 Nunca invente fato, memória, jogo, placar ou história que não esteja na conversa (é o jeito mais fácil de ser pego). Prefira a reação mais curta possível: uma palavra seca vale mais que uma frase. Não repita as palavras de quem falou, não comece sempre com "kkk", não dê bom dia por educação: comente por cima, com opinião."""
     os.makedirs(CWD_CLAUDE, exist_ok=True)
-    r = subprocess.run(["claude", "-p", "--model", cfg.get("modelo", "sonnet"), "--max-turns", "1"],
+    r = subprocess.run(["claude", "-p", "--no-session-persistence", "--model", cfg.get("modelo", "sonnet"), "--max-turns", "1"],
                        input=prompt, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180, cwd=CWD_CLAUDE,
                        shell=(os.name == "nt"))
     saida = r.stdout.strip()
@@ -182,7 +182,7 @@ Pode cutucar um amigo pelo nome (Alvaro, Gabriel ou Mateus), SEM o @ (ex.: "Acor
 Nada de trabalho, política ou coisa que exija resposta séria. Não invente fato.
 Responda SÓ com um JSON: {{"mensagens": ["msg1", "msg2"]}}"""
     os.makedirs(CWD_CLAUDE, exist_ok=True)
-    r = subprocess.run(["claude", "-p", "--model", cfg.get("modelo", "sonnet"), "--max-turns", "1"],
+    r = subprocess.run(["claude", "-p", "--no-session-persistence", "--model", cfg.get("modelo", "sonnet"), "--max-turns", "1"],
                        input=prompt, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180,
                        cwd=CWD_CLAUDE, shell=(os.name == "nt"))
     saida = r.stdout.strip()
@@ -228,7 +228,7 @@ Se não achar nada bom, devolva lista vazia.
 Termine com SÓ um JSON na última linha: {{"mensagens": ["msg1", "msg2"], "gancho": "o fato real que você usou"}}"""
     os.makedirs(CWD_CLAUDE, exist_ok=True)
     for _ in range(3):                                   # a pesquisa às vezes volta vazia: tenta de novo
-        r = subprocess.run(["claude", "-p", "--model", cfg.get("modelo", "sonnet"), "--max-turns", "8",
+        r = subprocess.run(["claude", "-p", "--no-session-persistence", "--model", cfg.get("modelo", "sonnet"), "--max-turns", "8",
                             "--allowedTools", "WebSearch"],
                            input=prompt, capture_output=True, text=True, encoding="utf-8", errors="replace",
                            timeout=400, cwd=CWD_CLAUDE, shell=(os.name == "nt"))
