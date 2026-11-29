@@ -1,5 +1,48 @@
 # Ponto de retomada
 
+## ▶ RETOMAR AQUI — 25–26/11/2026 (Claude Code): Black Máquina Óptica, pós-live + Cindy de Bolso
+
+- **Live de 25/11 (Meet):** 45 → 55 pessoas ao vivo; **10 pré-inscrições de R$ 50** (18% de quem assistiu). VIP foi de 236 para 383 em 3 dias. Os 71 grupos antigos foram renomeados para "🔴 AO VIVO · MAIOR BLACK ÓPTICA" (o OFICIAL ficou de fora). O disparo do AO VIVO foi feito pelo Vitor no DDO.
+- **Oferta:** registrada em `docs/lancamento-black-maquina-optica/OFERTA.md`. Slide em `slide-oferta/`. Valor da live: R$ 2.597 à vista ou 12x de R$ 246,68. **Depois da live: R$ 2.697 via aplicação** (formulário de candidatura; o link vem do Vitor). O "Estrategista Óptico" passou a se chamar Máquina Óptica. A Cindy de Bolso faz parte da oferta (não é bônus).
+- **26/11:** o contato com os 10 pré-inscritos já foi feito. Missões de quinta enviadas no grupo ARVEX. Grupo **MÁQUINA ÓPTICA · TURMA 1** criado (logo `slide-oferta/logo-maquina.jpg`, Gabriel como admin, só admins falam, descrição de boas-vindas). O **calendário** vai no fim do dia, depois de a Cindy confirmar as datas (proposta: terças com a Cindy e quintas com os extras, às 20h, de 01/12 a 12/01).
+- **Página de vendas:** v1 em `pagina-vendas/index.html`, parada e não publicada; o botão espera o link.
+- **Cindy de Bolso** (`tools/cindy-de-bolso/`): aulas da Kiwify lidas pelo Chrome (sem DRM), só o áudio, transcrito pelo Groq e apagado em seguida. A pasta `base/` (gitignored, conteúdo pago) tem 58 arquivos: 44 aulas gravadas (Restart + Formação, cerca de 88 mil palavras), 13 encontros e os exemplos do @oticas_unica (16 reels mais vistos + 5 roteiros falados). Faltam cerca de 23 encontros, que só precisam rodar se houver necessidade. Decisões: só conteúdo da Cindy, 4 funções (diagnóstico do IG, calendário, roteiro, legenda), tirar nomes de alunos e clientes. **NO AR desde 26/11 ~19h:** https://cindy-de-bolso.vercel.app (Edge Function `cindy-de-bolso` no arvex-crm, tabelas `cdb_*`, Opus 5.5 com cache). Login de teste `teste@maquinaoptica.app`. Bateria de 20 perguntas ok (`tools/cindy-de-bolso/testes/2026-11-26-1857.md`, fora do git). Segredo do webhook em `~/.arvex-secrets/cdb_webhook_token` (URL = função + `?kiwify=<token>`). Pendente: Cindy aprovar as respostas, webhook na Kiwify, link na área de membros, depois testar Sonnet/Haiku para baratear. Revisão de voz (6/10: respostas longas, molde repetido, bordões) e fronteira clone × implementação ARVEX ficaram para depois da Black.
+- **26/11 noite:** "falta 1h" e "A maior Black está aberta" (vídeo + link da aplicação) disparados no VIP e nos 73 grupos com marcação. Formulário de aplicação publicado: Respondi "Aplicação Máquina Óptica" (https://form.respondi.app/H8HJRPjl, cópia do FORM - WEBNARIO + pergunta de condição de investir). Kiwify: área "Máquina Óptica" (tipo Completa) criada vazia; Formação e Restart não importam (cursos de dentro de outras áreas). Suporte (IA) disse para recriar os cursos com "Reutilizar de outras aulas" e ligar por Grupos → Controle de Acesso. Produto Máquina Óptica ainda não criado.
+- **Próximo:** refazer a contagem de temas para confirmar que as lacunas fecharam, escrever os moldes das 4 funções, montar o chat de teste e a Cindy aprovar 20 respostas. Também: mensagem de aplicação nos grupos (falta o link do formulário), 3 criativos de anúncio, área de membros na Kiwify juntando os cursos e o calendário no grupo da turma.
+- **Bloqueios:** Apify sem crédito até 01/12; RAM e disco C: no limite (a transcrição foi derrubada uma vez por falta de memória).
+
+## Atualização — 25/11/2026 (Claude Code, Orion → @analyst): aula do Alan "time de marketing com IA"
+
+- Live de 21/11 (2h09) transcrita e destilada, com 12 frames vistos: `docs/aprendizados-ia/aulas/2026-11-21-alan-time-de-marketing-ia.md` + `inbox/2026-11-25/OIHYA_xXyuY.txt` (commit `cdcad22`). No vault: RESUMO e TRANSCRIÇÃO + linha no Painel de IA (commit `70c7219`).
+- Sinal: o Alan disse que o AIOX open source não terá mais atualizações (migrou para "funcionários" no OpenBot/Grok Bot). A cópia do ARVEX segue funcionando; manutenção passa a ser nossa. Sem migração decidida.
+- Próximo: o Vitor vai assistir à live (roteiro de trechos dado no chat) e mandar o que chamou atenção; cruzar com o ARVEX e devolver o que dá para aplicar já. Relatório anterior: `docs/aprendizados-ia/RELATORIO-APLICACAO-2026-11-21.md`.
+
+## Atualização — 28/11/2026 (Codex): Denza Bao 3 entregue ao Amigo do Carro
+
+- Último bruto de Crus, enviado em 27/11, editado no molde do cliente a pedido do Vitor. Fala e legendas preservadas, imagem SDR ajustada, voz nivelada e 15 planos oficiais do Bao 3. Vídeo de 51,27 s, 1080 × 1920; revisão visual e decodificação completa aprovadas.
+- Versão completa em `Carros/Prontos/2026-11-28 Denza Bao 3 - recarga em 9 minutos.mp4`, ID `13waMCVwrB0KRD0TMgiRh_poUJh6kZvl3`; MD5 remoto igual ao local. Vídeo nativo de 6,7 MB e link enviados pelo WhatsApp após avisos de início/andamento; envio confirmado no histórico e primeiro retorno conferido, sem nova mensagem.
+- Montagem e recibos em `tools/video-recut/work/2026-11-28-amigo-carro/`; scripts, planos e fontes preservados em `docs/clientes/amigo-carro/molde/edicoes/2026-11-28/`. Story `docs/stories/amigo-carro-edicao-2026-11-28.story.md` em Ready for Review. Cursor local atualizado, mantendo o marco inicial BMW M4.
+- Drive com limite intermitente nas consultas: upload direto à pasta conhecida concluiu, metadata e MD5 conferidos depois. `npm test` e `git diff --check` passaram; lint/typecheck ausentes no package.json. Alterações locais, sem commit. Próximo passo: acompanhar somente novas respostas e retomar eventual revisão clara. Outras iniciativas seguem preservadas.
+
+## Atualização — 26/11/2026 (Codex): Niagara entregue ao Amigo do Carro
+
+- Novo bruto de 25/11 editado no molde do cliente. Fala e legendas originais preservadas, HDR convertido, voz nivelada e imagens da Niagara, Oroch, Toro, Montana e Rampage sincronizadas com a fala.
+- MP4 de 77,73 s, 1080 × 1920, validado por quadros e decodificação completa. Entregue em `Carros/Prontos/2026-11-26 Renault Niagara - nova picape.mp4`, MD5 remoto igual ao local. Vídeo nativo e link completo enviados pelo WhatsApp após avisos de andamento; envio confirmado no histórico e retorno conferido.
+- Fontes preservadas fora do cache em `docs/clientes/amigo-carro/molde/edicoes/2026-11-26/`; trabalho e recibos em `tools/video-recut/work/2026-11-26-amigo-carro/`. Story `docs/stories/amigo-carro-edicao-2026-11-26.story.md` em Ready for Review. Alterações locais, sem commit.
+- Entrega anterior Renault/Geely encerrada: o cliente confirmou a publicação e o link completo foi comunicado em 26/11, com MD5 remoto conferido. Story anterior atualizada.
+- A API do Drive continua intermitente por quota compartilhada; o download direto do bruto por ID e o acesso às pastas por ID permitiram concluir. O controle de navegador falhou por sessão expirada; não foi necessário para a entrega.
+- Cursor de retornos migrado para `.aiox/handoffs/amigo-carro-retornos.json`, com IDs de Carros/Crus e Carros/Prontos. Próximo passo: consultar somente novas respostas e retomar a montagem se houver revisão clara. Lint/typecheck ausentes no package.json; verificações do handoff no encerramento. Outras iniciativas seguem abaixo.
+
+
+## Atualização — 24/11/2026 (Codex): Captiva PHEV entregue ao Amigo do Carro
+
+- Novo bruto de 23/11 editado no molde do cliente: abertura direta sobre a Captiva, fala principal preservada, fotos oficiais brasileiras com movimentos suaves, headline vermelha e legendas conferidas abaixo da boca. Projeto em `tools/video-recut/work/2026-11-23-amigo-carro/`.
+- MP4 de 39,67 s, 1080 × 1920, validado por quadros e decodificação completa. Salvo em `Carros/Prontos/2026-11-23 Chevrolet Captiva PHEV - menos de 200 mil.mp4`, com MD5 remoto conferido. Cópia leve e link completo enviados diretamente pelo WhatsApp, após avisos de início e andamento.
+- Pendência da entrega Jetour de 20/11 encerrada: upload completo teve MD5 igual ao local e link foi comunicado. Fonte e final preservados; apenas intermediários regeneráveis foram limpos para liberar espaço.
+- Stories `amigo-carro-edicao-2026-11-23.story.md` e `amigo-carro-edicao-2026-11-20.story.md`, em `docs/stories/`; registro do cliente atualizado. Alterações locais, sem commit. O package.json raiz não define lint/typecheck. `npm test` e `git diff --check` passaram. Vídeo nativo localizado no histórico; retorno conferido, sem novo pedido de alteração; cursor local atualizado.
+- Bloqueio operacional: pouco espaço em C:, evitar novos downloads grandes. Próximo passo: acompanhar somente novas respostas sobre as entregas, usando o cursor local do projeto BMW, e incorporar eventual ajuste. As retomadas das outras iniciativas seguem abaixo.
+
+
 
 ## ▶ RETOMAR AQUI — 23/11/2026 noite (Claude Code): trailer da Black PRONTO e ENVIADO
 
