@@ -89,7 +89,7 @@ function card(i){
     ${est}
     ${i.edicao?`<div class="k"><span>Edição</span>${esc(i.edicao)}</div>`:""}
     ${i.angulo?`<div class="k"><span>Seu ângulo</span>${esc(i.angulo)}</div>`:""}
-    <div class="num"><span>${fmt(i.views)} views</span>${i.mediana?`<span>mediana ${fmt(i.mediana)}</span>`:""}<a class="abrir" href="${esc(i.url)}" target="_blank" rel="noopener">abrir ↗</a></div>
+    <div class="num"><span>${fmt(i.views)} ${i.metrica==="curtidas"?"curtidas":"views"}</span>${i.mediana?`<span>mediana ${fmt(i.mediana)}</span>`:""}<a class="abrir" href="${esc(i.url)}" target="_blank" rel="noopener">abrir ↗</a></div>
   </article>`;
 }
 

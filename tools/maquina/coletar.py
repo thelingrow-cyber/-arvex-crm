@@ -1,7 +1,7 @@
 """Máquina de conteúdo, etapas 1 e 3: puxa os reels dos concorrentes e atualiza o banco de ganchos.
 
 Rodar todo dia (tarefa "ARVEX Radar - diario"; o radar roda logo depois). Para cada perfil de 05-Concorrentes/concorrentes.json: puxa os reels recentes
-(Apify), transcreve os de mais views (Groq) e grava a coleta do dia. Depois reconstrói, a partir de
+(API oficial do Instagram; Apify de reserva), transcreve os de mais views/curtidas (Groq) e grava a coleta do dia. Depois reconstrói, a partir de
 todas as coletas, o painel (05-Concorrentes/painel.html) e o banco de ganchos (06-Ganchos/ganchos.md),
 ordenado por views.
 
@@ -15,6 +15,17 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 sys.path.insert(0, os.path.join(RAIZ, "tools", "roteiros"))
 from estudo_player import listar, transcrever  # noqa: E402  (mesma Apify e mesmo Groq do estudo)
+import ig_oficial  # noqa: E402  (API oficial do Instagram, grátis; Apify vira reserva)
+
+
+def listar_fonte(usuario, limite, cache):
+    """API oficial primeiro (grátis, sem views); perfil pessoal ou erro → Apify."""
+    if ig_oficial.disponivel():
+        try:
+            return ig_oficial.listar_oficial(usuario, limite, cache), "oficial"
+        except Exception as e:
+            print(f"  @{usuario}: API oficial não serviu ({str(e)[:140]}), indo pela Apify", flush=True)
+    return listar(usuario, limite, cache), "apify"
 
 MAQ = os.path.join(RAIZ, "docs", "conteudo", "maquina")
 CONC = os.path.join(MAQ, "05-Concorrentes")
@@ -27,12 +38,14 @@ def coletar_perfil(p, dia, cfg):
         return p["usuario"], "já coletado"
     cache = os.path.join(CACHE, dia, p["usuario"])
     os.makedirs(cache, exist_ok=True)
-    itens = [i for i in listar(p["usuario"], cfg["limite_por_perfil"], cache)
-             if i.get("shortCode") and not i.get("isPinned")]
+    brutos, fonte = listar_fonte(p["usuario"], cfg["limite_por_perfil"], cache)
+    itens = [i for i in brutos if i.get("shortCode") and not i.get("isPinned")]
     itens.sort(key=lambda i: i.get("timestamp") or "", reverse=True)
     itens = itens[:cfg["limite_por_perfil"]]
-    views = lambda i: i.get("videoPlayCount") or i.get("videoViewCount") or 0
-    top = {i["shortCode"] for i in sorted(itens, key=views, reverse=True)[:cfg["transcrever_top"]]}
+    # API oficial não traz views (None): o radar mede esse perfil por curtidas
+    views = lambda i: i.get("videoPlayCount") or i.get("videoViewCount")
+    forca = lambda i: views(i) or i.get("likesCount") or 0
+    top = {i["shortCode"] for i in sorted(itens, key=forca, reverse=True)[:cfg["transcrever_top"]]}
     saida = []
     for it in itens:
         tr = None
@@ -52,7 +65,7 @@ def coletar_perfil(p, dia, cfg):
         })
     os.makedirs(os.path.dirname(destino), exist_ok=True)
     json.dump(saida, open(destino, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    return p["usuario"], f"{len(saida)} reels, {len(top)} transcritos"
+    return p["usuario"], f"{len(saida)} reels, {len(top)} transcritos ({fonte})"
 
 
 def todos_reels():

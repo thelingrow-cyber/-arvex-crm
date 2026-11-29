@@ -1,5 +1,13 @@
 # Ponto de retomada
 
+## ▶ Radar de referências — 28/11/2026 (Claude Code): saída do Apify pela API oficial do Instagram
+
+- **Problema:** o crédito grátis do Apify (US$ 5/mês) acabou em 21/11 e a coleta dá 403 até 01/12. O Vitor não quer pagar agora.
+- **Feito:** coletor pela **API oficial (Graph API · Business Discovery)**, que é grátis e não tem views (o viral desses perfis é medido por curtidas ÷ mediana do perfil). Arquivos: `tools/maquina/ig_oficial.py`, `tools/maquina/meta_sessao.py` (guarda a chave em `%LOCALAPPDATA%\ARVEX\meta.json`, fora do repo); `coletar.py` tenta oficial → Apify; `radar.py` escolhe a métrica por perfil (`metrica`); site mostra "curtidas" ou "views". Testado com os dados atuais (906 itens, 65 virais, igual a antes).
+- **Descartado:** Instaloader e API web com cookie (endpoints fechados; fingir o app mobile foi bloqueado e fere as regras); várias contas grátis no Apify (contra os termos). Sessão da vieweua apagada; o Vitor deve trocar a senha dela (vazou no chat).
+- **Falta (Vitor):** criar o app "ARVEX Radar" em developers.facebook.com (Outro → Empresa), gerar o token no Graph API Explorer (`instagram_basic`, `pages_show_list`, `pages_read_engagement`, `business_management`) e rodar `python tools/maquina/meta_sessao.py`. Parou no passo 1 (criar o app).
+- **Também:** rotina diária corrigida (log travado → `diario.out`); radar movido para a Vercel da ARVEX (`radar-vs.vercel.app`, conta `compromissiondigital`); cópia antiga `radar-vs-9o8ca3` ainda na conta Viziom para o Vitor apagar; +@nick_saraev (27 perfis). AC9 (gerador) continua aberto.
+
 ## ▶ RETOMAR AQUI — 25–26/11/2026 (Claude Code): Black Máquina Óptica, pós-live + Cindy de Bolso
 
 - **Live de 25/11 (Meet):** 45 → 55 pessoas ao vivo; **10 pré-inscrições de R$ 50** (18% de quem assistiu). VIP foi de 236 para 383 em 3 dias. Os 71 grupos antigos foram renomeados para "🔴 AO VIVO · MAIOR BLACK ÓPTICA" (o OFICIAL ficou de fora). O disparo do AO VIVO foi feito pelo Vitor no DDO.

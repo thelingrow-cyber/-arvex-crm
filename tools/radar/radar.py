@@ -73,7 +73,7 @@ def historico(perfis):
         for r in ler(arq, []):
             if r.get("perfil") not in perfis or not r.get("shortCode"):
                 continue
-            hist.setdefault(r["shortCode"], []).append((dia, r.get("views") or 0))
+            hist.setdefault(r["shortCode"], []).append((dia, r.get("views") or 0, r.get("curtidas") or 0))
             ultimo[r["shortCode"]] = r
     return hist, ultimo
 
@@ -84,27 +84,32 @@ def pontuar(perfis, hist, ultimo):
         por_perfil.setdefault(r["perfil"], []).append(r)
     itens = []
     for usuario, rs in por_perfil.items():
+        # Perfil vindo pela API oficial (sem views) é medido por curtidas, inclusive os reels antigos dele,
+        # para a mediana e o reel novo usarem a mesma régua.
+        metrica = "curtidas" if any(r.get("views") is None for r in rs) else "views"
+        col = 1 if metrica == "views" else 2
+        val = lambda r: r.get(metrica) or 0
         # trial reels (mostrados só a não seguidores) têm views ínfimas e puxam a mediana para baixo: ficam fora da base
-        teto = max([r.get("views") or 0 for r in rs] or [0])
-        validos = [r for r in rs if (r.get("views") or 0) > max(0.03 * teto, 0)]
-        maduros = [r["views"] for r in validos if idade(r["data"]) >= 3]
-        base = maduros if len(maduros) >= 5 else [r["views"] for r in validos]
+        teto = max([val(r) for r in rs] or [0])
+        validos = [r for r in rs if val(r) > max(0.03 * teto, 0)]
+        maduros = [val(r) for r in validos if idade(r["data"]) >= 3]
+        base = maduros if len(maduros) >= 5 else [val(r) for r in validos]
         med = statistics.median(base) if base else 0
         p = perfis[usuario]
         for r in rs:
-            v, d = r.get("views") or 0, idade(r["data"])
+            v, d = val(r), idade(r["data"])
             ratio = round(v / med, 2) if med else 0
             hs = hist[r["shortCode"]]
             if len(hs) >= 2 and hs[0][0] != hs[-1][0]:
                 dias = max((datetime.date.fromisoformat(hs[-1][0]) - datetime.date.fromisoformat(hs[0][0])).days, 1)
-                vel = round((hs[-1][1] - hs[0][1]) / dias)
+                vel = round((hs[-1][col] - hs[0][col]) / dias)
             else:
                 vel = round(v / max(d, 1))
             status = "viral" if ratio >= 3 else ("subindo" if ratio >= 1.5 and d <= 3 else "")
             itens.append({
                 "sc": r["shortCode"], "url": r["url"], "perfil": usuario, "nome": p["nome"], "pais": p["pais"],
                 "papel": p["papel"], "linha": p["linha"], "lang": p.get("lang", "pt"), "data": r["data"], "idade": d,
-                "views": v, "mediana": round(med), "ratio": ratio, "status": status, "vel": vel,
+                "views": v, "metrica": metrica, "mediana": round(med), "ratio": ratio, "status": status, "vel": vel,
                 "curtidas": r.get("curtidas"), "comentarios": r.get("comentarios"), "duracao": r.get("duracao"),
                 "legenda": (r.get("legenda") or "")[:600], "transcricao": r.get("transcricao") or "",
             })
@@ -315,7 +320,7 @@ def alertar(itens):
 
 # ---------- 7 · site ----------
 def enxuto(it):
-    campos = ["sc", "url", "perfil", "nome", "pais", "papel", "linha", "data", "idade", "views", "mediana", "ratio",
+    campos = ["sc", "url", "perfil", "nome", "pais", "papel", "linha", "data", "idade", "views", "metrica", "mediana", "ratio",
               "status", "vel", "assunto", "gancho", "gancho_tipo", "por_que", "angulo", "adaptavel", "frescor", "no_br",
               "estrutura", "edicao", "nota", "recebido", "curtidas"]
     return {k: it[k] for k in campos if k in it}
