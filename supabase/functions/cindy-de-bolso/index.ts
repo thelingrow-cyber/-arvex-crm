@@ -3,8 +3,10 @@
 // Story: docs/stories/cindy-de-bolso-v1.story.md · Autor: @dev · 2026-11-26
 //
 // Rotas (POST, JSON):
-//   { acao: "entrar", email }                         → confere se o e-mail tem acesso
-//   { acao: "chat", email, funcao?, messages: [...] } → resposta em streaming (SSE)
+//   { acao: "entrar", email, senha }                  → confere e-mail + senha e devolve { ok, token }
+//   { acao: "sair", token }                           → encerra a sessão
+//   { acao: "chat", token, funcao?, messages: [...] } → resposta em streaming (SSE)
+//   Senhas: PBKDF2-SHA256 (cdb_alunas.senha_hash); criadas por tools/cindy-de-bolso/criar_acesso.cjs.
 //   ?kiwify=<CDB_WEBHOOK_TOKEN>  (corpo = webhook da Kiwify) → libera/bloqueia a compradora
 //
 // Secrets: ANTHROPIC_API_KEY (já existe no projeto), CDB_WEBHOOK_TOKEN,
@@ -43,6 +45,50 @@ async function temAcesso(email: string): Promise<boolean> {
   if (!email || !email.includes("@")) return false;
   const { data } = await db.from("cdb_alunas").select("ativo").eq("email", email).maybeSingle();
   return !!data?.ativo;
+}
+
+// ── Senha e sessão ────────────────────────────────────────────────────────────────────
+const SESSAO_DIAS = 90; // acesso combinado de 90 dias
+const b64 = (u: Uint8Array) => btoa(String.fromCharCode(...u));
+const deB64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join("");
+const sha256 = async (s: string) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+
+async function confereSenha(senha: string, guardado: string | null): Promise<boolean> {
+  const partes = (guardado ?? "").split("$");
+  if (partes.length !== 4 || partes[0] !== "pbkdf2" || !senha) return false;
+  const iter = Number(partes[1]);
+  const chave = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveBits"]);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits(
+    { name: "PBKDF2", hash: "SHA-256", salt: deB64(partes[2]), iterations: iter }, chave, 256));
+  const esperado = deB64(partes[3]);
+  if (esperado.length !== bits.length) return false;
+  let dif = 0;
+  for (let i = 0; i < bits.length; i++) dif |= bits[i] ^ esperado[i];
+  return dif === 0;
+}
+
+async function entrar(corpo: Record<string, unknown>): Promise<Response> {
+  const email = limparEmail(corpo.email);
+  const senha = typeof corpo.senha === "string" ? corpo.senha.slice(0, 200) : "";
+  if (!email.includes("@") || !senha) return json({ ok: false });
+  const { data } = await db.from("cdb_alunas").select("ativo, senha_hash").eq("email", email).maybeSingle();
+  if (!data?.ativo || !(await confereSenha(senha, data.senha_hash))) {
+    await new Promise((r) => setTimeout(r, 600)); // freia tentativa em sequência
+    return json({ ok: false });
+  }
+  const token = b64(crypto.getRandomValues(new Uint8Array(32))).replace(/[+/=]/g, (c) => ({ "+": "-", "/": "_", "=": "" }[c]!));
+  const expira = new Date(Date.now() + SESSAO_DIAS * 86400_000).toISOString();
+  await db.from("cdb_sessoes").insert({ token_hash: await sha256(token), email, expira_em: expira });
+  return json({ ok: true, token, email });
+}
+
+// Devolve o e-mail da sessão válida (token existe, não expirou e a aluna segue ativa).
+async function emailDaSessao(token: unknown): Promise<string> {
+  if (typeof token !== "string" || token.length < 20 || token.length > 100) return "";
+  const { data } = await db.from("cdb_sessoes").select("email, expira_em").eq("token_hash", await sha256(token)).maybeSingle();
+  if (!data || new Date(data.expira_em) < new Date()) return "";
+  return (await temAcesso(data.email)) ? data.email : "";
 }
 
 async function usoHoje(email: string): Promise<number> {
@@ -99,8 +145,8 @@ function montarMensagens(bruto: Entrada[]): Anthropic.MessageParam[] {
 }
 
 async function chat(corpo: Record<string, unknown>): Promise<Response> {
-  const email = limparEmail(corpo.email);
-  if (!(await temAcesso(email))) return json({ erro: "acesso" }, 403);
+  const email = await emailDaSessao(corpo.token);
+  if (!email) return json({ erro: "acesso" }, 403);
   if ((await usoHoje(email)) >= LIMITE_DIA) return json({ erro: "limite" }, 429);
 
   const messages = montarMensagens(corpo.messages as Entrada[]);
@@ -175,9 +221,10 @@ Deno.serve(async (req) => {
 
   const corpo = await req.json().catch(() => null);
   if (!corpo || typeof corpo !== "object") return json({ erro: "corpo" }, 400);
-  if (corpo.acao === "entrar") {
-    const email = limparEmail(corpo.email);
-    return json({ ok: await temAcesso(email) });
+  if (corpo.acao === "entrar") return entrar(corpo);
+  if (corpo.acao === "sair") {
+    if (typeof corpo.token === "string") await db.from("cdb_sessoes").delete().eq("token_hash", await sha256(corpo.token));
+    return json({ ok: true });
   }
   if (corpo.acao === "chat") return chat(corpo);
   return json({ erro: "ação" }, 400);

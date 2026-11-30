@@ -102,9 +102,10 @@ textarea:focus{border-color:var(--amarelo)}
     <img src="cindy.jpg" alt="Cindy Batista">
     <div class="marca"><b>MÁQUINA</b> ÓPTICA</div>
     <h1>Cindy de Bolso</h1>
-    <p>Entre com o e-mail que você usou na compra.</p>
+    <p>Entre com o seu e-mail e a sua senha de acesso.</p>
     <form id="formEntrar">
-      <input class="campo" id="email" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" required>
+      <input class="campo" id="email" type="email" inputmode="email" autocomplete="username" placeholder="seuemail@exemplo.com" required>
+      <input class="campo" id="senha" type="password" autocomplete="current-password" placeholder="Sua senha" required style="margin-top:10px">
       <button class="botao" id="btnEntrar" type="submit">Entrar</button>
     </form>
     <div class="aviso" id="avisoEntrada"></div>
@@ -148,6 +149,7 @@ const FUNCOES = [
 
 const $ = (id) => document.getElementById(id);
 let email = "";
+let token = "";
 let historico = [];       // [{role, content, funcao?, mini?}]
 let anexos = [];          // [{media_type, data, url}]
 let funcaoAtual = "livre";
@@ -262,9 +264,10 @@ async function enviar(textoForcado) {
   let resposta = "", erro = "";
   try {
     const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ acao: "chat", email, funcao: funcaoAtual, messages: msgs }) });
+      body: JSON.stringify({ acao: "chat", token, funcao: funcaoAtual, messages: msgs }) });
     if (!r.ok) {
       const j = await r.json().catch(() => ({}));
+      if (j.erro === "acesso") { ocupado = false; sair("Sua sessão expirou. Entre de novo com e-mail e senha."); return; }
       erro = j.erro === "limite" ? "Você chegou ao limite de mensagens de hoje. Amanhã a gente continua! 💛"
         : j.erro === "acesso" ? "Seu acesso não está ativo. Fale com o suporte da Máquina Óptica."
         : "Não consegui responder agora. Tenta de novo em instantes.";
@@ -338,14 +341,23 @@ $("formEntrar").addEventListener("submit", async (e) => {
   const valor = $("email").value.trim().toLowerCase();
   $("btnEntrar").disabled = true; $("avisoEntrada").textContent = "";
   try {
-    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ acao: "entrar", email: valor }) });
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ acao: "entrar", email: valor, senha: $("senha").value }) });
     const j = await r.json();
-    if (j.ok) { email = valor; guardar("cdb_email", email); abrirApp(); }
-    else $("avisoEntrada").textContent = "Não encontrei esse e-mail. Use o mesmo e-mail da compra.";
+    if (j.ok && j.token) {
+      email = valor; token = j.token; guardar("cdb_email", email); guardar("cdb_token", token);
+      $("senha").value = ""; abrirApp();
+    } else $("avisoEntrada").textContent = "E-mail ou senha incorretos.";
   } catch (_) { $("avisoEntrada").textContent = "Sem conexão. Tente de novo."; }
   $("btnEntrar").disabled = false;
 });
-$("btnSair").addEventListener("click", () => { apagar("cdb_email"); email = ""; historico = []; $("app").classList.add("oculto"); $("entrada").classList.remove("oculto"); });
+function sair(aviso) {
+  if (token) fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ acao: "sair", token }) }).catch(() => {});
+  apagar("cdb_email"); apagar("cdb_token"); email = ""; token = ""; historico = [];
+  $("app").classList.add("oculto"); $("entrada").classList.remove("oculto");
+  $("avisoEntrada").textContent = aviso || "";
+}
+$("btnSair").addEventListener("click", () => sair());
 $("btnNova").addEventListener("click", () => { if (ocupado) return; historico = []; funcaoAtual = "livre"; apagar(chaveHist()); renderizar(); });
 $("btnEnviar").addEventListener("click", () => enviar());
 $("texto").addEventListener("input", ajustarAltura);
@@ -359,8 +371,9 @@ $("arquivo").addEventListener("change", async (e) => {
   e.target.value = ""; desenharAnexos();
 });
 
-const salvo = ler("cdb_email");
-if (salvo) { email = salvo; abrirApp(); }
+const salvo = ler("cdb_email"), tokenSalvo = ler("cdb_token");
+if (salvo && tokenSalvo) { email = salvo; token = tokenSalvo; abrirApp(); }
+else apagar("cdb_email"); // quem entrou só com e-mail (versão antiga) precisa entrar de novo
 </script>
 </body>
 </html>

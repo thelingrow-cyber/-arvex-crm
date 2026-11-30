@@ -16,6 +16,7 @@ A aluna da Máquina Óptica conversa com uma IA que responde com o método da Ci
 - [x] AC5: acesso pelo e-mail da compra (`cdb_alunas`) + webhook da Kiwify que libera na compra aprovada e bloqueia em reembolso/chargeback.
 - [x] AC6: tela do chat (`tools/cindy-de-bolso/app/`), visual Máquina Óptica, 4 botões de função, envio de prints, copiar resposta, celular primeiro.
 - [x] AC7: SQL aplicado no Supabase (`setup-cdb-v1.sql`), função publicada, tela publicada na Vercel (https://cindy-de-bolso.vercel.app, 26/11).
+- [x] AC9 (30/11): login com e-mail + senha. Senha em PBKDF2-SHA256 (`cdb_alunas.senha_hash`), sessão de 90 dias (`cdb_sessoes`, guarda só o hash do token), chat exige sessão. Contas criadas por `node tools/cindy-de-bolso/criar_acesso.cjs email...` (gera a senha). Compradora que entra pelo webhook da Kiwify fica sem senha até a equipe rodar o script. SQL: `setup-cdb-v2-senha.sql`.
 - [ ] AC8: teste com 20 perguntas de aluna; Cindy aprova antes de liberar à turma.
 
 ## Decisões
