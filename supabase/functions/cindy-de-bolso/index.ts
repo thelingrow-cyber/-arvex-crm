@@ -144,6 +144,60 @@ function montarMensagens(bruto: Entrada[]): Anthropic.MessageParam[] {
   return msgs;
 }
 
+// ── Reserva: Gemini (API compatível com OpenAI), usada quando a Anthropic falha antes de responder ──
+const GEMINI_MODELOS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash-preview"];
+type Uso = { entrada: number; saida: number };
+
+function paraOpenAI(messages: Anthropic.MessageParam[]) {
+  return [
+    { role: "system", content: PERSONA + "\n\n" + CONHECIMENTO },
+    ...messages.map((m) => ({
+      role: m.role,
+      content: typeof m.content === "string" ? m.content : (m.content as Anthropic.ContentBlockParam[]).map((b) =>
+        b.type === "image" && b.source.type === "base64"
+          ? { type: "image_url", image_url: { url: `data:${b.source.media_type};base64,${b.source.data}` } }
+          : { type: "text", text: b.type === "text" ? b.text : "" }),
+    })),
+  ];
+}
+
+async function gemini(messages: Anthropic.MessageParam[], aoTexto: (t: string) => void): Promise<Uso> {
+  const chave = Deno.env.get("GEMINI_API_KEY");
+  if (!chave) throw new Error("sem GEMINI_API_KEY");
+  let ultimoErro = "";
+  for (const modelo of GEMINI_MODELOS) {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${chave}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ model: modelo, stream: true, stream_options: { include_usage: true },
+        max_tokens: 8000, messages: paraOpenAI(messages) }),
+    });
+    if (!r.ok || !r.body) { ultimoErro = `${modelo} ${r.status} ${(await r.text()).slice(0, 200)}`; continue; }
+    const uso: Uso = { entrada: 0, saida: 0 };
+    const leitor = r.body.getReader(); const dec = new TextDecoder(); let buf = "";
+    for (;;) {
+      const { value, done } = await leitor.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let k;
+      while ((k = buf.indexOf("\n")) >= 0) {
+        const linha = buf.slice(0, k).trim(); buf = buf.slice(k + 1);
+        if (!linha.startsWith("data:")) continue;
+        const dado = linha.slice(5).trim();
+        if (dado === "[DONE]") continue;
+        try {
+          const ev = JSON.parse(dado);
+          const t = ev.choices?.[0]?.delta?.content;
+          if (t) aoTexto(t);
+          if (ev.usage) { uso.entrada = ev.usage.prompt_tokens ?? 0; uso.saida = ev.usage.completion_tokens ?? 0; }
+        } catch (_) { /* linha parcial */ }
+      }
+    }
+    return uso;
+  }
+  throw new Error("gemini: " + ultimoErro);
+}
+
 async function chat(corpo: Record<string, unknown>): Promise<Response> {
   const email = await emailDaSessao(corpo.token);
   if (!email) return json({ erro: "acesso" }, 403);
@@ -197,10 +251,27 @@ async function chat(corpo: Record<string, unknown>): Promise<Response> {
         });
         enviar({ fim: true });
       } catch (e) {
-        let msg = "Tive um problema para responder agora. Tenta de novo em instantes.";
-        if (e instanceof Anthropic.RateLimitError) msg = "Muita gente perguntando ao mesmo tempo. Tenta de novo em 1 minuto.";
-        else if (e instanceof Anthropic.APIError) console.error("anthropic", e.status, e.message);
+        if (e instanceof Anthropic.APIError) console.error("anthropic", e.status, e.message);
         else console.error("cdb", e);
+        let msg = "Tive um problema para responder agora. Tenta de novo em instantes.";
+        if (!resposta) {
+          // Anthropic falhou antes de responder (ex.: sem crédito): responde pela reserva.
+          try {
+            const uso = await gemini(messages, (t) => { resposta += t; enviar({ t }); });
+            if (resposta) {
+              await db.rpc("cdb_contar", { p_email: email, p_in: uso.entrada, p_out: uso.saida });
+              await db.from("cdb_conversas").insert({
+                email, funcao: funcao + ":gemini", pergunta: pergunta.slice(0, 4000), resposta: resposta.slice(0, 20000),
+                tokens_in: uso.entrada, tokens_cache: 0, tokens_out: uso.saida,
+              });
+              enviar({ fim: true });
+              return;
+            }
+          } catch (e2) {
+            console.error("reserva", e2);
+            if (String(e2).includes("429")) msg = "Muita gente perguntando ao mesmo tempo. Tenta de novo em 1 minuto.";
+          }
+        } else if (e instanceof Anthropic.RateLimitError) msg = "Muita gente perguntando ao mesmo tempo. Tenta de novo em 1 minuto.";
         enviar({ erro: msg });
       } finally {
         ctrl.close();
