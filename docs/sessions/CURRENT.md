@@ -1,5 +1,27 @@
 # Ponto de retomada
 
+## Atualização — 30/11/2026 (Claude Code, Orion → @analyst): aula do Alan "A empresa que roda sozinha" (live 28/11)
+
+- **Feito no repo:**
+  - Transcrição em `docs/aprendizados-ia/inbox/2026-11-30/x8Qyp0us3yM.txt`.
+  - Destilado em `aulas/2026-11-28-alan-empresa-que-roda-sozinha.md`, com 104 frames vistos: notas exatas das 7 oportunidades, preços da oferta, objeções em slide, card do Clipador e a lista de 29 pendências do bot gerente.
+- **Feito no vault:** RESUMO + TRANSCRIÇÃO + linha no Painel de IA + log de 30/11, com 13 frames em `A03 Banco de Imagens/IA - Alan 2026-11-28 empresa que roda sozinha/`.
+- **10 sinais na seção 2 do destilado.** Os principais:
+  - manutenção mensal na oferta de implementação;
+  - demonstração da operação na call de venda;
+  - "fila do meu OK" diária;
+  - ficha faz/entrega/não faz (molde Clipador);
+  - bloco de objeções da Máquina Óptica.
+- **Próximo:** o Vitor escolhe quais sinais executar. As 5 ações da aula de 21/11 seguem abertas.
+
+## Atualização — 29/11/2026 (Claude Code): aula de boas-vindas da Máquina Óptica (seg 30/11, 20h, aberta a todos)
+
+- 73 grupos do Resgate renomeados para "🎓 BOAS-VINDAS AMANHÃ · MÁQUINA ÓPTICA" (71 ok de primeira; #10 e #18 aparecem 2× na lista e um de cada par dá 500, provável perda de admin). VIP e Turma 1 sem mudança.
+- Vídeo da Cindy (IMG_6627, Líderes Mentoria 29/11 18:37) transcrito; legenda aprovada em `tools/maquina/boasvindas_29.txt`. Enviado com marcação no VIP e nos 73 grupos (log `disparo_boasvindas.log`, 73/73).
+- No Líderes Mentoria (29/11): Gabriel e Cindy combinaram acesso de 90 dias à Cindy de Bolso, com controle de uso.
+- **30/11:** grupos renomeados para "🔴 É HOJE 20H · BOAS-VINDAS MÁQUINA ÓPTICA" (71/73, mesmos #10/#18 com 500). Aviso "É hoje" (com Cindy de Bolso na prática) aprovado e enviado no VIP + 73/73 com marcação (`aviso_hoje_30.txt`).
+- **Próximo:** disparar o link da aula às 20h (texto a aprovar).
+
 ## Atualização — 26–28/11/2026 (Claude Code): edições no molde da casa (Hokusai e peixe seco)
 
 - **Hokusai** (`docs/conteudo/maquina/02-Rascunhos/2026-11-26-hokusai/`): decupagem em `decupar.py` (keep do limpar.cjs menos as repetições). Na v2 o gancho "nada antes dos 70" ficou e saiu a reformulação dele. Título "VOCÊ ACHA QUE PERDEU O BONDE?", 41,4 s. Enviado no WhatsApp e salvo no Drive Prontos. **Não postado.**
