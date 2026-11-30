@@ -147,6 +147,7 @@ function montarMensagens(bruto: Entrada[]): Anthropic.MessageParam[] {
 // ── Reserva: Gemini (API compatível com OpenAI), usada quando a Anthropic falha antes de responder ──
 const GEMINI_MODELOS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash-preview"];
 type Uso = { entrada: number; saida: number };
+let anthropicForaAte = 0; // por instância da função
 
 function paraOpenAI(messages: Anthropic.MessageParam[]) {
   return [
@@ -170,7 +171,7 @@ async function gemini(messages: Anthropic.MessageParam[], aoTexto: (t: string) =
       method: "POST",
       headers: { Authorization: `Bearer ${chave}`, "Content-Type": "application/json" },
       body: JSON.stringify({ model: modelo, stream: true, stream_options: { include_usage: true },
-        max_tokens: 8000, messages: paraOpenAI(messages) }),
+        reasoning_effort: "low", max_tokens: 8000, messages: paraOpenAI(messages) }),
     });
     if (!r.ok || !r.body) { ultimoErro = `${modelo} ${r.status} ${(await r.text()).slice(0, 200)}`; continue; }
     const uso: Uso = { entrada: 0, saida: 0 };
@@ -217,6 +218,8 @@ async function chat(corpo: Record<string, unknown>): Promise<Response> {
       const enviar = (obj: unknown) => ctrl.enqueue(enc.encode(`data: ${JSON.stringify(obj)}\n\n`));
       let resposta = "";
       try {
+        // Anthropic sem crédito/fora: pula direto para a reserva por 10 min (evita esperar a falha a cada pergunta).
+        if (Date.now() < anthropicForaAte) throw new Error("anthropic em pausa");
         // deno-lint-ignore no-explicit-any
         const params: any = {
           model: MODELO,
@@ -251,8 +254,12 @@ async function chat(corpo: Record<string, unknown>): Promise<Response> {
         });
         enviar({ fim: true });
       } catch (e) {
-        if (e instanceof Anthropic.APIError) console.error("anthropic", e.status, e.message);
-        else console.error("cdb", e);
+        if (e instanceof Anthropic.APIError) {
+          console.error("anthropic", e.status, e.message);
+          if (!resposta && (e.status === 400 || e.status === 401 || e.status === 403 || e.status >= 500)) {
+            anthropicForaAte = Date.now() + 10 * 60_000;
+          }
+        } else console.error("cdb", e);
         let msg = "Tive um problema para responder agora. Tenta de novo em instantes.";
         if (!resposta) {
           // Anthropic falhou antes de responder (ex.: sem crédito): responde pela reserva.
