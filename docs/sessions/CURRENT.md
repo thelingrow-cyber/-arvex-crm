@@ -5,7 +5,7 @@
 - Referência: @itsantonrbk `DgSyPLdhZpX` ("Paradoxo de Salomão", 3,86 mi views), traduzida no chat. O Vitor gravou a versão dele sobre a Lei de Parkinson (Drive `7D9AA188…mp4`) e pediu as inserções no mesmo modelo + a música do telefone de fundo.
 - Molde Anton = imagem 4:3 de 480x360 centralizada no topo (y 100–460, acima do boné), trocando por ideia (pinturas/fotos antigas do Commons), legenda curta (TikTok Sans 42, frases equilibradas) logo embaixo, rosto livre, corte seco nos silêncios. Música = `musica-ligacao.flac` (a da "ambição"), voz −15 / música −33 LUFS.
 - Pasta `docs/conteudo/maquina/02-Rascunhos/2026-12-01-lei-parkinson/` (`montar.py`, `buscar.py`, `CREDITOS.txt`, `legenda.txt`; mídia fora do git). 35,9 s. Conferido: quadros, volume, retranscrição (Quando/Então inteiros).
-- **Publicado com liberação dele** ("tem a liberação de postar assim que finalizar") via Zernio, post `6b0e6dd733f5d6ff232eee72`, 01/12 03h52. Cópia no Drive `Prontos/2026-12-01-lei-parkinson.mp4`.
+- **Publicado com liberação dele** ("tem a liberação de postar assim que finalizar") via Zernio, post `6b0e6dd733f5d6ff232eee72`, 01/12 03h52: https://www.instagram.com/reel/DgZYWj4BJXA/ Cópia no Drive `Prontos/2026-12-01-lei-parkinson.mp4`.
 - Próximo: ele ver o reel ao acordar; se gostar, o molde Anton vira opção da casa (script reaproveitável).
 
 ## ⏸ 01/12/2026 (Claude Code, Orion): coletas PAUSADAS a pedido do Vitor
