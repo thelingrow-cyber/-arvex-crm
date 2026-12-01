@@ -1,5 +1,19 @@
 # Ponto de retomada
 
+## Atualização — 01/12/2026 (Claude Code, Orion → Rui): reel "Lei de Parkinson" no molde Anton
+
+- Referência: @itsantonrbk `DgSyPLdhZpX` ("Paradoxo de Salomão", 3,86 mi views), traduzida no chat. O Vitor gravou a versão dele sobre a Lei de Parkinson (Drive `7D9AA188…mp4`) e pediu as inserções no mesmo modelo + a música do telefone de fundo.
+- Molde Anton = imagem 4:3 de 480x360 centralizada no topo (y 100–460, acima do boné), trocando por ideia (pinturas/fotos antigas do Commons), legenda curta (TikTok Sans 42, frases equilibradas) logo embaixo, rosto livre, corte seco nos silêncios. Música = `musica-ligacao.flac` (a da "ambição"), voz −15 / música −33 LUFS.
+- Pasta `docs/conteudo/maquina/02-Rascunhos/2026-12-01-lei-parkinson/` (`montar.py`, `buscar.py`, `CREDITOS.txt`, `legenda.txt`; mídia fora do git). 35,9 s. Conferido: quadros, volume, retranscrição (Quando/Então inteiros).
+- **Publicado com liberação dele** ("tem a liberação de postar assim que finalizar") via Zernio, post `6b0e6dd733f5d6ff232eee72`, 01/12 03h52. Cópia no Drive `Prontos/2026-12-01-lei-parkinson.mp4`.
+- Próximo: ele ver o reel ao acordar; se gostar, o molde Anton vira opção da casa (script reaproveitável).
+
+## ⏸ 01/12/2026 (Claude Code, Orion): coletas PAUSADAS a pedido do Vitor
+
+- Tarefas `ARVEX Radar - diario` e `ARVEX Maquina - roteiro da manha` **desativadas** (as duas rodam `coletar.py`). Não religar nem rodar coleta até ele confirmar e revisar o plano do sistema de conteúdo.
+- Apify voltou (ciclo 01/12, US$ 0 de 5). O maestro segue ligado (um link de reel mandado por ele no WhatsApp ainda aciona `radar.py --so-fila`).
+- Pendente na revisão: Hokusai não postado; roteiros de 27–28/11 aguardando decisão; checador de duração (`checar_voz.py:59`, faixa 20–45 s contra 50–70 s da notícia); app da Meta; AC9.
+
 ## Atualização — 30/11/2026 (Claude Code, Orion → @analyst): aula do Alan "A empresa que roda sozinha" (live 28/11)
 
 - **Feito no repo:**
@@ -20,7 +34,11 @@
 - Vídeo da Cindy (IMG_6627, Líderes Mentoria 29/11 18:37) transcrito; legenda aprovada em `tools/maquina/boasvindas_29.txt`. Enviado com marcação no VIP e nos 73 grupos (log `disparo_boasvindas.log`, 73/73).
 - No Líderes Mentoria (29/11): Gabriel e Cindy combinaram acesso de 90 dias à Cindy de Bolso, com controle de uso.
 - **30/11:** grupos renomeados para "🔴 É HOJE 20H · BOAS-VINDAS MÁQUINA ÓPTICA" (71/73, mesmos #10/#18 com 500). Aviso "É hoje" (com Cindy de Bolso na prática) aprovado e enviado no VIP + 73/73 com marcação (`aviso_hoje_30.txt`).
-- **Próximo:** disparar o link da aula às 20h (texto a aprovar).
+- Grupo dos alunos = "MÁQUINA ÓPTICA" (`120363433161604639@g.us`, 14 pessoas; o "OS NOVOS DONOS - OFICIAL" é de leads). Boas-vindas de alunos aprovada e enviada com marcação (`boasvindas_turma_30.txt`).
+- Grupo dos alunos renomeado para "BOAS-VINDAS HOJE - MÁQUINA ÓPTICA" (voltar para "MÁQUINA ÓPTICA" depois da aula).
+- **Deck da aula:** `docs/lancamento-black-maquina-optica/slide-boas-vindas/` (index.html herda o CSS do slide-oferta; PDF 25 slides/55 páginas). Formato: parte 1 aberta (entregáveis + showroom "por dentro" área de membros → Cindy de Bolso → VIZIOM) → pitch (último dia, R$ 15.736, bônus, 12x 246,68/R$ 2.597, pré-inscrição R$ 50 dá acesso à parte 2) → parte 2 só alunos em outra sala (e-mails p/ criar contas, dúvidas). Estrutura + PDF enviados no Líderes Mentoria (`estrutura_aula_boasvindas_30.txt`).
+- **Pendentes de confirmação:** preço/pré-inscrição, vagas dos bônus de site/gestor, datas da agenda, link do checkout, link da sala da parte 2.
+- **Próximo:** disparar o link da aula às 20h e o link da pré-inscrição no pitch (textos a aprovar).
 
 ## Atualização — 26–28/11/2026 (Claude Code): edições no molde da casa (Hokusai e peixe seco)
 
