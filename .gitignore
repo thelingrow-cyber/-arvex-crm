@@ -93,3 +93,6 @@ tools/cindy-de-bolso/destilado/
 tools/cindy-de-bolso/conhecimento/
 supabase/functions/cindy-de-bolso/conhecimento.ts
 tools/cindy-de-bolso/testes/
+
+# fila diária do gerente (saída gerada, local)
+docs/organizacao/gerente/filas/
