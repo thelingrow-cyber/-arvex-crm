@@ -340,6 +340,11 @@ def gerar_site(itens, minhas, perfis):
              "minhas": [enxuto(m) for m in minhas[:100]], "banco": [enxuto(i) for i in banco[:400]]}
     gravar(os.path.join(SITE, "data.json"), dados)
     log(f"site: {len(hoje)} virais · {len(noticias)} notícias · {len(minhas)} minhas · {len(banco)} no banco")
+    try:  # demais abas do painel (Marca, Hoje, Roteiros, Ideias idiotas, Moldes, Placar): tools/radar/painel.py
+        import painel
+        painel.build()
+    except Exception as e:  # o painel nunca derruba o radar
+        log(f"painel não gerado: {e}")
 
 
 def publicar():

@@ -1,0 +1,6 @@
+{
+  "name": "radar-vs-painel",
+  "private": true,
+  "type": "module",
+  "description": "Painel do Sistema de Conteúdo (site estático + middleware.js de senha). Sem dependências e sem build."
+}
