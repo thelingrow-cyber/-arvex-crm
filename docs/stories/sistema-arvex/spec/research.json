@@ -1,0 +1,186 @@
+{
+  "storyId": "sistema-arvex",
+  "researchedAt": "2026-12-07T00:00:00-03:00",
+  "researchedBy": "@analyst",
+  "complexity": "COMPLEX",
+  "toolsUsed": {
+    "context7": "indisponível nesta sessão (sem docker-gateway); usada busca web como fallback, priorizando supabase.com, linear.app e vercel.com",
+    "exa": "indisponível; substituída por WebSearch",
+    "codebase": "docs/crm/index.html, .aiox-core/product/templates/tmpl-rls-tenant.sql, assessment.md da fase 2"
+  },
+
+  "dependencies": [
+    {
+      "name": "Supabase Postgres RLS (isolamento por conta)",
+      "type": "infrastructure",
+      "version": "Postgres 15+ (necessário para security_invoker em views)",
+      "verified": true,
+      "source": "manual",
+      "existing": {
+        "installed": true,
+        "currentVersion": "projeto arvex-crm; RLS já usado (pode_frente, is_admin) mas sem conta",
+        "usageLocations": ["docs/crm/setup-projetos-v1-acesso.sql", "docs/crm/security-audit-rls-2026-07-23.md", ".aiox-core/product/templates/tmpl-rls-tenant.sql"]
+      },
+      "documentation": {
+        "url": "https://supabase.com/docs/guides/database/postgres/row-level-security-performance",
+        "relevantSections": ["Add indexes", "Wrap functions with select", "Use security definer functions", "Minimize joins (set-based filter)"]
+      },
+      "patterns": [
+        {
+          "name": "membros + função de pertencimento",
+          "description": "Tabela membros(conta_id, user_id, papel). Função security definer stable com set search_path = '' que devolve as contas do usuário usando (select auth.uid()). A política de cada tabela filtra conta_id in (select minhas_contas()). Evita recursão de RLS entre tabelas e é avaliada uma vez por consulta.",
+          "codeExample": "create policy membro_le on leads for select to authenticated using (conta_id in (select app.minhas_contas()));"
+        },
+        {
+          "name": "índices obrigatórios",
+          "description": "Índice em membros(user_id), membros(conta_id) e em conta_id de toda tabela de dados. Conferir com EXPLAIN ANALYZE em dado realista.",
+          "codeExample": "create index on leads (conta_id); create index on membros (user_id);"
+        },
+        {
+          "name": "papel por conta",
+          "description": "Ações de diretor (chaves) checam papel na tabela membros da conta, não em profiles (que hoje guarda papel global).",
+          "codeExample": "exists (select 1 from membros m where m.conta_id = t.conta_id and m.user_id = (select auth.uid()) and m.papel = 'diretor')"
+        }
+      ],
+      "compatibility": { "preferred": true, "alternatives": ["schema por conta (descartado: N schemas, migração pesada)", "projeto Supabase por cliente (descartado: login separado)"], "conflicts": ["papel global em profiles e funções is_admin/is_cs_or_admin precisam conviver durante a migração"] }
+    },
+    {
+      "name": "Armadilhas de bypass de RLS",
+      "type": "infrastructure",
+      "verified": true,
+      "source": "manual",
+      "documentation": {
+        "url": "https://supabase.github.io/splinter/0010_security_definer_view",
+        "relevantSections": ["Security Definer View (lint 0010)", "Advisors"]
+      },
+      "patterns": [
+        { "name": "views com security_invoker", "description": "Views rodam como o dono e ignoram RLS por padrão; toda view nova precisa de with (security_invoker = on). As 3 views atuais já têm (assessment). A Supabase CLI já omitiu essa opção em migrations geradas por db diff (issue supabase/cli#792): conferir o SQL à mão.", "codeExample": "create view v with (security_invoker = on) as select ..." },
+        { "name": "views materializadas", "description": "Não aceitam security_invoker e não aplicam RLS na leitura (fonte comunitária GuardLayer): não expor ao papel authenticated/anon.", "codeExample": "" },
+        { "name": "funções security definer", "description": "Ignoram RLS; usar só para pertencimento, sempre com search_path vazio e sem receber conta_id do cliente como confiável.", "codeExample": "" },
+        { "name": "Edge Functions com service_role", "description": "service_role ignora RLS: toda Edge Function que grava dados (sdr-webhook, respondi-webhook, cindy-de-bolso etc.) precisa carimbar conta_id explicitamente e nunca aceitar conta_id vindo do corpo sem validar a origem. Dedução a partir do modelo de service_role; não há doc que cubra o caso específico.", "codeExample": "" },
+        { "name": "Realtime", "description": "postgres_changes só entrega linhas que o assinante pode ler pela RLS (doc oficial Realtime Authorization). Broadcast e Presence usam políticas em realtime.messages, separadas. Se a sede usar Presence para 'quem está na sala', criar política por conta em realtime.messages.", "codeExample": "" }
+      ],
+      "compatibility": { "preferred": true, "alternatives": [], "conflicts": [] }
+    },
+    {
+      "name": "pgTAP + Supabase CLI (teste de acesso cruzado)",
+      "type": "library",
+      "verified": true,
+      "source": "manual",
+      "existing": { "installed": false, "currentVersion": null, "usageLocations": [] },
+      "documentation": {
+        "url": "https://supabase.com/docs/guides/database/postgres/testing-row-level-security",
+        "relevantSections": ["supabase test new", "supabase test db", "pgTAP extended: tests.create_supabase_user, tests.authenticate_as, tests.rls_enabled"]
+      },
+      "patterns": [
+        { "name": "teste A × B", "description": "Criar usuário A (conta 1) e B (conta 2); autenticar como A; afirmar que select em cada tabela da conta 2 retorna 0 linhas e que insert/update com conta_id 2 falha. Rodar também como anon. Não testar no SQL Editor nem como superuser (ignoram RLS).", "codeExample": "select tests.authenticate_as('usuario_a'); select is_empty($$ select * from leads where conta_id = '<conta_b>' $$, 'A não lê leads de B');" },
+        { "name": "teste pela API", "description": "Complemento: script com supabase-js e a chave anon logando como A e tentando ler/escrever B via REST, porque é o caminho que um cliente logado usaria. Dedução: recomendado em fontes comunitárias, não no guia oficial.", "codeExample": "" }
+      ],
+      "compatibility": { "preferred": true, "alternatives": ["basejump supabase-test-helpers (usado pelo guia estendido)", "rlsautotest (beta, terceiro)"], "conflicts": ["exige Supabase local (Docker) para rodar supabase test db; a máquina do Vitor tem pouco disco e RAM: rodar em CI ou na nuvem"] }
+    },
+    {
+      "name": "Vite + React + TypeScript",
+      "type": "library",
+      "verified": false,
+      "source": "manual",
+      "existing": { "installed": false, "currentVersion": null, "usageLocations": ["React usado no Lingrow (outro repositório), segundo o assessment"] },
+      "documentation": { "url": "https://vite.dev/config/shared-options.html#base", "relevantSections": ["base"] },
+      "patterns": [
+        { "name": "base em subcaminho", "description": "base: '/sede/' no vite.config e basename '/sede' no roteador. Testar local em '/' com variável de ambiente (padrão descrito no post da Convex sobre vários apps num domínio).", "codeExample": "export default defineConfig({ base: '/sede/' })" }
+      ],
+      "compatibility": { "preferred": true, "alternatives": ["manter vanilla (descartado pelo risco do index.html de 6.300 linhas e pelo pedido de algo moderno)"], "conflicts": [] }
+    },
+    {
+      "name": "vite-plugin-pwa",
+      "type": "library",
+      "verified": false,
+      "source": "manual",
+      "existing": { "installed": false, "currentVersion": null, "usageLocations": [] },
+      "documentation": { "url": "https://vite-pwa-org.netlify.app/deployment/vercel", "relevantSections": ["Vercel deployment headers", "scope (padrão = base)"] },
+      "patterns": [
+        { "name": "escopo = /sede/", "description": "O scope do plugin segue o base do Vite. Manter o service worker restrito a /sede/ para não interceptar o CRM antigo na raiz. Headers sem cache para /sede/sw.js e o manifest, como no guia de deploy na Vercel.", "codeExample": "" }
+      ],
+      "compatibility": { "preferred": true, "alternatives": ["service worker manual"], "conflicts": ["nenhuma fonte mostra o vercel.json completo para SPA em subcaminho com service worker: validar num deploy de teste (spike)"] }
+    },
+    {
+      "name": "Vercel rewrites (SPA em /sede no mesmo projeto do CRM)",
+      "type": "service",
+      "verified": false,
+      "source": "manual",
+      "documentation": { "url": "https://vercel.com/docs/routing/rewrites", "relevantSections": ["rewrites em vercel.json"] },
+      "patterns": [
+        { "name": "rewrite só do subcaminho", "description": "Rewrite de /sede/(.*) para /sede/index.html, sem regra catch-all na raiz (catch-all já causou canonicalização errada em casos relatados). Relatos de 404 em rotas profundas de SPA Vite na Vercel são comuns na comunidade.", "codeExample": "{ \"rewrites\": [{ \"source\": \"/sede/(.*)\", \"destination\": \"/sede/index.html\" }] }" }
+      ],
+      "compatibility": { "preferred": true, "alternatives": ["domínio próprio servindo CRM e sede juntos"], "conflicts": [] }
+    },
+    {
+      "name": "Supabase Auth em PWA no iOS",
+      "type": "service",
+      "verified": false,
+      "source": "manual",
+      "documentation": { "url": "https://bugs.webkit.org/show_bug.cgi?id=181849", "relevantSections": ["Add to homescreen apps don't share storage with Safari"] },
+      "patterns": [
+        { "name": "login dentro do app instalado", "description": "No iPhone, o app adicionado à tela de início tem armazenamento próprio, separado do Safari (bug WebKit 181849 e relatos de desenvolvedores; sem doc oficial da Apple). O login feito no Safari não passa para o app instalado, e link mágico por e-mail abre no Safari. Usar e-mail e senha (o CRM já usa) dentro do app instalado. Apps instalados não sofrem o limite de 7 dias do Safari para localStorage (post da Ionic, 2020).", "codeExample": "" }
+      ],
+      "compatibility": { "preferred": true, "alternatives": [], "conflicts": ["mesma origem resolve o login único no navegador; no app instalado do iPhone, a pessoa faz login uma vez lá dentro"] }
+    }
+  ],
+
+  "productReferences": [
+    {
+      "name": "Linear (agentes como responsáveis por tarefa)",
+      "mechanism": "O agente aparece no campo de responsável como um colega; ao receber a tarefa abre uma sessão com estado visível (trabalhando, esperando sua resposta, erro, concluído) e emite atividades (pensamento, ação, pergunta, resposta). O humano continua responsável pela tarefa. Se o agente não responder em 10 s, é marcado como sem resposta.",
+      "applyTo": "FR-3, FR-16, OQ-1: o estado do funcionário de IA vem de eventos que ele mesmo emite, com 'sem resposta' explícito; sempre um humano responsável.",
+      "sources": ["https://linear.app/docs/assigning-issues", "https://linear.app/developers/agent-interaction", "https://linear.app/docs/agents-in-linear"],
+      "verified": true
+    },
+    {
+      "name": "Gather (escritório virtual)",
+      "mechanism": "A sensação de lugar vem da presença: ver quem está ali e onde, sem precisar interagir; o espaço reflete a identidade da empresa. Pontos fracos registrados: exige ficar aberto numa tela e o escritório esvaziou depois da fase de uso intenso.",
+      "applyTo": "NFR-3: presença de relance (quem está em cada sala) sim; avatar andando e mapa para navegar não, porque é o que cansa.",
+      "sources": ["https://www.gather.town/use-cases/virtual-office", "https://gsaslis.github.io/posts/working-from-a-virtual-office", "https://doi.org/10.5210%2Fspir.v2021i0.12188"],
+      "verified": true
+    },
+    {
+      "name": "Liveblocks / Slack (presença e status de agentes)",
+      "mechanism": "Agente aparece na sala como qualquer usuário, com status curto ('Pensando…', 'trabalhando', 'travado', 'feito') ao lado do que está mexendo; todos veem o que ele está fazendo, não só o resultado.",
+      "applyTo": "FR-3 e INT-2: status curto e verbo no presente junto do item real.",
+      "sources": ["https://liveblocks.io/blog/how-humans-and-ai-will-work-together-in-the-next-generation-of-apps", "https://docs.slack.dev/concepts/agent-design"],
+      "verified": true
+    },
+    {
+      "name": "Página da equipe do Alan (equipe.lendario.ai)",
+      "mechanism": "Organização por time com ficha por funcionário (faz, entrega, pedidos prontos, nunca faz sozinho, rotina), status honesto do time (existente × desenho) e o humano no topo aprovando.",
+      "applyTo": "FR-4 e NFR-6.",
+      "sources": ["docs/aprendizados-ia/engenharia-reversa-organizacao-alan.md"],
+      "verified": true
+    },
+    {
+      "name": "Arc Spaces",
+      "mechanism": "Não pesquisado com fonte nesta rodada. Dedução: cada espaço com cor e contexto próprios dá a sensação de trocar de ambiente; pode inspirar a troca de conta como 'trocar de prédio'.",
+      "applyTo": "INT-5",
+      "sources": [],
+      "verified": false
+    }
+  ],
+
+  "unverifiedClaims": [
+    { "claim": "ASM-3: RLS do Supabase basta para isolar contas com cliente logado.", "reason": "Sustentado pela doc oficial se seguidas as regras (security_invoker, funções com search_path, Edge Functions carimbando conta); só fica provado com o teste de acesso cruzado rodando.", "action": "needs_validation" },
+    { "claim": "Sede em /sede no mesmo domínio com PWA não quebra o CRM na raiz.", "reason": "Peças documentadas separadamente; nenhuma fonte mostra a configuração completa.", "action": "needs_validation" },
+    { "claim": "NFR-4: primeira tela útil em até 2 s em 4G.", "reason": "Nenhuma medição possível antes do app existir.", "action": "acceptable_risk" },
+    { "claim": "Números de ganho de desempenho de EXISTS × IN em políticas.", "reason": "Só em posts comunitários sem benchmark.", "action": "acceptable_risk" }
+  ],
+
+  "recommendations": [
+    { "type": "prefer", "subject": "membros + função security definer com search_path vazio + (select auth.uid()) + índices", "rationale": "padrão da doc oficial de desempenho de RLS; evita recursão e mantém consultas rápidas" },
+    { "type": "prefer", "subject": "teste de acesso cruzado com pgTAP (supabase test db) mais um teste pela API com a chave anon", "rationale": "o SQL Editor e o superuser ignoram RLS; o teste precisa rodar com os papéis reais; vira gate da fatia 4 (login de cliente)" },
+    { "type": "avoid", "subject": "views sem security_invoker e views materializadas expostas", "rationale": "ignoram RLS; já houve vazamento por view em 23/07" },
+    { "type": "avoid", "subject": "aceitar conta_id vindo do corpo em Edge Functions com service_role", "rationale": "service_role ignora RLS; a conta deve vir de fonte confiável (webhook mapeado, membro autenticado)" },
+    { "type": "prefer", "subject": "estado dos funcionários de IA como sessão com eventos (modelo Linear)", "rationale": "reforça a recomendação OQ-1 do architect: o status nasce do evento emitido, com 'sem resposta' explícito" },
+    { "type": "prefer", "subject": "presença de relance, sem mapa navegável com avatar", "rationale": "o que cria sensação de lugar é ver quem está onde; o que cansa no Gather é ter de navegar e manter aberto" },
+    { "type": "consider", "subject": "spike de 1 dia: Vite + PWA em /sede no projeto Vercel do CRM, com login único e teste no iPhone instalado", "rationale": "fecha as duas incertezas técnicas do front antes da fatia 0" },
+    { "type": "consider", "subject": "Presence do Realtime para 'quem está na sala agora'", "rationale": "dá a sensação de presença humana; exige política por conta em realtime.messages" }
+  ],
+
+  "researchNotes": "Context7 e EXA não estavam disponíveis nesta sessão; a pesquisa usou busca web priorizando documentação oficial (supabase.com, linear.app, vercel.com, WebKit). O que só tem fonte comunitária está marcado como verified=false ou como dedução. O Supabase local para pgTAP depende de Docker, e a máquina do Vitor está no limite de disco e RAM: prever execução dos testes em CI."
+}
