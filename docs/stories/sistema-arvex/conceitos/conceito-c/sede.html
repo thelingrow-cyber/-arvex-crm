@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sede ARVEX — Conceito C · Recepção e órbita</title>
+<link rel="stylesheet" href="../_shared/base.css">
+<style>
+  body { background: var(--verde-1); color: var(--marfim); min-height: 100vh; overflow-x: hidden; }
+  .tela { display: grid; grid-template-columns: 440px 1fr; min-height: 100vh; }
+
+  /* recepção */
+  .recepcao { background: var(--marfim); color: var(--tinta); padding: 30px 34px; display: flex; flex-direction: column; gap: 24px; position: relative; }
+  .recepcao .topo { display: flex; align-items: center; gap: 12px; }
+  .predio { margin-left: auto; font-family: var(--marca); font-size: 11.5px; letter-spacing: .06em; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(23,38,32,.22); }
+  .saudacao .micro { color: var(--latao-3); }
+  .saudacao h1 { font-family: var(--serif); font-weight: 400; font-size: 50px; line-height: .98; letter-spacing: -.01em; margin-top: 10px; }
+  .saudacao p { font-size: 14px; line-height: 1.55; color: #4C5249; margin-top: 12px; }
+  .gerente { display: flex; gap: 10px; align-items: center; font-size: 12px; color: var(--cinza); }
+  .gerente .av.ia { color: var(--verde-3); }
+  .balcao { background: var(--verde-2); color: var(--marfim); border-radius: 20px; padding: 20px 20px 16px; }
+  .balcao .micro { color: var(--latao); display: flex; justify-content: space-between; }
+  .balcao ol { list-style: none; margin-top: 12px; }
+  .balcao li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid rgba(246,236,217,.1); font-size: 13px; }
+  .balcao li:first-child { border-top: 0; }
+  .balcao li .n { font-family: var(--serif); font-size: 22px; color: var(--latao-2); line-height: 1; width: 16px; }
+  .balcao li b { display: block; }
+  .balcao li span { font-size: 12px; color: rgba(246,236,217,.62); }
+  .balcao .acoes { display: flex; gap: 8px; margin-top: 12px; }
+  .btn { font-family: var(--marca); font-size: 12px; padding: 9px 13px; border-radius: 10px; border: 1px solid var(--latao); color: var(--marfim); }
+  .btn.cheio { background: var(--latao-2); border-color: var(--latao-2); color: var(--verde-0); font-weight: 700; }
+  .teto { display: flex; gap: 18px; font-size: 12px; color: var(--cinza); margin-top: auto; }
+  .teto b { color: var(--tinta); }
+
+  /* órbita */
+  .orbita-wrap { position: relative; display: grid; place-items: center; padding: 30px;
+    background: radial-gradient(circle at 50% 52%, rgba(230,188,131,.10), transparent 42%), radial-gradient(circle at 50% 52%, var(--verde-2), var(--verde-0) 72%); }
+  .orbita-wrap .titulo { position: absolute; top: 30px; left: 36px; right: 36px; display: flex; justify-content: space-between; align-items: baseline; }
+  .orbita-wrap .titulo .serif { font-size: 26px; }
+  .orbita-wrap .titulo .micro { color: var(--latao); }
+  .orbita { position: relative; width: min(760px, 88vh); aspect-ratio: 1; }
+  .orbita svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .nucleo { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 25%; aspect-ratio: 1; border-radius: 50%;
+    border: 1px solid rgba(230,188,131,.4); display: grid; place-items: center; text-align: center; background: radial-gradient(circle, rgba(230,188,131,.16), transparent 70%); }
+  .nucleo .wordmark { color: var(--latao-2); font-size: 16px; }
+  .nucleo span { display: block; font-size: 11px; color: rgba(246,236,217,.6); margin-top: 6px; }
+
+  .sala { position: absolute; transform: translate(-50%,-50%); width: 25%; min-width: 150px; text-align: center; }
+  .sala .porta { margin: 0 auto 10px; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; position: relative;
+    background: var(--verde-3); border: 1.5px solid rgba(246,236,217,.18); }
+  .sala .porta::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; background: radial-gradient(circle, rgba(230,188,131,var(--calor,.35)), transparent 68%); z-index: -1; }
+  .sala .porta b { font-family: var(--serif); font-weight: 400; font-size: 24px; color: var(--latao-2); }
+  .sala h2 { font-family: var(--serif); font-weight: 400; font-size: 25px; line-height: 1; }
+  .sala .estado { font-size: 11.5px; color: rgba(246,236,217,.6); margin-top: 4px; }
+  .sala .rostos { display: flex; justify-content: center; gap: 4px; margin-top: 8px; }
+  .sala .rostos .av { width: 22px; height: 22px; font-size: 8.5px; }
+  .sala .rostos .av.ia { color: var(--latao-2); border-radius: 7px; }
+  .sala.fria { filter: grayscale(1); opacity: .55; }
+  .sala.fria .porta::before { display: none; }
+  .sala.alerta .porta { border-color: #D9825B; }
+
+  .legenda { position: absolute; bottom: 26px; left: 36px; right: 36px; display: flex; gap: 18px; font-size: 11.5px; color: rgba(246,236,217,.6); flex-wrap: wrap; }
+  .legenda i.l { display: inline-block; width: 22px; height: 0; border-top: 1.5px solid var(--latao); vertical-align: middle; margin-right: 6px; }
+  .legenda i.l.trav { border-top: 1.5px dashed #D9825B; }
+
+  @keyframes fluxo { to { stroke-dashoffset: -5.2; } }
+  .fluxo { stroke-dasharray: 1 1.6; animation: fluxo 1.6s linear infinite; }
+
+  @media (max-width: 720px) {
+    .tela { grid-template-columns: 1fr; min-height: 0; }
+    .orbita-wrap .titulo .micro { display: none; }
+    .recepcao { padding: 20px 18px 22px; gap: 18px; }
+    .saudacao h1 { font-size: 38px; }
+    .balcao li:nth-child(n+4) { display: none; }
+    .teto { margin-top: 0; }
+    .orbita-wrap { padding: 70px 8px 124px; }
+    .orbita-wrap .titulo { top: 22px; left: 18px; right: 18px; }
+    .orbita-wrap .titulo .serif { font-size: 22px; }
+    .orbita { width: 100%; }
+    .sala { min-width: 0; width: 30%; }
+    .sala .porta { width: 40px; height: 40px; margin-bottom: 5px; }
+    .sala .porta b { font-size: 16px; }
+    .sala h2 { font-size: 16px; }
+    .sala .estado { font-size: 10px; }
+    .sala .rostos { display: none; }
+    .nucleo span:not(.wordmark) { display: none; }
+    .nucleo .wordmark { font-size: 11px; }
+    .legenda { left: 18px; right: 18px; bottom: 22px; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="tela">
+  <section class="recepcao">
+    <div class="topo"><span class="wordmark">ARVEX</span><span class="predio">Sede ARVEX ▾</span></div>
+    <div class="saudacao">
+      <div class="micro">Segunda, 07/12 · semana 07–13/12</div>
+      <h1>Bom dia, Vitor. A casa está esperando uma decisão.</h1>
+      <p>A sala Oferta está parada desde 14/10 e segura a Comercial. Marketing tem dois carrosséis prontos. O Financeiro não tem ninguém esta semana.</p>
+    </div>
+    <div class="gerente"><span class="av ia">GE</span>O gerente separou o que só você decide <span class="ex">exemplo</span></div>
+    <div class="balcao">
+      <div class="micro"><span>No balcão</span><span>5 itens</span></div>
+      <ol>
+        <li><span class="n">1</span><div><b>Oferta (OF-01)</b><span>porta, pacote, setup, mensalidade, garantia</span></div></li>
+        <li><span class="n">2</span><div><b>BIS v7 e Riemann v2</b><span>prontos desde 02–03/12</span></div></li>
+        <li><span class="n">3</span><div><b>Formato da fila do OK</b><span>prévia desde 04/12</span></div></li>
+        <li><span class="n">4</span><div><b>Congelar OF-10/11/12?</b><span>abertos desde 14/10</span></div></li>
+        <li><span class="n">5</span><div><b>@arvexcompany no Zernio</b><span>conta não ligada</span></div></li>
+      </ol>
+      <div class="acoes"><a class="btn cheio" href="#">Começar pela 1</a><a class="btn" href="#">pode 3 e 4</a></div>
+    </div>
+    <div class="teto"><span><b>Vitor</b> 5/5 itens humanos</span><span><b>Gabriel</b> a combinar</span></div>
+  </section>
+
+  <section class="orbita-wrap">
+    <div class="titulo"><span class="serif">As salas, e o trabalho passando entre elas</span><span class="micro">2 diretores · 15 IA</span></div>
+    <div class="orbita">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(246,236,217,.10)" stroke-width=".25"/>
+        <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(246,236,217,.05)" stroke-width=".25"/>
+        <!-- passagens de trabalho: arcos sobre o anel (r=36) entre salas vizinhas; corda para Marketing → Comercial -->
+        <path d="M55.01 14.35 A36 36 0 0 1 78.37 27.84" fill="none" stroke="#D9825B" stroke-width=".5" stroke-dasharray="1.2 1.2"/>
+        <path d="M84.77 40.68 A36 36 0 0 1 83.38 63.49" fill="none" stroke="#E6BC83" stroke-width=".45" class="fluxo"/>
+        <path d="M73.14 77.58 A36 36 0 0 1 55.01 85.65" fill="none" stroke="rgba(185,159,126,.5)" stroke-width=".4"/>
+        <path d="M27 29.5 L 73 29.5" fill="none" stroke="#E6BC83" stroke-width=".45" class="fluxo"/>
+        <path d="M24 64 L 39 57" fill="none" stroke="rgba(246,236,217,.28)" stroke-width=".3" stroke-dasharray=".6 .9"/>
+      </svg>
+      <div class="nucleo"><div><span class="wordmark">ARVEX</span><span>sede · 6 salas</span></div></div>
+
+      <a class="sala alerta" style="left:50%;top:14%;--calor:.18"><div class="porta"><b>01</b></div><h2>Oferta</h2><div class="estado">parada há 54 dias</div>
+        <div class="rostos"><span class="av humano">VS</span><span class="av ia">GR</span></div></a>
+      <a class="sala" href="sala-comercial.html" style="left:81.2%;top:32%;--calor:.3"><div class="porta"><b>02</b></div><h2>Comercial</h2><div class="estado">travada pela OF-01</div>
+        <div class="rostos"><span class="av ia">BL</span><span class="av ia">QU</span><span class="av ia">WO</span><span class="av ia">CY</span><span class="av humano">VS</span></div></a>
+      <a class="sala" style="left:81.2%;top:68%;--calor:.4"><div class="porta"><b>04</b></div><h2>Entrega</h2><div class="estado">Álvaro em dia</div>
+        <div class="rostos"><span class="av ia">RU</span><span class="av humano">VS</span></div></a>
+      <a class="sala fria" style="left:50%;top:86%"><div class="porta"><b>05</b></div><h2>Financeiro</h2><div class="estado">ninguém esta semana</div>
+        <div class="rostos"><span class="av ia">LE</span><span class="av humano" style="background:#C9B48F">GA</span></div></a>
+      <a class="sala" style="left:18.8%;top:68%;--calor:.3"><div class="porta"><b>06</b></div><h2>Organização</h2><div class="estado">gerente em prévia</div>
+        <div class="rostos"><span class="av ia">GE</span><span class="av humano">VS</span></div></a>
+      <a class="sala" style="left:18.8%;top:32%;--calor:.55"><div class="porta"><b>03</b></div><h2>Marketing</h2><div class="estado">a mais ativa</div>
+        <div class="rostos"><span class="av ia">NI</span><span class="av ia">TÉ</span><span class="av ia">HA</span><span class="av ia">CA</span><span class="av ia">BI</span><span class="av humano">VS</span></div></a>
+    </div>
+    <div class="legenda">
+      <span><i class="l"></i>trabalho passando de uma sala para outra</span>
+      <span><i class="l trav"></i>passagem travada</span>
+      <span>brilho = calor da sala · cinza = fria</span>
+      <span><span class="ex">exemplo</span> calor e passagens desenhados a partir do backlog de 07/12</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>

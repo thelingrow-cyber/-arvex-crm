@@ -1,0 +1,58 @@
+/* Base comum aos 3 conceitos da sede — identidade ARVEX (carrosséis BIS v7 / Riemann v2) */
+@font-face { font-family: "Instrument Serif"; src: url("fonts/InstrumentSerif-Regular.ttf"); font-display: block; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-400.ttf"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-700.ttf"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk-400.ttf"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk-700.ttf"); font-weight: 700; font-display: block; }
+
+:root {
+  --verde-0: #0B1916;
+  --verde-1: #101D1A;
+  --verde-2: #132521;
+  --verde-3: #20362E;
+  --verde-4: #2C463C;
+  --marfim: #F6ECD9;
+  --marfim-2: #FFF8EA;
+  --marfim-3: #DFD5C1;
+  --latao: #B99F7E;
+  --latao-2: #E6BC83;
+  --latao-3: #846F52;
+  --tinta: #172620;
+  --cinza: #6E6953;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --marca: "Space Grotesk", "Inter", sans-serif;
+  /* status */
+  --st-trabalhando: #E6BC83;
+  --st-ok: #D9825B;
+  --st-parado: #8A8576;
+  --st-feito: #7FA58F;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { font-family: var(--sans); }
+a { color: inherit; text-decoration: none; }
+
+.wordmark { font-family: var(--marca); font-weight: 700; letter-spacing: .14em; font-size: 15px; }
+.micro { font-family: var(--marca); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; }
+.serif { font-family: var(--serif); font-weight: 400; }
+
+/* avatar: humano = círculo cheio; funcionário de IA = losango com contorno */
+.av { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  font-family: var(--marca); font-weight: 700; font-size: 11px; letter-spacing: .02em; flex: none; }
+.av.humano { background: var(--latao-2); color: var(--verde-0); }
+.av.ia { border-radius: 9px; background: transparent; border: 1.2px solid currentColor; }
+
+.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: none; }
+.dot.trabalhando { background: var(--st-trabalhando); box-shadow: 0 0 0 0 rgba(230,188,131,.6); animation: pulso 2.4s infinite; }
+.dot.ok { background: var(--st-ok); }
+.dot.parado { background: var(--st-parado); }
+.dot.feito { background: var(--st-feito); }
+@keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(230,188,131,.55); } 70% { box-shadow: 0 0 0 7px rgba(230,188,131,0); } 100% { box-shadow: 0 0 0 0 rgba(230,188,131,0); } }
+
+/* marca de dado de exemplo (status que ainda não existe na fonte) */
+.ex { font-family: var(--marca); font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
+  border: 1px dashed currentColor; border-radius: 4px; padding: 1px 4px; opacity: .7; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

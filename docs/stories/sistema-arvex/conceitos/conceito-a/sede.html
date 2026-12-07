@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sede ARVEX — Conceito A · Planta</title>
+<link rel="stylesheet" href="../_shared/base.css">
+<style>
+  body { background: var(--marfim); color: var(--tinta); min-height: 100vh;
+    background-image: radial-gradient(circle at 20% 10%, rgba(255,248,234,.9), transparent 55%),
+      radial-gradient(circle at 90% 80%, rgba(185,159,126,.16), transparent 50%); }
+
+  /* topo: prédio + dia */
+  .topo { display: flex; align-items: center; gap: 22px; padding: 22px 40px; border-bottom: 1px solid rgba(23,38,32,.14); }
+  .predio { display: flex; align-items: center; gap: 10px; padding: 7px 12px 7px 9px; border: 1px solid rgba(23,38,32,.2);
+    border-radius: 999px; background: var(--marfim-2); }
+  .predio .chave { width: 22px; height: 22px; border-radius: 6px; background: var(--verde-2); display: grid; place-items: center; }
+  .predio .chave i { width: 8px; height: 8px; border: 1.5px solid var(--latao-2); border-radius: 50%; display: block; }
+  .predio b { font-family: var(--marca); font-size: 13px; letter-spacing: .04em; }
+  .predio span { font-size: 12px; color: var(--cinza); }
+  .topo .dia { margin-left: auto; text-align: right; }
+  .topo .dia .serif { font-size: 22px; line-height: 1; }
+  .topo .dia .micro { color: var(--cinza); margin-top: 4px; }
+  .pessoas { display: flex; gap: 6px; }
+
+  .palco { display: grid; grid-template-columns: 1fr 360px; gap: 0; min-height: calc(100vh - 75px); }
+
+  /* a planta */
+  .planta-wrap { padding: 34px 40px 40px; position: relative; }
+  .planta-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+  .planta-head h1 { font-family: var(--serif); font-weight: 400; font-size: 44px; letter-spacing: -.01em; line-height: 1; }
+  .planta-head p { font-size: 13px; color: var(--cinza); }
+  .legenda { margin-left: auto; display: flex; gap: 14px; font-size: 11px; color: var(--cinza); align-items: center; }
+  .legenda span { display: inline-flex; gap: 6px; align-items: center; }
+
+  .planta { position: relative; display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: 250px 250px;
+    border: 2.5px solid var(--verde-3); background: var(--marfim-2); }
+  .sala { position: relative; padding: 18px 18px 16px; border-right: 1.5px solid var(--verde-3); border-bottom: 1.5px solid var(--verde-3);
+    display: flex; flex-direction: column; gap: 10px; transition: background .3s; overflow: hidden; }
+  .sala:nth-child(3n) { border-right: 0; }
+  .sala:nth-child(n+4) { border-bottom: 0; }
+  /* porta: vão na parede de baixo/direita */
+  .sala::after { content: ""; position: absolute; right: -2px; top: 38%; width: 3px; height: 46px; background: var(--marfim-2); }
+  .sala:nth-child(3n)::after { display: none; }
+  .sala .arco { position: absolute; right: 0; top: calc(38% - 1px); width: 46px; height: 46px; border-top: 1px dashed rgba(23,38,32,.35);
+    border-left: 1px dashed rgba(23,38,32,.35); border-radius: 46px 0 0 0; pointer-events: none; }
+  .sala:nth-child(3n) .arco { display: none; }
+  .sala .cab { display: flex; align-items: baseline; gap: 8px; }
+  .sala .cab .num { font-family: var(--marca); font-size: 11px; color: var(--latao-3); }
+  .sala .cab h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1; }
+  .sala .cab .temp { margin-left: auto; font-size: 11px; color: var(--cinza); white-space: nowrap; }
+  .ocupantes { display: flex; flex-direction: column; gap: 8px; }
+  .oc { display: flex; align-items: center; gap: 9px; }
+  .oc .av.ia { color: var(--verde-3); }
+  .oc .t { min-width: 0; }
+  .oc .t b { display: block; font-size: 12.5px; font-weight: 700; }
+  .oc .t b em { font-style: normal; }
+  .oc .t span { display: block; font-size: 12px; color: #4C5249; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+  .oc .dot { margin-left: auto; }
+  .mesa { margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .mesa .ia-mini { font-family: var(--marca); font-size: 10.5px; padding: 3px 7px; border: 1px solid rgba(32,54,46,.3); border-radius: 6px; color: var(--verde-3); }
+
+  /* sala fria: dessatura + hachura */
+  .sala.fria { background: repeating-linear-gradient(135deg, rgba(110,105,83,.07) 0 2px, transparent 2px 9px), #EFE8DA; }
+  .sala.fria > *:not(.arco) { filter: grayscale(1); opacity: .62; }
+  .sala.fria .cab .temp { color: #7A5A3A; opacity: 1; filter: none; }
+  .sala.morna { background: linear-gradient(180deg, rgba(239,232,218,.6), transparent); }
+
+  .sala.aberta { cursor: pointer; }
+  .sala.aberta:hover { background: #FFFCF3; }
+  .sala .entrar { position: absolute; right: 16px; bottom: 14px; font-family: var(--marca); font-size: 11px; letter-spacing: .08em; color: var(--latao-3); }
+
+  .rodape-planta { display: flex; gap: 22px; margin-top: 16px; font-size: 11.5px; color: var(--cinza); }
+
+  /* coluna direita: fila do OK + teto */
+  .lado { background: var(--verde-2); color: var(--marfim); padding: 30px 28px; display: flex; flex-direction: column; gap: 26px; }
+  .lado h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.02; }
+  .lado .micro { color: var(--latao); }
+  .fila { list-style: none; display: flex; flex-direction: column; }
+  .fila li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid rgba(246,236,217,.12); }
+  .fila li .n { font-family: var(--marca); font-size: 12px; color: var(--latao-2); padding-top: 2px; }
+  .fila li b { font-size: 13px; display: block; margin-bottom: 2px; }
+  .fila li span { font-size: 12px; color: rgba(246,236,217,.68); line-height: 1.4; }
+  .lote { display: flex; gap: 8px; }
+  .btn { font-family: var(--marca); font-size: 12px; letter-spacing: .04em; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--latao); color: var(--marfim); background: transparent; }
+  .btn.cheio { background: var(--latao-2); color: var(--verde-0); border-color: var(--latao-2); font-weight: 700; }
+  .teto { border-top: 1px solid rgba(246,236,217,.14); padding-top: 18px; }
+  .teto .linha { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 12.5px; }
+  .barras { display: flex; gap: 4px; margin-left: auto; }
+  .barras i { width: 18px; height: 6px; border-radius: 2px; background: rgba(246,236,217,.16); }
+  .barras i.on { background: var(--latao-2); }
+
+  /* ===== celular ===== */
+  @media (max-width: 720px) {
+    .topo { padding: 16px 18px; gap: 10px; flex-wrap: wrap; }
+    .topo .pessoas { display: none; }
+    .topo .dia .serif { font-size: 18px; }
+    .palco { grid-template-columns: 1fr; min-height: 0; }
+    .oc .t b em { display: none; }
+    .planta-wrap { padding: 20px 18px 28px; order: 2; }
+    .planta-head { flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .planta-head h1 { font-size: 34px; }
+    .legenda { margin-left: 0; width: 100%; flex-wrap: wrap; gap: 10px; }
+    .planta { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: auto; }
+    .sala { padding: 14px 12px 12px; min-height: 176px; border-right: 1.5px solid var(--verde-3) !important; border-bottom: 1.5px solid var(--verde-3) !important; }
+    .sala:nth-child(2n) { border-right: 0 !important; }
+    .sala:nth-child(n+5) { border-bottom: 0 !important; }
+    .sala::after, .sala .arco { display: none; }
+    .sala .cab { flex-wrap: wrap; gap: 2px 6px; }
+    .sala .cab h2 { font-size: 21px; }
+    .sala .cab .temp { margin-left: 0; width: 100%; }
+    .oc .t span { max-width: 112px; }
+    .oc .t b { font-size: 12px; }
+    .ocupantes .oc:nth-child(n+3) { display: none; }
+    .mesa { display: none; }
+    .sala .entrar { display: none; }
+    .rodape-planta { flex-direction: column; gap: 6px; }
+    .lado { order: 1; padding: 20px 18px; gap: 16px; }
+    .lado h3 { font-size: 26px; }
+    .fila li:nth-child(n+4) { display: none; }
+    .teto { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="topo">
+    <span class="wordmark">ARVEX</span>
+    <div class="predio" title="Trocar de prédio">
+      <span class="chave"><i></i></span>
+      <b>Sede ARVEX</b><span>▾ trocar de prédio</span>
+    </div>
+    <div class="pessoas">
+      <span class="av humano" title="Vitor">VS</span>
+      <span class="av humano" style="background:#C9B48F" title="Gabriel">GA</span>
+    </div>
+    <div class="dia">
+      <div class="serif">Segunda, 07 de dezembro</div>
+      <div class="micro">Semana 07–13/12 · 2 frentes</div>
+    </div>
+  </header>
+
+  <main class="palco">
+    <section class="planta-wrap">
+      <div class="planta-head">
+        <h1>A sede, agora</h1>
+        <p>6 salas · 2 diretores · 15 funcionários de IA</p>
+        <div class="legenda">
+          <span><i class="dot trabalhando"></i>trabalhando</span>
+          <span><i class="dot ok"></i>esperando OK</span>
+          <span><i class="dot parado"></i>parado</span>
+          <span><span class="av ia" style="width:14px;height:14px;border-radius:4px;color:var(--verde-3)"></span>IA</span>
+        </div>
+      </div>
+
+      <div class="planta">
+        <!-- 01 Oferta -->
+        <a class="sala aberta morna" href="#">
+          <span class="arco"></span>
+          <div class="cab"><span class="num">01</span><h2>Oferta</h2><span class="temp">parada desde 14/10</span></div>
+          <div class="ocupantes">
+            <div class="oc"><span class="av humano">VS</span><div class="t"><b>Vitor</b><span>OF-01 · decidir porta, pacote e preço</span></div><i class="dot ok"></i></div>
+            <div class="oc"><span class="av ia">GR</span><div class="t"><b>Grand<em> · Offer Strategist</em></b><span>prepara a folha de decisões</span></div><i class="dot trabalhando"></i></div>
+            <div class="oc"><span class="av humano">VS</span><div class="t"><b>Vitor</b><span>OF-09 · de onde vem o lead</span></div><i class="dot ok"></i></div>
+          </div>
+          <div class="mesa"><span class="ia-mini">destrava 6 itens</span></div>
+        </a>
+        <!-- 02 Comercial -->
+        <a class="sala aberta" href="sala-comercial.html">
+          <span class="arco"></span>
+          <div class="cab"><span class="num">02</span><h2>Comercial</h2><span class="temp">travada pela OF-01</span></div>
+          <div class="ocupantes">
+            <div class="oc"><span class="av ia">QU</span><div class="t"><b>Quill<em> · Proposal Writer</em></b><span>OF-14 · kit comercial</span></div><i class="dot parado"></i></div>
+            <div class="oc"><span class="av ia">BL</span><div class="t"><b>Blake<em> · Sales Director</em></b><span>OF-13 · demonstração da operação</span></div><i class="dot trabalhando"></i></div>
+            <div class="oc"><span class="av humano">VS</span><div class="t"><b>Vitor</b><span>OF-15 · 3 conversas de venda</span></div><i class="dot parado"></i></div>
+          </div>
+          <div class="mesa"><span class="ia-mini">Wolf</span><span class="ia-mini">Cady</span><span class="ia-mini">Sales Coach</span></div>
+          <span class="entrar">entrar →</span>
+        </a>
+        <!-- 03 Marketing -->
+        <a class="sala aberta" href="#">
+          <div class="cab"><span class="num">03</span><h2>Marketing</h2><span class="temp">ativa hoje</span></div>
+          <div class="ocupantes">
+            <div class="oc"><span class="av ia">NI</span><div class="t"><b>Nina<em> · Social Content</em></b><span>OF-06 · BIS v7 e Riemann v2 prontos</span></div><i class="dot ok"></i></div>
+            <div class="oc"><span class="av ia">TÉ</span><div class="t"><b>Téo<em> · Roteirista</em></b><span>MP-02 · roteiros do lote</span></div><i class="dot trabalhando"></i></div>
+            <div class="oc"><span class="av humano">VS</span><div class="t"><b>Vitor</b><span>MP-03 · gravar o lote (quarta)</span></div><i class="dot parado"></i></div>
+          </div>
+          <div class="mesa"><span class="ia-mini">Halbert</span><span class="ia-mini">Caio</span><span class="ia-mini">Bia</span></div>
+        </a>
+        <!-- 04 Entrega -->
+        <a class="sala aberta" href="#">
+          <span class="arco"></span>
+          <div class="cab"><span class="num">04</span><h2>Entrega</h2><span class="temp">última entrega 03/12</span></div>
+          <div class="ocupantes">
+            <div class="oc"><span class="av ia">RU</span><div class="t"><b>Rui<em> · Editor de vídeo</em></b><span>OF-18 · Amigo do Carro (sob demanda)</span></div><i class="dot feito"></i></div>
+            <div class="oc"><span class="av humano">VS</span><div class="t"><b>Vitor</b><span>OF-19 · contrapartida Álvaro e Refletto</span></div><i class="dot parado"></i></div>
+          </div>
+          <div class="mesa"><span class="ia-mini">2 clientes de teste</span></div>
+        </a>
+        <!-- 05 Financeiro -->
+        <a class="sala fria" href="#">
+          <span class="arco"></span>
+          <div class="cab"><span class="num">05</span><h2>Financeiro</h2><span class="temp">ninguém aqui esta semana</span></div>
+          <div class="ocupantes">
+            <div class="oc"><span class="av ia">LE</span><div class="t"><b>Ledger<em> · Controller</em></b><span>sem tarefa na semana</span></div><i class="dot parado"></i></div>
+            <div class="oc"><span class="av humano" style="background:#C9B48F">GA</span><div class="t"><b>Gabriel</b><span>diretor proposto · a combinar</span></div></div>
+          </div>
+        </a>
+        <!-- 06 Organização -->
+        <a class="sala aberta" href="#">
+          <div class="cab"><span class="num">06</span><h2>Organização</h2><span class="temp">prévia desde 04/12</span></div>
+          <div class="ocupantes">
+            <div class="oc"><span class="av ia">GE</span><div class="t"><b>Gerente<em> · fila do OK</em></b><span>OF-22 · espera o formato aprovado</span></div><i class="dot ok"></i></div>
+            <div class="oc"><span class="av humano">VS</span><div class="t"><b>Vitor</b><span>OF-21 · aprovar o formato da fila</span></div><i class="dot ok"></i></div>
+          </div>
+        </a>
+      </div>
+
+      <div class="rodape-planta">
+        <span>Salas frias perdem a cor sozinhas: hachura = sem movimento na semana.</span>
+        <span><span class="ex">exemplo</span> status "trabalhando" ainda não é capturado automaticamente (OQ-1)</span>
+      </div>
+    </section>
+
+    <aside class="lado">
+      <div>
+        <div class="micro">Fila do seu OK · 5</div>
+        <h3 style="margin-top:8px">O que só você decide hoje</h3>
+      </div>
+      <ol class="fila">
+        <li><span class="n">1</span><div><b>Oferta (OF-01)</b><span>porta de entrada, pacote, setup, mensalidade e garantia</span></div></li>
+        <li><span class="n">2</span><div><b>Carrosséis BIS v7 e Riemann v2</b><span>prontos e esperando revisão desde 02–03/12</span></div></li>
+        <li><span class="n">3</span><div><b>Formato da fila do OK</b><span>prévia do gerente desde 04/12</span></div></li>
+        <li><span class="n">4</span><div><b>Congelar OF-10/11/12?</b><span>vídeo de posicionamento aberto desde 14/10</span></div></li>
+        <li><span class="n">5</span><div><b>@arvexcompany no Zernio</b><span>a conta da ARVEX não está ligada; sem ela, post só pelo celular</span></div></li>
+      </ol>
+      <div class="lote"><a class="btn cheio" href="#">Decidir agora</a><a class="btn" href="#">pode 3 e 4</a></div>
+      <div class="teto">
+        <div class="micro">Teto da semana · itens só humanos</div>
+        <div class="linha"><span class="av humano">VS</span>Vitor<span class="barras"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>5/5</div>
+        <div class="linha"><span class="av humano" style="background:#C9B48F">GA</span>Gabriel<span class="barras"><i></i><i></i><i></i><i></i><i></i></span>a combinar</div>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

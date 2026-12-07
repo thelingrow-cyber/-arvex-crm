@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sala Comercial — Conceito C · Recepção e órbita</title>
+<link rel="stylesheet" href="../_shared/base.css">
+<style>
+  body { background: var(--verde-1); color: var(--marfim); min-height: 100vh;
+    background-image: radial-gradient(circle at 78% 0%, rgba(230,188,131,.13), transparent 40%); }
+  .topo { display: flex; align-items: center; gap: 14px; padding: 24px 44px; font-size: 12.5px; color: rgba(246,236,217,.6); }
+  .topo a.voltar { display: inline-flex; gap: 8px; align-items: center; color: var(--marfim); font-family: var(--marca); font-size: 12px;
+    border: 1px solid rgba(246,236,217,.2); border-radius: 999px; padding: 6px 12px; }
+  .topo .wordmark { color: var(--marfim); }
+  main { padding: 10px 44px 44px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 54px; }
+
+  .porta-grande { display: flex; gap: 22px; align-items: center; }
+  .porta-grande .porta { width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; background: var(--verde-3);
+    border: 1.5px solid rgba(217,130,91,.7); position: relative; flex: none; }
+  .porta-grande .porta::before { content: ""; position: absolute; inset: -24px; border-radius: 50%; background: radial-gradient(circle, rgba(230,188,131,.22), transparent 68%); z-index: -1; }
+  .porta-grande .porta b { font-family: var(--serif); font-weight: 400; font-size: 40px; color: var(--latao-2); }
+  .porta-grande h1 { font-family: var(--serif); font-weight: 400; font-size: 76px; line-height: .9; letter-spacing: -.015em; }
+  .porta-grande p { font-size: 13.5px; color: rgba(246,236,217,.65); margin-top: 8px; }
+
+  .presenca { margin-top: 36px; }
+  .presenca .micro { color: var(--latao); }
+  .pessoa { display: flex; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid rgba(246,236,217,.08); }
+  .pessoa .av { width: 38px; height: 38px; font-size: 12px; }
+  .pessoa .av.ia { color: var(--latao-2); border-radius: 12px; }
+  .pessoa b { display: block; font-size: 14px; }
+  .pessoa span { font-size: 12.5px; color: rgba(246,236,217,.6); }
+  .pessoa .st { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: rgba(246,236,217,.7); white-space: nowrap; }
+  .pessoa.ausente { opacity: .5; }
+
+  .tempo { background: var(--marfim); color: var(--tinta); border-radius: 24px; padding: 30px 32px; position: relative; }
+  .tempo .micro { color: var(--latao-3); }
+  .tempo h2 { font-family: var(--serif); font-weight: 400; font-size: 34px; margin: 6px 0 20px; }
+  .linha { position: relative; padding-left: 30px; }
+  .linha::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 1.5px; background: linear-gradient(var(--marfim-3), var(--latao) 38%, var(--marfim-3)); }
+  .ev { position: relative; padding: 0 0 20px; }
+  .ev::before { content: ""; position: absolute; left: -27px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--marfim); border: 1.5px solid var(--latao-3); }
+  .ev.agora::before { background: var(--latao-2); border-color: var(--latao-2); box-shadow: 0 0 0 6px rgba(230,188,131,.25); }
+  .ev.trava::before { background: #D9825B; border-color: #D9825B; }
+  .ev .q { font-family: var(--marca); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--cinza); }
+  .ev b { display: block; font-size: 14.5px; margin-top: 3px; }
+  .ev span { font-size: 12.5px; color: #4C5249; }
+  .ev .id { font-family: var(--marca); font-size: 10.5px; background: var(--verde-2); color: var(--latao-2); border-radius: 5px; padding: 2px 6px; margin-right: 6px; white-space: nowrap; }
+  .divisor { font-family: var(--marca); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--latao-3); margin: 4px 0 16px -30px; padding-left: 24px; display: flex; align-items: center; gap: 10px; }
+  .divisor::after { content: ""; flex: 1; height: 1px; background: rgba(23,38,32,.14); }
+  .nota { font-size: 11.5px; color: var(--cinza); margin-top: 6px; }
+
+  @media (max-width: 720px) {
+    .topo { padding: 18px; }
+    .topo .wordmark { display: none; }
+    main { grid-template-columns: 1fr; padding: 6px 18px 30px; gap: 30px; }
+    .porta-grande .porta { width: 70px; height: 70px; }
+    .porta-grande .porta b { font-size: 28px; }
+    .porta-grande h1 { font-size: 50px; }
+    .presenca { margin-top: 22px; }
+    .pessoa .st span.txt { display: none; }
+    .tempo { padding: 22px 20px; border-radius: 20px; }
+    .tempo h2 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+  <header class="topo"><a class="voltar" href="sede.html">← recepção</a><span class="wordmark">ARVEX</span><span>Sede ARVEX › sala 02</span></header>
+  <main>
+    <section>
+      <div class="porta-grande">
+        <div class="porta"><b>02</b></div>
+        <div><h1>Comercial</h1><p>Travada pela OF-01 · dono proposto: Gabriel (a combinar)</p></div>
+      </div>
+      <div class="presenca">
+        <div class="micro">Na sala agora</div>
+        <div class="pessoa"><span class="av ia">BL</span><div><b>Blake</b><span>Sales Director · OF-13 demonstração</span></div><span class="st"><i class="dot trabalhando"></i><span class="txt">trabalhando</span></span></div>
+        <div class="pessoa"><span class="av ia">QU</span><div><b>Quill</b><span>Proposal Writer · OF-14 kit</span></div><span class="st"><i class="dot parado"></i><span class="txt">esperando OF-01</span></span></div>
+        <div class="pessoa"><span class="av humano">VS</span><div><b>Vitor</b><span>Diretor · OF-15 conversas</span></div><span class="st"><i class="dot parado"></i><span class="txt">esperando OF-01</span></span></div>
+        <div class="pessoa ausente"><span class="av ia">WO</span><div><b>Wolf</b><span>Closer Coach · sem tarefa</span></div></div>
+        <div class="pessoa ausente"><span class="av ia">CY</span><div><b>Cady</b><span>SDR Playbook · sem tarefa</span></div></div>
+        <div class="pessoa ausente"><span class="av humano" style="background:#C9B48F">GA</span><div><b>Gabriel</b><span>entra quando os cargos forem combinados</span></div></div>
+      </div>
+    </section>
+
+    <section class="tempo">
+      <div class="micro">A semana desta sala</div>
+      <h2>O que passou, o agora e o que vem</h2>
+      <div class="linha">
+        <div class="ev"><div class="q">31/07</div><b>Diagnóstico do funil</b><span>janela de fechamento de 1 dia; 61% da base vira perdido</span></div>
+        <div class="ev"><div class="q">28/11</div><b>Sinal da aula do Alan</b><span>mostrar a própria operação funcionando fecha a venda</span></div>
+        <div class="divisor">hoje · seg 07/12</div>
+        <div class="ev trava"><div class="q">agora</div><b><span class="id">OF-01</span>Oferta ainda não fechada</b><span>a sala espera a decisão na sala Oferta</span></div>
+        <div class="ev agora"><div class="q">agora</div><b><span class="id">OF-13</span>Demonstração da operação</b><span>Blake · só o resultado, nunca a construção</span></div>
+        <div class="divisor">próximos dias</div>
+        <div class="ev"><div class="q">ter 08</div><b><span class="id">OF-14</span>Kit comercial</b><span>roteiro da call, proposta, follow-up D+1/D+3/D+7/D+13</span></div>
+        <div class="ev"><div class="q">qua 09</div><b><span class="id">OF-15</span>Convites das 3 conversas</b><span>texto aprovado antes de sair</span></div>
+        <div class="ev"><div class="q">sex 11</div><b>Fechamento com números</b><span>leads · conversas · propostas · vendas</span></div>
+      </div>
+      <div class="nota"><span class="ex">exemplo</span> presença e "agora" ilustrativos; datas e itens vêm do backlog, do diagnóstico de 31/07 e da aula de 28/11.</div>
+    </section>
+  </main>
+</body>
+</html>

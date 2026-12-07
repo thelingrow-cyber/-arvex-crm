@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha · Gerente — Conceito B · A edição do dia</title>
+<link rel="stylesheet" href="../_shared/base.css">
+<style>
+  body { background: var(--verde-0); color: var(--marfim); min-height: 100vh;
+    background-image: radial-gradient(ellipse at 85% -10%, rgba(230,188,131,.12), transparent 50%); }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 44px 44px; }
+  .barra { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid rgba(246,236,217,.12); font-size: 12.5px; color: rgba(246,236,217,.6); }
+  .barra b { color: var(--marfim); font-weight: 400; }
+
+  .perfil { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; padding: 40px 0 34px; border-bottom: 3px double rgba(230,188,131,.45); }
+  .selo { width: 92px; height: 92px; border-radius: 26px; border: 1.5px solid var(--latao-2); display: grid; place-items: center;
+    font-family: var(--marca); font-weight: 700; font-size: 26px; color: var(--latao-2); margin-bottom: 22px; position: relative; }
+  .selo::after { content: ""; position: absolute; inset: -8px; border-radius: 32px; border: 1px dashed rgba(230,188,131,.3); }
+  .perfil .micro { color: var(--latao); }
+  .perfil h1 { font-family: var(--serif); font-weight: 400; font-size: 104px; line-height: .86; letter-spacing: -.02em; margin: 10px 0 14px; }
+  .perfil .etiqueta { font-family: var(--serif); font-style: italic; font-size: 30px; color: var(--latao-2); }
+  .perfil .sobre { font-size: 15.5px; line-height: 1.6; color: rgba(246,236,217,.82); margin-top: 22px; max-width: 560px; }
+  .estado { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .chip { font-family: var(--marca); font-size: 11.5px; letter-spacing: .04em; padding: 7px 11px; border-radius: 999px; border: 1px solid rgba(246,236,217,.2); display: inline-flex; gap: 8px; align-items: center; }
+  .chip.ouro { border-color: var(--latao-2); color: var(--latao-2); }
+
+  .cartao { background: var(--marfim); color: var(--tinta); border-radius: 18px; padding: 26px 26px 22px; align-self: start; }
+  .cartao .micro { color: var(--latao-3); }
+  .cartao h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin: 6px 0 14px; }
+  .msg { background: var(--marfim-2); border: 1px solid rgba(23,38,32,.12); border-radius: 14px; padding: 16px 18px; font-size: 13px; line-height: 1.55; }
+  .msg b { font-weight: 700; }
+  .msg .r { color: var(--cinza); font-size: 12px; margin-top: 8px; display: block; }
+  .cartao .nota { margin-top: 10px; font-size: 11.5px; color: var(--cinza); }
+
+  .blocos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .bloco { padding: 28px 28px 26px 0; border-right: 1px solid rgba(246,236,217,.1); }
+  .bloco + .bloco { padding-left: 28px; }
+  .bloco:last-child { border-right: 0; }
+  .bloco h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; margin: 8px 0 14px; }
+  .bloco .micro { color: var(--latao); }
+  .bloco ul { list-style: none; display: grid; gap: 11px; font-size: 13.5px; line-height: 1.5; color: rgba(246,236,217,.82); }
+  .bloco ul b { color: var(--marfim); }
+  .pedido { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 11px 14px; border: 1px solid rgba(246,236,217,.16); border-radius: 12px; font-family: var(--serif); font-size: 19px; }
+  .pedido span { font-family: var(--marca); font-size: 10.5px; letter-spacing: .1em; color: var(--latao); }
+  .nunca li::before { content: "— "; color: #D9825B; }
+  .linha-base { border-top: 1px solid rgba(246,236,217,.12); padding-top: 16px; display: flex; gap: 26px; font-size: 12px; color: rgba(246,236,217,.6); flex-wrap: wrap; }
+  .linha-base b { color: var(--marfim); font-weight: 700; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 18px 30px; }
+    .perfil { grid-template-columns: 1fr; gap: 26px; padding: 28px 0 26px; }
+    .perfil h1 { font-size: 72px; }
+    .perfil .etiqueta { font-size: 24px; }
+    .blocos { grid-template-columns: 1fr; }
+    .bloco, .bloco + .bloco { padding: 22px 0; border-right: 0; border-bottom: 1px solid rgba(246,236,217,.1); }
+    .linha-base { flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="barra"><span class="wordmark" style="color:var(--marfim)">ARVEX</span><span>Sede ARVEX › Organização › <b>Gerente</b></span></div>
+
+  <section class="perfil">
+    <div>
+      <div class="selo">GE</div>
+      <div class="micro">Funcionário de IA · sala Organização</div>
+      <h1>Gerente</h1>
+      <div class="etiqueta">a fila do seu OK</div>
+      <p class="sobre">Lê tudo o que as frentes deixaram esperando por você — roteiros e vídeos sem resposta no WhatsApp, peças prontas para revisão, ações das aulas, pendências que cada frente anotou — e devolve uma mensagem só, curta, que se lê no celular em 1 minuto.</p>
+      <div class="estado">
+        <span class="chip ouro"><i class="dot ok"></i>prévia · espera o formato aprovado (OF-21)</span>
+        <span class="chip">rotina desligada</span>
+        <span class="chip">desde 04/12</span>
+      </div>
+    </div>
+    <aside class="cartao">
+      <div class="micro">No dia a dia, entrega</div>
+      <h3>Uma mensagem por dia, às 8h</h3>
+      <div class="msg">📋 <b>O que está esperando você</b> (07/12)<br><br>
+        <b>Só você decide:</b><br>1. <b>Oferta:</b> porta, pacote, setup, mensalidade e garantia.<br>2. <b>Carrosséis:</b> BIS v7 e Riemann v2 prontos desde 02–03/12.<br><br>
+        <b>Eu resolvo, com o seu ok:</b><br>A. arquivar versões antigas dos carrosséis depois da aprovada<br>
+        <span class="r">Responda <b>pode A</b> para eu fazer; para os itens de cima, responda com o número.</span></div>
+      <div class="nota"><span class="ex">exemplo</span> mensagem montada no formato da ficha com pendências reais de 07/12; a rotina ainda não está ligada.</div>
+    </aside>
+  </section>
+
+  <section class="blocos">
+    <div class="bloco">
+      <div class="micro">Pedidos que você pode fazer</div>
+      <h2>Fale assim</h2>
+      <div style="display:grid;gap:10px">
+        <div class="pedido">"O que está esperando por mim?"<span>COPIAR</span></div>
+        <div class="pedido">"Só o que vence hoje."<span>COPIAR</span></div>
+        <div class="pedido">"Junta tudo de conteúdo e me diz o que dá para jogar fora."<span>COPIAR</span></div>
+      </div>
+    </div>
+    <div class="bloco">
+      <div class="micro">O que ele nunca faz sozinho</div>
+      <h2>Os limites</h2>
+      <ul class="nunca">
+        <li>Enviar, publicar, pagar, apagar ou mandar mensagem para outra pessoa. Ele só lista e propõe.</li>
+        <li>Inventar pendência ou prazo que não esteja nas fontes. Se deduziu, escreve "suposição".</li>
+        <li>Citar dado pessoal: telefone, e-mail, senha, valor de cliente.</li>
+        <li>Repetir item já resolvido: publicado, feito, aprovado ou arquivado fica fora.</li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <div class="micro">Rotina e entregas</div>
+      <h2>Como trabalha</h2>
+      <ul>
+        <li><b>Fila do dia:</b> no máximo 7 itens em "Só você decide", do mais urgente ao menos urgente.</li>
+        <li><b>"Eu resolvo, com o seu ok":</b> ações pequenas e reversíveis.</li>
+        <li><b>Ressalvas:</b> o que é suposição e o que ele não enxerga.</li>
+        <li><b>Rotina:</b> desligada por padrão; ligada, todo dia às 8h no WhatsApp.</li>
+      </ul>
+    </div>
+  </section>
+  <div class="linha-base">
+    <span>Arquivo do dia: <b>docs/organizacao/gerente/filas/</b></span>
+    <span>Motor: <b>tools/maquina/gerente.py</b> · 5 fontes</span>
+    <span>Status: <b>existente, em prévia</b></span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sala Comercial — Conceito A · Planta</title>
+<link rel="stylesheet" href="../_shared/base.css">
+<style>
+  body { background: var(--marfim); color: var(--tinta); min-height: 100vh; }
+  .topo { display: flex; align-items: center; gap: 16px; padding: 22px 40px; border-bottom: 1px solid rgba(23,38,32,.14); }
+  .trilha { font-size: 13px; color: var(--cinza); }
+  .trilha b { color: var(--tinta); }
+  .topo .mini { margin-left: auto; display: grid; grid-template-columns: repeat(3, 18px); grid-template-rows: repeat(2, 13px); gap: 2px; }
+  .topo .mini i { border: 1px solid var(--verde-3); background: var(--marfim-2); }
+  .topo .mini i.aqui { background: var(--latao-2); }
+  .topo .mini i.fria { background: repeating-linear-gradient(135deg, rgba(110,105,83,.3) 0 1px, transparent 1px 4px); }
+
+  main { padding: 34px 40px 48px; display: grid; grid-template-columns: 1fr 380px; gap: 40px; }
+  .titulo { display: flex; align-items: flex-end; gap: 18px; margin-bottom: 18px; }
+  .titulo h1 { font-family: var(--serif); font-weight: 400; font-size: 72px; line-height: .9; letter-spacing: -.015em; }
+  .titulo p { font-size: 14px; color: var(--cinza); max-width: 340px; padding-bottom: 6px; }
+  .trava { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid rgba(217,130,91,.5); background: rgba(217,130,91,.08);
+    border-radius: 12px; font-size: 13px; margin-bottom: 26px; }
+  .trava b { font-weight: 700; }
+  .trava a { margin-left: auto; font-family: var(--marca); font-size: 12px; color: #9A5B3C; white-space: nowrap; }
+
+  .chao { border: 2.5px solid var(--verde-3); background: var(--marfim-2); padding: 26px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px;
+    background-image: linear-gradient(rgba(32,54,46,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(32,54,46,.045) 1px, transparent 1px); background-size: 26px 26px; }
+  .mesa { position: relative; background: var(--marfim-2); border: 1.5px solid var(--verde-3); border-radius: 4px; padding: 18px 18px 16px 18px; min-height: 150px; }
+  .mesa .cadeira { position: absolute; top: -12px; left: 22px; width: 24px; height: 12px; border: 1.5px solid var(--verde-3); border-bottom: 0; border-radius: 12px 12px 0 0; background: var(--marfim); }
+  .mesa .quem { display: flex; align-items: center; gap: 10px; }
+  .mesa .quem .av.ia { color: var(--verde-3); }
+  .mesa .quem > div b { font-size: 14px; display: block; }
+  .mesa .quem > div span { font-size: 12px; color: var(--cinza); display: block; }
+  .mesa .quem .dot { margin-left: auto; }
+  .mesa .faz { margin-top: 14px; font-family: var(--serif); font-size: 21px; line-height: 1.12; }
+  .mesa .prox { margin-top: 10px; font-size: 12px; color: #4C5249; display: flex; gap: 8px; align-items: center; }
+  .mesa .id { font-family: var(--marca); font-size: 10.5px; padding: 2px 6px; border-radius: 5px; background: var(--verde-2); color: var(--latao-2); white-space: nowrap; }
+  .mesa.vazia { border-style: dashed; background: transparent; display: grid; place-items: center; color: var(--cinza); font-size: 13px; text-align: center; }
+
+  .lado h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.05; margin: 8px 0 16px; }
+  .lado .micro { color: var(--latao-3); }
+  .cadeia { list-style: none; position: relative; margin-bottom: 30px; }
+  .cadeia::before { content: ""; position: absolute; left: 11px; top: 10px; bottom: 10px; width: 1.5px; background: var(--latao); }
+  .cadeia li { position: relative; padding: 0 0 18px 36px; font-size: 13px; }
+  .cadeia li::before { content: ""; position: absolute; left: 5px; top: 3px; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--latao-3); background: var(--marfim); }
+  .cadeia li.travado::before { background: var(--st-ok); border-color: var(--st-ok); }
+  .cadeia li b { display: block; }
+  .cadeia li span { color: var(--cinza); font-size: 12px; }
+  .numeros { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(23,38,32,.16); border-bottom: 1px solid rgba(23,38,32,.16); margin-bottom: 26px; }
+  .numeros div { padding: 14px 0; text-align: left; }
+  .numeros strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1; color: #B9B2A0; }
+  .numeros span { font-size: 11px; color: var(--cinza); }
+  .so-humano { background: var(--verde-2); color: var(--marfim); border-radius: 14px; padding: 18px 20px; font-size: 13px; line-height: 1.5; }
+  .so-humano .micro { color: var(--latao); display: block; margin-bottom: 6px; }
+
+  @media (max-width: 720px) {
+    .topo { padding: 16px 18px; }
+    main { grid-template-columns: 1fr; padding: 22px 18px 32px; gap: 26px; }
+    .titulo { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .titulo h1 { font-size: 52px; }
+    .trava { flex-wrap: wrap; }
+    .trava a { margin-left: 0; }
+    .chao { grid-template-columns: 1fr; padding: 18px 14px; gap: 20px; }
+    .mesa { min-height: 0; }
+    .mesa .faz { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+  <header class="topo">
+    <span class="wordmark">ARVEX</span>
+    <span class="trilha">Sede ARVEX › <b>Comercial</b></span>
+    <span class="mini" title="Onde você está na planta"><i></i><i class="aqui"></i><i></i><i></i><i class="fria"></i><i></i></span>
+  </header>
+  <main>
+    <section>
+      <div class="titulo">
+        <h1>Comercial</h1>
+        <p>Lead → conversa → proposta → fechamento. Dono proposto: Gabriel, diretor de receita (a combinar).</p>
+      </div>
+      <div class="trava"><i class="dot ok"></i><span><b>Sala travada pela OF-01.</b> Sem a oferta fechada, o kit e as conversas não começam.</span><a href="sede.html">ir à sala Oferta →</a></div>
+
+      <div class="chao">
+        <div class="mesa"><span class="cadeira"></span>
+          <div class="quem"><span class="av ia">BL</span><div><b>Blake</b><span>Sales Director · IA</span></div><i class="dot trabalhando"></i></div>
+          <div class="faz">Montando a demonstração da operação para a call.</div>
+          <div class="prox"><span class="id">OF-13</span>mostra só o resultado, nunca a construção</div>
+        </div>
+        <div class="mesa"><span class="cadeira"></span>
+          <div class="quem"><span class="av ia">QU</span><div><b>Quill</b><span>Proposal Writer · IA</span></div><i class="dot parado"></i></div>
+          <div class="faz">Kit comercial: roteiro da call, proposta e follow-up.</div>
+          <div class="prox"><span class="id">OF-14</span>espera a OF-01</div>
+        </div>
+        <div class="mesa"><span class="cadeira"></span>
+          <div class="quem"><span class="av humano">VS</span><div><b>Vitor</b><span>Diretor · humano</span></div><i class="dot parado"></i></div>
+          <div class="faz">Marcar e fazer 3 conversas de venda.</div>
+          <div class="prox"><span class="id">OF-15</span>espera OF-01 e OF-09</div>
+        </div>
+        <div class="mesa"><span class="cadeira"></span>
+          <div class="quem"><span class="av ia">WO</span><div><b>Wolf</b><span>Closer Coach · IA</span></div></div>
+          <div class="faz" style="color:var(--cinza)">Sem tarefa nesta semana.</div>
+          <div class="prox">também na sala: Cady (SDR Playbook) · Sales Coach (analista de call)</div>
+        </div>
+        <div class="mesa vazia">Mesa do Gabriel<br>entra quando a divisão de cargos for combinada</div>
+      </div>
+      <p style="margin-top:14px;font-size:11.5px;color:var(--cinza)"><span class="ex">exemplo</span> os pontos "trabalhando/parado" e o texto de cada mesa são ilustrativos; tarefas, IDs e dias vêm da semana de 07/12.</p>
+    </section>
+
+    <aside class="lado">
+      <div class="micro">O caminho desta semana</div>
+      <h3>O que precisa acontecer, em ordem</h3>
+      <ol class="cadeia">
+        <li class="travado"><b>OF-01 · Oferta fechada</b><span>sala Oferta · esperando o Vitor</span></li>
+        <li><b>OF-14 · Kit comercial</b><span>Quill · terça</span></li>
+        <li><b>OF-13 · Demonstração pronta</b><span>Blake · quinta</span></li>
+        <li><b>OF-15 · 3 conversas marcadas</b><span>Vitor · até sexta</span></li>
+      </ol>
+      <div class="micro">Números da sexta</div>
+      <div class="numeros">
+        <div><strong>—</strong><span>leads</span></div>
+        <div><strong>—</strong><span>conversas</span></div>
+        <div><strong>—</strong><span>propostas</span></div>
+        <div><strong>—</strong><span>vendas</span></div>
+      </div>
+      <div class="so-humano"><span class="micro">O que continua 100% humano</span>Conduzir a call, negociar fora da faixa combinada e prometer qualquer coisa que não esteja na ficha da oferta.</div>
+    </aside>
+  </main>
+</body>
+</html>

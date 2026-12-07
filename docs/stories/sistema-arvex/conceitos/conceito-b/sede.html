@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sede ARVEX — Conceito B · A edição do dia</title>
+<link rel="stylesheet" href="../_shared/base.css">
+<style>
+  body { background: var(--verde-0); color: var(--marfim); min-height: 100vh;
+    background-image: radial-gradient(ellipse at 15% -10%, rgba(230,188,131,.10), transparent 50%), radial-gradient(ellipse at 100% 100%, rgba(44,70,60,.55), transparent 55%); }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 44px 44px; }
+
+  /* cabeçalho de jornal */
+  .barra { display: flex; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 1px solid rgba(246,236,217,.12); font-size: 12px; color: rgba(246,236,217,.6); }
+  .barra .predio { display: inline-flex; align-items: center; gap: 8px; color: var(--marfim); font-family: var(--marca); font-size: 12px; letter-spacing: .06em;
+    border: 1px solid rgba(230,188,131,.35); border-radius: 999px; padding: 6px 12px; }
+  .barra .predio i { width: 6px; height: 6px; background: var(--latao-2); border-radius: 50%; }
+  .barra .dir { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .cabeca { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 26px 0 20px; border-bottom: 3px double rgba(230,188,131,.45); }
+  .cabeca .nome { font-family: var(--marca); font-weight: 700; letter-spacing: .32em; font-size: 14px; color: var(--latao-2); }
+  .cabeca h1 { font-family: var(--serif); font-weight: 400; font-size: 96px; line-height: .86; letter-spacing: -.02em; margin-top: 10px; }
+  .cabeca h1 em { color: var(--latao-2); }
+  .cabeca .edicao { text-align: right; font-size: 12.5px; color: rgba(246,236,217,.65); line-height: 1.6; }
+  .cabeca .edicao b { color: var(--marfim); font-weight: 700; }
+
+  /* fila do OK como faixa de manchetes */
+  .faixa { display: flex; gap: 0; border-bottom: 1px solid rgba(246,236,217,.12); overflow-x: auto; scrollbar-width: none; }
+  .faixa .rot { flex: none; font-family: var(--marca); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--verde-0);
+    background: var(--latao-2); padding: 13px 14px; font-weight: 700; display: flex; align-items: center; }
+  .faixa a { flex: none; padding: 12px 22px; font-size: 13px; border-right: 1px solid rgba(246,236,217,.1); display: flex; gap: 10px; align-items: center; white-space: nowrap; }
+  .faixa a span { color: rgba(246,236,217,.55); }
+
+  /* manchete + grade de salas */
+  .capa { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 0; border-bottom: 1px solid rgba(246,236,217,.12); }
+  .col { padding: 26px 26px 24px; border-right: 1px solid rgba(246,236,217,.1); position: relative; }
+  .col:last-child { border-right: 0; }
+  .col .micro { color: var(--latao); display: flex; justify-content: space-between; gap: 10px; }
+  .col h2 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: .98; margin: 12px 0 12px; }
+  .col.manchete h2 { font-size: 58px; }
+  .col p.linha { font-size: 14px; line-height: 1.55; color: rgba(246,236,217,.78); max-width: 520px; }
+  .gente { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+  .p { display: flex; gap: 10px; align-items: center; font-size: 12.5px; }
+  .p .av.ia { color: var(--latao-2); }
+  .p b { font-weight: 700; }
+  .p span { color: rgba(246,236,217,.6); }
+  .p .dot { margin-left: auto; }
+  .calor { margin-top: 20px; display: flex; align-items: center; gap: 10px; font-size: 11px; color: rgba(246,236,217,.55); }
+  .calor .trilho { flex: 1; height: 4px; border-radius: 4px; background: rgba(246,236,217,.1); overflow: hidden; }
+  .calor .trilho i { display: block; height: 100%; background: linear-gradient(90deg, var(--latao-2), #D9825B); border-radius: 4px; }
+  .col.fria { filter: saturate(.15); }
+  .col.fria h2, .col.fria .linha { color: rgba(246,236,217,.45); }
+  .col.fria .calor .trilho i { background: #6E7A73; }
+
+  .segunda { display: grid; grid-template-columns: 1fr 1fr 1fr 1.2fr; border-bottom: 1px solid rgba(246,236,217,.12); }
+  .segunda .col h2 { font-size: 34px; }
+  .semana { background: rgba(246,236,217,.04); }
+  .semana h2 { font-size: 30px !important; }
+  .teto { display: grid; gap: 12px; margin-top: 14px; }
+  .teto .l { display: flex; gap: 10px; align-items: center; font-size: 12.5px; }
+  .teto .barras { display: flex; gap: 3px; margin-left: auto; }
+  .teto .barras i { width: 16px; height: 6px; background: rgba(246,236,217,.12); border-radius: 2px; }
+  .teto .barras i.on { background: var(--latao-2); }
+  .entregas { margin-top: 18px; list-style: none; font-size: 12.5px; color: rgba(246,236,217,.75); display: grid; gap: 7px; }
+  .entregas li::before { content: "◇ "; color: var(--latao-2); }
+  .rodape { padding-top: 14px; font-size: 11.5px; color: rgba(246,236,217,.5); display: flex; gap: 18px; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 18px 28px; }
+    .barra { gap: 10px; flex-wrap: wrap; }
+    .barra .dir { display: none; }
+    .cabeca { grid-template-columns: 1fr; gap: 12px; padding: 20px 0 16px; }
+    .cabeca h1 { font-size: 54px; }
+    .cabeca .edicao { text-align: left; }
+    .faixa { margin: 0 -18px; }
+    .capa, .segunda { grid-template-columns: 1fr; }
+    .col { border-right: 0; border-bottom: 1px solid rgba(246,236,217,.1); padding: 20px 0; }
+    .col.manchete h2 { font-size: 42px; }
+    .col h2 { font-size: 32px; }
+    .segunda .col h2 { font-size: 28px; }
+    .rodape { flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="barra">
+    <span class="wordmark" style="color:var(--marfim)">ARVEX</span>
+    <span class="predio"><i></i>Sede ARVEX · trocar de prédio ▾</span>
+    <span>Cindy · Amigo do Carro · Refletto <span class="ex">contas previstas</span></span>
+    <span class="dir"><span class="av humano">VS</span><span class="av humano" style="background:#C9B48F">GA</span></span>
+  </div>
+
+  <header class="cabeca">
+    <div>
+      <div class="nome">A EDIÇÃO DO DIA</div>
+      <h1>A oferta trava seis itens.<br><em>Hoje se decide.</em></h1>
+    </div>
+    <div class="edicao"><b>Segunda, 07 de dezembro de 2026</b><br>Semana 07–13/12 · 6 salas · 2 diretores<br>15 funcionários de IA · 5 decisões na sua fila</div>
+  </header>
+
+  <nav class="faixa">
+    <span class="rot">Fila do OK</span>
+    <a href="#"><b>OF-01 Oferta</b><span>porta, pacote, setup, mensalidade, garantia</span></a>
+    <a href="#"><b>BIS v7 e Riemann v2</b><span>prontos desde 02–03/12</span></a>
+    <a href="#"><b>Formato da fila</b><span>prévia desde 04/12</span></a>
+    <a href="#"><b>Congelar OF-10/11/12?</b><span>abertos desde 14/10</span></a>
+    <a href="#"><b>@arvexcompany</b><span>fora do Zernio</span></a>
+  </nav>
+
+  <section class="capa">
+    <article class="col manchete">
+      <div class="micro"><span>01 · Oferta</span><span>esperando você</span></div>
+      <h2>A porta de entrada ainda não foi escolhida</h2>
+      <p class="linha">Duas ofertas existem e nunca foram juntadas: a v1 de 09/09 (setup + mensalidade) e a Ótica Nativa de 06/11. A OF-01 destrava o kit comercial, as conversas de venda e a página.</p>
+      <div class="gente">
+        <div class="p"><span class="av ia">GR</span><b>Grand</b><span>Offer Strategist · prepara a folha de decisões</span><i class="dot trabalhando"></i></div>
+        <div class="p"><span class="av humano">VS</span><b>Vitor</b><span>decide OF-01 e OF-09</span><i class="dot ok"></i></div>
+      </div>
+      <div class="calor"><span>sem decisão desde 14/10</span><span class="trilho"><i style="width:88%"></i></span><span>54 dias</span></div>
+    </article>
+    <article class="col">
+      <div class="micro"><span>03 · Marketing</span><span>ativa</span></div>
+      <h2>Dois carrosséis prontos esperam revisão</h2>
+      <p class="linha">BIS v7 e Riemann v2 terminam em "link da bio". A gravação do lote é na quarta.</p>
+      <div class="gente">
+        <div class="p"><span class="av ia">NI</span><b>Nina</b><span>OF-06 publicar</span><i class="dot ok"></i></div>
+        <div class="p"><span class="av ia">TÉ</span><b>Téo</b><span>MP-02 roteiros</span><i class="dot trabalhando"></i></div>
+        <div class="p"><span class="av humano">VS</span><b>Vitor</b><span>MP-03 gravar</span><i class="dot parado"></i></div>
+      </div>
+      <div class="calor"><span>parado há</span><span class="trilho"><i style="width:18%"></i></span><span>4 dias</span></div>
+    </article>
+    <article class="col">
+      <div class="micro"><span>02 · Comercial</span><span>travada</span></div>
+      <h2>O kit espera a oferta</h2>
+      <p class="linha">Demonstração da operação (OF-13) pode andar; kit (OF-14) e conversas (OF-15) esperam a OF-01.</p>
+      <div class="gente">
+        <div class="p"><span class="av ia">BL</span><b>Blake</b><span>OF-13 demonstração</span><i class="dot trabalhando"></i></div>
+        <div class="p"><span class="av ia">QU</span><b>Quill</b><span>OF-14 kit</span><i class="dot parado"></i></div>
+        <div class="p"><span class="av humano">VS</span><b>Vitor</b><span>OF-15 conversas</span><i class="dot parado"></i></div>
+      </div>
+      <div class="calor"><span>começa hoje</span><span class="trilho"><i style="width:4%"></i></span><span>0 dia</span></div>
+    </article>
+  </section>
+
+  <section class="segunda">
+    <article class="col">
+      <div class="micro"><span>04 · Entrega</span><span>em dia</span></div>
+      <h2>Álvaro recebeu o Joy EV</h2>
+      <div class="gente">
+        <div class="p"><span class="av ia">RU</span><b>Rui</b><span>OF-18 sob demanda</span><i class="dot feito"></i></div>
+        <div class="p"><span class="av humano">VS</span><b>Vitor</b><span>OF-19 contrapartida</span><i class="dot parado"></i></div>
+      </div>
+    </article>
+    <article class="col">
+      <div class="micro"><span>06 · Organização</span><span>esperando</span></div>
+      <h2>O gerente aguarda o formato</h2>
+      <div class="gente">
+        <div class="p"><span class="av ia">GE</span><b>Gerente</b><span>OF-22 rotina 8h</span><i class="dot ok"></i></div>
+        <div class="p"><span class="av humano">VS</span><b>Vitor</b><span>OF-21 aprovar</span><i class="dot ok"></i></div>
+      </div>
+    </article>
+    <article class="col fria">
+      <div class="micro"><span>05 · Financeiro</span><span>fria</span></div>
+      <h2>Ninguém aqui esta semana</h2>
+      <div class="gente">
+        <div class="p"><span class="av ia">LE</span><b>Ledger</b><span>Controller · sem tarefa</span></div>
+        <div class="p"><span class="av humano" style="background:#C9B48F">GA</span><b>Gabriel</b><span>diretor proposto</span></div>
+      </div>
+    </article>
+    <article class="col semana">
+      <div class="micro"><span>A semana</span><span>07–13/12</span></div>
+      <h2>Vale se sair</h2>
+      <ul class="entregas">
+        <li>oferta fechada e fonte do lead (OF-01 · OF-09)</li>
+        <li>demonstração e kit comercial (OF-13 · OF-14)</li>
+        <li>2 carrosséis publicados (OF-16 · OF-06)</li>
+        <li>3 conversas de venda marcadas (OF-15)</li>
+      </ul>
+      <div class="teto">
+        <div class="l"><span class="av humano">VS</span>Vitor<span class="barras"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>5/5</div>
+        <div class="l"><span class="av humano" style="background:#C9B48F">GA</span>Gabriel<span class="barras"><i></i><i></i><i></i><i></i><i></i></span>a combinar</div>
+      </div>
+    </article>
+  </section>
+  <div class="rodape"><span>As manchetes são escritas pelo gerente a partir da fonte (tarefas, filas, entregas).</span><span><span class="ex">exemplo</span> pontos de status e textos de manchete são ilustrativos; IDs, datas e dias parados vêm do backlog e da semana.</span></div>
+</div>
+</body>
+</html>
