@@ -180,7 +180,7 @@ O hook usa o **token do funcionário atribuído**, lido de `%LOCALAPPDATA%\ARVEX
   - `explicita` = gravada com `conta_id` pelo gravador (Edge Function/n8n do passo 3, app novo, migração).
 - "Carimbada por padrão" no relatório e no portão (rodada 2) passa a significar `conta_origem in ('expert','mae','padrao')`, isto é, **qualquer conta automática**.
 
-**Normalização do expert** (a venda tem texto livre): `lower(trim(expert))`; `'arvex'` → conta ARVEX; vazio, nulo ou qualquer outro valor → conta Cindy (DEC-2), salvo o que a OQ-14 decidir para `'dr. alex'` e `'outro'`. A mesma função `conta_do_expert(text)` serve ao INSERT, ao UPDATE e ao relatório.
+**Normalização do expert** (a venda tem texto livre): `lower(trim(expert))`; `'arvex'` → conta ARVEX; `'dr. alex'` e `'outro'` → conta ARVEX, como histórico (DEC-10, Vitor 07/12, fecha a OQ-14); vazio, nulo ou qualquer outro valor → conta Cindy (DEC-2). A mesma função `conta_do_expert(text)` serve ao INSERT, ao UPDATE e ao relatório.
 
 **Gatilhos:**
 1. `carimbar_conta()` (rodada 2) passa a ser `BEFORE INSERT OR UPDATE OF expert`:

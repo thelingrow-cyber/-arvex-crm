@@ -872,11 +872,13 @@
     {
       "id": "OQ-14",
       "question": "Para qual conta vão os registros com expert \"Dr. Alex\" e \"Outro\" (não cobertos pela DEC-2, que trata só dos registros sem expert)?",
-      "blocking": true,
-      "blocksProgress": true,
+      "blocking": false,
+      "blocksProgress": false,
       "priority": "high",
       "assignedTo": "Vitor",
-      "note": "trava o passo 1 da fatia 2 (preenchimento das linhas antigas); levantado na revisão v3"
+      "note": "trava o passo 1 da fatia 2 (preenchimento das linhas antigas); levantado na revisão v3",
+      "status": "fechada",
+      "answer": "DEC-10: registros com expert \"Dr. Alex\" e \"Outro\" vão para a conta ARVEX, como histórico (Vitor 07/12)."
     }
   ],
   "decisions": [
@@ -925,6 +927,19 @@
       "id": "DEC-9",
       "source": "Vitor 07/12",
       "decision": "O que é da Cindy fica só na conta Cindy; a equipe da Cindy é membro só da conta Cindy (papéis exatos a definir antes da fatia 2)."
+    },
+    {
+      "id": "DEC-10",
+      "source": "Vitor 07/12",
+      "decision": "Registros com expert \"Dr. Alex\" e \"Outro\" vão para a conta ARVEX, como histórico (não para a Cindy). Fecha a OQ-14; entra na derivação do carimbar_conta() e no passo 1 da fatia 2."
+    }
+  ],
+  "externalRisks": [
+    {
+      "id": "EXT-1",
+      "description": "4 funções security definer do CRM atual executáveis pela chave anon sem login, gravando em leads, CS e parcelas; 6 funções sem search_path fixo.",
+      "status": "resolvido",
+      "resolution": "Correção aplicada em produção em 07/12/2026 (commit 10a918a, story seguranca-funcoes-anon), com aprovação do Vitor."
     }
   ]
 }
