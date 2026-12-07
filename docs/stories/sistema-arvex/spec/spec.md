@@ -3,10 +3,10 @@
 > **Story ID:** sistema-arvex
 > **Complexity:** COMPLEX (22/25) — `complexity.json`
 > **Generated:** 2026-12-07 · @pm (Morgan) via spec-write-spec
-> **Status:** Draft (iteração 2, revisada após a crítica v1; aguardando a segunda crítica do @qa)
-> **Inputs:** `requirements.json` · `complexity.json` · `assessment.md` · `research.json` · `research.md` · `../conceitos/README.md` · `critique.json` · `architect-resolutions.md` · decisões do Vitor em 07/12 (citadas como **[Vitor 07/12]** ou DEC-n)
+> **Status:** Draft (iteração 3, revisada após a crítica v2; aguardando a terceira crítica do @qa, só sobre CRIT-16 a CRIT-23)
+> **Inputs:** `requirements.json` · `complexity.json` · `assessment.md` · `research.json` · `research.md` · `../conceitos/README.md` · `critique.json` · `critique-2.json` · `architect-resolutions.md` (rodadas 1 e 2) · decisões do Vitor em 07/12 (citadas como **[Vitor 07/12]** ou DEC-n)
 
-Legenda de rastreio: cada afirmação traz a origem entre colchetes. `[R]` = `research.json`; `[A]` = `assessment.md`/`complexity.json`; `[C]` = `conceitos/README.md`; `[AR]` = `architect-resolutions.md`; `[CRIT-n]` = item da crítica v1.
+Legenda de rastreio: cada afirmação traz a origem entre colchetes. `[R]` = `research.json`; `[A]` = `assessment.md`/`complexity.json`; `[C]` = `conceitos/README.md`; `[AR]` = `architect-resolutions.md` (rodada 1); `[AR2]` = rodada 2; `[CRIT-n]` = item da crítica v1 (1–15) ou v2 (16–23).
 
 ---
 
@@ -71,7 +71,7 @@ A ARVEX ganha um sistema que parece um **espaço**, não um sistema [NFR-3]. Ao 
 | NFR-1 | security | Isolamento entre contas no banco | teste de acesso cruzado gerado do catálogo (§6.2) passando; zero chave de serviço no front ou em script local [AR: CRIT-4, CRIT-6] |
 | NFR-2 | usability | Celular e computador com o mesmo cuidado | fluxos P0 completos em 390px e 1440px; AC-19 na órbita |
 | NFR-3 | usability | Espaço, não sistema; identidade ARVEX | conceito aprovado pelo Vitor no protótipo antes do código de produção |
-| NFR-4 | performance | Sede rápida no celular | primeira tela útil em até 2 s em 4G; JS inicial ≤ 200 KB comprimido, checado no build desde a fatia 1a [CRIT-15; número proposto pelo @architect] |
+| NFR-4 | performance | Sede rápida no celular | primeira tela útil em até 2 s em 4G (critério principal); orçamento de JS inicial de 200 KB comprimido como **meta a validar no spike** (medir o esqueleto real e fixar o número com registro), checado no build desde a fatia 1a [CRIT-15; CRIT-23] |
 | NFR-5 | reliability | Migração em etapas reversíveis | cada passo ensaiado com volta no ambiente de ensaio; backup antes de cada passo; zero hora de operação da Cindy parada [AR: CRIT-2] |
 | NFR-6 | usability | Status honesto | nenhum campo, status ou passagem sem origem rastreável na fonte |
 
@@ -86,7 +86,7 @@ A ARVEX ganha um sistema que parece um **espaço**, não um sistema [NFR-3]. Ao 
 | CON-5 | business | Mostrar resultado, nunca a construção | fichas e sala Clientes com detalhe por papel |
 | CON-6 | business | Vitor + IA constroem; entrega em fatias | ordem spike → 0 → 1a → 1b → 1c → 2 → 3 → 4 → 5 |
 | CON-7 | business | Identidade visual ARVEX dos carrosséis | base dos tokens visuais [C] |
-| CON-8 | technical | Máquina do Vitor com pouca RAM e disco | build e prévias na Vercel/CI; testes com Docker só no CI [CRIT-11; R] |
+| CON-8 | technical | Máquina do Vitor com pouca RAM e disco | build e prévias na Vercel/CI; testes com Docker só no CI [CRIT-11; R; requirements.json desde a v3, CRIT-23] |
 
 ---
 
@@ -104,8 +104,8 @@ Supabase (projeto arvex-crm, 32 MB)                                   [AR]
 ├─ funcionarios_ia (+ _tokens)    → fichas e credencial de cada funcionário      [A; AR: CRIT-6]
 ├─ eventos_trabalho               → "começou / terminou / esperando OK"          [A: OQ-1]
 ├─ semanas, fila_ok               → semana e decisões pendentes                  [A]
-├─ projetos_frentes/_tarefas      → backlog (fonte única), com conta_id na fatia 0 [CON-4; AR: CRIT-8]
-├─ tabelas atuais (20)            → ganham conta_id no passo 1 da fatia 2         [A; AR: CRIT-1]
+├─ projetos_frentes/_tarefas      → backlog (fonte única), com conta_id e area na fatia 0 [CON-4; AR: CRIT-8; AR2]
+├─ tabelas atuais (20)            → ganham conta_id + conta_por_default no passo 1 da fatia 2 [A; AR: CRIT-1; AR2: CRIT-16]
 └─ Edge Function registrar-evento → única porta de escrita dos funcionários de IA [AR: CRIT-6]
 
 Supabase arvex-crm-ensaio (ou branch)  → ensaio de cada passo da migração e da volta [AR: CRIT-2]
@@ -128,17 +128,26 @@ CI (GitHub Actions + supabase start)   → teste de acesso cruzado, build e orç
 - Função de pertencimento `security definer`, `stable`, `search_path` vazio, usando `(select auth.uid())`; cada tabela nova filtra `conta_id in (select minhas_contas())` [R].
 - Índices em `membros(user_id)`, `membros(conta_id)` e em `conta_id` de toda tabela de dados [R].
 - Papel de diretor checado em `membros` da conta, não em `profiles` [R].
-- **Três contas criadas aqui** [AR: CRIT-8]: ARVEX (Vitor e Gabriel diretores [DEC-4]), Cindy (só o registro; a migração das 20 tabelas é da fatia 2) e "Vitor · outros projetos" [DEC-3].
-- `projetos_frentes` e `projetos_tarefas` ganham `conta_id` **aqui**: OF e MP → ARVEX; CD → Cindy; LG, VZ e PS → outros projetos [AR: CRIT-8; DEC-3].
+- **Três contas criadas aqui** [AR: CRIT-8; DEC-7 revista]: ARVEX (Vitor e Gabriel diretores [DEC-4]), Cindy (só o registro; a migração das 20 tabelas é da fatia 2; a equipe da Cindy só entra nela [DEC-9]) e "Vitor · outros projetos" (Vitor e Gabriel [DEC-3, DEC-8]).
+- `projetos_frentes` e `projetos_tarefas` ganham `conta_id` **aqui**: OF e MP → ARVEX; CD → Cindy; LG, VZ e PS → outros projetos [AR: CRIT-8; DEC-3]. Frente nova sem conta é recusada [AR2: CRIT-17].
+- **Gatilho `conta_da_frente()`** em `projetos_tarefas` (`BEFORE INSERT OR UPDATE OF frente`): a conta da tarefa vem sempre da frente, para o Projetos antigo, os scripts e o app novo, sem mudar nenhum deles [AR2: CRIT-17].
+- **Coluna `area`** em `projetos_tarefas`, separada da `trilha`, com as 6 salas do FR-2 (Oferta, Comercial, Marketing, Entrega e clientes, Financeiro, Organização). Mapeamento versionado: trilhas Marketing e Social media → Marketing; demais trilhas da OF → sala de mesmo nome; toda a frente MP → Marketing (DEC-3); fora da ARVEX → nula. Trilha fora do mapa → área nula e aviso "sem sala" na sede, nunca sala por suposição [AR2: CRIT-18; AC-21].
+- **Regras dos `projetos_*`:** as novas, por conta, entram permissivas ao lado das atuais (`tem_projetos` + `pode_frente`); cada pessoa vê a união. Efeito desejado: o Gabriel, membro de ARVEX e de "outros projetos" (DEC-4, DEC-8), passa a ver OF, MP, LG, VZ e PS; o CD segue pelo escopo antigo até a OQ-6. As regras antigas saem no passo 4 da fatia 2 [AR2: CRIT-17].
+- **Exclusão lógica** em `projetos_tarefas` (`excluido_em`), com gatilho `BEFORE DELETE` que transforma o DELETE do Projetos antigo em marcação, para o Realtime não emitir exclusões sem passar pela RLS [AR2: CRIT-20].
 - **Seletor mínimo** de contas; conta sem sede mostra uma tela simples com as frentes e tarefas dela [AR: CRIT-8].
 - App vazio publicado em `/sede` com o orçamento de peso já ligado no build [NFR-4].
 
 **B. Sede (fatia 1a)** — direção visual = conceito C com a órbita; sala aberta do A; ficha na linguagem C/A [DEC-1; C]
-- **Recepção** [FR-17]: saudação do gerente pelo nome e uma frase de estado montada só com fatos da fonte (salas paradas, travas). A fila do OK entra no balcão na fatia 1c.
+- **Recepção** [FR-17]: saudação do gerente pelo nome e uma frase de estado montada por **modelo de texto fixo, sem IA**, a partir de fatos da fonte. Regras, em ordem, no máximo duas frases [CRIT-22]:
+  1. itens na fila do OK da pessoa (n > 0): "A casa está esperando {n} decisão/decisões sua(s)." (da fatia 1c em diante; na 1a, o número vem de tarefas com executor humano e status aberto marcadas como decisão);
+  2. sala mais fria com N ≥ 3: "A sala {Sala} está parada há {N} dias.";
+  3. passagem travada: "{Sala X} segura {Sala Y}.";
+  4. nada acima: "Tudo andando hoje."
+  A fila do OK entra no balcão na fatia 1c.
 - **Órbita** [FR-2, FR-18]: as 6 salas fixas em volta da ARVEX. Cada sala mostra, sem clicar, o "essencial" do AC-2: nome, estado (calor ou fria), quem está nela, quantos itens há em cada status e o item travado.
 - **Status por pessoa/funcionário** [FR-3]: na fatia 1a vem de `projetos_tarefas` (status, executor, responsável, `atualizado_em`); na 1b passa a usar `eventos_trabalho`. Regra de exibição: evento recente → `trabalhando`; item na fila do OK → `esperando OK`; `atualizado_em` antigo → `parado há N dias`; sem dado → `sem notícia`; concluída → `concluído` [A; NFR-6].
-- **Passagens** [FR-18]: linha entre as salas X e Y **se e somente se** existe tarefa aberta da área Y com `bloqueado_por` apontando para tarefa aberta da área X; desenhada como travada. Sem esse registro, nenhuma linha. A área de uma tarefa é a `trilha` dela na conta ARVEX (as trilhas passam a ser as 6 áreas; ver dependência em §4.2) [AC-18; NFR-6]. Passagens ativas ficam para a OQ-11.
-- **Sala que esfria** [FR-7]: saturação = max(0,25; 1 − N/14), em que N = dias desde a última atualização (tarefa ou evento) da sala [AC-7; CRIT-10].
+- **Passagens** [FR-18]: linha entre as salas X e Y **se e somente se** existe tarefa aberta da área Y com `bloqueado_por` apontando para tarefa aberta da área X; desenhada como travada. Sem esse registro, nenhuma linha. A sala de uma tarefa é a coluna `area` (nunca a `trilha`) [AC-18; AC-21; AR2: CRIT-18; NFR-6]. Passagens ativas ficam para a OQ-11.
+- **Sala que esfria** [FR-7]: saturação = max(0,25; 1 − N/14), em que N = dias desde a última atualização (tarefa ou evento) das tarefas daquela `area`. Sala sem nenhum histórico fica no piso (25%) com "ninguém aqui ainda" [AC-7; CRIT-10; CRIT-22].
 - **Sala aberta**: as mesas de cada um, do conceito A [DEC-1; C].
 - **Ficha do funcionário** [FR-4]: campos o que faz, o que entrega, pedidos prontos, o que nunca faz sozinho, rotina, modelo e custo, status existente/desenho; campo vazio aparece como pendente; desenho na linguagem C/A [DEC-1].
 - **Celular** [NFR-2, FR-18]: recepção em cima e órbita embaixo; área de toque ≥ 44 px por sala; animação desligada com `prefers-reduced-motion`; a mesma informação em lista acessível a leitor de tela [AC-19; CRIT-12].
@@ -150,8 +159,9 @@ CI (GitHub Actions + supabase start)   → teste de acesso cruzado, build e orç
 - Tabela `eventos_trabalho` (funcionário, tarefa, tipo `começou | terminou | esperando OK`, fonte, hora) [A].
 - **Edge Function `registrar-evento`**: recebe o token do funcionário no cabeçalho; descobre funcionário e conta **pelo token** (hash SHA-256 em `funcionarios_ia_tokens`), nunca pelo corpo; só insere em `eventos_trabalho` daquela conta; limite de chamadas por token [AR: CRIT-6].
 - Tokens fora do repositório (`%LOCALAPPDATA%\ARVEX\tokens\`); **nunca `service_role` em script local**; gerados e revogados pelo @devops na 1b e pelas chaves dos diretores a partir da fatia 4 [AR: CRIT-6].
-- Primeiras fontes: maestro e gerente, edição de vídeo, radar e hook de commit que lê o código da tarefa (`[OF-13]`) [A].
-- **Atualização da sede**: Realtime `postgres_changes` em `eventos_trabalho`, `fila_ok` e `projetos_tarefas`; releitura ao voltar o foco e a cada 60 s com a sede aberta; novo status visível em até 10 s [AR: CRIT-5; AC-16].
+- Primeiras fontes: maestro e gerente, edição de vídeo, radar e hook de commit [A].
+- **Atribuição do commit** [AR2: CRIT-21]: (1) trailer `Funcionario: <slug>` na mensagem; (2) sem trailer, código da tarefa (`[OF-13]`) → `responsavel` da tarefa, se for funcionário de IA; (3) sem nenhum dos dois, nenhum evento (só log local). O hook usa o token **do funcionário atribuído** (`%LOCALAPPDATA%\ARVEX\tokens\<slug>`); sem token na máquina, nenhum evento.
+- **Atualização da sede**: Realtime `postgres_changes` em `eventos_trabalho`, `fila_ok` e `projetos_tarefas`; releitura ao voltar o foco e a cada 60 s com a sede aberta; novo status visível em até 10 s [AR: CRIT-5; AC-16]. As três tabelas usam **exclusão lógica** (`excluido_em`), porque o DELETE no Realtime não passa pela RLS e traz só o id; confirmar o comportamento na documentação durante o spike [AR2: CRIT-20].
 
 **D. Semana e fila do OK (fatia 1c)** [FR-5, FR-6, FR-17]
 - Abrir a semana na segunda escolhendo itens do backlog da conta por área e dono; aviso acima de 5 itens humanos por pessoa; fechar na sexta com os números [FR-5].
@@ -160,18 +170,21 @@ CI (GitHub Actions + supabase start)   → teste de acesso cruzado, build e orç
 **E. Contas de cliente e migração Cindy (fatia 2)** [A; AR: CRIT-1, CRIT-2, CRIT-3]
 - Conta Cindy (criada na fatia 0) ganha o molde de áreas: Comercial, CS e Financeiro ligados [FR-8].
 - **Invariante:** do fim do passo 1 em diante, toda linha das 20 tabelas tem `conta_id`, e nenhuma inserção nasce sem ele [AR: CRIT-1].
+- **Carimbo com origem registrada** [AR2: CRIT-16]: sem DEFAULT; gatilho `BEFORE INSERT` `carimbar_conta()` preenche a conta que vier nula e marca `conta_por_default = true`. Derivação: `expert = 'ARVEX'` → ARVEX; outro valor ou vazio → Cindy (DEC-2; "Dr. Alex" e "Outro" pela OQ-14); sem `expert`, a conta da linha-mãe; sem nada, Cindy. O gatilho não usa `auth.uid()` e vale para qualquer gravador, inclusive `service_role`.
+- **Comercial da ARVEX até ter sala própria** [AR2: CRIT-16]: grava no CRM atual com `expert = 'ARVEX'` (uma linha nova na constante `EXPERTS` do `index.html`, única exceção ao congelamento, no ar antes do passo 1). O site da ARVEX (OF-04) e fluxos novos gravam conta explícita pela Edge Function, de mapeamento confiável.
+- **Relatório diário** das linhas carimbadas por padrão (tabela, `expert`, origem, hora) [AR2: CRIT-16].
 
 | Passo | O que muda | Carimbo da conta | Critério de saída |
 |---|---|---|---|
-| 1 | `conta_id` nas 20 tabelas com DEFAULT = conta Cindy; preenchimento pela DEC-2; `NOT NULL` ao fim (`CHECK NOT VALID` → `VALIDATE` → `SET NOT NULL`) | DEFAULT cobre o index.html congelado, Edge Functions e n8n sem mudá-los | zero nulos + roteiro AC-9 |
-| 2 | regras novas por conta convivendo com as antigas | DEFAULT | zero nulos + AC-9 + acesso cruzado das tabelas novas |
-| 3 | Edge Functions e n8n gravam `conta_id` explícito, de mapeamento confiável (nunca do corpo) [R] | explícito + DEFAULT de rede | zero nulos + AC-9 + 48 h sem gravação de fluxo não-Cindy caindo no DEFAULT |
-| 4 | retirada das regras antigas (`is_admin`, `is_cs_or_admin`, `pode_frente` …) | explícito + DEFAULT | zero nulos + AC-9 + teste de acesso cruzado completo (§6.2) |
+| 1 | `conta_id` + `conta_por_default` nas 20 tabelas e gatilho `carimbar_conta()`; preenchimento das linhas antigas pela DEC-2 e OQ-14; `NOT NULL` ao fim (`CHECK NOT VALID` → `VALIDATE` → `SET NOT NULL`) | gatilho cobre o index.html, Edge Functions e n8n sem mudá-los, registrando a origem | zero nulos + roteiro AC-9 |
+| 2 | regras novas por conta convivendo com as antigas | gatilho | zero nulos + AC-9 + acesso cruzado das tabelas novas |
+| 3 | Edge Functions e n8n gravam `conta_id` explícito, de mapeamento confiável (nunca do corpo) [R] | explícito + gatilho de rede | zero nulos + AC-9 + **7 dias corridos com zero linhas `conta_por_default` nas tabelas gravadas só por Edge Function/n8n** (lista fechada no ensaio) e toda linha carimbada das demais conferida no relatório [AR2: CRIT-16] |
+| 4 | retirada das regras antigas (`is_admin`, `is_cs_or_admin`, `pode_frente` …, inclusive as de `projetos_*`) | explícito + gatilho | zero nulos + AC-9 + teste de acesso cruzado completo (§6.2) |
 
-- **Volta:** passo 1 = remover a coluna; passos 2 e 4 = recriar/derrubar políticas pelos arquivos versionados; passo 3 = reimplantar a versão anterior das Edge Functions e fluxos n8n, exportados antes [AR: CRIT-1].
+- **Volta:** passo 1 = remover o gatilho e as duas colunas; passos 2 e 4 = recriar/derrubar políticas pelos arquivos versionados; passo 3 = reimplantar a versão anterior das Edge Functions e fluxos n8n, exportados antes [AR: CRIT-1].
 - **Ensaio:** cada passo e a volta rodam antes no projeto `arvex-crm-ensaio` (ou branch do Supabase, se o plano permitir — OQ-13), restaurado por `pg_dump`; backup completo antes de cada passo em produção, guardado fora do repositório [AR: CRIT-2].
-- O DEFAULT só sai quando o index.html deixar de gravar (fora desta spec) [AR: CRIT-1].
-- **Regra de migração:** registros sem `expert` (435 de 854 leads e valores soltos de `vendas`) vão para a conta Cindy [DEC-2].
+- O carimbo automático fica restrito às tabelas que o index.html ainda grava no portão da fatia 4 e sai de vez quando o index.html deixar de gravar (fora desta spec) [AR2: CRIT-16].
+- **Regra de migração:** registros sem `expert` (435 de 854 leads e valores soltos de `vendas`) vão para a conta Cindy [DEC-2]; `expert = 'Dr. Alex'` e `'Outro'` aguardam a OQ-14.
 - **Funções `security definer`:** toda função exposta pela API checa a conta do membro ou tem `EXECUTE` revogado de `anon` e `authenticated` [AR: CRIT-3].
 - Seletor de contas completo, com indicação permanente da conta aberta [FR-1, INT-5].
 
@@ -180,7 +193,10 @@ CI (GitHub Actions + supabase start)   → teste de acesso cruzado, build e orç
 
 **G. Chaves e login de cliente (fatia 4)** [FR-11, FR-13]
 - Chaves (criar conta, convidar, dar papel, ligar áreas, gerar e revogar tokens de funcionário) só para membros com papel `diretor` na ARVEX: Vitor e Gabriel [DEC-4; AR: CRIT-6].
-- **Portão:** login de cliente só depois que o teste de acesso cruzado (§6.2) passar no CI [DEC-7; R].
+- **Portão:** login de cliente só depois que o teste de acesso cruzado (§6.2) passar no CI [DEC-7; R] **e** [AR2: CRIT-16; AC-20]:
+  - zero linhas carimbadas por padrão, nos últimos 14 dias, cuja conta derivada não seja a Cindy;
+  - carimbo automático restrito às tabelas que o index.html ainda grava; nas demais, `conta_id` nulo é recusado;
+  - toda linha antiga com `conta_por_default = true` revisada uma vez; as que forem da ARVEX mudam de conta.
 
 **H. Funcionários instalados (fatia 5)** [FR-14]
 - Moram na conta do cliente e aparecem resumidos na sala Clientes, sem detalhes de construção [CON-5].
@@ -220,12 +236,12 @@ Diretor abre/fecha semana ──────────────────
 
 | Module | Purpose |
 |---|---|
-| `projetos_frentes`, `projetos_tarefas` | backlog e semana [CON-4]. **Pré-requisito da fatia 1a:** as tarefas da ARVEX no banco organizadas pelas 6 áreas (trilhas) — a sincronização da semana de 07/12 com o banco está pendente de permissão [AR; FR-18] |
+| `projetos_frentes`, `projetos_tarefas` | backlog e semana [CON-4]. A semana de 07/12 já está no banco: frente OF = "ARVEX", trilhas Oferta, Comercial, Marketing, Social media, Entrega e clientes e Organização; MP-14 incluída. A sede lê a coluna `area` derivada delas (§3.2-A) [AR2: CRIT-18] |
 | `profiles` (papel global atual) | convive com `membros` até o passo 4 [R] |
 | `tools/maquina/gerente.py`, maestro | primeiras fontes de eventos e da fila do OK [A] |
 | `docs/organizacao/gerente/ficha.md` | molde da ficha [FR-4] |
 | Painel do Sistema de Conteúdo (`radar-vs.vercel.app`) | destino do clique de Conteúdo [FR-15; CRIT-7] |
-| `docs/crm/index.html` | salas da conta Cindy durante a transição [A] |
+| `docs/crm/index.html` | salas da conta Cindy durante a transição; uma linha `ARVEX` em `EXPERTS` antes do passo 1 [A; AR2: CRIT-16] |
 | 9 Edge Functions + fluxos n8n do agente SDR | carimbam a conta no passo 3 [A; AR] |
 
 ---
@@ -239,10 +255,10 @@ Diretor abre/fecha semana ──────────────────
 | File Path | Purpose |
 |---|---|
 | app da sede (Vite/React/TS) servido em `/sede/` | front novo [A] |
-| migrations SQL fatia 0: `contas`, `membros`, função de pertencimento, índices, `conta_id` em `projetos_*`, 3 contas | [R; AR: CRIT-8] |
+| migrations SQL fatia 0: `contas`, `membros`, função de pertencimento, índices, `conta_id` e `area` em `projetos_*`, gatilho `conta_da_frente()`, mapeamento trilha → sala, exclusão lógica em `projetos_tarefas`, 3 contas | [R; AR: CRIT-8; AR2: CRIT-17, 18, 20] |
 | migrations SQL fatia 1: `funcionarios_ia`, `funcionarios_ia_tokens`, `eventos_trabalho`, `semanas`, `fila_ok`, publicação Realtime | [A; AR: CRIT-5, CRIT-6] |
 | Edge Function `registrar-evento` | FR-16 [AR: CRIT-6] |
-| migrations SQL fatia 2: 4 passos com volta, cada um com o SQL de volta ao lado | [AR: CRIT-1] |
+| migrations SQL fatia 2: 4 passos com volta, gatilho `carimbar_conta()`, coluna `conta_por_default` e consulta do relatório diário | [AR: CRIT-1; AR2: CRIT-16] |
 | `tests/acesso-cruzado/` (pgTAP gerado do catálogo + `excecoes.sql` + teste pela API) | NFR-1 [AR: CRIT-4] |
 | `tests/regressao-cindy/` (roteiro dos 7 fluxos do AC-9) | NFR-5 [CRIT-10] |
 | workflow de CI (testes, build, orçamento de peso) | [CON-8; OQ-9] |
@@ -256,7 +272,8 @@ Diretor abre/fecha semana ──────────────────
 | fluxos n8n do agente SDR | carimbar a conta (passo 3) | High [A] |
 | funções SQL `is_admin`, `is_cs_or_admin`, `is_financeiro_user`, `pode_frente`, `tem_projetos`, `handle_new_user` | papel por conta (passos 2 e 4) | High [A] |
 | `tools/maquina/gerente.py` e maestro | chamar `registrar-evento` com token | Med [A; AR] |
-| `docs/crm/index.html` | congelado; nenhuma mudança exigida pela migração (o DEFAULT cobre) | Low [AR: CRIT-1] |
+| hook de commit (repositório ARVEX) | atribuir por trailer `Funcionario:` ou responsável da tarefa; token do funcionário atribuído | Low [AR2: CRIT-21] |
+| `docs/crm/index.html` | congelado; única mudança: `{ id: 'ARVEX' … }` em `EXPERTS`, antes do passo 1 | Low [AR2: CRIT-16] |
 
 ---
 
@@ -269,7 +286,10 @@ Diretor abre/fecha semana ──────────────────
 | Regra de exibição do status (evento recente / fila / parado / sem notícia / concluído) | FR-3, NFR-6 | P0 |
 | Esfriamento: max(0,25; 1 − N/14) nos pontos N = 0, 7, 14, 30 | FR-7, AC-7 | P1 |
 | Passagens: só com `bloqueado_por` entre áreas diferentes e ambas abertas; some ao concluir | FR-18, AC-18 | P0 |
-| Frase de estado da recepção cita só fatos da fonte | FR-17, NFR-6 | P0 |
+| Frase de estado da recepção: cada uma das 4 regras do modelo fixo, com entradas conhecidas → texto exato esperado | FR-17, NFR-6, AC-17 | P0 |
+| Sala sem histórico: saturação 25% e "ninguém aqui ainda" | FR-7, AC-7 | P1 |
+| Mapeamento trilha → sala (Social media → Marketing; MP → Marketing; trilha fora do mapa → sem sala) | FR-2, AC-21 | P0 |
+| Atribuição do commit: trailer > responsável da tarefa > nenhum evento | FR-16, NFR-6 | P1 |
 | Aviso do teto de 5 itens humanos por pessoa | FR-5 | P0 |
 | Ficha com campo vazio exibido como pendente | FR-4, NFR-6 | P0 |
 
@@ -284,6 +304,9 @@ Diretor abre/fecha semana ──────────────────
 | `registrar-evento` | Edge Function + tokens | token da conta A não grava na conta B; corpo com outra conta é ignorado; token revogado é recusado [AR: CRIT-6] |
 | Migração passo a passo | ensaio + produção | cada passo aplica, passa no critério de saída e reverte no ensaio antes da produção; zero nulos [AR: CRIT-1, CRIT-2] |
 | Regressão Cindy | index.html + Edge Functions | os 7 fluxos do AC-9 antes e depois de cada passo [CRIT-10] |
+| Carimbo com origem | gatilho `carimbar_conta()` | inserção sem conta: `expert='ARVEX'` → ARVEX com `conta_por_default`; vazio → Cindy com `conta_por_default`; com conta explícita → `conta_por_default = false` [AR2: CRIT-16; AC-20] |
+| Conta da tarefa pela frente | gatilho `conta_da_frente()` | tarefa nova em LG → "outros projetos"; mudar de CD para OF → ARVEX; frente sem conta recusada [AR2: CRIT-17] |
+| Exclusão lógica | `projetos_tarefas` + Realtime | DELETE do Projetos antigo vira `excluido_em`; o assinante recebe UPDATE filtrado pela RLS, nunca DELETE de outra conta [AR2: CRIT-20] |
 | `/sede` na Vercel | rewrite + service worker | CRM na raiz segue funcionando; app instala no iPhone [R; spike] |
 | Orçamento de peso | build | JS inicial ≤ 200 KB comprimido [NFR-4; CRIT-15] |
 
@@ -326,9 +349,10 @@ Feature: Sistema ARVEX
     Then vê só os dele e aprova vários de uma vez
 
   Scenario: Sala que esfria (AC-7)
-    Given uma área cuja última atualização foi há N dias
+    Given uma área cuja última atualização foi há N dias, ou que nunca teve atualização
     When a sede é exibida
     Then a saturação da sala é max(0,25; 1 − N/14)
+    And a sala sem nenhum histórico fica no piso (25%) com "ninguém aqui ainda"
 
   Scenario: Conta nasce do molde (AC-8)
     Given o molde padrão de áreas
@@ -381,8 +405,9 @@ Feature: Sistema ARVEX
   Scenario: Recepção (AC-17)
     Given um diretor com 3 itens na fila do OK e a sala Oferta parada há 54 dias
     When ele abre a sede
-    Then a recepção mostra a saudação com o nome dele, uma frase de estado que cita só fatos da fonte
-         e, da fatia 1c em diante, os 3 itens da fila dele no balcão
+    Then a recepção mostra a saudação com o nome dele e a frase de estado do modelo fixo, exatamente:
+         "A casa está esperando 3 decisões suas. A sala Oferta está parada há 54 dias."
+    And da fatia 1c em diante, os 3 itens da fila dele aparecem no balcão
 
   Scenario: Passagem travada (AC-18)
     Given a tarefa aberta OF-14 (Comercial) com bloqueado_por = OF-01 (Oferta, aberta)
@@ -396,9 +421,22 @@ Feature: Sistema ARVEX
     When a pessoa usa a órbita
     Then cada sala tem área de toque de pelo menos 44 px, a animação para com prefers-reduced-motion,
          e a mesma informação existe em lista acessível a leitor de tela
+
+  Scenario: Carimbo automático auditável e portão do login de cliente (AC-20)
+    Given a migração da conta Cindy entre o passo 1 e a fatia 4
+    When um registro é gravado sem conta explícita
+    Then o gatilho grava a conta, marca conta_por_default = true e a linha entra no relatório diário
+    And antes do login de cliente há zero linhas carimbadas por padrão, nos últimos 14 dias, que não sejam da Cindy,
+        e o carimbo fica restrito às tabelas que o index.html ainda grava
+
+  Scenario: Sala vem da área, não da trilha (AC-21)
+    Given tarefas da conta ARVEX nas trilhas Marketing e Social media e tarefas da frente MP
+    When a sede monta as salas, as passagens e o esfriamento
+    Then todas aparecem na sala Marketing
+    And uma tarefa com trilha fora do mapa aparece no aviso "sem sala", nunca numa sala por suposição
 ```
 
-**NFRs testáveis:** NFR-1 pelo acesso cruzado gerado do catálogo; NFR-2 pelos fluxos P0 em 390px e 1440px e AC-19; NFR-3 pela aprovação do Vitor no protótipo; NFR-4 pelo orçamento de peso no build e medição em 4G após a 1a; NFR-5 pelo ensaio com volta e pelo AC-9; NFR-6 pelos testes de status, passagens, recepção e ficha.
+**NFRs testáveis:** NFR-1 pelo acesso cruzado gerado do catálogo e pelo AC-20; NFR-2 pelos fluxos P0 em 390px e 1440px e AC-19; NFR-3 pela aprovação do Vitor no protótipo; NFR-4 pela medição em 4G após a 1a e pelo orçamento de peso fixado no spike; NFR-5 pelo ensaio com volta e pelo AC-9; NFR-6 pelos testes de status, passagens, recepção e ficha.
 
 ---
 
@@ -413,7 +451,9 @@ Quatro funções `security definer` do CRM atual (`registrar_evento_lead`, `move
 | Risk | Probability | Impact | Mitigation |
 |---|---|---|---|
 | Dados de um cliente aparecerem para outro com cliente logado | Med | High | RLS por membros; acesso cruzado gerado do catálogo como portão da fatia 4 [R; AR: CRIT-4] |
-| Registros sem conta somem para a Cindy no passo 4 | Med | High | DEFAULT desde o passo 1, NOT NULL ao fim do passo 1, zero nulos como critério de saída de cada passo [AR: CRIT-1] |
+| Registros sem conta somem para a Cindy no passo 4 | Med | High | gatilho de carimbo desde o passo 1, NOT NULL ao fim do passo 1, zero nulos como critério de saída de cada passo [AR: CRIT-1; AR2: CRIT-16] |
+| Registro da ARVEX carimbado como Cindy e exposto à equipe dela na fatia 4 | Med | High | `expert = 'ARVEX'` no CRM atual; `conta_por_default` + relatório diário; portão da fatia 4 com zero linhas não-Cindy carimbadas em 14 dias e revisão das antigas [AR2: CRIT-16] |
+| Gabriel passa a ver frentes novas no Projetos antigo (união das regras) | High | Low | efeito desejado pelas DEC-4 e DEC-8; documentado; regras antigas saem no passo 4 [AR2: CRIT-17] |
 | Volta de um passo nunca ensaiada | Med | High | projeto de ensaio (ou branch) + backup antes de cada passo [AR: CRIT-2] |
 | Funções `security definer` virando atalho entre contas | Med | High | regra de checagem de conta + teste do catálogo [AR: CRIT-3, CRIT-4] |
 | Credencial de script local com poder demais | Med | High | token por funcionário preso à conta, só para inserir eventos; nunca `service_role` local [AR: CRIT-6] |
@@ -426,7 +466,7 @@ Quatro funções `security definer` do CRM atual (`registrar_evento_lead`, `move
 | Login no iPhone instalado confundir | Med | Med | e-mail e senha dentro do app; onboarding [R; DEC-6] |
 | Sede bonita e desatualizada sem o ritual da semana | High | High | ritual de segunda e sexta; sala que esfria [ASM-4; FR-7] |
 | Papel global e por conta em conflito na transição | Med | Med | convivem até o passo 4 [R; A] |
-| Primeira tela acima de 2 s em 4G | Low | Med | orçamento de 200 KB no build desde a 1a [NFR-4; CRIT-15] |
+| Primeira tela acima de 2 s em 4G | Low | Med | orçamento de peso fixado no spike e checado no build desde a 1a [NFR-4; CRIT-15; CRIT-23] |
 
 ---
 
@@ -439,14 +479,15 @@ Quatro funções `security definer` do CRM atual (`registrar_evento_lead`, `move
 | OQ-3 | **Fechada [DEC-3]** | — | — |
 | OQ-4 | **Respondida [A]** | — | — |
 | OQ-5 | Nome do sistema | Não | @ux-design-expert |
-| OQ-6 | Papel do Gabriel e de cada pessoa da equipe Cindy na conta Cindy | Sim (fatia 2) | @pm + Vitor e Gabriel |
-| OQ-7 | Quem de `profiles` vira membro da conta Cindy, com qual papel, e quais contas revogar | Sim (fatia 2) | @pm + @data-engineer |
+| OQ-6 | Papel do Gabriel e de cada pessoa da equipe Cindy na conta Cindy. **Parcial [DEC-9]:** equipe da Cindy só na conta Cindy; faltam os papéis | Sim (fatia 2) | @pm + Vitor e Gabriel |
+| OQ-7 | Quem de `profiles` vira membro da conta Cindy, com qual papel, e quais contas revogar. **Parcial [DEC-9]:** só a conta Cindy; falta a lista nominal | Sim (fatia 2) | @pm + @data-engineer |
 | OQ-8 | Referências visuais do Vitor ajustam os tokens antes da fatia 1a? | Não | @ux-design-expert |
 | OQ-9 | Onde roda o CI (GitHub Actions no repositório atual?) | Sim (passos 2 e 4; fatia 4) | @devops |
 | OQ-10 | Molde de áreas por tipo de cliente: lista fechada ou livre? | Não | @pm |
 | OQ-11 | Passagens ativas a partir de eventos de entrega entre áreas? | Não (1a só travadas) | @architect + @ux-design-expert |
-| OQ-12 | O Gabriel vira membro de "Vitor · outros projetos" para continuar vendo o Viziom? | Não (decidir antes da fatia 0) | Vitor |
+| OQ-12 | **Fechada [DEC-8]:** o Gabriel é membro de "Vitor · outros projetos" | — | — |
 | OQ-13 | Branching do Supabase disponível no plano, ou projeto `arvex-crm-ensaio`? | Sim (fatia 2) | @devops |
+| OQ-14 | Para qual conta vão os registros com `expert = 'Dr. Alex'` e `'Outro'` (a DEC-2 cobre só os sem expert)? | Sim (passo 1 da fatia 2) | Vitor |
 
 ---
 
@@ -455,26 +496,27 @@ Quatro funções `security definer` do CRM atual (`registrar_evento_lead`, `move
 - [ ] Pré-requisito: story de segurança das 4 funções expostas (§7.1), fora desta spec
 - [ ] Pré-requisito: liberar disco na máquina do Vitor antes do spike [CRIT-11]
 - [ ] Spike de 1 dia: Vite + PWA em `/sede` com deploy de prévia na Vercel, login único e instalação no iPhone; **fixar versões** ao fim [R; CRIT-14]
-- [ ] Fatia 0: `contas`, `membros`, função de pertencimento, índices; 3 contas; `conta_id` em `projetos_*`; seletor mínimo; app vazio em `/sede` com orçamento de peso no build
+- [ ] Fatia 0: `contas`, `membros`, função de pertencimento, índices; 3 contas com membros (DEC-4, DEC-8); `conta_id`, `area`, gatilho `conta_da_frente()` e exclusão lógica em `projetos_*`; seletor mínimo; app vazio em `/sede` com orçamento de peso no build
 - [ ] Fatia 1a: recepção (saudação e estado), órbita com passagens travadas, salas com o essencial, sala aberta, fichas C/A, esfriamento, clique para Conteúdo, alternativa acessível — lendo `projetos_*`
 - [ ] Fatia 1b: `eventos_trabalho`, `funcionarios_ia_tokens`, `registrar-evento`, fontes (maestro, gerente, edição, radar, hook de commit), Realtime ≤ 10 s
 - [ ] Fatia 1c: semana (abrir/fechar, teto de 5) e fila do OK no balcão com aprovação em lote
-- [ ] Fatia 2: ensaio pronto (OQ-13) → passos 1 a 4 com backup, critério de saída e volta; regra DEC-2; funções `security definer` com checagem; seletor completo
+- [ ] Antes do passo 1: linha `ARVEX` em `EXPERTS` no index.html; OQ-14 respondida
+- [ ] Fatia 2: ensaio pronto (OQ-13) → passos 1 a 4 com backup, critério de saída e volta; gatilho de carimbo e relatório diário; regra DEC-2; funções `security definer` com checagem; seletor completo
 - [ ] Fatia 3: sala Clientes
-- [ ] Fatia 4: acesso cruzado gerado do catálogo passando no CI → chaves dos diretores (incluindo tokens) → login de cliente
+- [ ] Fatia 4: acesso cruzado gerado do catálogo passando no CI + portão do carimbo (AC-20) → chaves dos diretores (incluindo tokens) → login de cliente
 - [ ] Fatia 5: funcionários instalados no cliente
-- [ ] Testes para FR-1 a FR-18 e AC-1 a AC-19 conforme §6
+- [ ] Testes para FR-1 a FR-18 e AC-1 a AC-21 conforme §6
 - [ ] Documentação: onboarding do login no iPhone; guia de tokens visuais; guia de tokens de funcionário
 
 ---
 
 ## Metadata
 
-- **Generated by:** @pm (Morgan) via spec-write-spec; revisão 5b com @architect (Aria)
-- **Inputs:** requirements.json, complexity.json, assessment.md, research.json, research.md, conceitos/README.md, critique.json, architect-resolutions.md, decisões do Vitor em 07/12
-- **Iteration:** 2
-- **Validação:** 18/18 FR referenciados; 19/19 AC em Given/When/Then; 6/6 NFR com teste; 8/8 CON refletidos; 15/15 CRIT tratados (tabela abaixo); perguntas sem resposta em §8 e no requirements.json.
-- **Próxima fase:** segunda crítica (@qa, `*critique-spec sistema-arvex`)
+- **Generated by:** @pm (Morgan) via spec-write-spec; revisões 5b (rodadas 1 e 2) com @architect (Aria)
+- **Inputs:** requirements.json, complexity.json, assessment.md, research.json, research.md, conceitos/README.md, critique.json, critique-2.json, architect-resolutions.md (rodadas 1 e 2), decisões do Vitor em 07/12 (DEC-1 a DEC-9)
+- **Iteration:** 3
+- **Validação:** 18/18 FR referenciados; 21/21 AC em Given/When/Then; 6/6 NFR com teste; 8/8 CON refletidos (CON-8 agora no requirements.json); 23/23 CRIT tratados (change log); perguntas sem resposta em §8 e no requirements.json.
+- **Próxima fase:** terceira crítica (@qa), só sobre CRIT-16 a CRIT-23
 
 ---
 
@@ -499,3 +541,18 @@ Quatro funções `security definer` do CRM atual (`registrar_evento_lead`, `move
 | CRIT-13 | LOW | OQ-7 a OQ-13 registradas no requirements.json e ordenadas | §8 |
 | CRIT-14 | LOW | Versões fixadas ao fim do spike (item do checklist) | §4.1, §9 |
 | CRIT-15 | LOW | Orçamento de 200 KB de JS inicial checado no build desde a 1a | NFR-4, §6.2 |
+
+### v2 → v3 (07/12/2026, após a crítica NEEDS_REVISION 3,8)
+
+| CRIT | Sev. | Como foi tratado | Onde |
+|---|---|---|---|
+| CRIT-16 | MED | DEFAULT trocado por gatilho `carimbar_conta()` que registra `conta_por_default`; ARVEX grava no CRM atual com `expert = 'ARVEX'`; relatório diário; passo 3 com 7 dias de zero carimbos nas tabelas só de Edge Function/n8n; portão da fatia 4 com zero carimbos não-Cindy em 14 dias, carimbo restrito e revisão das linhas antigas; AC-20 | §3.2-E, §3.2-G, §6, §7.2; AR2 |
+| CRIT-17 | MED | Gatilho `conta_da_frente()` em `projetos_tarefas`; frente sem conta recusada; regras novas permissivas somando às antigas (união documentada; efeito sobre o Gabriel desejado pelas DEC-4/DEC-8) até o passo 4 | §3.2-A, §6.2, §7.2; AR2 |
+| CRIT-18 | MED | Coluna `area` separada da `trilha`, com as 6 salas do FR-2; Marketing e Social media → Marketing; MP → Marketing; trilha fora do mapa → "sem sala"; AC-21 | §3.2-A, §3.2-B, §4.2, §6; AR2 |
+| CRIT-19 | LOW | DEC-7 revista (fatia 0 com 3 contas) com DEC-8 e DEC-9 do Vitor; OQ-12 fechada | §3.2-A, §8; requirements.json |
+| CRIT-20 | LOW | Exclusão lógica (`excluido_em`) nas tabelas publicadas; gatilho `BEFORE DELETE` no Projetos antigo; confirmar no spike | §3.2-A, §3.2-C, §6.2; AR2 |
+| CRIT-21 | LOW | Commit atribuído por trailer `Funcionario:` > responsável da tarefa > nenhum evento; token do funcionário atribuído | §3.2-C, §5.2, §6.1; AR2 |
+| CRIT-22 | LOW | Frase da recepção por modelo fixo de 4 regras, sem IA, com texto exato no AC-17; sala sem histórico no piso com "ninguém aqui ainda" (AC-7) | §3.2-B, §6 |
+| CRIT-23 | LOW | 200 KB virou meta a validar no spike (sem fonte externa); critério principal segue 2 s em 4G; CON-8 no requirements.json | NFR-4, §2.3 |
+
+Também na v3: DEC-8 e DEC-9 registradas; OQ-6 e OQ-7 parcialmente respondidas; **OQ-14 nova** (destino dos registros "Dr. Alex" e "Outro"), que trava o passo 1 da fatia 2.

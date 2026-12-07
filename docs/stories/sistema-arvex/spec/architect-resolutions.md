@@ -92,3 +92,72 @@ Roda em CI (GitHub Actions com `supabase start`, onde há Docker) contra as migr
 - Realtime: `agente_sdr_historico` já está publicado → precisa de regra por conta na fatia 2 (está entre as 20 tabelas).
 - Storage: nenhum bucket.
 - 12 gatilhos em `leads`, `vendas`, `parcelas`, `clientes_cs`, `agente_sdr` e `projetos_tarefas`: no passo 1, conferir no ensaio se algum insere em outra tabela sem `conta_id` (o DEFAULT cobre, mas o roteiro de regressão confirma).
+
+---
+
+# Rodada 2 — resoluções para a crítica v2
+
+> Fase 5b, rodada 2 · @architect (Aria) · 07/12/2026
+> Entrada: `critique-2.json` (NEEDS_REVISION 3,8; commit 6e08e5a). Resolve CRIT-16, 17, 20 e 21; dá a base de dados da CRIT-18.
+> Decisões novas do Vitor usadas aqui: DEC-8 (Gabriel membro de "outros projetos"), DEC-9 (equipe da Cindy só na conta Cindy), DEC-7 revista (fatia 0 com 3 contas).
+> Fato novo: a semana de 07/12 foi gravada no módulo Projetos — a frente OF chama-se "ARVEX" e as trilhas dela já são as 6 áreas (Oferta, Comercial, Marketing, Social media, Entrega e clientes, Organização).
+
+## CRIT-16 · O carimbo automático registra a origem e não esconde dado que não é da Cindy
+
+**Troca do DEFAULT por um gatilho de carimbo** (substitui a linha "DEFAULT = conta Cindy" da rodada 1):
+- Cada uma das 20 tabelas ganha `conta_id uuid` **sem DEFAULT** e `conta_por_default boolean not null default false`.
+- Gatilho `BEFORE INSERT` `carimbar_conta()`: se `NEW.conta_id` vier nulo, deriva a conta e marca `NEW.conta_por_default = true`. A derivação, nesta ordem:
+  1. coluna `expert` da própria linha (nas tabelas que a têm): `'ARVEX'` → conta ARVEX; qualquer outro valor ou vazio → conta Cindy (DEC-2; "Dr. Alex"/"Outro" dependem da OQ-14);
+  2. tabelas sem `expert`: conta da linha-mãe (ex.: parcela → venda; histórico → lead), quando houver;
+  3. sem nada disso: conta Cindy.
+- `NOT NULL` continua sendo checado **depois** do gatilho, então o invariante "toda linha tem conta" da rodada 1 se mantém.
+- Por que gatilho e não DEFAULT: o DEFAULT não registra que foi usado. O gatilho funciona igual para qualquer gravador (inclusive `service_role`, que ignora RLS, porque gatilho não depende de RLS) e **não usa `auth.uid()`**, que era a objeção da rodada 1.
+
+**Onde o comercial da ARVEX grava até ter sala própria:**
+- No CRM atual, com `expert = 'ARVEX'`. Hoje a lista de experts é uma constante no `index.html` (`EXPERTS`, linha ~1777): entra **uma linha** (`{ id: 'ARVEX', … ativo: true }`). É a única exceção ao congelamento do `index.html`, de risco baixo, e precisa estar no ar **antes** do passo 1.
+- O formulário do futuro site da ARVEX (OF-04) e qualquer fluxo novo gravam `conta_id` **explícito** pela Edge Function, a partir de mapeamento confiável (formulário → conta ARVEX), nunca pelo carimbo.
+
+**Métrica no lugar das "48 h sem fluxo não-Cindy":**
+- **Relatório diário** (consulta fixa): por tabela, linhas com `conta_por_default = true` criadas nas últimas 24 h, com `expert`, origem e hora.
+- **Critério de saída do passo 3:** depois do deploy do passo 3, **7 dias corridos com zero linhas carimbadas por padrão nas tabelas cujo gravador é só Edge Function ou n8n** (lista fechada no ensaio). Nas tabelas que o `index.html` grava, toda linha carimbada por padrão aparece no relatório e é conferida.
+- **Portão da fatia 4 (login de cliente):** (a) zero linhas carimbadas por padrão nos últimos 14 dias cuja conta derivada não seja a Cindy e (b) o gatilho fica **restrito** às tabelas que o `index.html` ainda grava; nas demais, `conta_id` nulo passa a ser **recusado** (`RAISE EXCEPTION`). (c) Toda linha antiga com `conta_por_default = true` revisada uma vez: as que forem da ARVEX trocam de conta antes do login.
+
+**Volta:** passo 1 = remover gatilho e as duas colunas. A troca DEFAULT → gatilho não muda as voltas dos passos 2 a 4.
+
+## CRIT-17 · `conta_id` em `projetos_*` (fatia 0)
+
+- `projetos_frentes.conta_id` preenchido na migração da fatia 0, frente a frente: **OF e MP → ARVEX; CD → Cindy; LG, VZ e PS → "Vitor · outros projetos"** (DEC-3). Frente nova sem conta é **recusada** (são raras e criadas por diretor).
+- `projetos_tarefas.conta_id` preenchido pelo gatilho `BEFORE INSERT OR UPDATE OF frente` `conta_da_frente()`: `NEW.conta_id := (select conta_id from projetos_frentes where key = NEW.frente)`. Vale para o Projetos antigo, os scripts e o app novo, sem mudar nenhum deles. Mudar a tarefa de frente move a conta junto.
+- **Convivência das regras:** as políticas novas (`conta_id in (select minhas_contas())`) entram **permissivas**, ao lado das atuais (`tem_projetos()` + `pode_frente()`). No Postgres, políticas permissivas somam (OU): cada pessoa passa a ver a união das duas regras.
+  - Efeito real hoje: o Gabriel, membro de ARVEX e de "outros projetos" (DEC-4, DEC-8), passa a ver OF, MP, LG, VZ e PS além do escopo atual `{CD, VZ}`. Isso **é o desejado** pelas decisões; o CD segue visível pelo escopo antigo até a OQ-6 definir o papel dele na conta Cindy.
+  - O `projetos_escopo` em `profiles` continua valendo para a tela antiga até o passo 4 da fatia 2, quando as regras antigas de `projetos_*` saem junto com as outras.
+- Teste: tarefa nova criada pelo `index.html` na frente LG recebe a conta "outros projetos"; mudar de frente CD → OF troca a conta para ARVEX.
+
+## CRIT-20 · Realtime e exclusões
+
+- No Realtime `postgres_changes`, um DELETE não passa pela RLS do assinante e chega só com a chave primária [research; confirmar na documentação no spike].
+- Decisão: **exclusão lógica** nas tabelas publicadas (`projetos_tarefas`, `eventos_trabalho`, `fila_ok`): coluna `excluido_em timestamptz`. As consultas e a sede ignoram linhas com `excluido_em` preenchido.
+- O Projetos antigo apaga tarefas com `.delete()` (`index.html`, ~linha 5468). Para não mexer nele: gatilho `BEFORE DELETE` em `projetos_tarefas` que faz `UPDATE … SET excluido_em = now()` e cancela o DELETE (`RETURN NULL`). O Realtime emite um UPDATE, que passa pela RLS.
+- Limpeza física, se um dia for necessária, só por rotina de manutenção, fora do horário de uso; o que vaza nesse caso é só o id (uuid).
+- Item do spike: confirmar o comportamento de DELETE e de `REPLICA IDENTITY` na documentação atual do Supabase.
+
+## CRIT-21 · Atribuição do commit ao funcionário certo
+
+O hook de commit não usa mais um token único. Ordem de atribuição:
+1. **Trailer** na mensagem: `Funcionario: <slug>` (ex.: `Funcionario: editor-video`). As sessões e scripts dos funcionários passam a escrever esse trailer.
+2. Sem trailer: código da tarefa na mensagem (`[OF-13]`) → `responsavel` da tarefa em `projetos_tarefas`, se for um funcionário de IA.
+3. Sem nenhum dos dois: **nenhum evento** é registrado (só um log local). Não atribuir a ninguém por suposição (NFR-6).
+
+O hook usa o **token do funcionário atribuído**, lido de `%LOCALAPPDATA%\ARVEX\tokens\<slug>` (modelo da CRIT-6 mantido: um token por funcionário, preso à conta). Funcionário sem token na máquina → nenhum evento, com log local.
+
+## Base de dados da CRIT-18 · coluna `area` separada da trilha
+
+- As salas da sede são as 6 do FR-2: **Oferta, Comercial, Marketing (inclui social media), Entrega e clientes, Financeiro, Organização**. As trilhas gravadas em 07/12 na frente OF são outras 6 (Oferta, Comercial, Marketing, Social media, Entrega e clientes, Organização): não coincidem, por isso área ≠ trilha.
+- `projetos_tarefas` ganha `area text` com `CHECK (area in ('Oferta','Comercial','Marketing','Entrega e clientes','Financeiro','Organização'))`, nula fora da conta ARVEX.
+- Preenchimento na fatia 0 (tabela de mapeamento versionada, não regra solta):
+  - frente OF: trilha Oferta → Oferta; Comercial → Comercial; **Marketing e Social media → Marketing**; Entrega e clientes → Entrega e clientes; Organização → Organização;
+  - frente MP (qualquer trilha) → **Marketing** (DEC-3);
+  - demais frentes → nula.
+- Tarefa nova da ARVEX: o gatilho `conta_da_frente()` aplica o mesmo mapeamento; trilha fora do mapa deixa `area` nula e a tarefa aparece num aviso "sem sala" na sede (nunca numa sala por suposição).
+- A sede, as passagens e o esfriamento usam `area`; a `trilha` continua sendo a ordem de execução dentro da frente.
+- "Financeiro" não tem trilha hoje: a sala existe e aparece fria ("ninguém aqui ainda") até ter tarefa.

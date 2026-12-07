@@ -21,7 +21,8 @@
       "description": "A conta ARVEX é a sede: um espaço com uma sala por área (Oferta, Comercial, Marketing e Social media, Entrega e Clientes, Financeiro, Organização).",
       "rationale": "Áreas definidas no backlog de 07/12; a ARVEX tem funcionamento interno próprio (conteúdo, venda, entrega).",
       "acceptance": [
-        "AC-2"
+        "AC-2",
+        "AC-21"
       ]
     },
     {
@@ -84,7 +85,8 @@
       "description": "Os dados atuais do arvex-crm (leads, experts, CS, financeiro, atendimento) migram para a conta Cindy sem interromper a operação dela.",
       "rationale": "Decisão do Vitor em 07/12: a operação da Cindy vira a conta Cindy.",
       "acceptance": [
-        "AC-9"
+        "AC-9",
+        "AC-20"
       ]
     },
     {
@@ -211,10 +213,10 @@
     },
     {
       "id": "AC-7",
-      "given": "uma área cuja última atualização (tarefa ou evento) foi há N dias",
+      "given": "uma área cuja última atualização (tarefa ou evento) foi há N dias, ou que nunca teve atualização",
       "when": "a sede é exibida",
-      "then": "a saturação da sala é max(0,25; 1 − N/14): cor cheia com 0 dias, cai em linha reta e para no piso de 25% a partir de 14 dias",
-      "revisedBy": "@pm 07/12 (CRIT-10)"
+      "then": "a saturação da sala é max(0,25; 1 − N/14); sala sem nenhum histórico fica no piso (25%) com o rótulo \"ninguém aqui ainda\"",
+      "revisedBy": "@pm 07/12 (critique-2) (CRIT-22)"
     },
     {
       "id": "AC-8",
@@ -277,7 +279,8 @@
       "id": "AC-17",
       "given": "um diretor com 3 itens na fila do OK e a sala Oferta parada há 54 dias",
       "when": "ele abre a sede",
-      "then": "a recepção mostra a saudação com o nome dele, uma frase de estado que cita só fatos da fonte (ex.: sala Oferta parada) e, da fatia 1c em diante, os 3 itens da fila dele no balcão"
+      "then": "a recepção mostra a saudação com o nome dele e uma frase de estado montada por modelo de texto fixo (sem IA) a partir de fatos da fonte — com estes dados, exatamente: \"A casa está esperando 3 decisões suas. A sala Oferta está parada há 54 dias.\" — e, da fatia 1c em diante, os 3 itens da fila dele no balcão",
+      "revisedBy": "@pm 07/12 (critique-2) (CRIT-22)"
     },
     {
       "id": "AC-18",
@@ -290,6 +293,20 @@
       "given": "a sede aberta num celular de 390px",
       "when": "a pessoa usa a órbita",
       "then": "cada sala tem área de toque de pelo menos 44 px, a animação para com prefers-reduced-motion, e a mesma informação existe em lista acessível a leitor de tela"
+    },
+    {
+      "id": "AC-20",
+      "given": "a migração da conta Cindy entre o passo 1 e a fatia 4",
+      "when": "um registro é gravado sem conta explícita",
+      "then": "o gatilho de carimbo grava a conta e marca conta_por_default = true; o relatório diário lista essas linhas; antes do login de cliente (fatia 4) há zero linhas carimbadas por padrão que não sejam da Cindy nos últimos 14 dias e o carimbo automático fica restrito às tabelas que o index.html ainda grava",
+      "source": "CRIT-16"
+    },
+    {
+      "id": "AC-21",
+      "given": "tarefas da conta ARVEX com trilha e área",
+      "when": "a sede monta as salas, as passagens e o esfriamento",
+      "then": "usa a coluna area (uma das 6 salas), nunca a trilha; as tarefas da frente MP aparecem na sala Marketing",
+      "source": "CRIT-18; DEC-3"
     }
   ],
   "nonFunctional": [
@@ -315,8 +332,8 @@
       "id": "NFR-4",
       "category": "performance",
       "description": "A sede abre rápido também no celular.",
-      "metric": "primeira tela útil em até 2 s numa conexão 4G; JS inicial da sede de no máximo 200 KB comprimido, checado no build desde a fatia 1a (o build falha acima disso)",
-      "revisedBy": "@pm 07/12 (CRIT-15; número proposto pelo @architect)"
+      "metric": "primeira tela útil em até 2 s numa conexão 4G (critério principal); orçamento inicial de JS da sede de 200 KB comprimido como META A VALIDAR no spike (medir o esqueleto real com React + PWA e fixar o número com registro), checado no build desde a fatia 1a",
+      "revisedBy": "@pm 07/12 (critique-2) (CRIT-23: o número de 200 KB não tem fonte externa; vira meta a validar)"
     },
     {
       "id": "NFR-5",
@@ -373,6 +390,13 @@
       "type": "business",
       "description": "Seguir a identidade visual da ARVEX usada nos carrosséis (output/branding-arvex/, docs/carrossel-arvex/direcao-visual-v1-proposta.md).",
       "impact": "insumo da fase de conceito visual"
+    },
+    {
+      "id": "CON-8",
+      "type": "technical",
+      "description": "A máquina do Vitor tem pouca RAM e pouco disco (não roda Docker com folga).",
+      "impact": "build, prévias e testes com Docker rodam na Vercel/CI; liberar disco antes do spike",
+      "source": "CRIT-11; research.json; CURRENT.md (28/11)"
     }
   ],
   "assumptions": [
@@ -747,7 +771,9 @@
       "blocksProgress": true,
       "priority": "medium",
       "assignedTo": "@pm",
-      "note": "trava a fatia 2"
+      "note": "trava a fatia 2",
+      "status": "partial",
+      "resolutionPartial": "DEC-9 (Vitor 07/12): equipe da Cindy só na conta Cindy. Falta o papel de cada pessoa (e o do Gabriel) na conta Cindy."
     },
     {
       "id": "OQ-7",
@@ -756,7 +782,9 @@
       "blocksProgress": true,
       "priority": "high",
       "assignedTo": "@pm + @data-engineer",
-      "note": "trava a fatia 2"
+      "note": "trava a fatia 2",
+      "status": "partial",
+      "resolutionPartial": "DEC-9 (Vitor 07/12): quem é da equipe da Cindy entra só na conta Cindy. Falta a lista nominal e os papéis."
     },
     {
       "id": "OQ-8",
@@ -799,7 +827,9 @@
       "blocksProgress": false,
       "priority": "medium",
       "assignedTo": "Vitor",
-      "note": "decidir antes da fatia 0"
+      "note": "decidir antes da fatia 0",
+      "status": "closed",
+      "resolution": "DEC-8 (Vitor 07/12): o Gabriel é membro da conta \"Vitor · outros projetos\"."
     },
     {
       "id": "OQ-13",
@@ -809,6 +839,15 @@
       "priority": "medium",
       "assignedTo": "@devops",
       "note": "trava a fatia 2"
+    },
+    {
+      "id": "OQ-14",
+      "question": "Para qual conta vão os registros com expert \"Dr. Alex\" e \"Outro\" (não cobertos pela DEC-2, que trata só dos registros sem expert)?",
+      "blocking": true,
+      "blocksProgress": true,
+      "priority": "high",
+      "assignedTo": "Vitor",
+      "note": "trava o passo 1 da fatia 2 (preenchimento das linhas antigas); levantado na revisão v3"
     }
   ],
   "decisions": [
@@ -845,7 +884,18 @@
     {
       "id": "DEC-7",
       "source": "Vitor 07/12",
-      "decision": "Fatias: spike de 1 dia do front → 0 fundação (contas + membros, só ARVEX) → 1 sede (equipe + semana + fila do OK) → 2 contas e migração Cindy em 4 passos com volta → 3 sala Clientes → 4 chaves e login de cliente (portão: teste de acesso cruzado em CI) → 5 funcionários instalados."
+      "decision": "Fatias: spike de 1 dia do front → 0 fundação (contas + membros; cria as 3 contas: ARVEX, Cindy e \"Vitor · outros projetos\") → 1 sede (1a/1b/1c: equipe + semana + fila do OK) → 2 migração Cindy em 4 passos com volta → 3 sala Clientes → 4 chaves e login de cliente (portão: teste de acesso cruzado em CI) → 5 funcionários instalados.",
+      "revisedBy": "@pm 07/12 (critique-2) — fatia 0 com 3 contas, consequência da DEC-8 e DEC-9 (fecha CRIT-19)"
+    },
+    {
+      "id": "DEC-8",
+      "source": "Vitor 07/12",
+      "decision": "O Gabriel é membro também da conta \"Vitor · outros projetos\" (continua vendo o Viziom)."
+    },
+    {
+      "id": "DEC-9",
+      "source": "Vitor 07/12",
+      "decision": "O que é da Cindy fica só na conta Cindy; a equipe da Cindy é membro só da conta Cindy (papéis exatos a definir antes da fatia 2)."
     }
   ]
 }
