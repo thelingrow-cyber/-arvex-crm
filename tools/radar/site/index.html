@@ -175,6 +175,31 @@ tr.semet td{color:var(--mute)}
 #leitor .corpo{overflow:auto;padding:22px 26px 50px;flex:1}
 .bruto{white-space:pre-wrap;font:15px/1.7 var(--sans);margin:0}
 
+
+/* ---------- Viralizou e Referências ---------- */
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sombra)}
+.vcard:hover{border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+.deles span,.nosso span{display:block;color:var(--mute);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.deles p{margin:0;font-size:14px;color:color-mix(in srgb,var(--ink) 75%,var(--mute))}
+.nosso{border-left:2px solid var(--acc);padding:2px 0 2px 12px}
+.nosso span{color:var(--acc)}
+.nosso p{margin:0;font:400 19px/1.35 var(--serif)}
+.nosso.pendente p{font:italic 14px/1.4 var(--sans);color:var(--mute)}
+.nosso.nao{border-color:var(--line)}.nosso.nao span{color:var(--mute);margin:0}
+.pq{margin:0;font-size:13px;color:var(--mute)}
+.subnav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:-8px 0 24px}
+.subnav button{border:0;background:none;color:var(--mute);font-weight:500;font-size:14px;padding:8px 12px 10px;cursor:pointer;box-shadow:inset 0 -2px 0 transparent}
+.subnav button:hover{color:var(--ink)}
+.subnav button[aria-selected="true"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
+.regra-g{color:var(--mute);font-size:13.5px;margin:-4px 0 14px}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ref{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.topo-ref{display:flex;justify-content:space-between;align-items:flex-start;width:100%;gap:8px}
+.ref .nome{font:500 18px/1.2 var(--serif)}.ref a{font-size:13px;text-decoration:none}
+.nums{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}.nums b{color:var(--ink);font-weight:600}
+.sem-estudo{font-size:12px;color:var(--mute)}
+.fora{color:var(--mute);font-size:13px;line-height:1.8}
+
 /* ---------- celular ---------- */
 @media (max-width:900px){
   :root{--topo:118px}
@@ -211,28 +236,25 @@ tr.semet td{color:var(--mute)}
 <script>
 /* ============ dados e estado ============ */
 const ABAS=[
-  {id:"marca",nome:"Marca",grupo:"Identidade",ico:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
-    desc:"Quem você é, como enxerga o mundo, para quem fala e como fala. É o mesmo arquivo que os agentes leem antes de escrever qualquer roteiro."},
-  {id:"hoje",nome:"Hoje",grupo:"Produção",ico:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    desc:"O que está em produção agora e em que etapa cada vídeo parou: roteiro, gravado, editado ou postado."},
-  {id:"roteiros",nome:"Roteiros",grupo:"Produção",ico:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
-    desc:"Todos os roteiros, rascunhos e publicados, com busca no texto. Clique em um para ler."},
-  {id:"ideias",nome:"Ideias idiotas",grupo:"Produção",ico:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
-    desc:"A série “Ideias idiotas que talvez funcionem”: a proposta e o banco de episódios."},
-  {id:"moldes",nome:"Moldes",grupo:"Produção",ico:'<path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/>',
-    desc:"Os moldes de edição da casa com o número de cada um no placar, e o catálogo de moldes dos players."},
-  {id:"virais",nome:"Virais",grupo:"Radar",ico:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6.5 1 1 2 2 3 2 0-2-1-4 0-5.5z"/>',
-    desc:"O que estourou nos perfis que acompanhamos, no Brasil e nos EUA, com o porquê de ter funcionado e o seu ângulo."},
-  {id:"noticias",nome:"Notícias",grupo:"Radar",ico:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/>',
-    desc:"Matéria-prima da Notícia comentada: o que os players postaram e as pautas da manhã."},
-  {id:"minhas",nome:"Minhas",grupo:"Radar",ico:'<path d="M6 3h12v18l-6-4-6 4z"/>',
-    desc:"Os links de reel que você mandou no WhatsApp, já mapeados."},
-  {id:"placar",nome:"Placar",grupo:"Resultado",ico:'<path d="M3 21h18M6 17v-6M11 17V5M16 17v-9"/>',
-    desc:"Seus reels medidos por compartilhamentos a cada mil views: o que repetir e o que cortar."}];
+  {id:"viralizou",nome:"Viralizou",ico:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6.5 1 1 2 2 3 2 0-2-1-4 0-5.5z"/>',
+    desc:"O que estourou nas referências de fora. Gancho deles, o nosso gancho já adaptado e o porquê em uma linha."},
+  {id:"hoje",nome:"Gravar hoje",ico:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    desc:"Os roteiros em produção e em que etapa cada um parou."},
+  {id:"placar",nome:"Placar",ico:'<path d="M3 21h18M6 17v-6M11 17V5M16 17v-9"/>',
+    desc:"Seus reels medidos por compartilhamentos a cada mil views: o que repetir e o que cortar."},
+  {id:"biblioteca",nome:"Biblioteca",ico:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5 4-1 3 15-4 1z"/>',
+    desc:"Consulta: quem são as referências, a marca, os roteiros antigos, moldes e a série."}];
+// Biblioteca: sub-seções (os links antigos #marca, #roteiros... continuam abrindo aqui)
+const SUBS=[{id:"referencias",nome:"Referências"},{id:"marca",nome:"Marca"},{id:"roteiros",nome:"Roteiros"},{id:"ideias",nome:"Ideias idiotas"},
+  {id:"moldes",nome:"Moldes"},{id:"noticias",nome:"Notícias"},{id:"minhas",nome:"Minhas"}];
+const GRUPOS={replicar:{nome:"Replicar",regra:"Externos. Copia o gancho, melhora o resto e adapta ao seu contexto."},
+  testar:{nome:"Em teste",regra:"Externos em teste por 2 semanas. Ficam se estourarem com frequência."},
+  modelar:{nome:"Modelar (BR)",regra:"Brasileiros. Só o mecanismo, com tema novo. Nunca a frase."},
+  fora:{nome:"Fora do monitor",regra:"Não entram na coleta diária."}};
 const LINHA={identidade:"Identidade",ia:"IA",negocio:"Negócio",filosofia:"Filosofia",noticia:"Notícia",outro:"Outro"};
 const FRESCOR={inedito:"inédito no BR",ja_no_br:"já chegou ao BR",quente:"quente",batida:"batida"};
 let D={},P={},R=null,rCarregando=false;
-const S={aba:"marca",pais:"",linha:"",busca:"",modoVirais:"alta",modoNoticias:"players",modoIdeias:"proposta",
+const S={aba:"viralizou",bib:"referencias",vperfil:"",vdias:30,vtodos:false,pais:"",linha:"",busca:"",modoVirais:"alta",modoNoticias:"players",modoIdeias:"proposta",
   sit:"",quadro:"",periodo:120,minViews:500,ordem:"compart_mil",desc:true};
 try{Object.assign(S,JSON.parse(localStorage.getItem("painel")||"{}"));}catch(e){}
 const guardar=()=>{try{const {busca,...resto}=S;localStorage.setItem("painel",JSON.stringify(resto))}catch(e){}};
@@ -311,20 +333,27 @@ function ligarAncoras(raiz){
 function irPara(id){const el=document.getElementById(id);if(!el)return;const d=el.closest("details");if(d)d.open=true;el.scrollIntoView({behavior:"smooth"})}
 
 /* ============ moldura: abas, tema, roteamento ============ */
-const contagem=id=>({hoje:(P.hoje||[]).length,virais:(D.hoje||[]).length,noticias:(D.noticias||[]).length,minhas:(D.minhas||[]).length,
-  roteiros:(P.roteiros||[]).length,placar:((P.placar||{}).reels||[]).length}[id]);
+const viraisExternos=()=>{const g=grupoDe();return (D.banco||[]).filter(i=>["replicar","testar"].includes(g[i.perfil])&&(i.status==="viral"||i.status==="subindo"))};
+const grupoDe=()=>Object.fromEntries(((P.referencias||{}).perfis||[]).map(p=>[p.usuario,p.grupo]));
+const contagem=id=>({hoje:(P.hoje||[]).length,viralizou:viraisExternos().filter(i=>(i.idade??999)<=S.vdias).length,placar:((P.placar||{}).reels||[]).length}[id]);
 function abas(){
-  let g="";
-  $("#abas").innerHTML=ABAS.map(a=>{const n=contagem(a.id),cab=a.grupo!==g?`<div class="grupo" role="presentation">${a.grupo}</div>`:"";g=a.grupo;
-    return `${cab}<button role="tab" id="aba-${a.id}" aria-selected="${a.id===S.aba}" aria-controls="conteudo" tabindex="${a.id===S.aba?0:-1}" data-aba="${a.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${a.ico}</svg>${a.nome}${n?`<span class="n">${n}</span>`:""}</button>`}).join("");
+  $("#abas").innerHTML=ABAS.map(a=>{const n=contagem(a.id);
+    return `<button role="tab" id="aba-${a.id}" aria-selected="${a.id===S.aba}" aria-controls="conteudo" tabindex="${a.id===S.aba?0:-1}" data-aba="${a.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${a.ico}</svg>${a.nome}${n?`<span class="n">${n}</span>`:""}</button>`}).join("");
   $("#abas").querySelectorAll("[data-aba]").forEach(b=>{b.onclick=()=>trocar(b.dataset.aba)});
   $("#abas").onkeydown=e=>{if(!["ArrowRight","ArrowLeft","ArrowDown","ArrowUp"].includes(e.key))return;e.preventDefault();const k=ABAS.findIndex(a=>a.id===S.aba)+(["ArrowRight","ArrowDown"].includes(e.key)?1:-1);
     const nova=ABAS[(k+ABAS.length)%ABAS.length].id;trocar(nova);$("#aba-"+nova).focus()};
   const ativa=$("#aba-"+S.aba);if(ativa)ativa.scrollIntoView({block:"nearest",inline:"nearest"});
 }
-function trocar(id){if(!ABAS.some(a=>a.id===id))id="marca";if(S.aba!==id){S.aba=id;S.busca=""}guardar();
-  if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);render();window.scrollTo(0,0)}
-window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&h!==S.aba&&ABAS.some(a=>a.id===h)){S.aba=h;guardar();render();window.scrollTo(0,0)}});
+// aceita "placar", "biblioteca/marca" e os links antigos ("marca", "virais"...)
+function rota(h){const [a,b]=String(h||"").split("/");
+  if(ABAS.some(x=>x.id===a))return {aba:a,bib:a==="biblioteca"&&SUBS.some(x=>x.id===b)?b:null};
+  if(SUBS.some(x=>x.id===a))return {aba:"biblioteca",bib:a};
+  if(a==="virais")return {aba:"viralizou"};return null}
+const hashAtual=()=>S.aba==="biblioteca"?`biblioteca/${S.bib}`:S.aba;
+function trocar(id,sub){const r=rota(sub?`${id}/${sub}`:id)||{aba:"viralizou"};
+  if(S.aba!==r.aba||(r.bib&&r.bib!==S.bib)){S.busca=""}S.aba=r.aba;if(r.bib)S.bib=r.bib;guardar();
+  if(location.hash!=="#"+hashAtual())history.replaceState(null,"","#"+hashAtual());render();window.scrollTo(0,0)}
+window.addEventListener("hashchange",()=>{const r=rota(location.hash.slice(1));if(r){S.aba=r.aba;if(r.bib)S.bib=r.bib;guardar();render();window.scrollTo(0,0)}});
 // Escuro é o padrão (identidade da marca); claro para ler de dia.
 function aplicarTema(t){t=t==="claro"?"claro":"escuro";const r=document.documentElement;if(t==="claro")r.dataset.theme="light";else delete r.dataset.theme;
   $("#tema").textContent=t==="claro"?"☾ tema escuro":"☀ tema claro";$("#tema").dataset.t=t;try{localStorage.setItem("painel-tema",t)}catch(e){}}
@@ -334,11 +363,11 @@ aplicarTema((()=>{try{return localStorage.getItem("painel-tema")||"escuro"}catch
 function render(){
   abas();
   const a=ABAS.find(x=>x.id===S.aba)||ABAS[0];
-  $("#pagina").innerHTML=`<div class="grupo">${a.grupo}</div><h1>${a.nome}</h1><p>${a.desc}</p>`;
+  $("#pagina").innerHTML=`<h1>${a.nome}</h1><p>${a.desc}</p>`;
   document.title=`${a.nome} · Sistema de Conteúdo`;
   const el=$("#conteudo");el.setAttribute("aria-labelledby","aba-"+S.aba);
-  try{({marca:vMarca,hoje:vHoje,virais:vVirais,noticias:vNoticias,roteiros:vRoteiros,ideias:vIdeias,moldes:vMoldes,placar:vPlacar,minhas:vMinhas})[S.aba](el)}
-  catch(e){console.error(e);el.innerHTML=`<p class="vazio">Erro ao montar esta aba: ${esc(e.message)}</p>`}
+  try{({viralizou:vViralizou,hoje:vHoje,placar:vPlacar,biblioteca:vBiblioteca})[S.aba](el)}
+  catch(e){console.error(e);el.innerHTML=`<p class="vazio">Erro ao montar esta tela: ${esc(e.message)}</p>`}
 }
 
 /* ============ Marca ============ */
@@ -376,7 +405,7 @@ function ligarLinhas(el){el.querySelectorAll("[data-abrir]").forEach(b=>b.onclic
 function vHoje(el){
   const por=Object.fromEntries((P.roteiros||[]).map(r=>[r.id,r]));
   const itens=(P.hoje||[]).map(id=>por[id]).filter(Boolean);
-  const aviso=`<div class="aviso"><b>Fase 2:</b> os roteiros diários (2 Notícias + 1 Lente) ainda não entram aqui — o roteiro da manhã segue desligado. Por enquanto esta aba mostra os rascunhos dos últimos dias e em que etapa cada um está.</div>`;
+  const aviso=`<div class="aviso">Os roteiros diários entram aqui quando a manhã for religada. Por enquanto: rascunhos dos últimos dias.</div>`;
   if(!itens.length){el.innerHTML=aviso+`<p class="vazio">Nenhum rascunho recente em <code>docs/conteudo/maquina/02-Rascunhos</code>.</p>`;return}
   const n=k=>itens.filter(r=>r.etapas[k]).length;
   const parados=itens.filter(r=>r.etapas.editado&&!r.etapas.postado).length;
@@ -420,7 +449,7 @@ function gradeRadar(el,lista,vazio,topo=""){
   el.innerHTML=topo+`<div class="filtros">${c("","Todas",S.linha==="","linha")}${L.map(k=>c(k,LINHA[k],S.linha===k,"linha")).join("")}<span class="sep"></span>${c("","BR + EUA",S.pais==="","pais")}${c("EUA","EUA",S.pais==="EUA","pais")}${c("BR","BR",S.pais==="BR","pais")}
     <input type="search" id="q" placeholder="Buscar assunto, perfil, gancho…" value="${esc(S.busca)}" aria-label="Buscar"></div><div class="grade" id="lista"></div>`;
   const pinta=()=>{const q=S.busca.toLowerCase();
-    const it=(lista||[]).filter(i=>(!S.linha||i.linha===S.linha)&&(!S.pais||i.pais===S.pais||(S.aba==="minhas"&&!i.pais))&&
+    const it=(lista||[]).filter(i=>(!S.linha||i.linha===S.linha)&&(!S.pais||i.pais===S.pais||(S.bib==="minhas"&&!i.pais))&&
       (!q||[i.perfil,i.assunto,i.gancho,i.angulo,i.por_que,i.nota].join(" ").toLowerCase().includes(q)));
     el.querySelector("#lista").innerHTML=it.length?it.map(card).join(""):`<p class="vazio">${vazio}</p>`};
   el.querySelectorAll("[data-linha]").forEach(b=>b.onclick=()=>{S.linha=b.dataset.linha;render()});
@@ -451,7 +480,7 @@ function vMinhas(el){gradeRadar(el,D.minhas,"Manda um link de reel no WhatsApp (
 async function carregarRoteiros(){
   if(R||rCarregando)return;rCarregando=true;
   try{R=await (await fetch("roteiros.json",{cache:"no-store"})).json()}catch(e){R={}}
-  rCarregando=false;if(S.aba==="roteiros")render();
+  rCarregando=false;if(S.aba==="biblioteca"&&S.bib==="roteiros")render();
 }
 function vRoteiros(el){
   carregarRoteiros();
@@ -573,13 +602,82 @@ function vPlacar(el){
   el.querySelectorAll("[data-ord]").forEach(b=>b.onclick=()=>{const c=b.dataset.ord;if(S.ordem===c)S.desc=!S.desc;else{S.ordem=c;S.desc=(COLS.find(x=>x[0]===c)||[])[2]===1||c==="data"}guardar();render()});
 }
 
+/* ============ Viralizou (externos: replicar + testar) ============ */
+function cardViral(i){
+  const g=(P.ganchos||{})[i.sc],adapt=g?g.adaptavel!==false:i.adaptavel!==false;
+  const nosso=g&&g.gancho_nosso&&adapt?`<div class="nosso"><span>Nosso gancho</span><p>${esc(g.gancho_nosso)}</p></div>`
+    :adapt?`<div class="nosso pendente"><span>Nosso gancho</span><p>o roteirista ainda vai escrever</p></div>`:`<div class="nosso nao"><span>Não adaptável</span><p class="pq">${esc(((g&&g.gancho_nosso)||"").replace(/^NÃO ADAPTÁVEL:\s*/i,""))}</p></div>`;
+  const pq=(g&&g.porque)||i.por_que||"";
+  return `<article class="vcard${adapt?"":" fraco"}">
+    <div class="l1"><a href="https://instagram.com/${esc(i.perfil)}" target="_blank" rel="noopener">@${esc(i.perfil)}</a><span>${quando(i.idade??999)||esc(i.data)}</span></div>
+    <div class="badges"><span class="b ${i.status==="viral"?"viral":"subindo"}">${i.status==="viral"?"🔥":"↗"} ${br(i.ratio)}× a mediana</span>${g&&g.mecanica?`<span class="b acc">${esc(g.mecanica)}</span>`:""}</div>
+    <div class="deles"><span>Gancho deles</span><p>${esc(i.gancho||i.assunto||"")}</p></div>
+    ${nosso}
+    ${pq?`<p class="pq">${esc(pq)}</p>`:""}
+    <div class="num"><span>${fmt(i.views)} views</span><a class="abrir" href="${esc(i.url)}" target="_blank" rel="noopener">ver original ↗</a></div>
+  </article>`;
+}
+function vViralizou(el){
+  const refs=((P.referencias||{}).perfis||[]).filter(p=>["replicar","testar"].includes(p.grupo));
+  if(!refs.length){el.innerHTML=`<p class="vazio">Sem referências marcadas em <code>05-Concorrentes/concorrentes.json</code>.</p>`;return}
+  const todos=viraisExternos();
+  const c=(attr,v,t,ativo,n)=>`<button class="chip" type="button" data-${attr}="${esc(v)}" aria-pressed="${ativo}">${t}${n!=null?`<span class="n">${n}</span>`:""}</button>`;
+  const noPer=todos.filter(i=>(i.idade??999)<=S.vdias);
+  const rep=refs.filter(p=>p.grupo==="replicar"),tes=refs.filter(p=>p.grupo==="testar");
+  const conta=u=>noPer.filter(i=>i.perfil===u).length;
+  el.innerHTML=`<div class="filtros">${[14,30,90].map(d=>c("vdias",d,`${d} dias`,S.vdias===d)).join("")}<span class="sep"></span>
+      ${c("vperfil","","Todos",S.vperfil==="",noPer.length)}${rep.map(p=>c("vperfil",p.usuario,"@"+esc(p.usuario),S.vperfil===p.usuario,conta(p.usuario))).join("")}
+      ${c("vperfil","testar","Em teste",S.vperfil==="testar",noPer.filter(i=>tes.some(p=>p.usuario===i.perfil)).length)}</div>
+    <div class="grade" id="lista"></div>
+    <p class="nota">Radar de ${esc(D.gerado||"–")}${D.gerado?" · coleta pausada":""}. Quem entra aqui: Biblioteca → Referências.</p>`;
+  let it=noPer.filter(i=>!S.vperfil||(S.vperfil==="testar"?tes.some(p=>p.usuario===i.perfil):i.perfil===S.vperfil));
+  const temGancho=i=>{const g=(P.ganchos||{})[i.sc];return g&&g.adaptavel!==false?0:g?2:1};
+  it.sort((a,b)=>temGancho(a)-temGancho(b)||(b.ratio||0)-(a.ratio||0));
+  el.querySelector("#lista").innerHTML=it.length?it.map(cardViral).join(""):`<p class="vazio">Nada estourou nesse período. Tente 90 dias.</p>`;
+  el.querySelectorAll("[data-vdias]").forEach(b=>b.onclick=()=>{S.vdias=+b.dataset.vdias;guardar();render()});
+  el.querySelectorAll("[data-vperfil]").forEach(b=>b.onclick=()=>{S.vperfil=b.dataset.vperfil;guardar();render()});
+}
+
+/* ============ Biblioteca ============ */
+function vBiblioteca(el){
+  if(!SUBS.some(x=>x.id===S.bib))S.bib="referencias";
+  el.innerHTML=`<div class="subnav" role="tablist" aria-label="Seções da biblioteca">${SUBS.map(x=>`<button type="button" role="tab" data-bib="${x.id}" aria-selected="${x.id===S.bib}">${x.nome}</button>`).join("")}</div><div id="sub"></div>`;
+  el.querySelectorAll("[data-bib]").forEach(b=>b.onclick=()=>trocar("biblioteca",b.dataset.bib));
+  const sub=el.querySelector("#sub");
+  ({referencias:vReferencias,marca:vMarca,roteiros:vRoteiros,ideias:vIdeias,moldes:vMoldes,noticias:vNoticias,minhas:vMinhas})[S.bib](sub);
+}
+function statsPerfil(u){const it=(D.banco||[]).filter(i=>i.perfil===u);
+  return {n:it.length,virais:it.filter(i=>i.status==="viral").length,med:mediana(it.map(i=>i.mediana)),max:Math.max(0,...it.map(i=>i.views||0))}}
+function vReferencias(el){
+  const ps=(P.referencias||{}).perfis||[];
+  const bloco=g=>{const lista=ps.filter(p=>p.grupo===g);if(!lista.length)return"";
+    if(g==="fora")return `<div class="secao">${GRUPOS[g].nome} · ${lista.length}</div><p class="regra-g">${GRUPOS[g].regra}</p><p class="fora">${lista.map(p=>"@"+esc(p.usuario)).join(" · ")}</p>`;
+    return `<div class="secao">${GRUPOS[g].nome} · ${lista.length}</div><p class="regra-g">${GRUPOS[g].regra}</p><div class="refs">${lista.map(p=>{const st=statsPerfil(p.usuario);
+      return `<div class="ref"><div class="topo-ref"><div><div class="nome">${esc(p.nome)}</div><a href="https://instagram.com/${esc(p.usuario)}" target="_blank" rel="noopener">@${esc(p.usuario)}</a></div><span class="b">${esc(p.pais)}</span></div>
+        <div class="nums">${st.n?`<span><b>${st.virais}</b> vira${st.virais===1?"l":"is"}</span><span><b>${st.n}</b> vídeo${st.n===1?"":"s"}</span><span>mediana <b>${fmt(st.med)}</b></span>`:`<span>sem vídeo coletado ainda</span>`}</div>
+        ${p.estudo?`<button class="chip" type="button" data-estudo="${esc(p.usuario)}">Ver estudo</button>`:`<span class="sem-estudo">sem estudo ainda</span>`}</div>`}).join("")}</div>`};
+  el.innerHTML=["replicar","testar","modelar","fora"].map(bloco).join("")+`<p class="nota">Grupos em <code>docs/conteudo/maquina/05-Concorrentes/concorrentes.json</code>. Os números vêm dos últimos 90 dias do radar.</p>`;
+  el.querySelectorAll("[data-estudo]").forEach(b=>b.onclick=()=>abrirEstudo(b.dataset.estudo));
+}
+let E=null;
+async function abrirEstudo(u){
+  if(!voltarFoco)voltarFoco=document.activeElement;
+  const lt=$("#leitor");$("#fundo").hidden=false;lt.hidden=false;document.body.style.overflow="hidden";
+  if(!E){lt.innerHTML=`<div class="cab"><h2 id="leitor-titulo">@${esc(u)}</h2><button class="fechar" type="button">Fechar</button></div><div class="corpo"><p class="vazio">Carregando…</p></div>`;
+    lt.querySelector(".fechar").onclick=fecharLeitor;try{E=await (await fetch("estudos.json",{cache:"no-store"})).json()}catch(e){E={}}}
+  const d=E[u];
+  lt.innerHTML=`<div class="cab"><div style="flex:1"><h2 id="leitor-titulo">@${esc(u)}</h2>${d?`<div class="sub">${esc(d.arquivo)}</div>`:""}</div><button class="fechar" type="button" aria-label="Fechar">Fechar ✕</button></div>
+    <div class="corpo">${d?`<article class="md">${md(d.texto).html}</article>`:`<p class="vazio">Sem estudo.</p>`}</div>`;
+  lt.querySelector(".fechar").onclick=fecharLeitor;ligarAncoras(lt);lt.querySelector(".fechar").focus();
+}
+
 /* ============ início ============ */
 // Marca abre por padrão; um link com #aba (ex.: #placar) abre direto na aba.
-const h0=location.hash.slice(1);S.aba=ABAS.some(a=>a.id===h0)?h0:"marca";
+const r0=rota(location.hash.slice(1));S.aba=r0?r0.aba:"viralizou";if(r0&&r0.bib)S.bib=r0.bib;
 const pegar=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(()=>({}));
 Promise.all([pegar("painel.json"),pegar("data.json")]).then(([p,d])=>{P=p||{};D=d||{};
   $("#meta").textContent=[P.gerado?`painel ${P.gerado}`:"painel sem dados",D.gerado?`radar ${D.gerado} · ${D.perfis} perfis`:""].filter(Boolean).join(" · ");
-  history.replaceState(null,"","#"+S.aba);render();
+  history.replaceState(null,"","#"+hashAtual());render();
 });
 </script>
 </body>

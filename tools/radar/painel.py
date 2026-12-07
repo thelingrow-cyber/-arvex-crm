@@ -3,6 +3,7 @@
 Lê as fontes do repo e grava em tools/radar/site/ os dados das abas que não vêm do radar:
   painel.json   → Marca, Hoje, Ideias idiotas, Moldes, Placar, pautas da manhã e o índice dos Roteiros
   roteiros.json → o texto de cada roteiro (carregado só quando a aba Roteiros abre)
+  estudos.json  → estudo de cada referência (externos/<perfil>.md ou ESTUDO.md do BR), carregado sob demanda
 O data.json (Virais, Notícias, Minhas) continua sendo escrito pelo radar.py.
 
 Markdown vai bruto; o index.html renderiza no navegador. Nada de docs/sessions/CURRENT.md entra no site.
@@ -230,15 +231,44 @@ def moldes(pl):
     return out
 
 
+CONCORRENTES = os.path.join(MAQ, "05-Concorrentes", "concorrentes.json")
+GANCHOS = os.path.join(MAQ, "07-Radar", "ganchos_adaptados.json")
+PLAYERS = os.path.join(CONTEUDO, "banco-roteiros", "players")
+# perfil BR → pasta do estudo completo (quando existe)
+ESTUDO_BR = {"fabianocarvalhojr": "fabiano-carvalho", "elias.maman": "elias-maman", "tay.ldantas": "tay-dantas",
+             "luanacarolina.s": "luana-carolina", "beprecht": "bernardo-precht", "brunobelissimo": "bruno-belissimo"}
+
+
+def referencias():
+    """Quem é referência e para quê (grupo em concorrentes.json) + estudos (lidos sob demanda no site)."""
+    cfg = ler_json(CONCORRENTES, {"perfis": []})
+    perfis, estudos = [], {}
+    for p in cfg.get("perfis", []):
+        u = p["usuario"]
+        arq = os.path.join(PLAYERS, "externos", f"{u}.md")
+        if not os.path.exists(arq) and u in ESTUDO_BR:
+            arq = os.path.join(PLAYERS, ESTUDO_BR[u], "ESTUDO.md")
+        txt = ler_texto(arq) if os.path.exists(arq) else None
+        if txt:
+            estudos[u] = {"arquivo": rel(arq), "texto": txt[:LIMITE]}
+        perfis.append({"usuario": u, "nome": p.get("nome", u), "pais": p.get("pais", ""), "grupo": p.get("grupo", "fora"),
+                       "linha": p.get("linha", ""), "por_que": p.get("por_que", ""), "estudo": bool(txt)})
+    guia = os.path.join(PLAYERS, "externos", "README.md")
+    return {"perfis": perfis, "guia": {"arquivo": rel(guia), "texto": ler_texto(guia)}}, estudos
+
+
 def build():
     pl = placar()
     indice, textos = rascunhos(pl)
+    refs, estudos = referencias()
+    gravar(os.path.join(SITE, "estudos.json"), estudos)
     dados = {
         "gerado": datetime.datetime.now().strftime("%d/%m/%Y %H:%M"),
         "marca": doc("marca"), "conflitos": doc("conflitos"),
         "serie": {"readme": doc("serie_readme"), "banco": doc("serie_banco")},
         "moldes": {"catalogo": doc("moldes"), "casa": moldes(pl)},
         "placar": pl, "pautas": pautas(), "roteiros": indice, "hoje": hoje(indice),
+        "referencias": refs, "ganchos": ler_json(GANCHOS, {}).get("itens", {}),
     }
     gravar(os.path.join(SITE, "painel.json"), dados)
     gravar(os.path.join(SITE, "roteiros.json"), textos)

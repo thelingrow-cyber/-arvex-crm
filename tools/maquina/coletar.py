@@ -133,7 +133,9 @@ def main():
                     return coletar_perfil(p, dia, cfg)
                 except Exception as e:  # um perfil fora do ar não derruba a coleta
                     return p["usuario"], f"FALHOU ({e})"
-            for usuario, msg in ex.map(seguro, cfg["perfis"]):
+            # grupo "fora" não entra na coleta diária (decisão 07/12: só replicar/testar/modelar gastam crédito)
+            ativos = [p for p in cfg["perfis"] if p.get("grupo", "replicar") != "fora"]
+            for usuario, msg in ex.map(seguro, ativos):
                 print(f"  @{usuario}: {msg}", flush=True)
     reels = todos_reels()
     n = banco_ganchos(reels)
