@@ -1,0 +1,1175 @@
+# Plano de implementação — Sistema ARVEX (sede + contas por cliente)
+# Fase 6 do Spec Pipeline · @architect (Aria) · task plan-create-implementation.md
+# Fonte: spec.md v4 (APPROVED na critique-4, nota 4.0, commit ac143e6)
+# Desvios da task, registrados:
+#  - caminho: spec/implementation.yaml (pedido do orquestrador) em vez de plan/implementation.yaml
+#  - storyId "sistema-arvex" segue o padrão de stories do projeto, não o regex ^[A-Z]+-\d+$ do schema
+#  - fases = spike + fatias da spec (DEC-7, CRIT-11), não o template genérico setup/core/testing
+#  - passo 8 (aprovação) fica com o Vitor: status pending até ele aprovar
+# Rastreio entre colchetes: FR/NFR/CON/AC/DEC da spec, [CRIT-n] das críticas, [AR] resoluções do architect, [R] pesquisa.
+
+storyId: sistema-arvex
+createdAt: "2026-12-07T00:00:00-03:00"
+createdBy: "@architect"
+status: pending
+complexity: COMPLEX
+estimatedEffort: "3+ dias por fatia; o conjunto é de semanas (complexity.json). Fatia 2 tem espera obrigatória de 7 dias no passo 3."
+
+executores:
+  database: "@data-engineer (Dara) — DDL, RLS, gatilhos, pgTAP"
+  backend: "@dev (Dex) — Edge Functions, scripts Python que registram eventos"
+  frontend: "@dev (Dex) — app /sede e a única linha do index.html"
+  infra: "@devops (Gage) — Vercel, CI, ensaio, aplicação em produção, tokens, push"
+  manual: "Vitor (aprovações e testes no aparelho) com o orquestrador"
+
+decisoesDoPlano:
+  - id: PD-1
+    decisao: "Código do app em apps/sede/ (branch master, monorepo). Migrations em supabase/migrations/ com volta em supabase/rollback/; testes pgTAP em supabase/tests/. Antes as SQL viviam soltas em docs/crm/*.sql e eram aplicadas à mão: o pipeline novo precisa delas versionadas para o CI e o ensaio."
+    origem: "spec §5; CON-8; [R] supabase test db"
+  - id: PD-2
+    decisao: "Produção da Vercel sai do branch main (enxuto, index.html na raiz). O spike decide entre (a) build no CI e pasta sede/ com o build copiada para o main, ou (b) projeto Vercel construindo apps/sede no deploy. Escolher a que não muda o fluxo atual de publicar o CRM."
+    origem: "memória do fluxo de deploy master→main; spec §3.1"
+  - id: PD-3
+    decisao: "A tabela funcionarios_ia (fichas) nasce no início da fatia 1a, não na 1b, porque o FR-4 (ficha) é entregue na 1a. A 1b cria só tokens e eventos."
+    origem: "spec §2.1 FR-4 = 1a; §5.1 'migrations SQL fatia 1'"
+  - id: PD-4
+    decisao: "Os itens CRIT-29, CRIT-30 e CRIT-31 (critique-4, LOW) entram como critérios de aceite das subtasks 6.4, 6.5, 7.1, 7.2, 7.7 e do portão 9.1, sem nova rodada de spec."
+    origem: "critique-4.json"
+
+dependencies:
+  - name: vite
+    version: "fixar no fim do spike"
+    purpose: "build do app da sede [R; CRIT-14]"
+  - name: react + react-dom
+    version: "fixar no fim do spike"
+    purpose: "interface da sede [A: OQ-2]"
+  - name: typescript
+    version: "fixar no fim do spike"
+    purpose: "tipos do app [A: OQ-2]"
+  - name: vite-plugin-pwa
+    version: "fixar no fim do spike"
+    purpose: "instalação no celular com escopo /sede/ [R]"
+  - name: "@supabase/supabase-js"
+    version: "a mesma major que o index.html usa (conferir no spike)"
+    purpose: "Auth compartilhado, leitura e Realtime [CON-1]"
+  - name: vitest
+    version: "fixar no fim do spike"
+    purpose: "testes das regras puras (status, esfriamento, passagens, recepção)"
+  - name: "@playwright/test"
+    version: "fixar no fim do spike"
+    purpose: "telas em 390 e 1440 px no CI [NFR-2]"
+  - name: "Supabase CLI + pgTAP"
+    version: "fixar no CI"
+    purpose: "supabase test db: acesso cruzado e testes de banco [R; CRIT-4]"
+
+phases:
+  # ═══════════════════════════════════════════════════════════════════════
+  - id: phase-1
+    name: "Spike de 1 dia (antes da fatia 0)"
+    description: "Provar que /sede funciona ao lado do CRM, com o mesmo login, instalável no iPhone, com Realtime respeitando RLS, e medir o peso real. Sai com versões fixadas e orçamento de peso definido. Tamanho: 1 dia (+ o pré-requisito de disco)."
+    criterioDeSucesso:
+      - "CRM na raiz continua igual com a prévia de /sede publicada (nenhum service worker registrado na raiz)"
+      - "Quem entra no CRM abre /sede já logado (mesma origem, mesma sessão)"
+      - "App instalado no iPhone pela tela de início faz login por e-mail e senha e reabre logado [DEC-6]"
+      - "Assinante Realtime da conta A não recebe linha da conta B; exclusão lógica chega como UPDATE; comportamento do DELETE documentado [CRIT-20]"
+      - "JS inicial do esqueleto medido; orçamento de peso fixado com registro (NFR-4, meta 200 KB a validar) [CRIT-23]"
+    seFalhar: "Se a instalação no iPhone não funcionar, a sede segue como site no navegador e a decisão volta ao Vitor; se o service worker interferir na raiz, PWA fica para depois e a sede vai sem instalação."
+    subtasks:
+      - id: "1.1"
+        description: "Liberar disco na máquina do Vitor antes do spike, sem apagar nada sem aprovação dele: levantar o que ocupa o C:, propor a lista e medir antes e depois"
+        service: infra
+        files:
+          - docs/stories/sistema-arvex/plan/spike-disco.md
+        verification:
+          type: manual
+          instructions: "Vitor aprova a lista; registrar espaço livre antes e depois. Meta proposta: 5 GB livres (a confirmar com ele)."
+        status: pending
+        notes: "CON-8; CRIT-11. Executor: @devops com o Vitor."
+      - id: "1.2"
+        description: "Criar o esqueleto Vite + React + TypeScript + vite-plugin-pwa com base '/sede/' para provar build e escopo do service worker"
+        service: frontend
+        files:
+          - apps/sede/package.json
+          - apps/sede/vite.config.ts
+          - apps/sede/src/main.tsx
+        verification:
+          type: command
+          command: "npm --prefix apps/sede ci && npm --prefix apps/sede run build"
+        status: pending
+        dependencies: ["1.1"]
+        notes: "Build roda na Vercel/CI; localmente só se houver disco [CON-8]."
+      - id: "1.3"
+        description: "Publicar prévia na Vercel servindo /sede/ e o CRM na raiz, com rewrite só de /sede/(.*), sem catch-all, e sw.js/manifest sem cache; decidir a estratégia PD-2"
+        service: infra
+        files:
+          - vercel.json
+          - docs/stories/sistema-arvex/plan/spike-resultado.md
+        verification:
+          type: api
+          url: "{preview}/sede/"
+          expectedStatus: 200
+        status: pending
+        dependencies: ["1.2"]
+        notes: "Conferir também {preview}/ → CRM atual com status 200. vercel.json no branch main (produção) só depois da fatia 0. [R]"
+      - id: "1.4"
+        description: "Ler a sessão do Supabase Auth do CRM dentro de /sede para provar o login único"
+        service: frontend
+        files:
+          - apps/sede/src/lib/supabase.ts
+          - apps/sede/src/App.tsx
+        verification:
+          type: browser
+          url: "{preview}/sede/"
+          instructions: "Logar no CRM na raiz, abrir /sede: aparece o e-mail do usuário sem novo login."
+        status: pending
+        dependencies: ["1.3"]
+      - id: "1.5"
+        description: "Confirmar que o service worker fica restrito a /sede/ e que a raiz não registra nenhum"
+        service: frontend
+        files:
+          - apps/sede/vite.config.ts
+        verification:
+          type: browser
+          url: "{preview}/"
+          instructions: "navigator.serviceWorker.getRegistrations() na raiz devolve lista vazia; em /sede/ devolve um registro com scope /sede/."
+        status: pending
+        dependencies: ["1.3"]
+      - id: "1.6"
+        description: "Instalar o app no iPhone pela tela de início e logar por e-mail e senha dentro dele"
+        service: frontend
+        files:
+          - docs/stories/sistema-arvex/plan/spike-resultado.md
+        verification:
+          type: manual
+          instructions: "Vitor instala no iPhone, faz login dentro do app, fecha e reabre: continua logado. Registrar com print."
+        status: pending
+        dependencies: ["1.4", "1.5"]
+        notes: "DEC-6; [R] armazenamento do app instalado é separado do Safari."
+      - id: "1.7"
+        description: "Provar Realtime postgres_changes com RLS por conta e exclusão lógica numa tabela de teste no projeto de ensaio"
+        service: database
+        files:
+          - supabase/tests/spike/realtime_rls.sql
+          - docs/stories/sistema-arvex/plan/spike-resultado.md
+        verification:
+          type: manual
+          instructions: "Dois usuários de contas diferentes assinando: A não recebe linha de B; UPDATE de excluido_em chega filtrado; anotar o que o DELETE entrega."
+        status: pending
+        notes: "Feito no projeto de ensaio (adianta a OQ-13), nunca em produção. [CRIT-5; CRIT-20]"
+      - id: "1.8"
+        description: "Medir o JS inicial comprimido do esqueleto, fixar o orçamento de peso e as versões das dependências"
+        service: infra
+        files:
+          - apps/sede/package-lock.json
+          - docs/stories/sistema-arvex/plan/spike-resultado.md
+        verification:
+          type: command
+          command: "npm --prefix apps/sede run build && npm --prefix apps/sede run size"
+        status: pending
+        dependencies: ["1.2"]
+        notes: "NFR-4; CRIT-14; CRIT-15; CRIT-23."
+
+  # ═══════════════════════════════════════════════════════════════════════
+  - id: phase-2
+    name: "Fatia 0 — Fundação de contas"
+    description: "Contas e membros no banco, as 3 contas criadas, conta e área nas tarefas, exclusão lógica sem regressão, app vazio em /sede com seletor mínimo. O Vitor ainda não vê a sede, mas o Projetos antigo continua igual e o Gabriel passa a ver as frentes combinadas. Tamanho: M (2–3 dias)."
+    criteriosDeSaida:
+      - "3 contas com membros: ARVEX (Vitor e Gabriel diretores), Cindy (sem membros ainda), outros projetos (Vitor e Gabriel) [DEC-4; DEC-8; DEC-9]"
+      - "Toda tarefa tem conta e área derivadas da frente e da trilha; trilha fora do mapa = sem sala [CRIT-17; CRIT-18; CRIT-26; AC-21]"
+      - "Excluir no board antigo e recarregar: a tarefa não volta [AC-22; CRIT-25]"
+      - "Gabriel vê OF, MP, LG, VZ e PS no Projetos antigo [DEC-4; DEC-8]"
+      - "/sede publicado em produção com o seletor mínimo; orçamento de peso checado no build [FR-1; NFR-4]"
+    subtasks:
+      - id: "2.1"
+        description: "Criar contas, membros, a função de pertencimento minhas_contas() e os índices, com o arquivo de volta"
+        service: database
+        files:
+          - supabase/migrations/20261208000100_contas_membros.sql
+          - supabase/rollback/20261208000100_contas_membros.sql
+        verification:
+          type: command
+          command: "supabase test db (CI) — supabase/tests/fatia0/contas.sql"
+        status: pending
+        dependencies: ["1.7"]
+        notes: "Função security definer, stable, search_path vazio, (select auth.uid()); papel de diretor checado em membros [R; DM-1; DM-3]."
+      - id: "2.2"
+        description: "Semear as 3 contas e os membros Vitor e Gabriel"
+        service: database
+        files:
+          - supabase/migrations/20261208000200_contas_iniciais.sql
+          - supabase/rollback/20261208000200_contas_iniciais.sql
+        verification:
+          type: command
+          command: "supabase test db — supabase/tests/fatia0/contas.sql (3 contas, membros e papéis)"
+        status: pending
+        dependencies: ["2.1"]
+        notes: "DEC-4, DEC-7 revista, DEC-8. A equipe da Cindy não entra aqui [DEC-9]."
+      - id: "2.3"
+        description: "Adicionar conta_id e area em projetos_frentes e projetos_tarefas, o mapa trilha → sala versionado e o gatilho conta_da_frente() em INSERT e UPDATE de frente e trilha"
+        service: database
+        files:
+          - supabase/migrations/20261208000300_projetos_conta_area.sql
+          - supabase/rollback/20261208000300_projetos_conta_area.sql
+        verification:
+          type: command
+          command: "supabase test db — supabase/tests/fatia0/projetos_conta_area.sql"
+        status: pending
+        dependencies: ["2.2"]
+        notes: "OF e MP → ARVEX; CD → Cindy; LG, VZ, PS → outros projetos; Marketing e Social media → Marketing; MP → Marketing; frente sem conta recusada [CRIT-8; CRIT-17; CRIT-18; CRIT-26]."
+      - id: "2.4"
+        description: "Implantar exclusão lógica em projetos_tarefas (excluido_em, gatilho BEFORE DELETE security definer) e a política restritiva de leitura excluido_em IS NULL"
+        service: database
+        files:
+          - supabase/migrations/20261208000400_projetos_exclusao_logica.sql
+          - supabase/rollback/20261208000400_projetos_exclusao_logica.sql
+        verification:
+          type: command
+          command: "supabase test db — supabase/tests/fatia0/exclusao_logica.sql"
+        status: pending
+        dependencies: ["2.3"]
+        notes: "CRIT-20; CRIT-25; AC-22. O .delete() do board antigo deve seguir respondendo sucesso."
+      - id: "2.5"
+        description: "Somar as regras novas por conta em projetos_* às regras atuais (tem_projetos + pode_frente), sem retirar nenhuma"
+        service: database
+        files:
+          - supabase/migrations/20261208000500_projetos_rls_conta.sql
+          - supabase/rollback/20261208000500_projetos_rls_conta.sql
+        verification:
+          type: command
+          command: "supabase test db — supabase/tests/fatia0/projetos_rls.sql (Gabriel vê OF/MP/LG/VZ/PS; CD continua pelo escopo antigo)"
+        status: pending
+        dependencies: ["2.3"]
+        notes: "CRIT-17. As regras antigas só saem no passo 4 da fatia 2."
+      - id: "2.6"
+        description: "Escrever os testes pgTAP da fatia 0 (contas, conta e área das tarefas, exclusão lógica, regras somadas)"
+        service: database
+        files:
+          - supabase/tests/fatia0/contas.sql
+          - supabase/tests/fatia0/projetos_conta_area.sql
+          - supabase/tests/fatia0/exclusao_logica.sql
+        verification:
+          type: command
+          command: "supabase test db"
+        status: pending
+        dependencies: ["2.1", "2.3", "2.4"]
+        notes: "projetos_rls.sql (2.5) entra no mesmo pacote de testes."
+      - id: "2.7"
+        description: "Montar o app com roteamento, seletor mínimo de contas e a tela simples de conta sem sede"
+        service: frontend
+        files:
+          - apps/sede/src/rotas.tsx
+          - apps/sede/src/telas/SeletorContas.tsx
+          - apps/sede/src/telas/ContaSimples.tsx
+        verification:
+          type: browser
+          url: "{preview}/sede/"
+          instructions: "Vitor com 2 contas vê o seletor; conta 'outros projetos' mostra frentes e tarefas dela; pessoa sem conta vê como pedir acesso (EC-4)."
+        status: pending
+        dependencies: ["1.4", "2.5"]
+        notes: "FR-1 (mínimo); AR: CRIT-8."
+      - id: "2.8"
+        description: "Configurar o CI com build do app, checagem do orçamento de peso e supabase test db"
+        service: infra
+        files:
+          - .github/workflows/sistema-arvex.yml
+        verification:
+          type: command
+          command: "gh workflow run sistema-arvex.yml && gh run watch"
+        status: pending
+        dependencies: ["1.8", "2.6"]
+        notes: "Depende da OQ-9 (onde roda o CI). Se o CI ainda não existir, o build da Vercel falha acima do orçamento como alternativa temporária. CON-8; CRIT-11."
+      - id: "2.9"
+        description: "Aplicar as migrations 0100–0500 no ensaio e depois em produção, com backup antes, e publicar /sede no branch main"
+        service: infra
+        files:
+          - docs/stories/sistema-arvex/plan/fatia0-aplicacao.md
+        verification:
+          type: manual
+          instructions: "Backup feito; migrations aplicadas; supabase test db verde contra o ensaio; regressão do board antigo (excluir → recarregar; criar tarefa; mover de trilha) feita por Vitor e Gabriel em produção."
+        status: pending
+        dependencies: ["2.8"]
+        notes: "Escrita em produção exige aprovação do Vitor no momento. Executor: @devops com @data-engineer."
+
+  # ═══════════════════════════════════════════════════════════════════════
+  - id: phase-3
+    name: "Fatia 1a — A sede (recepção, órbita, salas e fichas)"
+    description: "O Vitor abre /sede e vê a recepção, as 6 salas em órbita com quem está em cada uma, as passagens travadas, as salas que esfriam, a sala aberta, as fichas e o clique para o Conteúdo, no celular e no computador. Lê só projetos_* e funcionarios_ia. Tamanho: L (4–6 dias)."
+    preRequisitoDoVitor: "Aprovar o protótipo navegável da sede (conceito C com a órbita, sala do A, ficha na linguagem C/A) em 390 e 1440 px; referências visuais dele aplicadas nos tokens antes (OQ-8). [NFR-3; DEC-1]"
+    criteriosDeSaida:
+      - "AC-2, AC-3 (com status de projetos_*), AC-4, AC-7, AC-15, AC-17 (parte da saudação e estado), AC-18, AC-19, AC-21 passando"
+      - "Fluxos P0 completos em 390 e 1440 px [NFR-2]"
+      - "Primeira tela útil em até 2 s em 4G medida em aparelho [NFR-4]"
+      - "Vitor aprova a sede publicada [NFR-3]"
+    subtasks:
+      - id: "3.1"
+        description: "Criar a tabela funcionarios_ia com os campos da ficha e a RLS por conta, e semear os funcionários reais da ARVEX"
+        service: database
+        files:
+          - supabase/migrations/20261210000100_funcionarios_ia.sql
+          - supabase/rollback/20261210000100_funcionarios_ia.sql
+          - supabase/seed/funcionarios_ia_arvex.sql
+        verification:
+          type: command
+          command: "supabase test db — supabase/tests/fatia1/funcionarios_ia.sql"
+        status: pending
+        dependencies: ["2.9"]
+        notes: "PD-3. Semente só com funcionários que existem (gerente, squads/*/agents); campo sem informação fica nulo e aparece como pendente [FR-4; NFR-6]."
+      - id: "3.2"
+        description: "Criar os tokens visuais (cores, tipografia, espaço, texturas) separados dos componentes, a partir da identidade ARVEX e das referências do Vitor"
+        service: frontend
+        files:
+          - apps/sede/src/estilo/tokens.css
+          - apps/sede/src/estilo/base.css
+        verification:
+          type: manual
+          instructions: "Comparar com o protótipo aprovado; trocar um token muda a aparência sem tocar componente."
+        status: pending
+        notes: "CON-7; DEC-1; OQ-8."
+      - id: "3.3"
+        description: "Escrever a camada de dados que lê projetos_* e funcionarios_ia da conta aberta"
+        service: frontend
+        files:
+          - apps/sede/src/dados/projetos.ts
+          - apps/sede/src/dados/funcionarios.ts
+        verification:
+          type: command
+          command: "npm --prefix apps/sede run typecheck"
+        status: pending
+        dependencies: ["3.1"]
+      - id: "3.4"
+        description: "Implementar as regras puras de status, esfriamento e passagens travadas"
+        service: frontend
+        files:
+          - apps/sede/src/regras/status.ts
+          - apps/sede/src/regras/esfriamento.ts
+          - apps/sede/src/regras/passagens.ts
+        verification:
+          type: command
+          command: "npm --prefix apps/sede test -- regras"
+        status: pending
+        notes: "FR-3; FR-7: max(0,25; 1 − N/14), sala sem histórico no piso; FR-18: passagem só com bloqueado_por entre áreas diferentes e ambas abertas [AC-7; AC-18; CRIT-10]."
+      - id: "3.5"
+        description: "Implementar a frase de estado da recepção por modelo fixo de 4 regras, sem IA"
+        service: frontend
+        files:
+          - apps/sede/src/regras/recepcao.ts
+        verification:
+          type: command
+          command: "npm --prefix apps/sede test -- recepcao"
+        status: pending
+        notes: "FR-17; CRIT-22; CRIT-28. Texto exato do AC-17."
+      - id: "3.6"
+        description: "Cobrir com testes unitários as regras de status, esfriamento, passagens, recepção e o mapa trilha → sala"
+        service: frontend
+        files:
+          - apps/sede/src/regras/__tests__/regras.test.ts
+          - apps/sede/src/regras/__tests__/recepcao.test.ts
+        verification:
+          type: command
+          command: "npm --prefix apps/sede test"
+        status: pending
+        dependencies: ["3.4", "3.5"]
+        notes: "spec §6.1."
+      - id: "3.7"
+        description: "Construir a recepção (saudação do gerente e frase de estado)"
+        service: frontend
+        files:
+          - apps/sede/src/sede/Recepcao.tsx
+          - apps/sede/src/sede/Recepcao.css
+        verification:
+          type: browser
+          url: "{preview}/sede/"
+          instructions: "Saudação com o nome; frase igual ao modelo para o estado atual."
+        status: pending
+        dependencies: ["3.2", "3.3", "3.5"]
+      - id: "3.8"
+        description: "Construir a órbita das 6 salas com o essencial de cada uma, as passagens travadas e o esfriamento"
+        service: frontend
+        files:
+          - apps/sede/src/sede/Orbita.tsx
+          - apps/sede/src/sede/Orbita.css
+          - apps/sede/src/sede/Passagem.tsx
+        verification:
+          type: browser
+          url: "{preview}/sede/"
+          instructions: "6 salas com nome, estado, quem está, contagem por status e item travado (AC-2); uma passagem Oferta → Comercial enquanto OF-14 espera OF-01 (AC-18)."
+        status: pending
+        dependencies: ["3.4", "3.7"]
+        notes: "FR-2; FR-18; risco da órbita no celular: 6 salas fixas [C; CRIT-12]."
+      - id: "3.9"
+        description: "Garantir a órbita acessível no celular: alvo ≥ 44 px, animação desligada com prefers-reduced-motion e lista equivalente para leitor de tela"
+        service: frontend
+        files:
+          - apps/sede/src/sede/OrbitaLista.tsx
+          - apps/sede/src/sede/Orbita.css
+        verification:
+          type: e2e
+          testFile: tests/e2e/sede-acessibilidade.spec.ts
+          command: "npx --prefix apps/sede playwright test sede-acessibilidade"
+        status: pending
+        dependencies: ["3.8"]
+        notes: "AC-19; NFR-2."
+      - id: "3.10"
+        description: "Construir a sala aberta com as mesas de cada pessoa e funcionário, e o aviso 'sem sala'"
+        service: frontend
+        files:
+          - apps/sede/src/sala/Sala.tsx
+          - apps/sede/src/sala/Mesa.tsx
+          - apps/sede/src/sala/SemSala.tsx
+        verification:
+          type: browser
+          url: "{preview}/sede/sala/comercial"
+          instructions: "Mesas com funcionário, tarefa e status iguais à fonte (AC-3); tarefa de trilha fora do mapa aparece em 'sem sala' (AC-21)."
+        status: pending
+        dependencies: ["3.8"]
+        notes: "DEC-1 (sala do A)."
+      - id: "3.11"
+        description: "Construir a ficha do funcionário na linguagem C/A, com campo vazio exibido como pendente"
+        service: frontend
+        files:
+          - apps/sede/src/ficha/Ficha.tsx
+          - apps/sede/src/ficha/Ficha.css
+        verification:
+          type: browser
+          url: "{preview}/sede/ficha/gerente"
+          instructions: "Todos os campos do FR-4; campo nulo aparece como pendente (AC-4)."
+        status: pending
+        dependencies: ["3.10"]
+      - id: "3.12"
+        description: "Adicionar o clique para o Painel do Sistema de Conteúdo e a marca pessoal na sala Marketing"
+        service: frontend
+        files:
+          - apps/sede/src/sede/Conteudo.tsx
+        verification:
+          type: manual
+          instructions: "Um toque abre radar-vs.vercel.app; senha lembrada no aparelho após a primeira vez (AC-15). Tarefas MP aparecem em Marketing."
+        status: pending
+        dependencies: ["3.8"]
+        notes: "FR-15; CRIT-7; DEC-3."
+      - id: "3.13"
+        description: "Escrever os testes de tela da fatia 1a em 390 e 1440 px"
+        service: frontend
+        files:
+          - tests/e2e/sede-1a.spec.ts
+        verification:
+          type: e2e
+          testFile: tests/e2e/sede-1a.spec.ts
+          command: "npx --prefix apps/sede playwright test sede-1a"
+        status: pending
+        dependencies: ["3.9", "3.10", "3.11", "3.12"]
+        notes: "Roda no CI [CON-8]."
+      - id: "3.14"
+        description: "Publicar a fatia 1a em produção e medir a primeira tela em 4G"
+        service: infra
+        files:
+          - docs/stories/sistema-arvex/plan/fatia1a-publicacao.md
+        verification:
+          type: manual
+          instructions: "Vitor abre /sede no celular em 4G: primeira tela útil ≤ 2 s; aprova a sede (NFR-3, NFR-4)."
+        status: pending
+        dependencies: ["3.13"]
+
+  # ═══════════════════════════════════════════════════════════════════════
+  - id: phase-4
+    name: "Fatia 1b — Os funcionários de IA contam o que estão fazendo"
+    description: "Eventos registrados automaticamente pelos scripts e sessões, com token por funcionário, e a sede atualizando ao vivo. O Vitor vê 'trabalhando', 'esperando OK' e 'sem notícia' sem ninguém digitar. Tamanho: M (3 dias)."
+    criteriosDeSaida:
+      - "AC-16: status novo em até 10 s com a sede aberta [CRIT-5]"
+      - "Token da conta A não grava na conta B; corpo com outra conta é ignorado; token revogado recusado [CRIT-6]"
+      - "Pelo menos maestro, gerente e hook de commit registrando eventos reais [A: OQ-1]"
+    subtasks:
+      - id: "4.1"
+        description: "Criar eventos_trabalho e funcionarios_ia_tokens com RLS por conta, exclusão lógica e publicação no Realtime"
+        service: database
+        files:
+          - supabase/migrations/20261214000100_eventos_tokens.sql
+          - supabase/rollback/20261214000100_eventos_tokens.sql
+          - supabase/tests/fatia1/eventos_tokens.sql
+        verification:
+          type: command
+          command: "supabase test db"
+        status: pending
+        dependencies: ["3.14"]
+        notes: "Token guardado como hash SHA-256 [CRIT-6]; excluido_em e política restritiva [CRIT-20; CRIT-25]."
+      - id: "4.2"
+        description: "Criar a Edge Function registrar-evento que descobre funcionário e conta pelo token, nunca pelo corpo, com limite de chamadas"
+        service: backend
+        files:
+          - supabase/functions/registrar-evento/index.ts
+        verification:
+          type: api
+          url: "{supabase}/functions/v1/registrar-evento"
+          expectedStatus: 201
+        status: pending
+        dependencies: ["4.1"]
+        notes: "FR-16; CRIT-6. Sem token ou token inválido → 401."
+      - id: "4.3"
+        description: "Testar a registrar-evento: token da conta A não grava em B, corpo com outra conta ignorado, token revogado recusado"
+        service: backend
+        files:
+          - supabase/functions/registrar-evento/index.test.ts
+        verification:
+          type: command
+          command: "deno test supabase/functions/registrar-evento/"
+        status: pending
+        dependencies: ["4.2"]
+      - id: "4.4"
+        description: "Criar o cliente 'registrar' usado pelos scripts locais e o guia de geração e revogação de tokens"
+        service: backend
+        files:
+          - tools/sede/registrar.py
+          - docs/stories/sistema-arvex/plan/guia-tokens.md
+        verification:
+          type: command
+          command: "python tools/sede/registrar.py --teste"
+        status: pending
+        dependencies: ["4.2"]
+        notes: "Tokens em %LOCALAPPDATA%\\ARVEX\\tokens\\<slug>; nunca service_role local; @devops gera e revoga até a fatia 4 [CRIT-6]."
+      - id: "4.5"
+        description: "Ligar o gerente e o maestro ao registrar (começou, terminou, esperando OK)"
+        service: backend
+        files:
+          - tools/maquina/gerente.py
+          - tools/maquina/maestro.py
+        verification:
+          type: manual
+          instructions: "Rodar o gerente em modo prévia: evento aparece em eventos_trabalho da conta ARVEX."
+        status: pending
+        dependencies: ["4.4"]
+      - id: "4.6"
+        description: "Ligar a edição de vídeo e o radar ao registrar"
+        service: backend
+        files:
+          - tools/maquina/montar.py
+          - tools/radar/radar.py
+        verification:
+          type: manual
+          instructions: "Uma montagem e uma rodada do radar geram eventos com o funcionário certo."
+        status: pending
+        dependencies: ["4.4"]
+        notes: "Radar e roteiro da manhã seguem desligados por decisão do Vitor; o registro só dispara quando rodarem."
+      - id: "4.7"
+        description: "Criar o hook de commit que atribui pelo trailer Funcionario:, senão pelo responsável da tarefa citada, senão nenhum evento"
+        service: infra
+        files:
+          - .githooks/post-commit
+          - tools/sede/hook_commit.py
+        verification:
+          type: command
+          command: "python tools/sede/hook_commit.py --simular \"feat: x [OF-13]\""
+        status: pending
+        dependencies: ["4.4"]
+        notes: "CRIT-21. Usa o token do funcionário atribuído; sem token na máquina, só log local."
+      - id: "4.8"
+        description: "Fazer a sede assinar postgres_changes e reler ao voltar o foco e a cada 60 s"
+        service: frontend
+        files:
+          - apps/sede/src/dados/aoVivo.ts
+          - apps/sede/src/dados/eventos.ts
+        verification:
+          type: e2e
+          testFile: tests/e2e/sede-ao-vivo.spec.ts
+          command: "npx --prefix apps/sede playwright test sede-ao-vivo"
+        status: pending
+        dependencies: ["4.1"]
+        notes: "AC-16 (≤ 10 s para status novo; exclusão aparece na releitura) [CRIT-5; CRIT-25]."
+      - id: "4.9"
+        description: "Testar no banco que o assinante da conta A não recebe evento da conta B"
+        service: database
+        files:
+          - supabase/tests/fatia1/realtime_isolamento.sql
+        verification:
+          type: command
+          command: "supabase test db"
+        status: pending
+        dependencies: ["4.1"]
+
+  # ═══════════════════════════════════════════════════════════════════════
+  - id: phase-5
+    name: "Fatia 1c — Semana e fila do OK"
+    description: "Vitor e Gabriel abrem a semana na segunda e fecham na sexta dentro da sede; a fila do OK de cada um aparece no balcão, com aprovação em lote. Tamanho: M (3 dias)."
+    preRequisitoDoVitor: "Ritual de segunda e sexta combinado com o Gabriel (ASM-4)."
+    criteriosDeSaida:
+      - "AC-5, AC-6 e AC-17 completo (fila no balcão)"
+      - "Primeira semana real aberta e fechada na sede por Vitor e Gabriel"
+    subtasks:
+      - id: "5.1"
+        description: "Criar semanas e fila_ok com RLS por conta, exclusão lógica e publicação no Realtime"
+        service: database
+        files:
+          - supabase/migrations/20261217000100_semanas_fila_ok.sql
+          - supabase/rollback/20261217000100_semanas_fila_ok.sql
+          - supabase/tests/fatia1/semanas_fila.sql
+        verification:
+          type: command
+          command: "supabase test db"
+        status: pending
+        dependencies: ["4.9"]
+        notes: "DM-7; DM-8."
+      - id: "5.2"
+        description: "Permitir que a registrar-evento grave itens de fila_ok da conta do token"
+        service: backend
+        files:
+          - supabase/functions/registrar-evento/index.ts
+          - supabase/functions/registrar-evento/index.test.ts
+        verification:
+          type: command
+          command: "deno test supabase/functions/registrar-evento/"
+        status: pending
+        dependencies: ["5.1"]
+        notes: "CRIT-6."
+      - id: "5.3"
+        description: "Fazer o gerente gravar a fila do OK pela registrar-evento em vez de só gerar a prévia local"
+        service: backend
+        files:
+          - tools/maquina/gerente.py
+        verification:
+          type: manual
+          instructions: "Rodar o gerente: os itens aparecem na fila_ok do Vitor e do Gabriel, separados entre 'só você decide' e 'a IA resolve'."
+        status: pending
+        dependencies: ["5.2"]
+        notes: "Envio de WhatsApp continua desligado até o Vitor aprovar o formato (OF-21)."
+      - id: "5.4"
+        description: "Construir abrir e fechar a semana, com o aviso acima de 5 itens humanos por pessoa"
+        service: frontend
+        files:
+          - apps/sede/src/semana/Semana.tsx
+          - apps/sede/src/semana/FecharSemana.tsx
+        verification:
+          type: browser
+          url: "{preview}/sede/semana"
+          instructions: "Selecionar itens por área e dono; o sexto item humano de uma pessoa gera aviso (AC-5)."
+        status: pending
+        dependencies: ["5.1"]
+      - id: "5.5"
+        description: "Construir a fila do OK no balcão da recepção com aprovação em lote"
+        service: frontend
+        files:
+          - apps/sede/src/sede/Balcao.tsx
+          - apps/sede/src/sede/Recepcao.tsx
+        verification:
+          type: browser
+          url: "{preview}/sede/"
+          instructions: "Gabriel vê só os itens dele e aprova vários de uma vez (AC-6); frase do AC-17 com o número da fila."
+        status: pending
+        dependencies: ["5.1"]
+      - id: "5.6"
+        description: "Escrever os testes de tela da semana e da fila"
+        service: frontend
+        files:
+          - tests/e2e/sede-1c.spec.ts
+        verification:
+          type: e2e
+          testFile: tests/e2e/sede-1c.spec.ts
+          command: "npx --prefix apps/sede playwright test sede-1c"
+        status: pending
+        dependencies: ["5.4", "5.5"]
+      - id: "5.7"
+        description: "Abrir e fechar a primeira semana real na sede com Vitor e Gabriel"
+        service: infra
+        files:
+          - docs/stories/sistema-arvex/plan/fatia1c-primeira-semana.md
+        verification:
+          type: manual
+          instructions: "Segunda: semana aberta na sede. Sexta: fechada com os números de cada área."
+        status: pending
+        dependencies: ["5.6"]
+
+  # ═══════════════════════════════════════════════════════════════════════
+  - id: phase-6
+    name: "Preparação da fatia 2 — ensaio, CI de segurança e inventários"
+    description: "Montar o lugar de ensaiar a migração com volta, o teste de acesso cruzado gerado do catálogo no CI, a lista real das grafias do expert e o inventário das Edge Functions que devolvem dados. Tamanho: M (2–3 dias)."
+    criteriosDeSaida:
+      - "Projeto ou branch de ensaio restaurado de pg_dump em um comando [OQ-13; CRIT-2]"
+      - "Teste de acesso cruzado rodando no CI e falhando quando surge objeto sem regra [CRIT-4]"
+      - "Mapa fechado de grafias do expert aprovado pelo Vitor [CRIT-30]"
+      - "Inventário das Edge Functions que leem com service_role e devolvem dados [CRIT-31]"
+    subtasks:
+      - id: "6.1"
+        description: "Preparar o ambiente de ensaio e o script que o restaura a partir de pg_dump da produção"
+        service: infra
+        files:
+          - tools/sede/ensaio_restaurar.sh
+          - docs/stories/sistema-arvex/plan/ensaio.md
+        verification:
+          type: command
+          command: "bash tools/sede/ensaio_restaurar.sh --conferir"
+        status: pending
+        dependencies: ["1.7"]
+        notes: "Responde a OQ-13 (branch do Supabase ou projeto arvex-crm-ensaio). Dump fora do repositório. [CRIT-2]"
+      - id: "6.2"
+        description: "Escrever o gerador do teste de acesso cruzado a partir do catálogo, com lista de exceções versionada"
+        service: database
+        files:
+          - supabase/tests/acesso-cruzado/gerar.sql
+          - supabase/tests/acesso-cruzado/excecoes.sql
+          - supabase/tests/acesso-cruzado/acesso_cruzado.sql
+        verification:
+          type: command
+          command: "supabase test db"
+        status: pending
+        dependencies: ["2.8"]
+        notes: "Tabelas, views (security_invoker), funções expostas, Realtime e buckets; conta A lê 0 de B e não escreve em B [CRIT-3; CRIT-4]."
+      - id: "6.3"
+        description: "Adicionar o teste de acesso cruzado pela API com a chave pública e usuário logado"
+        service: infra
+        files:
+          - tests/acesso-cruzado/api.spec.ts
+        verification:
+          type: e2e
+          testFile: tests/acesso-cruzado/api.spec.ts
+          command: "npx --prefix apps/sede playwright test acesso-cruzado"
+        status: pending
+        dependencies: ["6.2"]
+      - id: "6.4"
+        description: "Levantar no ensaio todas as grafias reais de expert em leads, vendas, clientes_cs e agente_sdr e versionar o mapa grafia → conta"
+        service: database
+        files:
+          - supabase/migrations/20261221000100_expert_mapa.sql
+          - docs/stories/sistema-arvex/plan/expert-grafias.md
+        verification:
+          type: manual
+          instructions: "Vitor aprova o mapa (ex.: 'Dr Alex' sem ponto → ARVEX; nome de closer em vendas → herda do lead)."
+        status: pending
+        dependencies: ["6.1"]
+        notes: "CRIT-30; DEC-2; DEC-10."
+      - id: "6.5"
+        description: "Inventariar as Edge Functions que leem com service_role e devolvem dados a usuário logado, e definir o filtro por conta de quem chama"
+        service: backend
+        files:
+          - docs/stories/sistema-arvex/plan/edge-functions-saida.md
+        verification:
+          type: manual
+          instructions: "Lista das 9+ funções com: lê com service_role? devolve a usuário? como descobre a conta de quem chama (JWT → membros). Inclui evolution-proxy, coach-chat, analyze-meeting."
+        status: pending
+        notes: "CRIT-31; DEC-9."
+
+  # ═══════════════════════════════════════════════════════════════════════
+  - id: phase-7
+    name: "Fatia 2 — Conta Cindy e migração em 4 passos"
+    description: "A operação atual passa a ser a conta Cindy sem parar: cada passo ensaiado com volta, backup antes, critério de saída e roteiro de 7 fluxos. A equipe da Cindy deixa de ver a ARVEX desde o passo 1. Tamanho: L (2–3 semanas, com 7 dias de espera no passo 3)."
+    preRequisitoDoVitor: "OQ-6 e OQ-7: papéis e lista nominal da equipe da Cindy na conta Cindy; janela de cada passo combinada com a operação da Cindy; mapa de grafias (6.4) aprovado; conferir a credencial do n8n."
+    criteriosDeSaida:
+      - "Zero linhas sem conta nas 20 tabelas ao fim de cada passo [CRIT-1]"
+      - "AC-9 (7 fluxos iguais antes e depois de cada passo), AC-20 parcial e AC-23 passando"
+      - "Passo 3: 7 dias corridos com zero linhas de conta automática nas tabelas gravadas só por Edge Function/n8n [CRIT-16]"
+      - "Passo 4: teste de acesso cruzado completo verde no CI"
+      - "Seletor completo com a conta aberta sempre visível; conta Cindy com o molde Comercial, CS e Financeiro [FR-1; FR-8; INT-5]"
+    subtasks:
+      - id: "7.1"
+        description: "Escrever o passo 1: conta_id e conta_origem nas 20 tabelas, conta_do_expert() pelo mapa versionado, carimbar_conta() em INSERT e UPDATE do expert, propagar_conta(), conta_mudancas, regra antecipada pode_ver_conta e preenchimento das linhas antigas, com NOT NULL ao fim"
+        service: database
+        files:
+          - supabase/migrations/20261222000100_passo1_conta_cindy.sql
+          - supabase/rollback/20261222000100_passo1_conta_cindy.sql
+          - supabase/tests/fatia2/passo1.sql
+        verification:
+          type: command
+          command: "supabase test db (ensaio) — zero nulos, AC-20 e AC-23"
+        status: pending
+        dependencies: ["6.1", "6.4"]
+        notes: "CRIT-1; CRIT-16; CRIT-24; CRIT-27; DEC-2; DEC-10. CRIT-30: em vendas e clientes_cs com expert vazio ou fora do mapa, herdar a conta do lead (origem 'mae') antes de cair no padrão Cindy."
+      - id: "7.2"
+        description: "Acrescentar a linha ARVEX na lista de experts do CRM atual visível só para membros da ARVEX, com mensagem clara se a gravação for recusada"
+        service: frontend
+        files:
+          - docs/crm/index.html
+        verification:
+          type: manual
+          instructions: "Vitor vê a opção ARVEX; um usuário da equipe Cindy não a vê; se um lead dele virar ARVEX por edição, a tela mostra mensagem humana, não o erro técnico de RLS."
+        status: pending
+        dependencies: ["7.1"]
+        notes: "CRIT-29 (insert(...).select() devolve erro de RLS para não membro). Entra no mesmo deploy do passo 1, DEPOIS da regra antecipada [CRIT-27]. Publicação via sync master→main pelo @devops."
+      - id: "7.3"
+        description: "Criar o relatório diário de contas automáticas, mudanças de conta e divergências"
+        service: database
+        files:
+          - supabase/migrations/20261222000200_relatorio_conta.sql
+          - tools/sede/relatorio_conta.py
+        verification:
+          type: command
+          command: "python tools/sede/relatorio_conta.py --ensaio"
+        status: pending
+        dependencies: ["7.1"]
+        notes: "CRIT-16; CRIT-24."
+      - id: "7.4"
+        description: "Escrever o roteiro de regressão dos 7 fluxos da Cindy para rodar antes e depois de cada passo"
+        service: infra
+        files:
+          - tests/regressao-cindy/roteiro.md
+          - tests/regressao-cindy/conferir.py
+        verification:
+          type: command
+          command: "python tests/regressao-cindy/conferir.py --ensaio"
+        status: pending
+        dependencies: ["6.1"]
+        notes: "AC-9: lead à mão, webhook Respondi, mover no pipeline, venda e parcela, atendimento, cliente no CS e check."
+      - id: "7.5"
+        description: "Aplicar o passo 1 em produção com backup antes, roteiro antes e depois e volta pronta"
+        service: infra
+        files:
+          - docs/stories/sistema-arvex/plan/fatia2-passo1.md
+        verification:
+          type: manual
+          instructions: "Backup; ensaio verde; aplicar; zero nulos; 7 fluxos iguais; equipe da Cindy não vê linhas da ARVEX (AC-23). Falhou → rollback na hora."
+        status: pending
+        dependencies: ["7.1", "7.2", "7.3", "7.4"]
+        notes: "Escrita em produção com aprovação do Vitor no momento."
+      - id: "7.6"
+        description: "Escrever o passo 2: regras por conta nas 20 tabelas convivendo com as atuais, e checagem de conta nas funções security definer expostas"
+        service: database
+        files:
+          - supabase/migrations/20261229000100_passo2_rls_conta.sql
+          - supabase/rollback/20261229000100_passo2_rls_conta.sql
+          - supabase/tests/fatia2/passo2.sql
+        verification:
+          type: command
+          command: "supabase test db"
+        status: pending
+        dependencies: ["7.5"]
+        notes: "CRIT-3. Membros da equipe Cindy entram aqui conforme OQ-6/OQ-7."
+      - id: "7.7"
+        description: "Passo 3, parte 1: Edge Functions de webhook gravam conta explícita por mapeamento confiável"
+        service: backend
+        files:
+          - supabase/functions/sdr-webhook/index.ts
+          - supabase/functions/respondi-webhook/index.ts
+          - supabase/functions/lembrete-call/index.ts
+        verification:
+          type: command
+          command: "deno test supabase/functions/"
+        status: pending
+        dependencies: ["7.6"]
+        notes: "Conta nunca vem do corpo [R]."
+      - id: "7.8"
+        description: "Passo 3, parte 2: Edge Functions que devolvem dados filtram pela conta de quem chama"
+        service: backend
+        files:
+          - supabase/functions/evolution-proxy/index.ts
+          - supabase/functions/coach-chat/index.ts
+          - supabase/functions/analyze-meeting/index.ts
+        verification:
+          type: command
+          command: "deno test supabase/functions/"
+        status: pending
+        dependencies: ["6.5", "7.6"]
+        notes: "CRIT-31; DEC-9. Demais funções do inventário 6.5 ganham subtasks próprias se precisarem."
+      - id: "7.9"
+        description: "Passo 3, parte 3: fluxos n8n do agente SDR exportados antes e ajustados para gravar a conta"
+        service: backend
+        files:
+          - docs/crm/n8n-agente-sdr-f1-f2-completo.json
+          - docs/crm/n8n-agente-sdr-f4-processador-v1.json
+          - docs/crm/n8n-agente-sdr-outbound-v1.json
+        verification:
+          type: manual
+          instructions: "Um lead de teste pelo fluxo grava conta_origem 'explicita'; versão anterior exportada para a volta."
+        status: pending
+        dependencies: ["7.6"]
+      - id: "7.10"
+        description: "Aplicar os passos 2 e 3 em produção e acompanhar 7 dias com zero contas automáticas nas tabelas gravadas só por Edge Function/n8n"
+        service: infra
+        files:
+          - docs/stories/sistema-arvex/plan/fatia2-passos2e3.md
+        verification:
+          type: manual
+          instructions: "Relatório diário por 7 dias corridos; 7 fluxos iguais a cada passo."
+        status: pending
+        dependencies: ["7.7", "7.8", "7.9"]
+      - id: "7.11"
+        description: "Escrever o passo 4: retirar as regras antigas (is_admin, is_cs_or_admin, is_financeiro_user, pode_frente, tem_projetos)"
+        service: database
+        files:
+          - supabase/migrations/20270105000100_passo4_regras_antigas.sql
+          - supabase/rollback/20270105000100_passo4_regras_antigas.sql
+          - supabase/tests/fatia2/passo4.sql
+        verification:
+          type: command
+          command: "supabase test db — acesso cruzado completo"
+        status: pending
+        dependencies: ["7.10"]
+      - id: "7.12"
+        description: "Completar o seletor de contas com a conta aberta sempre visível e o molde de áreas da conta Cindy"
+        service: frontend
+        files:
+          - apps/sede/src/telas/SeletorContas.tsx
+          - apps/sede/src/telas/CabecalhoConta.tsx
+        verification:
+          type: browser
+          url: "{preview}/sede/"
+          instructions: "AC-1 e AC-10: trocar de conta muda conteúdo e permissões; a conta aberta aparece o tempo todo."
+        status: pending
+        dependencies: ["7.6"]
+        notes: "FR-1; FR-8; FR-10; INT-5."
+      - id: "7.13"
+        description: "Aplicar o passo 4 em produção e publicar o seletor completo"
+        service: infra
+        files:
+          - docs/stories/sistema-arvex/plan/fatia2-passo4.md
+        verification:
+          type: manual
+          instructions: "Backup; ensaio verde; aplicar; zero nulos; 7 fluxos; acesso cruzado verde no CI."
+        status: pending
+        dependencies: ["7.11", "7.12"]
+
+  # ═══════════════════════════════════════════════════════════════════════
+  - id: phase-8
+    name: "Fatia 3 — Sala Clientes"
+    description: "Da sede, um cartão por conta de cliente com o que está sendo feito, quem da ARVEX está nisso e o que está travado. Tamanho: S (1–2 dias)."
+    criteriosDeSaida:
+      - "AC-12"
+    subtasks:
+      - id: "8.1"
+        description: "Criar a visão resumida por conta de cliente, legível só por diretores da ARVEX"
+        service: database
+        files:
+          - supabase/migrations/20270108000100_resumo_clientes.sql
+          - supabase/rollback/20270108000100_resumo_clientes.sql
+          - supabase/tests/fatia3/resumo_clientes.sql
+        verification:
+          type: command
+          command: "supabase test db"
+        status: pending
+        dependencies: ["7.13"]
+        notes: "View com security_invoker; entra no teste do catálogo [CRIT-4]."
+      - id: "8.2"
+        description: "Construir a sala Clientes com um cartão por conta"
+        service: frontend
+        files:
+          - apps/sede/src/clientes/SalaClientes.tsx
+          - apps/sede/src/clientes/CartaoCliente.tsx
+          - tests/e2e/sede-clientes.spec.ts
+        verification:
+          type: e2e
+          testFile: tests/e2e/sede-clientes.spec.ts
+          command: "npx --prefix apps/sede playwright test sede-clientes"
+        status: pending
+        dependencies: ["8.1"]
+        notes: "FR-12; CON-5."
+
+  # ═══════════════════════════════════════════════════════════════════════
+  - id: phase-9
+    name: "Fatia 4 — Chaves e login de cliente (com portão)"
+    description: "Diretores criam contas, convidam, dão papel, ligam áreas e geram tokens; o cliente entra e vê só a conta dele. O login de cliente só abre depois do portão. Tamanho: L (4–5 dias)."
+    preRequisitoDoVitor: "Qual cliente recebe login primeiro."
+    portao:
+      - "Teste de acesso cruzado gerado do catálogo verde no CI [CRIT-4]"
+      - "Zero linhas de conta automática não-Cindy nos últimos 14 dias; zero divergências sobre a conta atual; carimbo restrito às tabelas que o index.html grava; linhas antigas revisadas [AC-20; CRIT-16; CRIT-24]"
+      - "Saída das Edge Functions filtrada pela conta de quem chama, conferida no inventário 6.5 [CRIT-31]"
+    criteriosDeSaida:
+      - "AC-11, AC-13, EC-1 e EC-5"
+    subtasks:
+      - id: "9.1"
+        description: "Rodar e registrar o portão da fatia 4 (acesso cruzado, consultas do AC-20, saída das Edge Functions) e restringir o carimbo automático"
+        service: database
+        files:
+          - supabase/migrations/20270111000100_carimbo_restrito.sql
+          - supabase/tests/fatia4/portao.sql
+          - docs/stories/sistema-arvex/plan/fatia4-portao.md
+        verification:
+          type: command
+          command: "supabase test db && python tools/sede/relatorio_conta.py --portao"
+        status: pending
+        dependencies: ["8.2"]
+      - id: "9.2"
+        description: "Criar as funções de chave (criar conta, papel, ligar áreas, gerar e revogar tokens) que checam papel diretor em membros"
+        service: database
+        files:
+          - supabase/migrations/20270111000200_chaves.sql
+          - supabase/rollback/20270111000200_chaves.sql
+          - supabase/tests/fatia4/chaves.sql
+        verification:
+          type: command
+          command: "supabase test db"
+        status: pending
+        dependencies: ["9.1"]
+        notes: "FR-13; AC-13; CRIT-6 (tokens passam às chaves)."
+      - id: "9.3"
+        description: "Criar a Edge Function de convite de membro com a conta vinda do diretor autenticado"
+        service: backend
+        files:
+          - supabase/functions/convidar-membro/index.ts
+          - supabase/functions/convidar-membro/index.test.ts
+        verification:
+          type: command
+          command: "deno test supabase/functions/convidar-membro/"
+        status: pending
+        dependencies: ["9.2"]
+      - id: "9.4"
+        description: "Construir a tela de chaves, visível só para diretores"
+        service: frontend
+        files:
+          - apps/sede/src/chaves/Chaves.tsx
+          - apps/sede/src/chaves/Convite.tsx
+        verification:
+          type: browser
+          url: "{preview}/sede/chaves"
+          instructions: "Diretor cria conta a partir do molde (AC-8) e convida; não-diretor não vê a tela e o banco recusa (AC-13)."
+        status: pending
+        dependencies: ["9.3"]
+      - id: "9.5"
+        description: "Abrir o login de cliente com onboarding do app no iPhone"
+        service: frontend
+        files:
+          - apps/sede/src/telas/Entrar.tsx
+          - docs/stories/sistema-arvex/plan/onboarding-iphone.md
+        verification:
+          type: e2e
+          testFile: tests/acesso-cruzado/api.spec.ts
+          command: "npx --prefix apps/sede playwright test acesso-cruzado"
+        status: pending
+        dependencies: ["9.4"]
+        notes: "AC-11; EC-1; EC-5; DEC-6."
+
+  # ═══════════════════════════════════════════════════════════════════════
+  - id: phase-10
+    name: "Fatia 5 — Funcionários instalados no cliente"
+    description: "Funcionários de IA que trabalham na operação de um cliente moram na conta dele e aparecem resumidos na sala Clientes, sem detalhes de construção. Tamanho: S (1–2 dias)."
+    preRequisitoDoVitor: "Quais funcionários estão instalados em qual cliente."
+    criteriosDeSaida:
+      - "AC-14"
+    subtasks:
+      - id: "10.1"
+        description: "Permitir funcionários do tipo instalado na conta do cliente e o resumo de atividade para a sede"
+        service: database
+        files:
+          - supabase/migrations/20270118000100_funcionarios_instalados.sql
+          - supabase/rollback/20270118000100_funcionarios_instalados.sql
+          - supabase/tests/fatia5/instalados.sql
+        verification:
+          type: command
+          command: "supabase test db"
+        status: pending
+        dependencies: ["9.5"]
+        notes: "FR-14; DM-5."
+      - id: "10.2"
+        description: "Mostrar o resumo dos instalados no cartão do cliente, sem prompt, modelo ou infraestrutura"
+        service: frontend
+        files:
+          - apps/sede/src/clientes/CartaoCliente.tsx
+          - tests/e2e/sede-instalados.spec.ts
+        verification:
+          type: e2e
+          testFile: tests/e2e/sede-instalados.spec.ts
+          command: "npx --prefix apps/sede playwright test sede-instalados"
+        status: pending
+        dependencies: ["10.1"]
+        notes: "AC-14; CON-5."
+
+# ═══════════════════════════════════════════════════════════════════════════
+storiesProposta:
+  epico: "Sistema ARVEX — a sede e as contas por cliente"
+  observacao: "Uma story por linha abaixo; @pm cria o épico e @sm desenha cada story a partir das subtasks indicadas."
+  stories:
+    - id: SA-0
+      titulo: "Spike: /sede ao lado do CRM, login único e instalação no iPhone"
+      subtasks: ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8"]
+      executor: "@devops + @dev"
+    - id: SA-1
+      titulo: "Fundação de contas: contas, membros e conta/área nas tarefas"
+      subtasks: ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6"]
+      executor: "@data-engineer"
+    - id: SA-2
+      titulo: "App /sede no ar com seletor mínimo e CI"
+      subtasks: ["2.7", "2.8", "2.9"]
+      executor: "@dev + @devops"
+    - id: SA-3
+      titulo: "Sede 1a: recepção, órbita, passagens e esfriamento"
+      subtasks: ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9"]
+      executor: "@dev (+ @data-engineer em 3.1)"
+    - id: SA-4
+      titulo: "Sede 1a: sala aberta, fichas e acesso ao Conteúdo"
+      subtasks: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+      executor: "@dev + @devops"
+    - id: SA-5
+      titulo: "Eventos dos funcionários de IA: tokens e registrar-evento"
+      subtasks: ["4.1", "4.2", "4.3", "4.4"]
+      executor: "@data-engineer + @dev"
+    - id: SA-6
+      titulo: "Fontes de eventos e sede ao vivo"
+      subtasks: ["4.5", "4.6", "4.7", "4.8", "4.9"]
+      executor: "@dev"
+    - id: SA-7
+      titulo: "Semana e fila do OK na sede"
+      subtasks: ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7"]
+      executor: "@data-engineer + @dev"
+    - id: SA-8
+      titulo: "Preparação da migração: ensaio, acesso cruzado no CI, grafias do expert e saída das Edge Functions"
+      subtasks: ["6.1", "6.2", "6.3", "6.4", "6.5"]
+      executor: "@devops + @data-engineer"
+    - id: SA-9
+      titulo: "Migração Cindy, passo 1: conta em tudo e a ARVEX invisível para a equipe da Cindy"
+      subtasks: ["7.1", "7.2", "7.3", "7.4", "7.5"]
+      executor: "@data-engineer + @dev + @devops"
+      criteriosExtras: ["CRIT-29", "CRIT-30"]
+    - id: SA-10
+      titulo: "Migração Cindy, passos 2 e 3: regras por conta e gravação explícita"
+      subtasks: ["7.6", "7.7", "7.8", "7.9", "7.10"]
+      executor: "@data-engineer + @dev + @devops"
+      criteriosExtras: ["CRIT-31"]
+    - id: SA-11
+      titulo: "Migração Cindy, passo 4 e seletor completo"
+      subtasks: ["7.11", "7.12", "7.13"]
+      executor: "@data-engineer + @dev + @devops"
+    - id: SA-12
+      titulo: "Sala Clientes"
+      subtasks: ["8.1", "8.2"]
+      executor: "@data-engineer + @dev"
+    - id: SA-13
+      titulo: "Portão de segurança e chaves dos diretores"
+      subtasks: ["9.1", "9.2", "9.3", "9.4"]
+      executor: "@data-engineer + @dev"
+      criteriosExtras: ["CRIT-31"]
+    - id: SA-14
+      titulo: "Login de cliente"
+      subtasks: ["9.5"]
+      executor: "@dev + @devops"
+    - id: SA-15
+      titulo: "Funcionários instalados no cliente"
+      subtasks: ["10.1", "10.2"]
+      executor: "@data-engineer + @dev"
+
+# ═══════════════════════════════════════════════════════════════════════════
+dependeDoVitor:
+  - antes: "spike"
+    item: "Aprovar a lista do que liberar no disco (1.1) e instalar no iPhone (1.6)"
+  - antes: "fatia 0"
+    item: "Aprovar este plano; OQ-9 (CI no GitHub Actions do repositório?)"
+  - antes: "fatia 1a"
+    item: "Aprovar o protótipo navegável da sede (C + sala do A + ficha C/A) em 390 e 1440 px; mandar as referências visuais (OQ-8); nome do sistema é opcional (OQ-5)"
+  - antes: "fatia 1c"
+    item: "Ritual de segunda e sexta combinado com o Gabriel"
+  - antes: "fatia 2"
+    item: "OQ-6 e OQ-7 (papéis e lista nominal da equipe da Cindy); aprovar o mapa de grafias do expert (6.4); janela de cada passo com a operação da Cindy; OQ-13 (ensaio em branch ou projeto)"
+  - antes: "fatia 4"
+    item: "Qual cliente recebe login primeiro"
+  - antes: "fatia 5"
+    item: "Quais funcionários estão instalados em qual cliente"
+  - sempre: "Toda escrita em produção (2.9, 3.14, 7.5, 7.10, 7.13 e as publicações) com aprovação no momento"
+
+riscos:
+  - risco: "Registros da ARVEX aparecerem para a equipe da Cindy durante a migração"
+    mitigacao: "regra antecipada no passo 1, conta acompanha o expert, herança do lead em vendas/CS (CRIT-30), filtro de saída nas Edge Functions (CRIT-31), relatório diário, portão da fatia 4"
+  - risco: "Parar a operação da Cindy num passo"
+    mitigacao: "ensaio com volta antes de cada passo, backup, roteiro de 7 fluxos antes e depois, rollback imediato"
+  - risco: "Service worker de /sede interferir no CRM"
+    mitigacao: "escopo /sede/, sem catch-all, prova no spike (1.5)"
+  - risco: "Máquina do Vitor sem disco/RAM"
+    mitigacao: "pré-requisito 1.1; build, testes e prévias na Vercel/CI"
+  - risco: "Status virar digitação manual"
+    mitigacao: "fatia 1b logo depois da 1a; 'sem notícia' explícito; hook de commit"
+  - risco: "Órbita pesada ou ilegível no celular"
+    mitigacao: "6 salas fixas, lista acessível, orçamento de peso no CI, medição em 4G (3.14)"
+  - risco: "Sede bonita e desatualizada"
+    mitigacao: "primeira semana real na 1c (5.7); sala que esfria"
+  - risco: "Mudança de fluxo de deploy do CRM (main enxuto)"
+    mitigacao: "decisão PD-2 no spike, escolhendo a opção que não muda a publicação do index.html"
+
+validacao:
+  subtasksComVerificacao: "todas"
+  maxArquivosPorSubtask: 3
+  servicoUnicoPorSubtask: true
+  frCobertos: "FR-1 a FR-18"
+  acCobertos: "AC-1 a AC-23"
+  critsLevadosAoPlano: ["CRIT-29", "CRIT-30", "CRIT-31"]
+  pendente: "aprovação do Vitor (passo 8 da task)"
