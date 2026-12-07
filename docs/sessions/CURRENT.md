@@ -1,5 +1,13 @@
 # Ponto de retomada
 
+## Referências externas no centro do painel (07/12/2026, tarde · Orion → Bia/roteirista → Uma/Dex)
+
+- Decisão do Vitor: o centro do sistema são as **referências externas para replicar** (copiar o gancho, melhorar o resto); brasileiras só para modelar. O painel vira software interno da ARVEX para servir fundadores (multi-cliente depois).
+- Grupos em `docs/conteudo/maquina/05-Concorrentes/concorrentes.json` (campo `grupo`): replicar = jettfranzen, bitterbuilds, kolbykirschner, moneymindnews, alliekmiller · testar (2 semanas) = herman.1ind, diewithoutregretss, alexbsidhu, nick_saraev · modelar = 6 BR · fora = 12 (`tools/maquina/coletar.py` pula esses).
+- Estudos curtos em `docs/conteudo/banco-roteiros/players/externos/`; nosso gancho para os 17 virais (15 adaptados, 2 não) em `docs/conteudo/maquina/07-Radar/ganchos_adaptados.json`. Só dados já coletados: 16 de 17 virais sem transcrição.
+- Painel: 4 telas — Viralizou · Gravar hoje · Placar · Biblioteca (Referências, Marca, Roteiros, Ideias idiotas, Moldes, Notícias, Minhas). Commit cbf8e88, publicado e conferido com senha.
+- Próximo: Vitor aprovar religar a manhã; mandar mais gringos; transcrever os virais quando a coleta voltar.
+
 ## Sistema de conteúdo v2 + Painel (07/12/2026, Claude Code, Orion → Branding → Uma/Dex → Quinn → Gage)
 
 - **Plano v2** em `docs/conteudo/maquina/SISTEMA-DE-ROTEIROS.md`: Lente 1/dia + Notícia comentada 2/dia + série "Ideias idiotas que talvez funcionem" 2/semana. Métrica-mãe = compartilhamentos por mil views (placar). Créditos limitados: nada de coleta em massa.
