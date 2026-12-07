@@ -23,7 +23,9 @@
 - Próximo: segunda → Offer Strategist monta a folha de decisões da OF-01. Pendente do Vitor: congelar ou não OF-10/11/12 (vídeo de posicionamento, em `[>]` desde 14/10).
 - ⚠️ A fonte viva de tarefas é o módulo Projetos do arvex-crm (banco), não o BACKLOG.md: passar OF-13..OF-23 e MP-14 para o banco.
 - Sócios: Vitor e Gabriel, 50% cada, diretores sem CEO. Rascunho de cargos em `docs/organizacao/socios-cargos-rascunho.md` (levar à call com o Gabriel).
-- **Sistema ARVEX (sede + contas por cliente)**, Spec Pipeline iniciado: fase 1 feita (`docs/stories/sistema-arvex/spec/requirements.json`, commit 3164a2a). Decisões: cliente entra com login; operação Cindy vira a conta Cindy; 1ª fatia = sede com equipe + semana; celular e computador iguais. Fases 2 (@architect, complexidade e impacto) e 3a (Uma + creative director, 3 conceitos visuais) foram disparadas e PARADAS no limite de uso, sem resultado: relançar as duas. O Vitor vai mandar referências visuais.
+- **Sistema ARVEX (sede + contas por cliente)** — Spec Pipeline COMPLETO em `docs/stories/sistema-arvex/spec/`: requisitos → complexidade (COMPLEX 22/25) → conceitos (base C com órbita + sala do A; B fora) → pesquisa → spec v4 APROVADA (4ª crítica, 4.0) → plano `implementation.yaml` + `plano.md` (commit 38665db): spike + fatias 0–5, stories SA-0 a SA-15. Decisões do Vitor 07/12: cliente loga; Cindy vira conta própria (equipe dela só lá; leads sem expert → Cindy; Dr. Alex/Outro → ARVEX histórico); Lingrow/Viziom em 'outros projetos' com o Gabriel membro; marca pessoal na sala Marketing. Próximo: Vitor aprova o plano → @pm cria o épico → @sm desenha a SA-0 (spike). Pendentes dele: disco antes do spike, onde roda o CI (OQ-9), referências visuais, papéis da equipe Cindy (OQ-6/7).
+- Segurança CRM: 4 funções security definer expostas ao anon FECHADAS em produção em 07/12 (commit 10a918a). Observar a Carol: se parar de registrar eventos, rodar o rollback e trocar a credencial do n8n.
+- Semana 07/12 gravada no Projetos do CRM (frente OF = ARVEX, 6 áreas como trilhas).
 
 ## Gerente — primeiro funcionário no molde do Alan (04/12/2026, Claude Code, Orion → @dev)
 
