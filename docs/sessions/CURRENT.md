@@ -1,5 +1,12 @@
 # Ponto de retomada
 
+## Sistema de conteúdo v2 + Painel (07/12/2026, Claude Code, Orion → Branding → Uma/Dex → Quinn → Gage)
+
+- **Plano v2** em `docs/conteudo/maquina/SISTEMA-DE-ROTEIROS.md`: Lente 1/dia + Notícia comentada 2/dia + série "Ideias idiotas que talvez funcionem" 2/semana. Métrica-mãe = compartilhamentos por mil views (placar). Créditos limitados: nada de coleta em massa.
+- **Painel no ar com senha:** https://radar-vs.vercel.app (conta Vercel da ARVEX). 9 abas: Marca · Hoje · Virais · Notícias · Roteiros · Ideias idiotas · Moldes · Placar · Minhas. Senha em `~/.arvex-secrets/painel_senha.txt` (fora do repo) e na env `PAINEL_SENHA` da Vercel. Build: `python tools/radar/painel.py --publicar`; placar: `python tools/radar/placar.py`.
+- **Marca (fonte única):** `docs/conteudo/marca/MARCA.md` + `CONFLITOS.md` (12 decisões pendentes do Vitor). Série em `docs/conteudo/series/ideias-idiotas/`. Story `docs/stories/painel-sistema-conteudo.story.md` (Done), commit c9094f9.
+- **Próximo:** (1) Vitor decide os 12 conflitos; (2) etiquetar quadro/molde no `08-Placar/etiquetas.json`; (3) app da Meta "ARVEX Radar" (15 min) → coleta dos players com download ≤5/perfil/dia + ficha "por que funcionou"; (4) religar só `noticias.py` + curadoria 2 Notícias + 1 Lente no WhatsApp (aba Hoje); (5) roteiro do ep. 01 Immersion Pod com Téo + Halbert. Radar diário e roteiro da manhã seguem DESLIGADOS.
+
 ## Semana 07–13/12/2026 — ARVEX por área (Claude Code, Orion · `/semana abrir`)
 
 - Sessão focada na ARVEX implementação. Executor: Vitor + IA, sem time humano. Frentes da semana: ARVEX e marca pessoal (como canal); Viziom, Lingrow e Cindy fora.

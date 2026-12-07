@@ -1,6 +1,6 @@
 # Story — Painel do Sistema de Conteúdo (radar vira o software da marca pessoal)
 
-**Status:** InProgress · **Aberta:** 07/12/2026 · **Origem:** pedido do Vitor (06–07/12) · **Plano:** `docs/conteudo/maquina/SISTEMA-DE-ROTEIROS.md` (Plano v2)
+**Status:** Done · **Aberta:** 07/12/2026 · **Origem:** pedido do Vitor (06–07/12) · **Plano:** `docs/conteudo/maquina/SISTEMA-DE-ROTEIROS.md` (Plano v2)
 
 **Encadeamento:** Branding (Identity Keeper + Brand Director + Positioning Strategist) → Uma (UX) → @dev (Dex) → @qa (Quinn) → @devops (Gage, deploy)
 
@@ -15,9 +15,9 @@
 - [x] AC3 — **Painel com 9 abas:** Marca · Hoje · Virais · Notícias · Roteiros · Ideias idiotas · Moldes · Placar · Minhas. A aba Marca renderiza `MARCA.md` (o painel lê os mesmos arquivos que os agentes).
 - [x] AC4 — **Placar:** script grátis (Zernio, `ZERNIO_API_KEY` do ambiente) gera os números dos posts; ranking por compartilhamentos e salvamentos por mil views e tempo assistido, por quadro e por molde. Etiquetas em arquivo editável.
 - [x] AC5 — **Roteiros e Moldes:** lidos de `docs/conteudo/maquina/02-Rascunhos`, `03-Publicados` e do catálogo de moldes, sem cópia manual.
-- [ ] AC6 — **Senha:** o painel inteiro (inclusive os JSON) fica atrás de senha; a senha vive só em variável de ambiente da Vercel, nunca no repo nem no chat.
+- [x] AC6 — **Senha:** o painel inteiro (inclusive os JSON) fica atrás de senha; a senha vive só em variável de ambiente da Vercel, nunca no repo nem no chat.
 - [x] AC7 — **Build único:** um comando gera o site a partir das fontes; o `radar.py --publicar` continua funcionando.
-- [ ] AC8 — Deploy em radar-vs (conta Vercel da ARVEX) e conferência no navegador.
+- [x] AC8 — Deploy em radar-vs (conta Vercel da ARVEX) e conferência no navegador.
 
 Fora desta story (fase 2): coleta diária dos players com download (depende do app da Meta), ficha "por que funcionou" automática, aba Hoje alimentada pelos roteiros da manhã. Radar diário e roteiro da manhã continuam desligados.
 
@@ -69,3 +69,4 @@ Fora desta story (fase 2): coleta diária dos players com download (depende do a
 - 07/12/2026 — story aberta por Orion a partir do Plano v2.
 - 07/12/2026 — Uma (UX) + Dex (@dev): AC3, AC4, AC5 e AC7 implementados; AC6 com middleware pronto, aguardando `PAINEL_SENHA` na Vercel e deploy (@devops, AC8).
 - 07/12/2026 — Branding: AC1 e AC2 entregues. Quinn (QA): CONCERNS, liberado para deploy.
+- 07/12/2026 — Gage (@devops): `PAINEL_SENHA` gerada e cadastrada na Vercel (radar-vs, conta compromissiondigital), cópia local em `~/.arvex-secrets/painel_senha.txt`, fora do repo. Deploy feito; conferido: `/`, `/data.json`, `/painel.json`, `/roteiros.json`, `/robots.txt` → 401 sem senha e com senha errada; 200 com a senha. Story Done.
