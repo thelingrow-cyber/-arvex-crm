@@ -1,0 +1,81 @@
+{
+  "storyId": "sistema-arvex",
+  "critiquedAt": "2026-12-07T00:00:00-03:00",
+  "critiquedBy": "@qa",
+  "specVersion": 4,
+  "specCommit": "27ce3b0 + c8da204",
+  "previousCritique": "critique-3.json (NEEDS_REVISION 3.8, commit 1028655)",
+
+  "verdict": "APPROVED",
+  "verdictReason": "CRIT-24 a CRIT-28 fechadas, conferidas contra o index.html (updateLeadField ~2060, salvarEditVenda ~4932, loadProjetos ~5097, excluirTarefa ~5468). Nenhum problema HIGH ou MEDIUM. A v4 deixa 3 problemas LOW no lado de leitura e de borda da regra antecipada e do carimbo em tabelas híbridas; todos têm correção estreita e entram como critério de aceite nas stories da fase de plano, sem nova rodada de spec.",
+
+  "scores": {
+    "accuracy": 4,
+    "completeness": 4,
+    "consistency": 4,
+    "feasibility": 4,
+    "alignment": 4,
+    "average": 4.0
+  },
+
+  "previousIssuesStatus": [
+    { "id": "CRIT-24", "status": "closed", "note": "carimbar_conta() em BEFORE INSERT OR UPDATE OF expert, conta_origem (expert|mae|padrao|explicita), expert normalizado por lower(trim()), propagar_conta() para filhas 'mae', conta_mudancas, relatório de divergências e portão da fatia 4 sobre a conta atual (AC-23). Conferido: updateLeadField faz update(fields) genérico e salvarEditVenda grava expert em texto livre. Resíduo em tabelas híbridas → CRIT-30 (LOW)." },
+    { "id": "CRIT-25", "status": "closed", "note": "Política AS RESTRICTIVE FOR SELECT … excluido_em IS NULL esconde a excluída no select('*') de loadProjetos sem mexer no index.html; excluirTarefa não confere contagem, então o .delete() com 0 linhas não gera erro; teste de regressão na fatia 0 (AC-22). Confirmar no ensaio o RETURN NULL com PostgREST, como a própria spec registra." },
+    { "id": "CRIT-26", "status": "closed", "note": "conta_da_frente() em UPDATE OF frente, trilha, com recálculo da area e teste." },
+    { "id": "CRIT-27", "status": "closed", "note": "Regra antecipada pode_ver_conta, restritiva no SELECT das 20 tabelas, no passo 1; linha ARVEX em EXPERTS no mesmo deploy, depois da regra; não depende de aceite de risco; AC-23. Resíduos no lado de escrita com RETURNING e no lado de leitura via service_role → CRIT-29 e CRIT-31 (LOW)." },
+    { "id": "CRIT-28", "status": "closed", "note": "Regra 2 da recepção considera só salas com histórico; sala sem histórico só aparece fria na órbita." }
+  ],
+
+  "issues": [
+    {
+      "id": "CRIT-29",
+      "severity": "LOW",
+      "category": "consistency",
+      "description": "A spec diz que, com a regra antecipada, 'inserir e editar seguem as regras atuais' e que a edição do expert para ARVEX 'passa e a linha some na recarga'. Mas o index.html usa .insert(...).select().single() na criação de lead e venda (~4808 e ~4815) e no vínculo do atendimento (~5675). Com RETURNING, o Postgres aplica as políticas de SELECT à linha nova: um usuário que não é membro da ARVEX e grava uma linha que vira conta ARVEX recebe erro de RLS ('new row violates row-level security policy') em vez de sucesso. Falha segura (não vaza), mas a afirmação da spec está imprecisa e o usuário vê um erro técnico.",
+      "location": "spec.md §3.2-E (regra antecipada); architect-resolutions.md rodada 3, CRIT-27",
+      "suggestion": "Na fase de plano: corrigir o texto (gravação de linha ARVEX por não-membro falha com erro de RLS quando há RETURNING), decidir se a opção ARVEX em EXPERTS aparece só para membros da ARVEX (é a mesma linha da exceção ao congelamento) e incluir o caso no roteiro do ensaio do passo 1."
+    },
+    {
+      "id": "CRIT-30",
+      "severity": "LOW",
+      "category": "consistency",
+      "description": "vendas e clientes_cs têm expert próprio e também linha-mãe (lead). A derivação usa o expert primeiro e só recorre à mãe quando a tabela não tem a coluna; expert vazio ou não reconhecido vira Cindy. Como vendas.expert é texto livre com valores sujos (ex.: nome de closer), uma venda de lead ARVEX com expert digitado errado cai na conta Cindy e o portão da fatia 4 não acusa, porque conta_id = conta_do_expert(expert) continua verdadeiro. Também não há lista fechada das grafias reais (ex.: 'Dr Alex' sem ponto).",
+      "location": "spec.md §3.2-E (carimbo); architect-resolutions.md rodada 3, CRIT-24",
+      "suggestion": "Na fase de plano: nas tabelas com mãe, expert vazio ou não reconhecido herda a conta da mãe antes de cair em Cindy, e a checagem de divergência compara também filha híbrida × mãe; fechar no ensaio a lista de valores reais por SELECT distinct expert e mapear cada um."
+    },
+    {
+      "id": "CRIT-31",
+      "severity": "LOW",
+      "category": "completeness",
+      "description": "A spec trata o service_role só como gravador ('Edge Functions e n8n não são afetados'). Há funções que usam service_role e devolvem dados a usuários logados (ex.: evolution-proxy no atendimento; coach-chat e analyze-meeting no Sales Coach). Elas não passam pela pode_ver_conta, então podem mostrar dado da ARVEX à equipe da Cindy, contra a DEC-9. O teste de acesso cruzado gerado do catálogo cobre o banco exposto, não a saída das Edge Functions.",
+      "location": "spec.md §3.2-E e §6.2 (teste de acesso cruzado)",
+      "suggestion": "Na fase de plano: inventariar as Edge Functions que leem com service_role e respondem a usuário; cada uma filtra pela conta de quem chama (via membros) ou passa a ler com o JWT do usuário; incluir no portão da fatia 4 e, para a DEC-9, no passo 1 se a equipe da Cindy usa essas telas."
+    }
+  ],
+
+  "testabilityCheck": {
+    "AC-22": "testável: excluir no board antigo → recarregar → ausente; banco com excluido_em; app novo também não mostra",
+    "AC-23": "testável: lead sem expert → Cindy; editado para ARVEX → conta ARVEX e filhas acompanham; usuário cs sem vínculo lê 0 linhas ARVEX pela API; Vitor e Gabriel leem; 7 fluxos do AC-9 iguais",
+    "gaps": ["acrescentar ao AC-23 o caso de gravação com RETURNING por não-membro (CRIT-29) e o da venda híbrida com expert não reconhecido (CRIT-30)"]
+  },
+
+  "traceability": {
+    "status": "ok",
+    "note": "Afirmações novas da v4 rastreiam a AR3 (CRIT-24 a 28), DEC-9 e DEC-10. Art. IV respeitado."
+  },
+
+  "externalRisks": [
+    { "id": "EXT-1", "status": "resolved", "note": "Correção das 4 funções security definer expostas ao anon aplicada em produção em 07/12 (commit 10a918a). O teste do catálogo segue como guarda." }
+  ],
+
+  "openQuestionsNotBlockingApproval": [
+    { "id": "OQ-6", "note": "papéis na conta Cindy — trava só a fatia 2" },
+    { "id": "OQ-7", "note": "lista nominal de membros da conta Cindy — trava só a fatia 2" }
+  ],
+
+  "summary": "Spec v4 aprovada com nota 4,0. As 5 questões da terceira crítica fecharam. Restam 3 LOW (gravação com RETURNING por não-membro, tabelas híbridas com expert não reconhecido, Edge Functions com service_role que devolvem dados) para virar critério de aceite nas stories.",
+
+  "nextAction": "Fase 6: plano de implementação do @architect (implementation.yaml), levando CRIT-29, CRIT-30 e CRIT-31 como critérios de aceite das stories da fatia 2 e do portão da fatia 4.",
+
+  "autoFixes": []
+}
