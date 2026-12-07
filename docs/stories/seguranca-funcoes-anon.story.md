@@ -103,3 +103,10 @@ Usuário logado de qualquer papel (ex.: SDR) ainda executa as 3 funções do CRM
 ## Change Log
 
 - 07/12/2026 · @data-engineer: story criada; chamadores mapeados; migration e rollback preparados (não aplicados).
+
+## Aplicação — 07/12/2026
+
+- Aprovado pelo Vitor ("pode aplicar"), confiando na documentação de que a credencial do n8n é `service_role`.
+- `seguranca-funcoes-anon-v1.sql` aplicado no banco de produção.
+- Verificação por `has_function_privilege`: `registrar_evento_lead` só `service_role`; `mover_lead_para_cs`, `registrar_tentativa` e `atualizar_status_parcelas` sem anon, com `authenticated` e `service_role`; `is_admin` e `is_cs_or_admin` com grants mantidos de propósito; `search_path = public, extensions, pg_temp` nas 6.
+- A observar: se a Carol parar de registrar eventos nos leads, a credencial do n8n é anon → rodar `seguranca-funcoes-anon-v1-rollback.sql` e trocar a credencial.
