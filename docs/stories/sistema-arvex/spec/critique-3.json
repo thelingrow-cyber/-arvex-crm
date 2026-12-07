@@ -1,0 +1,108 @@
+{
+  "storyId": "sistema-arvex",
+  "critiquedAt": "2026-12-07T00:00:00-03:00",
+  "critiquedBy": "@qa",
+  "specVersion": 3,
+  "specCommit": "a2ae61b",
+  "previousCritique": "critique-2.json (NEEDS_REVISION 3.8, commit 6e08e5a)",
+
+  "verdict": "NEEDS_REVISION",
+  "verdictReason": "CRIT-16 a CRIT-23 tratadas; nenhum problema HIGH. A v3 abriu 2 problemas MEDIUM de consistência, ambos conferidos no código do index.html: o carimbo de conta só age no INSERT, mas o expert é editável depois (dado da ARVEX pode ficar na conta Cindy e escapar do portão da fatia 4); e a exclusão lógica por BEFORE DELETE faz a tarefa excluída reaparecer no Projetos antigo congelado. Correções estreitas, de texto e de gatilho.",
+
+  "scores": {
+    "accuracy": 4,
+    "completeness": 4,
+    "consistency": 3,
+    "feasibility": 4,
+    "alignment": 4,
+    "average": 3.8
+  },
+
+  "previousIssuesStatus": [
+    { "id": "CRIT-16", "status": "partial", "note": "Fechada para inserções (gatilho carimbar_conta(), conta_por_default, relatório diário, métrica de 7 dias, portão da fatia 4 com AC-20). Lacuna: edição posterior do expert → CRIT-24." },
+    { "id": "CRIT-17", "status": "closed", "note": "conta_da_frente() + frente sem conta recusada + regras permissivas somando; efeito sobre o Gabriel é o pedido pelas DEC-4/DEC-8 e está documentado. Detalhe menor de disparo → CRIT-26." },
+    { "id": "CRIT-18", "status": "closed", "note": "Coluna area separada da trilha, mapeamento versionado, MP → Marketing, 'sem sala' para trilha fora do mapa, AC-21 testável." },
+    { "id": "CRIT-19", "status": "closed", "note": "DEC-7 revista com DEC-8/DEC-9; OQ-12 fechada." },
+    { "id": "CRIT-20", "status": "partial", "note": "Resolve o Realtime, mas o BEFORE DELETE … RETURN NULL quebra a exclusão no Projetos antigo → CRIT-25." },
+    { "id": "CRIT-21", "status": "closed", "note": "Trailer Funcionario: > responsável da tarefa > nenhum evento; token do funcionário atribuído." },
+    { "id": "CRIT-22", "status": "closed", "note": "Modelo fixo de 4 regras, texto exato no AC-17, piso de 25% para sala sem histórico. Ambiguidade menor na regra 2 → CRIT-28." },
+    { "id": "CRIT-23", "status": "closed", "note": "200 KB marcado como meta a validar no spike; critério principal 2 s em 4G; CON-8 no requirements.json." }
+  ],
+
+  "issues": [
+    {
+      "id": "CRIT-24",
+      "severity": "MEDIUM",
+      "category": "consistency",
+      "description": "carimbar_conta() é só BEFORE INSERT, mas o expert é editável depois no CRM congelado: leads (update de fields no index.html ~linha 2051/2064) e vendas (campo de texto livre fedit-expert, ~linha 4937). Um lead que chega sem expert (ex.: webhook do Respondi) é carimbado como Cindy; se depois alguém muda o expert para 'ARVEX', a linha continua na conta Cindy. O portão da fatia 4 (AC-20) procura 'linhas carimbadas cuja conta derivada não seja a Cindy' — a derivada foi Cindy, então essa linha não aparece. Resultado: dado comercial da ARVEX visível à equipe da Cindy quando ela passar a logar. As filhas (parcelas via venda, histórico via lead) também não acompanham a troca.",
+      "location": "spec.md#3.2-E (Carimbo com origem registrada), #3.2-G (Portão), #6.2, #6.3 AC-20",
+      "suggestion": "Gatilho também BEFORE UPDATE OF expert enquanto conta_por_default = true: recalcula conta_id e propaga às linhas filhas carimbadas; linha com conta explícita não muda. Alternativa mínima: o relatório diário e o portão da fatia 4 passam a comparar a conta atual com a conta que o expert ATUAL mapearia, para toda linha com conta_por_default = true. Acrescentar o caso ao teste de integração 'Carimbo com origem' e ao AC-20.",
+      "autoFixable": false
+    },
+    {
+      "id": "CRIT-25",
+      "severity": "MEDIUM",
+      "category": "consistency",
+      "description": "A exclusão lógica em projetos_tarefas via gatilho BEFORE DELETE que faz UPDATE excluido_em e RETURN NULL quebra o Projetos antigo, que fica congelado: excluirTarefa() chama .delete() (index.html ~linha 5468) e em seguida loadProjetos() lê com select('*') sem filtro (~linha 5097). A tarefa 'excluída' volta a aparecer no board que Vitor e Gabriel usam hoje — regressão não coberta pelo AC-9 nem pelos testes de §6.",
+      "location": "spec.md#3.2-A (Exclusão lógica), #3.2-C, #6.2 (Exclusão lógica)",
+      "suggestion": "Escolher e registrar uma das saídas: (a) política RESTRICTIVE de SELECT 'excluido_em is null' em projetos_tarefas, para a leitura antiga não ver as excluídas; aceitar que o UPDATE de exclusão não chega pelo Realtime ao assinante (a sede some com a tarefa na releitura de foco/60 s) e ajustar o prazo do AC-16 para esse caso; ou (b) manter DELETE físico em projetos_tarefas, aceitando que o Realtime entrega só o uuid (sem dado da tarefa), documentado como exceção no teste do catálogo. Em qualquer caso, incluir no roteiro de regressão: 'excluir tarefa no Projetos antigo → ela não volta ao recarregar'.",
+      "autoFixable": false
+    },
+    {
+      "id": "CRIT-26",
+      "severity": "LOW",
+      "category": "consistency",
+      "description": "conta_da_frente() dispara em BEFORE INSERT OR UPDATE OF frente e também aplica o mapeamento trilha → area. Uma atualização que muda só a trilha (como os scripts que gravaram a semana de 07/12 com 'set trilha = …') não dispara o gatilho, e a area fica velha: a tarefa aparece na sala errada sem aviso. O Projetos antigo hoje manda frente em todo update, então dispara por acaso.",
+      "location": "spec.md#3.2-A (Gatilho conta_da_frente; Coluna area)",
+      "suggestion": "Disparar em UPDATE OF frente, trilha e acrescentar ao teste 'Conta da tarefa pela frente' o caso 'mudar só a trilha recalcula a area'.",
+      "autoFixable": true
+    },
+    {
+      "id": "CRIT-27",
+      "severity": "LOW",
+      "category": "alignment",
+      "description": "Com o comercial da ARVEX gravando no CRM atual (expert = 'ARVEX'), os registros da ARVEX ficam visíveis a todo usuário do CRM antigo, inclusive a equipe da Cindy, até o passo 4 da fatia 2 (as regras antigas não olham conta). O portão da fatia 4 trata só o login de cliente no sistema novo. A janela não está registrada como risco aceito, e a DEC-9 fala do caminho inverso (o que é da Cindy fica só na Cindy).",
+      "location": "spec.md#3.2-E (Comercial da ARVEX até ter sala própria), #7.2",
+      "suggestion": "Registrar em §7.2 como risco de transição com aceite explícito do Vitor, ou antecipar para o passo 2 uma regra que esconda expert = 'ARVEX' de quem não é membro da conta ARVEX.",
+      "autoFixable": true
+    },
+    {
+      "id": "CRIT-28",
+      "severity": "LOW",
+      "category": "accuracy",
+      "description": "Regra 2 da recepção ('sala mais fria com N ≥ 3: A sala {Sala} está parada há {N} dias') não diz o que fazer com sala sem nenhum histórico, cujo N não existe (hoje: Financeiro). O texto exato do AC-17 depende disso: sem a regra, a implementação pode citar o Financeiro em vez da Oferta.",
+      "location": "spec.md#3.2-B (Recepção, regra 2), #6.3 AC-17",
+      "suggestion": "Definir que a regra 2 considera só salas com histórico; sala sem histórico aparece apenas no piso de cor com 'ninguém aqui ainda'. Acrescentar ao AC-17 a condição 'e a sala Financeiro sem histórico'.",
+      "autoFixable": true
+    }
+  ],
+
+  "testabilityCheck": {
+    "AC-17": "testável: entrada fixa e texto exato; depende do ajuste da CRIT-28 para salas sem histórico",
+    "AC-20": "testável no gatilho e no relatório; não cobre expert alterado após a inserção (CRIT-24)",
+    "AC-21": "testável: mapeamento versionado com casos Social media → Marketing, MP → Marketing e trilha fora do mapa"
+  },
+
+  "traceability": {
+    "articleIV": "pass",
+    "note": "As adições da v3 citam AR2, DEC-7 revista, DEC-8, DEC-9 e CRIT-16..23. O orçamento de 200 KB está marcado como meta sem fonte externa. OQ-14 está registrada como bloqueante só do passo 1 da fatia 2 e não bloqueia esta aprovação."
+  },
+
+  "externalRisks": [
+    { "id": "EXT-1", "description": "4 funções security definer do CRM atual executáveis pela chave anon (story seguranca-funcoes-anon, separada). A spec não depende da correção; o teste do catálogo barra a fatia 4 enquanto estiverem abertas." }
+  ],
+
+  "summary": {
+    "highIssues": 0,
+    "mediumIssues": 2,
+    "lowIssues": 3,
+    "autoFixable": 3
+  },
+
+  "nextAction": "Fase 5b, rodada 3, curta: @architect decide CRIT-24 (gatilho em UPDATE OF expert ou comparação no relatório/portão) e CRIT-25 (política restritiva de SELECT ou DELETE físico); @pm aplica as 5 correções na spec (v4) e registra a CRIT-27 como risco com aceite do Vitor. Quarta crítica só sobre CRIT-24..28; aprovada, segue para a fase 6 (plano do @architect).",
+
+  "autoFixes": [
+    { "issueId": "CRIT-26", "location": "spec.md#3.2-A", "original": "BEFORE INSERT OR UPDATE OF frente", "suggested": "BEFORE INSERT OR UPDATE OF frente, trilha" },
+    { "issueId": "CRIT-28", "location": "spec.md#3.2-B regra 2", "original": "sala mais fria com N ≥ 3", "suggested": "sala mais fria com histórico e N ≥ 3 (salas sem histórico ficam de fora desta regra)" }
+  ]
+}
