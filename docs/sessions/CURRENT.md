@@ -13,6 +13,9 @@
 - Backlog: a seção ARVEX virou 6 trilhas por área (oferta, comercial, marketing, social media, entrega/clientes, organização). Novos: OF-13 a OF-23 e MP-14.
 - Semana em `docs/semanas/AGENDA-semana-2026-12-07.md` (+ `arvex-` e `marca-pessoal-semana-2026-12-07.md`). Entregas: OF-01/OF-09 decididas, demonstração + kit comercial, 2 carrosséis publicados, 3 conversas de venda marcadas.
 - Próximo: segunda → Offer Strategist monta a folha de decisões da OF-01. Pendente do Vitor: congelar ou não OF-10/11/12 (vídeo de posicionamento, em `[>]` desde 14/10).
+- ⚠️ A fonte viva de tarefas é o módulo Projetos do arvex-crm (banco), não o BACKLOG.md: passar OF-13..OF-23 e MP-14 para o banco.
+- Sócios: Vitor e Gabriel, 50% cada, diretores sem CEO. Rascunho de cargos em `docs/organizacao/socios-cargos-rascunho.md` (levar à call com o Gabriel).
+- **Sistema ARVEX (sede + contas por cliente)**, Spec Pipeline iniciado: fase 1 feita (`docs/stories/sistema-arvex/spec/requirements.json`, commit 3164a2a). Decisões: cliente entra com login; operação Cindy vira a conta Cindy; 1ª fatia = sede com equipe + semana; celular e computador iguais. Fases 2 (@architect, complexidade e impacto) e 3a (Uma + creative director, 3 conceitos visuais) foram disparadas e PARADAS no limite de uso, sem resultado: relançar as duas. O Vitor vai mandar referências visuais.
 
 ## Gerente — primeiro funcionário no molde do Alan (04/12/2026, Claude Code, Orion → @dev)
 
