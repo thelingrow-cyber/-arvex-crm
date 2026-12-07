@@ -135,11 +135,12 @@
     {
       "id": "FR-15",
       "priority": "P2",
-      "description": "A sede dá acesso ao calendário e ao placar de conteúdo (de início, ligando ao Painel do Sistema de Conteúdo existente).",
+      "description": "A sede dá acesso ao calendário e ao placar de conteúdo: na fatia 1, um clique leva ao Painel do Sistema de Conteúdo existente (outro domínio, senha própria lembrada no aparelho); trazer os dados para dentro da sede fica para depois.",
       "rationale": "Painel publicado em 07/12 por outra sessão; evita reconstruir.",
       "acceptance": [
         "AC-15"
-      ]
+      ],
+      "revisedBy": "@pm 07/12 (CRIT-7)"
     },
     {
       "id": "FR-16",
@@ -148,6 +149,25 @@
       "rationale": "O Notion e o BACKLOG.md morreram por depender de alguém atualizar à mão.",
       "acceptance": [
         "AC-16"
+      ]
+    },
+    {
+      "id": "FR-17",
+      "priority": "P0",
+      "description": "Recepção: ao entrar na sede, a pessoa é recebida pelo gerente com uma saudação pelo nome, uma frase de estado montada só com dados da fonte (salas paradas, travas) e, a partir da fatia 1c, a fila do OK dela \"no balcão\".",
+      "rationale": "DEC-1 (Vitor 07/12: base = conceito C, recepção); CRIT-9.",
+      "acceptance": [
+        "AC-17"
+      ]
+    },
+    {
+      "id": "FR-18",
+      "priority": "P0",
+      "description": "Órbita e passagens: as 6 salas da sede ficam em órbita em volta da ARVEX; uma passagem entre duas salas só é desenhada quando existe tarefa aberta de uma área com bloqueado_por apontando para tarefa aberta de outra área (passagem travada). Sem esse registro, nenhuma linha. A órbita tem alternativa acessível em lista e funciona em 390px.",
+      "rationale": "DEC-1 (Vitor 07/12: órbita na fatia 1); CRIT-9, CRIT-12; NFR-6 (status honesto).",
+      "acceptance": [
+        "AC-18",
+        "AC-19"
       ]
     }
   ],
@@ -162,7 +182,8 @@
       "id": "AC-2",
       "given": "um diretor na conta ARVEX",
       "when": "a sede abre",
-      "then": "aparecem as salas das 6 áreas com o essencial de cada uma visível sem clicar"
+      "then": "aparecem as 6 salas, e cada uma mostra sem clicar: nome, estado (calor ou fria), quem está nela (pessoas e funcionários de IA), quantos itens há em cada status e o item travado, se houver",
+      "revisedBy": "@pm 07/12 (CRIT-10)"
     },
     {
       "id": "AC-3",
@@ -190,9 +211,10 @@
     },
     {
       "id": "AC-7",
-      "given": "uma área sem atualização há N dias",
+      "given": "uma área cuja última atualização (tarefa ou evento) foi há N dias",
       "when": "a sede é exibida",
-      "then": "a sala aparece dessaturada em proporção a N"
+      "then": "a saturação da sala é max(0,25; 1 − N/14): cor cheia com 0 dias, cai em linha reta e para no piso de 25% a partir de 14 dias",
+      "revisedBy": "@pm 07/12 (CRIT-10)"
     },
     {
       "id": "AC-8",
@@ -202,9 +224,10 @@
     },
     {
       "id": "AC-9",
-      "given": "a migração para a conta Cindy concluída",
-      "when": "a equipe da Cindy usa leads, CS, financeiro e atendimento",
-      "then": "tudo funciona como antes, sem perda de registro, e nada aparece na conta ARVEX"
+      "given": "cada passo da migração para a conta Cindy concluído",
+      "when": "o roteiro fixo de regressão roda antes e depois do passo: criar lead à mão, receber lead pelo webhook do Respondi, mover lead no pipeline, registrar venda e parcela, responder no atendimento, abrir cliente no CS e registrar um check",
+      "then": "os 7 fluxos dão o mesmo resultado antes e depois, nenhuma linha das 20 tabelas fica sem conta, e nada da Cindy aparece na conta ARVEX",
+      "revisedBy": "@pm 07/12 (CRIT-1, CRIT-10)"
     },
     {
       "id": "AC-10",
@@ -239,14 +262,34 @@
     {
       "id": "AC-15",
       "given": "a sede",
-      "when": "o diretor vai para Conteúdo",
-      "then": "chega ao calendário e ao placar sem novo login"
+      "when": "o diretor toca em Conteúdo",
+      "then": "um clique abre o Painel do Sistema de Conteúdo; a senha do painel fica lembrada no aparelho depois da primeira vez",
+      "revisedBy": "@pm 07/12 (CRIT-7)"
     },
     {
       "id": "AC-16",
       "given": "um funcionário de IA que concluiu uma tarefa",
-      "when": "ele registra a conclusão na fonte",
-      "then": "a sede mostra o novo status sem nenhum humano digitar"
+      "when": "ele registra a conclusão pelo registrar, com o token dele",
+      "then": "com a sede aberta, o novo status aparece em até 10 s sem nenhum humano digitar; ao reabrir a sede, já na primeira tela",
+      "revisedBy": "@pm 07/12 (CRIT-5, CRIT-6)"
+    },
+    {
+      "id": "AC-17",
+      "given": "um diretor com 3 itens na fila do OK e a sala Oferta parada há 54 dias",
+      "when": "ele abre a sede",
+      "then": "a recepção mostra a saudação com o nome dele, uma frase de estado que cita só fatos da fonte (ex.: sala Oferta parada) e, da fatia 1c em diante, os 3 itens da fila dele no balcão"
+    },
+    {
+      "id": "AC-18",
+      "given": "tarefa aberta OF-14 (Comercial) com bloqueado_por = OF-01 (Oferta, aberta) e nenhuma outra dependência entre áreas",
+      "when": "a órbita é desenhada",
+      "then": "existe exatamente uma passagem, Oferta → Comercial, marcada como travada; ao concluir a OF-01, a passagem some"
+    },
+    {
+      "id": "AC-19",
+      "given": "a sede aberta num celular de 390px",
+      "when": "a pessoa usa a órbita",
+      "then": "cada sala tem área de toque de pelo menos 44 px, a animação para com prefers-reduced-motion, e a mesma informação existe em lista acessível a leitor de tela"
     }
   ],
   "nonFunctional": [
@@ -272,7 +315,8 @@
       "id": "NFR-4",
       "category": "performance",
       "description": "A sede abre rápido também no celular.",
-      "metric": "primeira tela útil em até 2 s numa conexão 4G"
+      "metric": "primeira tela útil em até 2 s numa conexão 4G; JS inicial da sede de no máximo 200 KB comprimido, checado no build desde a fatia 1a (o build falha acima disso)",
+      "revisedBy": "@pm 07/12 (CRIT-15; número proposto pelo @architect)"
     },
     {
       "id": "NFR-5",
@@ -699,10 +743,72 @@
     {
       "id": "OQ-6",
       "question": "Papel do Gabriel e de cada pessoa da equipe Cindy dentro da conta Cindy.",
+      "blocking": true,
+      "blocksProgress": true,
+      "priority": "medium",
+      "assignedTo": "@pm",
+      "note": "trava a fatia 2"
+    },
+    {
+      "id": "OQ-7",
+      "question": "Quais pessoas da equipe Cindy hoje em profiles viram membros da conta Cindy, e com qual papel (inclui contas a revogar).",
+      "blocking": true,
+      "blocksProgress": true,
+      "priority": "high",
+      "assignedTo": "@pm + @data-engineer",
+      "note": "trava a fatia 2"
+    },
+    {
+      "id": "OQ-8",
+      "question": "As referências visuais do Vitor ajustam os tokens da sede antes do código da fatia 1a?",
       "blocking": false,
       "blocksProgress": false,
       "priority": "medium",
+      "assignedTo": "@ux-design-expert"
+    },
+    {
+      "id": "OQ-9",
+      "question": "Onde roda o CI do teste de acesso cruzado (GitHub Actions no repositório atual?).",
+      "blocking": true,
+      "blocksProgress": true,
+      "priority": "high",
+      "assignedTo": "@devops",
+      "note": "trava a fatia 4 e os passos 2 e 4 da migração"
+    },
+    {
+      "id": "OQ-10",
+      "question": "Molde padrão de áreas por tipo de cliente além da Cindy (ex.: Álvaro com Conteúdo e Entregas): lista fechada ou livre?",
+      "blocking": false,
+      "blocksProgress": false,
+      "priority": "low",
       "assignedTo": "@pm"
+    },
+    {
+      "id": "OQ-11",
+      "question": "Além das passagens travadas (bloqueado_por), as passagens ativas devem vir de eventos de entrega entre áreas?",
+      "blocking": false,
+      "blocksProgress": false,
+      "priority": "low",
+      "assignedTo": "@architect + @ux-design-expert",
+      "note": "fatia 1a desenha só passagens travadas"
+    },
+    {
+      "id": "OQ-12",
+      "question": "O Gabriel vira membro da conta \"Vitor · outros projetos\" para continuar vendo o Viziom (hoje ele vê as frentes CD e VZ no Projetos)?",
+      "blocking": false,
+      "blocksProgress": false,
+      "priority": "medium",
+      "assignedTo": "Vitor",
+      "note": "decidir antes da fatia 0"
+    },
+    {
+      "id": "OQ-13",
+      "question": "O plano da conta Supabase permite branching para o ensaio da migração, ou cria-se o projeto arvex-crm-ensaio?",
+      "blocking": true,
+      "blocksProgress": true,
+      "priority": "medium",
+      "assignedTo": "@devops",
+      "note": "trava a fatia 2"
     }
   ],
   "decisions": [
