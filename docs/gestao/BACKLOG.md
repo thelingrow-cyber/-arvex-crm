@@ -2,7 +2,7 @@
 
 **Fonte única.** Toda atividade de qualquer projeto entra aqui. A semana (`docs/semanas/`) é uma *seleção* deste arquivo, nunca uma lista paralela.
 **Painel visual:** `docs/gestao/painel.html`
-**Última atualização:** 2026-10-14 · semana 14-18/10 em `docs/semanas/AGENDA-semana-2026-10-14.md` (missões de 05/10 repetidas) · OF-08 encerrado
+**Última atualização:** 2026-12-07 · semana 07-13/12 em `docs/semanas/AGENDA-semana-2026-12-07.md` (ARVEX por área + marca pessoal) · ARVEX reorganizada em 6 trilhas, OF-13 a OF-23 e MP-14 novos
 
 ---
 
@@ -152,6 +152,7 @@ Refazer um SaaS é trabalho de **meses**. **Gate:** só começa com **cliente pa
 - [>] **MP-08** Calendário de conteúdo v2 + formatos — 🤖 · M · M1
 - [>] **MP-09** Criar e otimizar o agente editor de vídeo — 🤖 · M · M1
 - [>] **MP-13** Editar os 5 vídeos do dia — 🤖 · M · M1 · ↳ MP-03 · recorrente · *custo de máquina: ~25 min por minuto de vídeo*
+- [ ] **MP-14** Placar semanal por compartilhamento por mil views (Zernio) — 🤖 · P · M1 · recorrente · *plano v2 de 07/12 (`docs/conteudo/maquina/SISTEMA-DE-ROTEIROS.md`): o placar decide o que se repete*
 
 ### Trilha 3 — Newsletter
 
@@ -161,29 +162,52 @@ Refazer um SaaS é trabalho de **meses**. **Gate:** só começa com **cliente pa
 
 ---
 
-# 🔴 OFERTA (ARVEX)
+# 🔴 ARVEX · implementação AI Native
 
-### Trilha 1 — Definir *(trava tudo abaixo)*
+> **07/12:** a frente deixou de ser só "oferta" e passou a ser a empresa, organizada por área. Quem executa: o Vitor e a IA, sem time humano. Cada trilha indica o agente responsável.
+> Fontes: `docs/ecossistema/oferta-v1-catalogo-instalacao.md` · `SAASOPTICO/docs/comercial/oferta-ai-native-2026-11/` · `docs/aprendizados-ia/aulas/2026-11-28-alan-empresa-que-roda-sozinha.md` · `docs/aprendizados-ia/engenharia-reversa-organizacao-alan.md`
 
-- [ ] **OF-01** Refinar a oferta definitiva — 🤝 · M · M5 · **🎯 primeiro dominó — destrava OF-02 a OF-05**
-- [ ] **OF-09** Decidir de onde vem o próximo lead da oferta — 👤 · P · M3 · *hoje o pipeline próprio tem 1 nome*
+### Trilha 1 — Oferta *(trava comercial, página e CTA)* · Offer Strategist
 
-### Trilha 2 — Construir
+- [ ] **OF-01** Fechar a oferta definitiva — 🤝 · M · M5 · **🎯 primeiro dominó: destrava OF-02 a OF-05, OF-14 e OF-15** · *07/12: juntar a oferta v1 (catálogo; setup de R$ 8–15 mil + R$ 1,5–3 mil/mês) com a Ótica Nativa (R$ 397 + R$ 2.500 + R$ 997/mês). Escolher a porta de entrada e travar escopo principal, setup, manutenção mensal (sinal 1 da aula de 28/11) e garantia. Responder as pendências a–d da Ótica Nativa. Formato: folha de decisões sim/não, uma sessão só*
+- [ ] **OF-09** Decidir de onde vem o próximo lead da oferta — 👤 · P · M3 · *na mesma sessão da OF-01*
 
-- [ ] **OF-02** Criar o primeiro funil: webinário — 🤝 · G · M2 · ↳ OF-01
+### Trilha 2 — Comercial · Sales Director · Proposal Writer · Closer Coach
+
+- [ ] **OF-13** Demonstração da operação para a call: mostra só o resultado, nunca como foi construído — 🤖 · M · M3 · *sinal 2 da aula de 28/11 e semana 3 do plano do gerente*
+- [ ] **OF-14** Kit comercial (roteiro da call, proposta-modelo e follow-up D+1/D+3/D+7/D+13) como ficha do time comercial no molde novo — 🤖 · M · M3 · ↳ OF-01
+- [ ] **OF-15** Marcar e fazer 3 conversas de venda com a oferta fechada — 👤 · M · M3 · ↳ OF-01, OF-09 · *responde a pergunta 1 da oferta v1: o preço aguenta?*
+
+### Trilha 3 — Marketing · Copy Chief · Marketing Director
+
+- [ ] **OF-04** Página de aplicação (destino do CTA dos carrosséis) — 🤖 · M · M2 · ↳ OF-01
+- [ ] **OF-07** Sequência de stories 2×/semana com CTA "me chama para implementar" — 🤝 · P · M1 · recorrente · ↳ OF-04
 - [ ] **OF-05** Escrever copy do criativo — 🤖 · M · M2 · ↳ OF-01
 - [ ] **OF-03** Gravar ou criar criativo — 👤 · M · M1 · ↳ OF-01
-- [ ] **OF-04** Criar página — 🤖 · M · M2 · ↳ OF-01
+- [ ] **OF-02** Criar o primeiro funil: webinário — 🤝 · G · M2 · ↳ OF-01
 
-### Trilha 3 — Distribuir
+### Trilha 4 — Social media (Instagram institucional ARVEX) · Social Content Strategist · Brand Director
 
-- [>] **OF-06** Primeiros posts do perfil ARVEX (carrossel + vídeos com IA) — 🤖 · M · M1
-- [>] **OF-10** Roteiro do vídeo de conteúdo/posicionamento da ARVEX — 🤖 · P · M1
-- [>] **OF-12** Gravar o vídeo de posicionamento da ARVEX — 👤 · P · M1 · ↳ OF-10
-- [>] **OF-11** Editar o vídeo de posicionamento — 🤝 · M · M1 · ↳ OF-12
-- [ ] **OF-07** Sequência de stories 2×/semana com CTA "me chama para implementar" — 🤝 · P · M1 · recorrente
+- [ ] **OF-16** Aprovar a direção visual v1 e congelar o template do carrossel — 🤝 · P · M1 · *story `arvex-instagram-rebrand-v1`*
+- [>] **OF-06** Primeiros posts do perfil ARVEX — 🤝 · M · M1 · *07/12: BIS v7 e Riemann v2 esperam revisão desde 02–03/12; nada publicado*
+- [ ] **OF-17** Produzir a pauta Boticário (1ª das 3 de `docs/carrossel-arvex/pautas-2026-12-03.md`) — 🤖 · M · M1 · ↳ OF-16
+- [>] **OF-10** Roteiro do vídeo de posicionamento da ARVEX — 🤖 · P · M1 · ⚠️ *em `[>]` desde 14/10: candidato a congelar*
+- [>] **OF-12** Gravar o vídeo de posicionamento da ARVEX — 👤 · P · M1 · ↳ OF-10 · ⚠️ *candidato a congelar*
+- [>] **OF-11** Editar o vídeo de posicionamento — 🤝 · M · M1 · ↳ OF-12 · ⚠️ *candidato a congelar*
 
-### Trilha 4 — Pipeline
+### Trilha 5 — Entrega e clientes · Editor de vídeo · Roteirista
+
+- [>] **OF-18** Edições do Amigo do Carro (Álvaro) — 🤖 · M · M1 · recorrente · *fluxo Crus → Prontos, roda sob demanda*
+- [ ] **OF-19** Fechar a contrapartida dos clientes de teste (Álvaro e Refletto): preço, números de antes, depoimento ou indicação — 👤 · P · M3 · *pendências nos README de `docs/clientes/`*
+- [ ] **OF-20** Escrever o case do Amigo do Carro — 🤖 · M · M1 · ↳ OF-19
+
+### Trilha 6 — Organização (gerente e fila do OK)
+
+- [ ] **OF-21** Aprovar o formato da fila do OK — 🤝 · P · *prévia pronta desde 04/12 (`tools/maquina/gerente.py`)*
+- [ ] **OF-22** Maestro reconhece "pode A" como resposta ao gerente + ligar a rotina das 8h — 🤖 · M · ↳ OF-21
+- [ ] **OF-23** Cada frente anota as pendências em `docs/organizacao/pendencias/` (fase 2 do plano) — 🤖 · M · ↳ OF-22
+
+### Pipeline
 
 - [~] **OF-08** Letícia Wendy — encerrado pelo Vitor (14/10). Não volta à pauta.
 

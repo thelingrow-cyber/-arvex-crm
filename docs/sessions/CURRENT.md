@@ -1,5 +1,12 @@
 # Ponto de retomada
 
+## Semana 07–13/12/2026 — ARVEX por área (Claude Code, Orion · `/semana abrir`)
+
+- Sessão focada na ARVEX implementação. Executor: Vitor + IA, sem time humano. Frentes da semana: ARVEX e marca pessoal (como canal); Viziom, Lingrow e Cindy fora.
+- Backlog: a seção ARVEX virou 6 trilhas por área (oferta, comercial, marketing, social media, entrega/clientes, organização). Novos: OF-13 a OF-23 e MP-14.
+- Semana em `docs/semanas/AGENDA-semana-2026-12-07.md` (+ `arvex-` e `marca-pessoal-semana-2026-12-07.md`). Entregas: OF-01/OF-09 decididas, demonstração + kit comercial, 2 carrosséis publicados, 3 conversas de venda marcadas.
+- Próximo: segunda → Offer Strategist monta a folha de decisões da OF-01. Pendente do Vitor: congelar ou não OF-10/11/12 (vídeo de posicionamento, em `[>]` desde 14/10).
+
 ## Gerente — primeiro funcionário no molde do Alan (04/12/2026, Claude Code, Orion → @dev)
 
 - Plano de 3 semanas combinado com o Vitor: (1) gerente + fila do OK → (2) fichas e cada frente anotando pendências → (3) segundo time: comercial da implementação + demonstração da operação para a call. Plataformas de bots (OpenClaw, Hermes etc.), voz e clones ficam para janeiro.
