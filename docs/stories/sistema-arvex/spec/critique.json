@@ -1,0 +1,203 @@
+{
+  "storyId": "sistema-arvex",
+  "critiquedAt": "2026-12-07T00:00:00-03:00",
+  "critiquedBy": "@qa",
+  "specVersion": 1,
+  "specCommit": "10dae9e",
+  "verdict": "BLOCKED",
+  "verdictReason": "A spec cobre os 16 FR e os 6 NFR, tem todas as seções e rastreia quase tudo. Há porém 1 problema HIGH na migração da conta Cindy: o index.html congelado (e Edge Functions/n8n até o passo 3) continua gravando linhas sem conta_id, que ficam invisíveis quando as regras antigas saem no passo 4. Isso quebra CON-3, NFR-5 e AC-9 (operação da Cindy sem parada). Pela regra da task, HIGH = BLOCKED. O bloqueio é estreito: corrigir o desenho da migração com o @architect e revisar os 11 itens MEDIUM com o @pm (fase 5b), sem voltar à coleta de requisitos.",
+  "scores": {
+    "accuracy": 4,
+    "completeness": 3,
+    "consistency": 3,
+    "feasibility": 3,
+    "alignment": 4,
+    "average": 3.4,
+    "weights": { "accuracy": 0.25, "completeness": 0.25, "consistency": 0.20, "feasibility": 0.15, "alignment": 0.15 }
+  },
+  "checks": {
+    "accuracy": { "acc-1": "pass (16/16 FR)", "acc-2": "partial (recepção, órbita e passagens vêm de decisões do Vitor, rastreáveis, mas sem FR/AC próprios — CRIT-9)", "acc-3": "pass", "acc-4": "pass (6/6 NFR)" },
+    "completeness": { "comp-1": "pass", "comp-2": "partial (passagens sem teste; ACs vagos — CRIT-9, CRIT-10)", "comp-3": "partial (versões pendentes do spike — CRIT-14)", "comp-4": "pass", "comp-5": "pass" },
+    "consistency": { "con-1": "partial (OQ-7 a OQ-11 só existem na spec — CRIT-13)", "con-2": "pass", "con-3": "pass", "con-4": "fail (conta 'outros projetos' na fatia 0 × seletor e conta_id só na fatia 2 — CRIT-8; AC-15 × painel com senha em outro domínio — CRIT-7)" },
+    "feasibility": { "feas-1": "partial (4 dependências ⚠️, já com spike)", "feas-2": "fail (migração deixa linhas sem conta — CRIT-1)", "feas-3": "partial (fatia 1 grande demais; máquina sem folga — CRIT-11)", "feas-4": "partial (AC-15 inviável como escrito — CRIT-7)" },
+    "alignment": { "align-1": "pass (Supabase + Vercel mantidos)", "align-2": "partial (React/Vite diverge do vanilla atual, com justificativa do @architect)", "align-3": "pass", "align-4": "pass" }
+  },
+  "noInventionAudit": {
+    "result": "quase total",
+    "untraced": [
+      "§3.2-A: 'A conta Vitor · outros projetos também é criada aqui (fatia 0)' — o Vitor decidiu a conta separada, não o momento; o momento cria a contradição de CRIT-8.",
+      "§8: OQ-7, OQ-8, OQ-9, OQ-10 e OQ-11 não existem em requirements.json."
+    ]
+  },
+  "securityReview": {
+    "viewsSecurityInvoker": "coberto para views novas; as 3 views atuais já têm security_invoker (assessment). Falta o teste afirmar isso para TODA view do schema (CRIT-4).",
+    "securityDefinerFunctions": "parcial: só a função de pertencimento é tratada. As funções existentes que gravam em leads, CS e parcelas e podem ser chamadas pela API não foram inventariadas (CRIT-3).",
+    "edgeFunctionsServiceRole": "coberto (conta por mapeamento confiável, nunca do corpo).",
+    "realtime": "não coberto: a spec não diz se a sede atualiza ao vivo (CRIT-5).",
+    "crossAccessGate": "coberto como portão da fatia 4; falta enumerar automaticamente tudo o que a API expõe (CRIT-4) e definir onde roda (OQ-9).",
+    "scriptCredentials": "não coberto: credencial do comando registrar e dos scripts locais (CRIT-6)."
+  },
+  "issues": [
+    {
+      "id": "CRIT-1",
+      "severity": "HIGH",
+      "category": "feasibility",
+      "check": "feas-2",
+      "description": "Migração da conta Cindy sem a invariante 'todo registro tem conta'. Após o passo 1 (conta_id opcional + preenchimento), o index.html congelado continua inserindo leads, vendas, parcelas e CS sem conta_id; Edge Functions e n8n também, até o passo 3. No passo 4 as regras antigas saem e essas linhas ficam invisíveis para a equipe da Cindy. Quebra CON-3, NFR-5 ('zero hora parada') e AC-9.",
+      "location": "spec.md#3.2-D e #5.2 (index.html 'só ajustes mínimos se a migração exigir')",
+      "suggestion": "Escrever a invariante na spec e no plano: (a) a partir do passo 1, DEFAULT ou gatilho BEFORE INSERT carimba conta_id em toda inserção (pela conta do membro autenticado; conta Cindy como padrão de transição para gravações de serviço); (b) conta_id vira NOT NULL antes do passo 4; (c) critério de saída de cada passo: zero linhas com conta_id nulo nas 20 tabelas. Levar ao @architect, porque é desenho de migração.",
+      "autoFixable": false
+    },
+    {
+      "id": "CRIT-2",
+      "severity": "MEDIUM",
+      "category": "feasibility",
+      "check": "feas-2",
+      "description": "A 'volta testada por passo' (NFR-5) não tem onde ser ensaiada: a máquina não roda Supabase local (Docker) e a spec não nomeia outro ambiente nem o backup antes de cada passo.",
+      "location": "spec.md#3.2-D, #6.2 'Migração passo a passo'",
+      "suggestion": "Definir o ambiente de ensaio (branch do Supabase ou projeto de staging com cópia restaurada por pg_dump) e exigir backup antes de cada passo; o ensaio de aplicar e reverter acontece lá antes da produção.",
+      "autoFixable": false
+    },
+    {
+      "id": "CRIT-3",
+      "severity": "MEDIUM",
+      "category": "completeness",
+      "check": "comp-1",
+      "description": "Funções SECURITY DEFINER existentes não inventariadas. As funções que gravam em leads, CS e parcelas (assessment) podem ser chamadas pela API e ignoram RLS; com cliente logado, viram caminho de acesso cruzado.",
+      "location": "spec.md#3.2-A, #5.2 (funções SQL)",
+      "suggestion": "Na fatia 2: listar todas as funções do schema public com prosecdef = true; revogar EXECUTE de anon/public ou acrescentar checagem de conta; incluir essas funções no teste de acesso cruzado.",
+      "autoFixable": false
+    },
+    {
+      "id": "CRIT-4",
+      "severity": "MEDIUM",
+      "category": "completeness",
+      "check": "comp-2",
+      "description": "O teste de acesso cruzado está descrito como 'usuário da conta A lê/escreve na conta B', sem dizer que cobre tudo o que a API expõe. Objeto novo esquecido fica fora do portão.",
+      "location": "spec.md#6.2",
+      "suggestion": "O teste gera a lista de tabelas, views e funções expostas a partir do catálogo do Postgres e falha se algum objeto não tiver checagem de conta; afirma security_invoker em toda view; inclui buckets do Storage, se houver.",
+      "autoFixable": true
+    },
+    {
+      "id": "CRIT-5",
+      "severity": "MEDIUM",
+      "category": "completeness",
+      "check": "comp-1",
+      "description": "Realtime não está decidido. AC-16 diz que 'a sede mostra o novo status', sem dizer quando (ao recarregar, por consulta periódica ou ao vivo). Se usar postgres_changes, a RLS vale; se usar Broadcast/Presence, precisa de política em realtime.messages (research).",
+      "location": "spec.md#3.3, AC-16",
+      "suggestion": "Decidir o modo de atualização da sede e pôr o prazo no AC-16 (ex.: 'em até 30 s'); se houver Realtime, listar a política correspondente e testá-la no acesso cruzado.",
+      "autoFixable": false
+    },
+    {
+      "id": "CRIT-6",
+      "severity": "MEDIUM",
+      "category": "completeness",
+      "check": "comp-1",
+      "description": "Credencial do comando registrar e dos scripts locais (gerente, maestro, hook de commit) não definida. Se usarem service_role na máquina do Vitor, ignoram a RLS, a chave fica em disco e a conta vem de quem chama.",
+      "location": "spec.md#3.2-C, #3.3",
+      "suggestion": "registrar como Edge Function que recebe um token por funcionário de IA, preso a uma conta e com permissão só de inserir eventos; nunca service_role em script local; a conta sai do token, não do corpo.",
+      "autoFixable": false
+    },
+    {
+      "id": "CRIT-7",
+      "severity": "MEDIUM",
+      "category": "feasibility",
+      "check": "feas-4",
+      "description": "FR-15/AC-15 ('chega ao calendário e ao placar sem novo login') não é atingível com 'link ao painel existente': o painel está em radar-vs.vercel.app (outro domínio, sessão do Supabase não compartilhada) e atrás de senha própria (Basic Auth, story painel-sistema-conteudo AC6).",
+      "location": "spec.md#2.1 FR-15, #3.2-B 'Conteúdo', AC-15",
+      "suggestion": "Para a fatia 1, reescrever o AC-15 como 'um clique leva ao painel; a senha do painel fica salva no aparelho'; integração sem novo login vira item futuro (trazer os dados do painel para /sede). FR-15 é P2, por isso MEDIUM.",
+      "autoFixable": true
+    },
+    {
+      "id": "CRIT-8",
+      "severity": "MEDIUM",
+      "category": "consistency",
+      "check": "con-4",
+      "description": "A conta 'Vitor · outros projetos' nasce na fatia 0, então o Vitor tem duas contas desde o início; mas o seletor de contas só vale na fatia 2 e o conta_id em projetos_* só chega com as 20 tabelas na fatia 2. Também não está dito o que /sede mostra numa conta sem salas.",
+      "location": "spec.md#3.2-A (último item) × #3.2-D (seletor e conta_id)",
+      "suggestion": "Escolher um: (a) criar essa conta na fatia 2; ou (b) trazer conta_id em projetos_frentes/projetos_tarefas e um seletor mínimo para a fatia 0, definindo a tela de uma conta sem sede.",
+      "autoFixable": false
+    },
+    {
+      "id": "CRIT-9",
+      "severity": "MEDIUM",
+      "category": "accuracy",
+      "check": "acc-2",
+      "description": "Recepção (saudação + fila do OK no balcão), órbita e passagens entre salas são decisões do Vitor (rastreáveis pelo Art. IV), mas não têm FR nem AC no requirements.json; as passagens não têm teste.",
+      "location": "spec.md#3.2-B; requirements.json",
+      "suggestion": "Registrar FR-17 (recepção) e FR-18 (passagens só quando houver bloqueado_por entre áreas) com AC em Given/When/Then e um teste unitário da regra da passagem.",
+      "autoFixable": true
+    },
+    {
+      "id": "CRIT-10",
+      "severity": "MEDIUM",
+      "category": "completeness",
+      "check": "comp-2",
+      "description": "Três cenários de aceite não são verificáveis como estão: AC-2 ('o essencial visível sem clicar' sem definição; na órbita só aparecem iniciais, não 'em quê'), AC-7 ('dessaturada em proporção a N' sem fórmula nem teto) e AC-9 ('tudo funciona como antes' sem lista de fluxos).",
+      "location": "spec.md#6.3",
+      "suggestion": "AC-2: listar o essencial por sala (nome, status, pessoas, item travado). AC-7: fórmula (ex.: linear de 0 a 14 dias, com piso de cor). AC-9: roteiro fixo de regressão (criar lead, mover no pipeline, registrar venda e parcela, responder no atendimento, abrir cliente no CS) rodado antes e depois de cada passo.",
+      "autoFixable": true
+    },
+    {
+      "id": "CRIT-11",
+      "severity": "MEDIUM",
+      "category": "feasibility",
+      "check": "feas-3",
+      "description": "Escopo e capacidade: a fatia 1 junta recepção, órbita, passagens, salas, fichas, semana, fila do OK, esfriamento, eventos, registrar e quatro fontes — grande demais para uma story. A máquina do Vitor (6 GB de RAM úteis, 1–2 GB livres em disco) não aguenta bem node_modules e build do app novo; a spec só trata o Docker.",
+      "location": "spec.md#9, #7",
+      "suggestion": "Dividir a fatia 1 em 1a (sede e salas lendo projetos_* + fichas), 1b (eventos + registrar + fontes) e 1c (semana e fila do OK). Build e prévias na Vercel/CI; liberar disco como pré-requisito do spike.",
+      "autoFixable": false
+    },
+    {
+      "id": "CRIT-12",
+      "severity": "MEDIUM",
+      "category": "feasibility",
+      "check": "feas-2",
+      "description": "Órbita no celular de 390px: o protótipo mostra só nome e estado das salas; falta garantir que os fluxos P0 (NFR-2) funcionem nela — áreas de toque, movimento reduzido e leitura por leitor de tela.",
+      "location": "spec.md#3.2-B 'Celular', #7",
+      "suggestion": "Exigir alvo de toque ≥ 44 px por sala, respeitar prefers-reduced-motion e oferecer a mesma informação em lista (alternativa acessível à órbita), testados em 390px.",
+      "autoFixable": true
+    },
+    {
+      "id": "CRIT-13",
+      "severity": "LOW",
+      "category": "consistency",
+      "check": "con-1",
+      "description": "OQ-7 a OQ-11 aparecem só na spec (requirements.json vai até OQ-6); OQ-11 vem antes de OQ-10 na tabela.",
+      "location": "spec.md#8",
+      "suggestion": "Registrar as novas perguntas no requirements.json e ordenar a tabela.",
+      "autoFixable": true
+    },
+    {
+      "id": "CRIT-14",
+      "severity": "LOW",
+      "category": "completeness",
+      "check": "comp-3",
+      "description": "Vite, React, TypeScript e vite-plugin-pwa sem versão.",
+      "location": "spec.md#4.1",
+      "suggestion": "Fixar as versões no fim do spike.",
+      "autoFixable": true
+    },
+    {
+      "id": "CRIT-15",
+      "severity": "LOW",
+      "category": "feasibility",
+      "check": "feas-4",
+      "description": "NFR-4 (2 s em 4G) só é medido depois da fatia 1, e a órbita animada pesa em celular fraco.",
+      "location": "spec.md#2.2 NFR-4, #7",
+      "suggestion": "Definir um orçamento de peso (JS inicial da sede) checado no build desde a fatia 1.",
+      "autoFixable": true
+    }
+  ],
+  "summary": {
+    "highIssues": 1,
+    "mediumIssues": 11,
+    "lowIssues": 3,
+    "autoFixable": 8
+  },
+  "nextAction": "BLOCKED → escalar CRIT-1 (e CRIT-2) ao @architect para fechar o desenho da migração; em seguida @pm revisa a spec (fase 5b) com CRIT-3 a CRIT-15 e o @qa faz a segunda crítica (critique_2), como prevê o pipeline COMPLEX. Não é preciso voltar à coleta de requisitos.",
+  "selfCritique": {
+    "checklistRef": "spec-quality-checklist.md",
+    "notes": "Severidade atribuída pelo impacto real: CRIT-1 é HIGH porque ameaça a operação da Cindy em produção (CON-3). CRIT-7 falha o check feas-4, mas ficou MEDIUM por ser P2 com correção trivial. Fatos conferidos: painel em radar-vs.vercel.app com Basic Auth (story painel-sistema-conteudo); 3 views atuais já com security_invoker (assessment); requirements.json sem OQ-7 a OQ-11."
+  }
+}
