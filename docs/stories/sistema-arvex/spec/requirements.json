@@ -1,0 +1,120 @@
+{
+  "storyId": "sistema-arvex",
+  "gatheredAt": "2026-12-07T00:00:00-03:00",
+  "source": "user",
+  "gatheredBy": "@pm",
+  "elicitationVersion": "2.0",
+  "summary": "Sistema da ARVEX: uma sede onde a empresa trabalha (salas por área, pessoas e funcionários de IA visíveis no que estão fazendo, semana e fila do OK), com contas separadas por cliente (a operação da Cindy vira a primeira conta de cliente). Evolui o arvex-crm em vez de criar um sistema paralelo. Conceito e estética são requisito central: deve parecer um espaço, não um sistema.",
+
+  "functional": [
+    { "id": "FR-1", "priority": "P0", "description": "Ao entrar, a pessoa escolhe em qual conta vai trabalhar (ARVEX ou um cliente). Quem tem acesso a uma conta só entra direto nela.", "rationale": "Vitor: 'você entra no sistema e deve saber em qual conta está'.", "acceptance": ["AC-1"] },
+    { "id": "FR-2", "priority": "P0", "description": "A conta ARVEX é a sede: um espaço com uma sala por área (Oferta, Comercial, Marketing e Social media, Entrega e Clientes, Financeiro, Organização).", "rationale": "Áreas definidas no backlog de 07/12; a ARVEX tem funcionamento interno próprio (conteúdo, venda, entrega).", "acceptance": ["AC-2"] },
+    { "id": "FR-3", "priority": "P0", "description": "Cada sala mostra quem trabalha nela (diretores e funcionários de IA) e no que cada um está trabalhando agora, com status: trabalhando, esperando OK, parado, concluído.", "rationale": "Vitor: 'um lugar onde todos possam ver onde cada um está trabalhando, os agentes e funcionários IA'.", "acceptance": ["AC-3"] },
+    { "id": "FR-4", "priority": "P0", "description": "Cada funcionário de IA tem uma ficha: o que faz, o que entrega, pedidos prontos, o que nunca faz sozinho, rotina com dia e hora, modelo e custo, e status honesto (existente ou desenho não testado).", "rationale": "Molde da ficha do Alan, já aplicado em docs/organizacao/gerente/ficha.md.", "acceptance": ["AC-4"] },
+    { "id": "FR-5", "priority": "P0", "description": "Semana: itens da semana por área e por dono, com status e limite de 5 itens humanos por pessoa. Abre na segunda e fecha na sexta, com os números de cada área.", "rationale": "Rituais propostos para Vitor e Gabriel; reaproveita o módulo Projetos (projetos_frentes, projetos_tarefas).", "acceptance": ["AC-5"] },
+    { "id": "FR-6", "priority": "P1", "description": "Fila do OK por pessoa: o que espera decisão de quem, separado entre 'só você decide' e 'a IA resolve', com aprovação em lote.", "rationale": "Gerente e fila do OK já existem em prévia (tools/maquina/gerente.py).", "acceptance": ["AC-6"] },
+    { "id": "FR-7", "priority": "P1", "description": "Sala parada esfria: a área sem atualização perde cor de forma proporcional aos dias parada.", "rationale": "Melhoria nº 1 combinada em agosto para o Projetos e nunca construída.", "acceptance": ["AC-7"] },
+    { "id": "FR-8", "priority": "P0", "description": "Contas por cliente: cada conta tem as próprias áreas, ligadas ou desligadas a partir de um molde padrão (ex.: Cindy com Comercial, CS e Financeiro; Álvaro com Conteúdo e Entregas).", "rationale": "Vitor: 'dentro de cada cliente existe uma organização de cada área'.", "acceptance": ["AC-8"] },
+    { "id": "FR-9", "priority": "P0", "description": "Os dados atuais do arvex-crm (leads, experts, CS, financeiro, atendimento) migram para a conta Cindy sem interromper a operação dela.", "rationale": "Decisão do Vitor em 07/12: a operação da Cindy vira a conta Cindy.", "acceptance": ["AC-9"] },
+    { "id": "FR-10", "priority": "P0", "description": "O papel é por conta: a mesma pessoa pode ser diretora na ARVEX e ter outro papel na conta de um cliente.", "rationale": "O Gabriel atua na ARVEX e na operação da Cindy.", "acceptance": ["AC-10"] },
+    { "id": "FR-11", "priority": "P0", "description": "O cliente tem login próprio e vê somente a conta dele e as áreas liberadas para ele.", "rationale": "Decisão do Vitor em 07/12: cliente entra também.", "acceptance": ["AC-11"] },
+    { "id": "FR-12", "priority": "P1", "description": "Sala Clientes na sede: um cartão por conta de cliente com o que está sendo feito para ele, quem da ARVEX está nisso, o que está travado e a saúde dos funcionários instalados.", "rationale": "Ver tudo a partir da sede sem entrar em cada conta.", "acceptance": ["AC-12"] },
+    { "id": "FR-13", "priority": "P1", "description": "Chaves (só diretores da ARVEX): criar conta de cliente, convidar pessoa, definir papel e ligar ou desligar áreas.", "rationale": "Decisão de 07/12: o admin é um conjunto de permissões dentro da sede, não um lugar separado.", "acceptance": ["AC-13"] },
+    { "id": "FR-14", "priority": "P2", "description": "Funcionários de IA instalados num cliente moram na conta dele e aparecem resumidos na sala Clientes da sede.", "rationale": "Dois tipos de funcionário: da ARVEX e instalado no cliente.", "acceptance": ["AC-14"] },
+    { "id": "FR-15", "priority": "P2", "description": "A sede dá acesso ao calendário e ao placar de conteúdo (de início, ligando ao Painel do Sistema de Conteúdo existente).", "rationale": "Painel publicado em 07/12 por outra sessão; evita reconstruir.", "acceptance": ["AC-15"] },
+    { "id": "FR-16", "priority": "P0", "description": "Os funcionários de IA (Claude e automações) leem e escrevem na mesma fonte que a sede mostra (status, semana, fila), sem digitação dupla por humanos.", "rationale": "O Notion e o BACKLOG.md morreram por depender de alguém atualizar à mão.", "acceptance": ["AC-16"] }
+  ],
+
+  "acceptance": [
+    { "id": "AC-1", "given": "uma pessoa com acesso às contas ARVEX e Cindy", "when": "ela entra", "then": "vê o seletor de contas e, ao escolher, todo o conteúdo exibido é só da conta escolhida" },
+    { "id": "AC-2", "given": "um diretor na conta ARVEX", "when": "a sede abre", "then": "aparecem as salas das 6 áreas com o essencial de cada uma visível sem clicar" },
+    { "id": "AC-3", "given": "uma tarefa em andamento atribuída a um funcionário de IA", "when": "o diretor abre a sala daquela área", "then": "vê o funcionário, a tarefa e o status atual, e o status bate com a fonte" },
+    { "id": "AC-4", "given": "um funcionário de IA listado numa sala", "when": "o diretor abre a ficha", "then": "vê todos os campos da ficha, e um campo sem informação aparece como pendente, nunca preenchido com suposição" },
+    { "id": "AC-5", "given": "a segunda-feira", "when": "os diretores abrem a semana", "then": "selecionam itens do backlog por área e dono, e o sistema avisa se alguém passar de 5 itens humanos" },
+    { "id": "AC-6", "given": "itens esperando decisão do Gabriel", "when": "ele abre a fila do OK", "then": "vê só os dele e pode aprovar vários de uma vez" },
+    { "id": "AC-7", "given": "uma área sem atualização há N dias", "when": "a sede é exibida", "then": "a sala aparece dessaturada em proporção a N" },
+    { "id": "AC-8", "given": "o molde padrão de áreas", "when": "um diretor cria a conta de um cliente", "then": "a conta nasce com as áreas do molde e ele liga ou desliga cada uma" },
+    { "id": "AC-9", "given": "a migração para a conta Cindy concluída", "when": "a equipe da Cindy usa leads, CS, financeiro e atendimento", "then": "tudo funciona como antes, sem perda de registro, e nada aparece na conta ARVEX" },
+    { "id": "AC-10", "given": "o Gabriel diretor na ARVEX e com papel limitado na conta Cindy", "when": "ele troca de conta", "then": "as permissões mudam conforme o papel naquela conta" },
+    { "id": "AC-11", "given": "um usuário cliente da conta A", "when": "ele tenta ler qualquer dado da conta B, inclusive pela API do banco", "then": "o banco nega o acesso" },
+    { "id": "AC-12", "given": "contas de cliente ativas", "when": "um diretor abre a sala Clientes", "then": "vê um cartão por conta com trabalho em andamento, responsável e travas" },
+    { "id": "AC-13", "given": "um usuário que não é diretor", "when": "procura as chaves", "then": "não as vê e o banco recusa as ações de chave" },
+    { "id": "AC-14", "given": "um funcionário instalado na conta Cindy", "when": "o diretor abre a sala Clientes na sede", "then": "vê o resumo da atividade dele sem os detalhes de construção" },
+    { "id": "AC-15", "given": "a sede", "when": "o diretor vai para Conteúdo", "then": "chega ao calendário e ao placar sem novo login" },
+    { "id": "AC-16", "given": "um funcionário de IA que concluiu uma tarefa", "when": "ele registra a conclusão na fonte", "then": "a sede mostra o novo status sem nenhum humano digitar" }
+  ],
+
+  "nonFunctional": [
+    { "id": "NFR-1", "category": "security", "description": "Isolamento entre contas garantido no banco (regras de acesso por linha), não apenas na interface.", "metric": "teste automatizado: usuário da conta A não lê nem altera nenhuma tabela da conta B; zero chave de serviço no front" },
+    { "id": "NFR-2", "category": "usability", "description": "Celular e computador recebem o mesmo cuidado de design e de função.", "metric": "todos os fluxos P0 completos em 390px e em 1440px de largura" },
+    { "id": "NFR-3", "category": "usability", "description": "Deve parecer um espaço, não um sistema: identidade ARVEX (verde-escuro, marfim, latão, serifa), moderno e bonito.", "metric": "conceito aprovado pelo Vitor no protótipo antes de qualquer código de produção" },
+    { "id": "NFR-4", "category": "performance", "description": "A sede abre rápido também no celular.", "metric": "primeira tela útil em até 2 s numa conexão 4G" },
+    { "id": "NFR-5", "category": "reliability", "description": "A migração da conta Cindy é feita em etapas reversíveis.", "metric": "cada etapa tem plano de volta testado; zero hora de operação da Cindy parada" },
+    { "id": "NFR-6", "category": "usability", "description": "Status honesto: o que não se sabe aparece como desconhecido, nunca inventado.", "metric": "nenhum campo exibido sem origem rastreável na fonte" }
+  ],
+
+  "constraints": [
+    { "id": "CON-1", "type": "technical", "description": "Evoluir o arvex-crm (Supabase: auth e Postgres; deploy na Vercel), com o mesmo login e o mesmo banco. Não criar sistema paralelo.", "impact": "reaproveita usuários, Projetos, financeiro e CS; exige migração para contas" },
+    { "id": "CON-2", "type": "technical", "description": "O front atual é um único index.html com cerca de 6.300 linhas. A estrutura das seções novas é decisão do @architect, sem aumentar o risco de quebrar o que funciona.", "impact": "define stack e organização do front antes da fatia 1" },
+    { "id": "CON-3", "type": "business", "description": "A operação da Cindy está em produção e não pode parar.", "impact": "migração em etapas, com volta" },
+    { "id": "CON-4", "type": "business", "description": "A fonte única de tarefas é o banco (módulo Projetos). O docs/gestao/BACKLOG.md passa a ser cópia.", "impact": "a semana de 07/12 precisa ir para o banco" },
+    { "id": "CON-5", "type": "business", "description": "Mostrar resultado, nunca a construção: o cliente não vê prompts, infraestrutura nem como os funcionários de IA foram feitos.", "impact": "fichas e sala Clientes com nível de detalhe por papel" },
+    { "id": "CON-6", "type": "business", "description": "Quem constrói é o Vitor com IA; a entrega é em fatias, cada uma no ar antes da próxima.", "impact": "ordem: sede (equipe + semana) → contas e migração Cindy → sala Clientes → chaves → funcionários instalados" },
+    { "id": "CON-7", "type": "business", "description": "Seguir a identidade visual da ARVEX usada nos carrosséis (output/branding-arvex/, docs/carrossel-arvex/direcao-visual-v1-proposta.md).", "impact": "insumo da fase de conceito visual" }
+  ],
+
+  "assumptions": [
+    { "id": "ASM-1", "description": "Todos os dados atuais de leads, experts, CS, financeiro e atendimento pertencem à operação Cindy.", "risk": "medium", "risk_if_wrong": "dados da ARVEX iriam para a conta errada", "validation_needed": true },
+    { "id": "ASM-2", "description": "O status 'trabalhando em X' dos funcionários de IA pode ser capturado automaticamente (registros das rotinas, filas, commits, tarefas).", "risk": "high", "risk_if_wrong": "status vira digitação manual e o sistema morre como o Notion", "validation_needed": true },
+    { "id": "ASM-3", "description": "As regras de acesso por linha do Supabase bastam para isolar contas com cliente logado.", "risk": "medium", "risk_if_wrong": "precisaria de outra camada de isolamento", "validation_needed": true },
+    { "id": "ASM-4", "description": "Vitor e Gabriel vão abrir a semana toda segunda e fechar na sexta.", "risk": "high", "risk_if_wrong": "a sede fica bonita e desatualizada", "validation_needed": true }
+  ],
+
+  "domainModel": [
+    { "id": "DM-1", "entity": "Conta", "description": "Unidade isolada de trabalho: a ARVEX (sede) ou um cliente.", "attributes": ["nome", "tipo (arvex|cliente)", "áreas ligadas", "identidade visual opcional"], "relationships": ["has_many Membro", "has_many Area", "has_many FuncionarioIA", "has_many Tarefa"] },
+    { "id": "DM-2", "entity": "Pessoa", "description": "Usuário humano com login.", "attributes": ["nome", "email"], "relationships": ["has_many Membro"] },
+    { "id": "DM-3", "entity": "Membro", "description": "Vínculo de uma pessoa com uma conta e o papel dela ali.", "attributes": ["papel (diretor|equipe|cliente)", "áreas permitidas"], "relationships": ["belongs_to Pessoa", "belongs_to Conta"] },
+    { "id": "DM-4", "entity": "Area", "description": "Sala de uma conta (Comercial, Marketing etc.).", "attributes": ["nome", "ligada", "última atualização"], "relationships": ["belongs_to Conta", "has_many Tarefa", "has_many FuncionarioIA"] },
+    { "id": "DM-5", "entity": "FuncionarioIA", "description": "Agente com ficha; tipo arvex (trabalha para a ARVEX) ou instalado (trabalha na operação do cliente).", "attributes": ["nome", "tipo", "ficha", "status", "rotinas", "modelo e custo"], "relationships": ["belongs_to Conta", "belongs_to Area", "has_many Tarefa"] },
+    { "id": "DM-6", "entity": "Tarefa", "description": "Item de trabalho (hoje projetos_tarefas).", "attributes": ["id curto (ex.: OF-13)", "dono (pessoa ou funcionário IA)", "executor", "tamanho", "status", "bloqueador"], "relationships": ["belongs_to Area", "belongs_to Semana (opcional)"] },
+    { "id": "DM-7", "entity": "Semana", "description": "Seleção de tarefas de segunda a sexta, com fechamento.", "attributes": ["início", "fim", "entregas que definem a semana", "ordem de corte", "fechamento"], "relationships": ["belongs_to Conta", "has_many Tarefa"] },
+    { "id": "DM-8", "entity": "ItemFilaOK", "description": "Pendência que espera decisão de uma pessoa.", "attributes": ["origem (funcionário ou frente)", "o que falta", "urgência", "só você ou IA resolve", "decisão"], "relationships": ["belongs_to Conta", "belongs_to Pessoa"] },
+    { "id": "DM-9", "entity": "Lead / Venda / ClienteCS / Conversa", "description": "Entidades atuais do CRM que passam a pertencer a uma conta.", "attributes": ["conta"], "relationships": ["belongs_to Conta"] }
+  ],
+
+  "interactions": [
+    { "id": "INT-1", "flow": "Entrar", "description": "login → seletor de contas (se houver mais de uma) → sede ou espaço do cliente", "states": ["carregando: marca ARVEX", "erro: mensagem clara e tentar de novo", "vazio: pessoa sem conta vê como pedir acesso"] },
+    { "id": "INT-2", "flow": "Ver a sede", "description": "sede → salas com quem está nelas e status → abrir sala → abrir ficha de um funcionário", "states": ["sala esfriando conforme dias parada", "sala vazia: 'ninguém trabalhando aqui esta semana'"] },
+    { "id": "INT-3", "flow": "Abrir e fechar a semana", "description": "segunda: escolher itens do backlog por área e dono → aviso do teto de 5 → salvar; sexta: marcar o que saiu e registrar números", "states": ["aviso de teto estourado", "itens travados com o bloqueador visível"] },
+    { "id": "INT-4", "flow": "Fila do OK", "description": "abrir a fila → ver itens por urgência → aprovar um ou vários", "states": ["fila vazia: 'nada esperando você'"] },
+    { "id": "INT-5", "flow": "Trocar de conta", "description": "seletor sempre acessível → escolher outra conta → todo o conteúdo muda", "states": ["indicação permanente de qual conta está aberta"] }
+  ],
+
+  "edgeCases": [
+    { "id": "EC-1", "scenario": "Usuário de uma conta tenta acessar dados de outra (pela interface ou pela API).", "handling": "o banco nega; tentativa registrada", "severity": "critical" },
+    { "id": "EC-2", "scenario": "Funcionário de IA sem atualização de status.", "handling": "mostrar 'sem notícia há N dias', nunca inventar status", "severity": "medium" },
+    { "id": "EC-3", "scenario": "Falha numa etapa da migração da conta Cindy.", "handling": "voltar a etapa pelo plano de volta; operação segue no estado anterior", "severity": "critical" },
+    { "id": "EC-4", "scenario": "Pessoa logada sem nenhuma conta.", "handling": "tela explicando como pedir acesso a um diretor", "severity": "low" },
+    { "id": "EC-5", "scenario": "Cliente tenta abrir as chaves ou ver a ficha completa de um funcionário.", "handling": "não exibido; banco recusa", "severity": "high" },
+    { "id": "EC-6", "scenario": "Celular com conexão ruim.", "handling": "a sede carrega o essencial primeiro e indica quando os dados estão desatualizados", "severity": "medium" }
+  ],
+
+  "terminology": [
+    { "term": "Conta", "definition": "Unidade isolada de trabalho: a ARVEX ou um cliente.", "synonyms": ["prédio (metáfora visual)"], "avoid": ["tenant", "workspace", "org"] },
+    { "term": "Sede", "definition": "A conta ARVEX vista como o espaço da empresa trabalhando.", "synonyms": [], "avoid": ["dashboard", "admin"] },
+    { "term": "Sala", "definition": "Área de uma conta (Comercial, Marketing etc.).", "synonyms": ["área"], "avoid": ["módulo", "aba"] },
+    { "term": "Funcionário de IA", "definition": "Agente com ficha, rotina, memória e canal.", "synonyms": [], "avoid": ["bot", "agente (na interface)"] },
+    { "term": "Diretor", "definition": "Sócio dono de uma área na ARVEX (Vitor e Gabriel).", "synonyms": [], "avoid": ["CEO", "admin"] },
+    { "term": "Chaves", "definition": "Permissões de diretor: criar conta, convidar, dar papel, ligar áreas.", "synonyms": [], "avoid": ["painel admin"] },
+    { "term": "Fila do OK", "definition": "Pendências que esperam decisão de uma pessoa.", "synonyms": [], "avoid": ["notificações"] }
+  ],
+
+  "openQuestions": [
+    { "id": "OQ-1", "question": "Como o status 'trabalhando em X' de cada funcionário de IA é capturado automaticamente (fontes e frequência)?", "blocking": true, "blocksProgress": true, "priority": "high", "assignedTo": "@architect" },
+    { "id": "OQ-2", "question": "Stack e organização do front para as seções novas (evoluir o index.html ou separar em app próprio no mesmo login e banco).", "blocking": true, "blocksProgress": true, "priority": "high", "assignedTo": "@architect" },
+    { "id": "OQ-3", "question": "Onde ficam as frentes do Vitor que não são ARVEX (Viziom, Lingrow) e as tarefas da marca pessoal: na conta ARVEX ou numa conta própria?", "blocking": false, "blocksProgress": false, "priority": "medium", "assignedTo": "@pm" },
+    { "id": "OQ-4", "question": "O Viziom (SaaS óptico) já tem estrutura multi-conta reaproveitável?", "blocking": false, "blocksProgress": false, "priority": "medium", "assignedTo": "@architect" },
+    { "id": "OQ-5", "question": "Nome do sistema.", "blocking": false, "blocksProgress": false, "priority": "low", "assignedTo": "@ux-design-expert" },
+    { "id": "OQ-6", "question": "Papel do Gabriel e de cada pessoa da equipe Cindy dentro da conta Cindy.", "blocking": false, "blocksProgress": false, "priority": "medium", "assignedTo": "@pm" }
+  ]
+}
