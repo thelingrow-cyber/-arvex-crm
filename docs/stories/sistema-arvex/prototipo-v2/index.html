@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sede ARVEX — sistema operando</title>
+<meta name="claude:search" content="Protótipo de um sistema de operação de empresa, com menu lateral, prédios por conta e um centro de operação ao vivo. Mostra tarefas andando num quadro de fluxo, um feed de eventos em tempo real, o status de cada funcionário de IA e uma fila de decisões que dá para aprovar. Tudo abre em painel lateral, com busca rápida por atalho de teclado. Visual escuro esverdeado com acento dourado, parecido com um painel de controle de equipe.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side" aria-label="Menu principal"></aside>
+  <div class="main">
+    <header class="top" id="top"></header>
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+</div>
+<nav class="bottom" id="bottom" aria-label="Navegação"></nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Detalhe"></aside>
+<div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-label="Busca rápida"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* =====================================================================
+   DADOS REAIS — semana de 07/12 (docs/semanas/AGENDA-semana-2026-12-07.md,
+   arvex-semana-2026-12-07.md, módulo Projetos do CRM), personas reais dos
+   squads e a ficha do gerente (docs/organizacao/gerente/ficha.md).
+   SIMULAÇÃO — o feed "ao vivo" e o movimento dos cartões são simulados a partir
+   dessas tarefas, sempre marcados com a etiqueta "sim".
+   ===================================================================== */
+const PESSOAS = {
+  VS: { nome: "Vitor", cargo: "Diretor de Produto, Marca e Tecnologia" },
+  GA: { nome: "Gabriel", cargo: "Diretor de Receita (proposto, a combinar)" },
+};
+const IA = {
+  GR: { nome: "Grand", cargo: "Offer Strategist", sala: "oferta", fonte: "squads/comercial/agents/offer-strategist.md", faz: "Desenha e audita ofertas usando o framework $100M: value equation, garantias, bônus, naming e pricing." },
+  CO: { nome: "Costa", cargo: "Pricing Analyst", sala: "oferta", fonte: "squads/financas/agents/pricing-analyst.md", faz: "Precifica ofertas por custo de entrega e margem e simula cenários de ticket, churn e mix." },
+  BL: { nome: "Blake", cargo: "Sales Director", sala: "comercial", fonte: "squads/comercial/agents/sales-director.md", faz: "Orquestra o squad comercial: diagnostica o funil, define metas por closer e mantém os rituais do time." },
+  QU: { nome: "Quill", cargo: "Proposal Writer", sala: "comercial", fonte: "squads/comercial/agents/proposal-writer.md", faz: "Redige propostas comerciais, minutas de contrato e sequências de follow-up pós-envio." },
+  WO: { nome: "Wolf", cargo: "Closer Coach", sala: "comercial", fonte: "squads/comercial/agents/closer-coach.md", faz: "Treina os closers a partir de calls reais: transcrições, roleplays por objeção e talk track de fechamento." },
+  CY: { nome: "Cady", cargo: "SDR Playbook Manager", sala: "comercial", fonte: "squads/comercial/agents/sdr-playbook-manager.md", faz: "Dona do playbook de pré-vendas: cadências, critérios de qualificação e o prompt do agente de atendimento." },
+  NI: { nome: "Nina", cargo: "Social Content Strategist", sala: "marketing", fonte: "squads/marketing/agents/social-content-strategist.md", faz: "Conteúdo orgânico: calendário, roteiros de short-form e repurpose alinhados à marca." },
+  HA: { nome: "Halbert", cargo: "Copy Chief", sala: "marketing", fonte: "squads/marketing/agents/copy-chief.md", faz: "Direct response cross-canal e revisor final de todo o copy da casa." },
+  TE: { nome: "Téo", ini: "TÉ", cargo: "Roteirista de Reels", sala: "marketing", fonte: "squads/conteudo/agents/roteirista.md", faz: "Transforma pauta ou obra em roteiro gravável, no formato do dia e na voz do Vitor." },
+  CA: { nome: "Caio", cargo: "Pauteiro da manhã", sala: "marketing", fonte: "squads/conteudo/agents/pauteiro.md", faz: "Colhe o fato do dia e entrega pauta pronta, com a fonte primária conferida." },
+  BI: { nome: "Bia", cargo: "Analista de referências", sala: "marketing", fonte: "squads/conteudo/agents/analista-referencias.md", faz: "Disseca criadores, mede desempenho e transforma isso em mecânica nomeada e reaproveitável." },
+  RU: { nome: "Rui", cargo: "Editor de vídeo", sala: "entrega", fonte: "squads/conteudo/agents/editor-video.md", faz: "Recebe o take gravado e o roteiro, monta a receita de edição e entrega o vídeo renderizado.", estado: "existente" },
+  LE: { nome: "Ledger", cargo: "Controller", sala: "financeiro", fonte: "squads/financas/agents/controller.md", faz: "Integra vendas e parcelas do CRM, categoriza o caixa, concilia com o extrato e produz o relatório mensal." },
+  GE: { nome: "Gerente", cargo: "Fila do seu OK", sala: "organizacao", fonte: "docs/organizacao/gerente/ficha.md", completo: true },
+};
+const FICHA_GE = {
+  faz: "Lê tudo o que as frentes deixaram esperando pelo Vitor e devolve uma mensagem só, curta, que se lê no celular em 1 minuto: o que só ele decide, o que o gerente resolve se ele deixar, e onde a lista pode estar errada.",
+  entrega: ["Fila do dia: no máximo 7 itens em “Só você decide”, do mais urgente ao menos.", "“Eu resolvo, com o seu ok”: ações pequenas e reversíveis.", "Ressalvas: o que é suposição e o que ele não enxerga.", "Aprovação em lote: uma frase no fim (“Responda pode os 2…”)."],
+  pedidos: ["O que está esperando por mim?", "Só o que vence hoje.", "Junta tudo de conteúdo e me diz o que dá para jogar fora."],
+  nunca: ["Enviar, publicar, pagar, apagar ou mandar mensagem para outra pessoa.", "Inventar pendência ou prazo que não esteja nas fontes.", "Citar dado pessoal (telefone, e-mail, senha, valor de cliente).", "Repetir item já resolvido."],
+  rotina: "Desligada por padrão. Quando ligada: todo dia às 8h, uma mensagem no WhatsApp.",
+  modelo: "Sonnet, via claude -p (tools/maquina/gerente.py)",
+  estado: "existente · em prévia (nada enviado ainda)",
+};
+const SALAS = [
+  { id: "oferta", n: "01", nome: "Oferta", N: 54, desde: "sem decisão desde 14/10", dono: "Vitor, decide junto com o Gabriel", membros: ["VS", "GR", "CO"], ang: -90 },
+  { id: "comercial", n: "02", nome: "Comercial", N: 0, desde: "tarefas abertas hoje", dono: "Gabriel (proposto, a combinar)", membros: ["BL", "QU", "WO", "CY", "VS", "GA"], ang: -30,
+    humano: "Conduzir a call, negociar fora da faixa combinada e prometer o que não estiver na ficha da oferta." },
+  { id: "marketing", n: "03", nome: "Marketing", N: 4, desde: "carrosséis prontos desde 03/12", dono: "Vitor", membros: ["NI", "HA", "TE", "CA", "BI", "VS"], ang: 210 },
+  { id: "entrega", n: "04", nome: "Entrega", N: 4, desde: "última entrega em 03/12", dono: "Vitor na técnica, Gabriel no relacionamento", membros: ["RU", "VS"], ang: 30 },
+  { id: "financeiro", n: "05", nome: "Financeiro", N: null, desde: "ninguém aqui ainda", dono: "Gabriel (proposto, a combinar)", membros: ["LE", "GA"], ang: 90 },
+  { id: "organizacao", n: "06", nome: "Organização", N: 3, desde: "fila do OK em prévia desde 04/12", dono: "Vitor e Gabriel", membros: ["GE", "VS"], ang: 150 },
+];
+const TAREFAS = [
+  { id: "OF-01", sala: "oferta", quem: "VS", t: "Decidir a oferta: porta de entrada, pacote, setup, mensalidade e garantia", st: "ok", d: "porta de entrada, pacote, setup, mensalidade e garantia" },
+  { id: "OF-01", sala: "oferta", quem: "GR", t: "Preparar a folha de decisões sim/não da oferta", st: "fila" },
+  { id: "OF-09", sala: "oferta", quem: "VS", t: "Decidir de onde vem o próximo lead", st: "ok", d: "de onde vêm os 3 primeiros nomes" },
+  { id: "OF-13", sala: "comercial", quem: "BL", t: "Demonstração da operação para a call", st: "fila" },
+  { id: "OF-14", sala: "comercial", quem: "QU", t: "Kit comercial: roteiro da call, proposta e follow-up", st: "travado", bloq: "OF-01" },
+  { id: "OF-15", sala: "comercial", quem: "VS", t: "Marcar e fazer 3 conversas de venda", st: "travado", bloq: "OF-01" },
+  { id: "OF-06", sala: "marketing", quem: "NI", t: "Publicar BIS v7 e Riemann v2 no perfil da ARVEX", st: "andamento" },
+  { id: "OF-16", sala: "marketing", quem: "VS", t: "Aprovar a direção visual e congelar o template do carrossel", st: "ok", d: "BIS v7 e Riemann v2 prontos desde 02–03/12" },
+  { id: "OF-05", sala: "marketing", quem: "HA", t: "Escrever o copy do criativo da oferta", st: "travado", bloq: "OF-01" },
+  { id: "MP-02", sala: "marketing", quem: "TE", t: "Roteiros do lote do plano v2", st: "andamento" },
+  { id: "MP-03", sala: "marketing", quem: "VS", t: "Gravar o lote da semana (quarta)", st: "fila" },
+  { id: "OF-04", sala: "marketing", quem: null, t: "Página de aplicação (destino do link da bio)", st: "travado", bloq: "OF-01" },
+  { id: "OF-18", sala: "entrega", quem: "RU", t: "Edições do Amigo do Carro, sob demanda", st: "andamento" },
+  { id: "OF-19", sala: "entrega", quem: "VS", t: "Combinar a contrapartida com Álvaro e Refletto", st: "ok", d: "preço, números de antes, depoimento ou indicação" },
+  { id: "OF-20", sala: "entrega", quem: null, t: "Escrever o case do Amigo do Carro", st: "travado", bloq: "OF-19" },
+  { id: "OF-21", sala: "organizacao", quem: "VS", t: "Aprovar o formato da fila do OK", st: "ok", d: "prévia do gerente desde 04/12" },
+  { id: "OF-22", sala: "organizacao", quem: "GE", t: "Entender “pode A” e ligar a rotina das 8h", st: "travado", bloq: "OF-21" },
+];
+const EXTRAS = [
+  { k: "x-congelar", t: "Congelar OF-11/12?", d: "vídeo de posicionamento aberto desde 28/09", sala: "marketing" },
+  { k: "x-zernio", t: "Ligar a @arvexcompany no Zernio", d: "conta não ligada; sem ela, post só pelo celular", sala: "marketing" },
+];
+const ENTREGAS = [
+  { t: "Oferta fechada e fonte do lead decidida", ids: ["OF-01", "OF-09"] },
+  { t: "Demonstração e kit comercial prontos", ids: ["OF-13", "OF-14"] },
+  { t: "2 carrosséis publicados no perfil", ids: ["OF-16", "OF-06"] },
+  { t: "3 conversas de venda marcadas", ids: ["OF-15"] },
+];
+const DIAS = [
+  ["Seg 07", ["OF-01", "OF-09", "OF-21"], true], ["Ter 08", ["OF-14", "OF-13", "OF-16", "OF-06", "OF-22", "MP-02"]],
+  ["Qua 09", ["MP-03", "OF-19", "OF-15"]], ["Qui 10", ["OF-13", "OF-06"]], ["Sex 11", ["OF-15"]], ["Sáb 12", []], ["Dom 13", []],
+];
+const PREDIOS = {
+  arvex: { nome: "Sede ARVEX", sub: "a empresa trabalhando", ini: "AR" },
+  cindy: { nome: "Cindy", sub: "conta de cliente", ini: "CI" },
+  outros: { nome: "Vitor · outros projetos", sub: "Lingrow e Viziom", ini: "VO" },
+};
+const COLS = [["afazer", "A fazer", "#75877e"], ["andamento", "Em andamento", "#5fd6e2"], ["ok", "Esperando OK", "#e8b85c"], ["feito", "Feito", "#7fd19c"]];
+
+/* ============ ESTADO ============ */
+const S = { predio: "arvex", sim: true, vista: "fluxo", fSala: "", fPessoa: "", qSala: "", sel: new Set(), drawer: null, predioMenu: false, novo: 0, toque: {}, passo: 0, tick: 0 };
+const T = TAREFAS.map(t => ({ ...t, k: t.id + "-" + (t.quem || "x"), col: t.st === "andamento" ? "andamento" : t.st === "ok" ? "ok" : "afazer", trava: t.st === "travado" ? t.bloq : null, prog: null, nota: null }));
+const X = EXTRAS.map(e => ({ ...e, fim: false }));
+let FEED = [
+  { id: 1, quando: "hoje", quem: null, sala: "organizacao", txt: "Semana 07–13/12 gravada no Projetos, com as 6 áreas como trilhas", real: true },
+  { id: 2, quando: "hoje", quem: null, sala: "organizacao", txt: "Correção de segurança aplicada no CRM: 4 funções fechadas para acesso sem login", real: true },
+  { id: 3, quando: "04/12", quem: "GE", sala: "organizacao", txt: "montou a prévia da fila do OK (nada enviado)", real: true },
+  { id: 4, quando: "03/12", quem: null, sala: "entrega", k: "OF-18-RU", txt: "Vídeo Chevrolet Joy EV entregue ao Amigo do Carro", real: true },
+  { id: 5, quando: "03/12", quem: null, sala: "marketing", k: "OF-06-NI", txt: "Carrossel Riemann v2 pronto para revisão", real: true },
+];
+let fid = 6;
+
+/* ============ SIMULAÇÃO (roteiro plausível sobre as tarefas reais) ============ */
+const SIM = [
+  { quem: "TE", k: "MP-02-TE", txt: "começou o roteiro 3 de 5 do lote da semana", prog: 0.5 },
+  { quem: "GR", k: "OF-01-GR", mover: "andamento", txt: "começou a folha de decisões sim/não da oferta", prog: 0.15 },
+  { quem: "NI", k: "OF-06-NI", txt: "deixou as legendas do BIS v7 e do Riemann v2 prontas", prog: 0.6 },
+  { quem: "RU", k: "OF-18-RU", txt: "achou um bruto novo em Carros/Crus e começou a limpeza", prog: 0.2 },
+  { quem: "CA", sala: "marketing", txt: "separou 3 pautas para a Notícia comentada de amanhã" },
+  { quem: "BL", k: "OF-13-BL", mover: "andamento", txt: "começou o roteiro da demonstração da operação", prog: 0.25 },
+  { quem: "TE", k: "MP-02-TE", txt: "terminou o roteiro 4 de 5", prog: 0.8 },
+  { quem: "GE", sala: "organizacao", txt: () => `atualizou a fila: ${fila().length} decisões esperando você` },
+  { quem: "GR", k: "OF-01-GR", mover: "ok", txt: "entregou a folha de decisões da oferta: esperando você", prog: 1, nota: "folha de decisões pronta para a sessão" },
+  { quem: "RU", k: "OF-18-RU", txt: "renderizou o vídeo e está conferindo o áudio", prog: 0.75 },
+  { quem: "TE", k: "MP-02-TE", mover: "ok", txt: "entregou os 5 roteiros do lote: esperando você", prog: 1, nota: "5 roteiros para aprovar antes da gravação" },
+  { quem: "BI", sala: "marketing", txt: "analisou 4 referências da semana e anotou a mecânica de cada uma" },
+  { quem: "BL", k: "OF-13-BL", txt: "montou a etapa 2 de 4 da demonstração", prog: 0.5 },
+  { quem: "RU", k: "OF-18-RU", mover: "ok", txt: "vídeo do Amigo do Carro pronto: esperando seu OK para enviar", prog: 1, nota: "vídeo pronto para enviar ao cliente" },
+];
+const fila = () => [...T.filter(t => t.col === "ok").map(t => ({ k: t.k, t: t.id + " · " + t.t, d: t.nota || t.d || "", sala: t.sala, quem: t.quem, task: t })), ...X.filter(x => !x.fim)];
+
+/* ============ AJUDAS ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const RM = matchMedia("(prefers-reduced-motion: reduce)");
+const nomeDe = c => c ? (PESSOAS[c] ? PESSOAS[c].nome : IA[c] ? IA[c].nome : c) : "Sistema";
+const sala = id => SALAS.find(s => s.id === id);
+const hora = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+const ini = c => c ? ((IA[c] && IA[c].ini) || c) : "·";
+const N = s => S.toque[s.id] != null ? 0 : s.N;
+const sat = s => { const n = N(s); return n === null ? 0.25 : Math.max(0.25, 1 - n / 14); };
+const I = {
+  op: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
+  salas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  semana: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>',
+  equipe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg>',
+  clientes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-7h6v7"/></svg>',
+  busca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  pausa: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  seta: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg>',
+};
+
+/* status de uma pessoa/funcionário */
+function statusDe(c) {
+  const ts = T.filter(t => t.quem === c && t.col !== "feito");
+  if (c === "VS") return { s: fila().length ? "esperando" : "trabalhando", l: fila().length ? `${fila().length} decisões esperando` : "sem decisões pendentes" };
+  if (c === "GA") return { s: "sem", l: "cargo a combinar" };
+  if (ts.some(t => t.col === "andamento")) return { s: "trabalhando", l: "trabalhando agora", t: ts.find(t => t.col === "andamento") };
+  if (ts.some(t => t.col === "ok")) return { s: "esperando", l: "esperando você", t: ts.find(t => t.col === "ok") };
+  if (ts.some(t => t.trava)) return { s: "parado", l: "parado: espera " + ts.find(t => t.trava).trava, t: ts.find(t => t.trava) };
+  if (ts.length) return { s: "sem", l: "na fila da semana", t: ts[0] };
+  if (FEED.some(e => e.quem === c)) return { s: "sem", l: "sem tarefa aberta" };
+  return { s: "sem", l: "sem notícia" };
+}
+const av = (c, extra = "") => {
+  if (!c) return `<span class="av sys" aria-hidden="true">${I.op.replace('<svg', '<svg width="14" height="14"')}</span>`;
+  const h = !!PESSOAS[c], st = statusDe(c).s;
+  return `<span class="av ${h ? "h" : "ia"} ${extra}" aria-hidden="true">${esc(ini(c))}<i class="sd ${st}"></i></span>`;
+};
+
+/* ============ AÇÕES ============ */
+function evento(e) { FEED.unshift({ id: fid++, quando: hora(), ...e }); S.novo = FEED[0].id; if (e.sala) S.toque[e.sala] = Date.now(); }
+function aprovar(k, silencioso) {
+  const x = X.find(e => e.k === k);
+  if (x) { x.fim = true; evento({ quem: "VS", sala: x.sala, txt: `resolveu: ${x.t}`, ap: true }); if (!silencioso) toast("Resolvido (simulação)"); return; }
+  const t = T.find(e => e.k === k); if (!t) return;
+  t.col = "feito"; t.prog = 1;
+  evento({ quem: "VS", sala: t.sala, k: t.k, txt: `aprovou ${t.id}: ${t.t}`, ap: true });
+  const dono = T.find(e => e.id === t.id && e.quem === "VS");
+  if (!dono || dono.col === "feito") {
+    const deps = T.filter(e => e.trava === t.id);
+    if (deps.length) {
+      deps.forEach(e => { e.trava = null; });
+      evento({ quem: null, sala: t.sala, txt: `${t.id} decidida: ${deps.length} tarefas destravadas (${[...new Set(deps.map(e => e.id))].join(", ")})`, dest: true });
+      deps.filter(e => e.quem && IA[e.quem]).forEach(e => SIM.push({ quem: e.quem, k: e.k, mover: "andamento", txt: "começou: " + e.t, prog: 0.1 }));
+    }
+  }
+  if (!silencioso) toast(`${t.id} aprovada (simulação)`);
+}
+function adiar(k) {
+  const x = X.find(e => e.k === k) || T.find(e => e.k === k);
+  if (!x) return;
+  if (x.col) { x.col = "afazer"; x.nota = "adiado para amanhã"; } else x.fim = true;
+  evento({ quem: "VS", sala: x.sala, k: x.col ? x.k : null, txt: `adiou para amanhã: ${x.t}` });
+  toast("Adiado para amanhã (simulação)");
+}
+function passoSim() {
+  let p = SIM[S.passo];
+  if (!p) {
+    const vivos = T.filter(t => t.col === "andamento");
+    S.tick++;
+    if (S.tick % 2 && vivos.length) { const t = vivos[S.tick % vivos.length]; t.prog = Math.min(0.95, (t.prog || 0.3) + 0.1); evento({ quem: t.quem, sala: t.sala, k: t.k, txt: `avançou em ${t.id}: ${t.t.toLowerCase()}`, sim: true }); }
+    else evento({ quem: "GE", sala: "organizacao", txt: `lembrete: ${fila().length} decisões esperando você`, sim: true });
+    return;
+  }
+  S.passo++;
+  const t = p.k ? T.find(e => e.k === p.k) : null;
+  if (t && t.col === "feito") return passoSim();
+  if (t) { if (p.mover) t.col = p.mover; if (p.prog != null) t.prog = p.prog; if (p.nota) t.nota = p.nota; S.flash = t.k; }
+  evento({ quem: p.quem, sala: t ? t.sala : p.sala, k: t ? t.k : null, txt: typeof p.txt === "function" ? p.txt() : p.txt, sim: true });
+}
+
+/* ============ TELAS ============ */
+const rota = () => (location.hash || "#visao").slice(1);
+function renderSide() {
+  const r = rota(), pr = PREDIOS[S.predio];
+  const menuPredio = S.predioMenu ? `<div class="predio-menu" role="menu">${Object.entries(PREDIOS).map(([id, p]) =>
+    `<button role="menuitem" data-predio="${id}" aria-current="${id === S.predio}"><span class="av sys">${p.ini}</span><span><b>${esc(p.nome)}</b><small>${esc(p.sub)}</small></span></button>`).join("")}</div>` : "";
+  let nav;
+  if (S.predio === "arvex") {
+    const travadas = new Set(T.filter(t => t.trava).map(t => t.sala));
+    nav = `<nav class="nav" aria-label="Seções">
+      <a href="#visao" aria-current="${r === "visao" ? "page" : "false"}">${I.op}Visão geral<span class="ct" style="color:var(--live)">●</span></a>
+      <a href="#salas" aria-current="${r === "salas" ? "page" : "false"}">${I.salas}Salas</a>
+      <div class="salas-nav">${SALAS.map(s => { const n = T.filter(t => t.sala === s.id && t.col !== "feito").length;
+        return `<a href="#sala-${s.id}" aria-current="${r === "sala-" + s.id ? "page" : "false"}" style="padding-left:37px">${esc(s.nome)}${travadas.has(s.id) ? '<i class="dot-trav" title="sala com tarefa travada"></i>' : ""}<span class="heat" title="calor da sala"><i style="width:${Math.round(sat(s) * 100)}%"></i></span><span class="ct">${n}</span></a>`; }).join("")}</div>
+      <a href="#semana" aria-current="${r === "semana" ? "page" : "false"}">${I.semana}Semana</a>
+      <a href="#fila" aria-current="${r === "fila" ? "page" : "false"}">${I.ok}Fila do OK<span class="badge">${fila().length}</span></a>
+      <a href="#funcionarios" aria-current="${r === "funcionarios" ? "page" : "false"}">${I.equipe}Funcionários<span class="ct">${Object.keys(IA).length}</span></a>
+      <a href="#clientes" aria-current="${r === "clientes" ? "page" : "false"}">${I.clientes}Clientes<span class="ct">2</span></a>
+    </nav>`;
+  } else {
+    const ss = S.predio === "cindy" ? ["Comercial", "CS", "Financeiro", "Gestão"] : ["Lingrow", "Viziom"];
+    nav = `<nav class="nav"><div class="nav-sec">${S.predio === "cindy" ? "Salas da conta Cindy" : "Frentes"}</div>${ss.map(n => `<a href="#visao">${I.salas}${n}<span class="ct">—</span></a>`).join("")}</nav>`;
+  }
+  $("#side").innerHTML = `<div class="logo"><b>ARVEX</b><span>sede</span></div>
+    <div class="predio"><button class="predio-bt" data-act="predio" aria-expanded="${S.predioMenu}" aria-haspopup="menu"><span class="pi">${pr.ini}</span><span><small>prédio</small><strong>${esc(pr.nome)}</strong></span>${I.seta.replace('width="14"', 'width="14" style="margin-left:auto;transform:rotate(90deg)"')}</button>${menuPredio}</div>
+    ${nav}
+    <div class="side-foot">${["VS", "GA"].map(c => `<button class="dir" data-drawer="p:${c}">${av(c)}<span><b>${PESSOAS[c].nome}</b><small>${esc(statusDe(c).l)}</small></span></button>`).join("")}</div>`;
+}
+function renderTop() {
+  const r = rota(), pr = PREDIOS[S.predio];
+  const nomes = { visao: "Visão geral", salas: "Salas", semana: "Semana", fila: "Fila do OK", funcionarios: "Funcionários", clientes: "Clientes" };
+  const atual = r.startsWith("sala-") ? `Salas › <b>${esc(sala(r.slice(5))?.nome || "")}</b>` : `<b>${nomes[r] || "Visão geral"}</b>`;
+  $("#top").innerHTML = `<button class="ibt menu-bt" data-act="menu" aria-label="Abrir menu">${I.menu}</button>
+    <div class="crumb">${esc(pr.nome)} › ${S.predio === "arvex" ? atual : "<b>Visão geral</b>"}</div>
+    <button class="busca" data-act="pal" aria-label="Buscar ou ir para">${I.busca}<span>Buscar ou ir para…</span><kbd>Ctrl K</kbd></button>
+    <button class="live ${S.sim ? "" : "off"}" data-act="sim" aria-pressed="${S.sim}" title="${S.sim ? "Pausar simulação" : "Retomar simulação"}"><i class="d"></i><span class="lt">${S.sim ? "ao vivo" : "pausado"}</span><span class="tag-sim">SIM</span></button>`;
+  const b = (h, ic, l, badge) => `<a href="#${h}" aria-current="${r === h ? "page" : "false"}">${ic}${l}${badge ? `<span class="badge">${badge}</span>` : ""}</a>`;
+  $("#bottom").innerHTML = b("visao", I.op, "Ao vivo") + b("salas", I.salas, "Salas") + b("fila", I.ok, "Fila do OK", fila().length) + b("funcionarios", I.equipe, "Equipe") + `<button data-act="menu">${I.menu}Mais</button>`;
+}
+
+function cartao(t) {
+  const sl = sala(t.sala);
+  return `<button class="tc ${t.trava && t.col === "afazer" ? "trav" : ""} ${S.flash === t.k ? "flash" : ""}" data-k="${t.k}" data-drawer="t:${t.k}">
+    <span class="l1"><span class="id">${t.id}</span><span>· ${esc(sl.nome)}</span></span>
+    <span class="tt">${esc(t.t)}</span>
+    ${t.trava ? `<span class="lk">${I.lock}espera ${t.trava}</span>` : ""}
+    ${t.col === "andamento" && t.prog != null ? `<span class="bar"><i style="width:${Math.round(t.prog * 100)}%"></i></span>` : ""}
+    <span class="l3">${av(t.quem)}${esc(t.quem ? nomeDe(t.quem) : "responsável a definir")}${t.nota ? ` · ${esc(t.nota)}` : ""}</span>
+  </button>`;
+}
+function feedHTML(lista) {
+  if (!lista.length) return `<li class="vazio">Nada com esse filtro ainda.</li>`;
+  return lista.slice(0, 40).map(e => {
+    const t = e.k ? T.find(x => x.k === e.k) : null;
+    const tag = e.real ? '<span class="chip-t reg">registro</span>' : e.ap ? '<span class="chip-t ap">você</span>' : '<span class="chip-t sim">sim</span>';
+    const alvo = t ? `t:${t.k}` : e.quem && IA[e.quem] ? `p:${e.quem}` : `s:${e.sala}`;
+    return `<li><button class="ev ${e.id === S.novo && !RM.matches ? "novo" : ""}" data-drawer="${alvo}">${av(e.quem)}<span><p><b>${esc(nomeDe(e.quem) === "Sistema" ? "" : nomeDe(e.quem))}</b> ${esc(e.txt)}</p>
+      <span class="meta"><span class="num">${esc(e.quando)}</span>${t ? `<span class="id">${t.id}</span>` : ""}<span>${esc(sala(e.sala)?.nome || "")}</span>${tag}</span></span></button></li>`;
+  }).join("");
+}
+function travasHTML() {
+  const grupos = {};
+  TAREFAS.filter(t => t.bloq).forEach(t0 => {
+    const t = T.find(x => x.k === t0.id + "-" + (t0.quem || "x"));
+    const de = T.find(x => x.id === t0.bloq).sala, key = de + ">" + t.sala + ">" + t0.bloq;
+    (grupos[key] ||= { de, para: t.sala, por: t0.bloq, ts: [], solta: true });
+    grupos[key].ts.push(t.id); if (t.trava) grupos[key].solta = false;
+  });
+  return Object.values(grupos).map(g => `<button class="trava ${g.solta ? "solta" : ""}" data-drawer="s:${g.para}">
+    <span class="sl">${esc(sala(g.de).nome)}</span><span class="fio" aria-hidden="true"></span><span class="sl">${esc(sala(g.para).nome)}</span>
+    <small>${g.solta ? "liberado:" : "travado:"} ${[...new Set(g.ts)].join(", ")} ${g.solta ? "seguem" : "esperam"} ${g.por}</small></button>`).join("");
+}
+function viewVisao() {
+  const ab = T.filter(t => t.col !== "feito").length, and = T.filter(t => t.col === "andamento").length, tr = T.filter(t => t.trava).length, ok = fila().length;
+  const filtradas = T.filter(t => !S.qSala || t.sala === S.qSala);
+  const fl = FEED.filter(e => (!S.fSala || e.sala === S.fSala) && (!S.fPessoa || e.quem === S.fPessoa));
+  const opSala = (v) => `<option value="">Todas as salas</option>${SALAS.map(s => `<option value="${s.id}" ${v === s.id ? "selected" : ""}>${esc(s.nome)}</option>`).join("")}`;
+  const quem = [...new Set(FEED.map(e => e.quem).filter(Boolean))];
+  const emp = Object.keys(IA).map(c => { const st = statusDe(c); return `<button class="emp" data-drawer="p:${c}">${av(c)}<span><b>${IA[c].nome}</b><small>${esc(IA[c].cargo)}</small></span><span class="agora"><span class="pill ${st.s}"><i></i>${esc(st.l)}</span></span></button>`; }).join("");
+  return `<div class="h1"><h1>Centro de operação</h1><p>Segunda, 07/12 · semana 07–13/12</p>
+      <div class="acoes"><button class="bt" data-act="sim">${S.sim ? I.pausa + "Pausar" : I.play + "Retomar"} simulação</button><a class="bt pri" href="#fila">${I.ok}Decidir (${ok})</a></div></div>
+    <div class="kpis">
+      <a class="kpi" href="#semana"><small>Abertas na semana</small><b>${ab}</b><span>${T.filter(t => t.col === "feito").length} feitas</span></a>
+      <button class="kpi k-and" data-act="qcol" data-c="andamento"><small>Em andamento</small><b>${and}</b><span>${T.filter(t => t.col === "andamento").map(t => t.id).join(" · ") || "nenhuma"}</span></button>
+      <button class="kpi k-trav" data-act="qcol" data-c="trav"><small>Travadas</small><b>${tr}</b><span>${tr ? "a maior trava é a OF-01" : "nenhuma trava"}</span></button>
+      <a class="kpi k-ok" href="#fila"><small>Esperando você</small><b>${ok}</b><span>na fila do OK</span></a>
+    </div>
+    <div class="grid-op">
+      <div style="display:grid;gap:18px">
+        <section class="card"><div class="card-h"><h2>Fluxo da semana</h2><span class="sub">as tarefas andam sozinhas na simulação · clique para abrir</span>
+          <div class="dir-x"><label class="sr" for="qs">Filtrar quadro por sala</label><select class="sel" id="qs" data-f="qSala">${opSala(S.qSala)}</select></div></div>
+          <div class="board" id="board">${COLS.map(([c, l, cor]) => { const ts = filtradas.filter(t => t.col === c);
+            return `<div class="col" data-c="${c}"><div class="col-h"><i style="background:${cor}"></i>${l}<span class="n">${ts.length}</span></div>${ts.map(cartao).join("") || '<div class="vazio">vazio</div>'}</div>`; }).join("")}</div>
+        </section>
+        <section class="card"><div class="card-h"><h2>Funcionários</h2><span class="sub">status ao vivo (simulado) · ${Object.keys(IA).length} de IA</span><div class="dir-x"><a class="bt sm" href="#funcionarios">ver todos</a></div></div>
+          <div class="strip">${emp}</div></section>
+        <section class="card"><div class="card-h"><h2>Travas entre salas</h2><span class="sub">o trabalho que espera outra sala</span></div><div class="travas">${travasHTML()}</div></section>
+      </div>
+      <section class="card feed-card" aria-label="Feed ao vivo"><div class="card-h"><h2>Ao vivo</h2><span class="tag-sim" style="color:var(--live)">SIMULAÇÃO</span><span class="sub" style="margin-left:auto">${FEED.length} eventos</span></div>
+        <div class="filtros"><label class="sr" for="fs">Filtrar feed por sala</label><select class="sel" id="fs" data-f="fSala">${opSala(S.fSala)}</select>
+          <label class="sr" for="fp">Filtrar feed por pessoa</label><select class="sel" id="fp" data-f="fPessoa"><option value="">Todos</option>${quem.map(c => `<option value="${c}" ${S.fPessoa === c ? "selected" : ""}>${esc(nomeDe(c))}</option>`).join("")}</select></div>
+        <ul class="feed" id="feed">${feedHTML(fl)}</ul>
+        <div class="rodape" style="padding:8px 14px;border-top:1px solid var(--line)"><span class="chip-t reg">registro</span>fato real <span class="chip-t sim">sim</span>simulado <span class="chip-t ap">você</span>sua ação</div>
+      </section>
+    </div>`;
+}
+function viewFila() {
+  const f = fila();
+  return `<div class="h1"><h1>Fila do OK</h1><p>O que só você decide. Aprovar move a tarefa e avisa a sala.</p></div>
+    <section class="card">${f.length ? `<ul class="fila">${f.map((x, i) => `<li class="fi" data-fi="${x.k}"><input type="checkbox" aria-label="Selecionar ${esc(x.t)}" data-selk="${x.k}" ${S.sel.has(x.k) ? "checked" : ""}>
+        <span class="tx"><b>${i + 1}. ${esc(x.t)}</b><span>${esc(x.d)}</span><span class="meta">${x.task ? av(x.quem) + esc(nomeDe(x.quem)) + " ·" : ""} ${esc(sala(x.sala)?.nome || "")}</span></span>
+        <span class="ac"><button class="bt sm pri" data-act="aprovar" data-k="${x.k}">${I.ok}Aprovar</button><button class="bt sm" data-act="adiar" data-k="${x.k}">Adiar</button>${x.task ? `<button class="bt sm" data-drawer="t:${x.k}">Abrir</button>` : ""}</span></li>`).join("")}</ul>
+      <div class="lote"><button class="bt" data-act="lote" ${S.sel.size ? "" : "disabled"}>Aprovar selecionados (${S.sel.size})</button><span>como responder “pode 3 e 4” ao gerente</span></div>`
+      : `<div class="vazio" style="padding:48px">Nada esperando você. A simulação traz novos itens quando os funcionários terminarem algo.</div>`}</section>`;
+}
+function viewSalas() {
+  const v = S.vista;
+  const seg = `<div class="seg" role="group" aria-label="Modo de visão">${[["fluxo", "Fluxo"], ["orbita", "Órbita"], ["lista", "Lista"]].map(([k, l]) => `<button data-vista="${k}" aria-pressed="${v === k}">${l}</button>`).join("")}</div>`;
+  let corpo;
+  const cts = s => { const ts = T.filter(t => t.sala === s.id); return { ab: ts.filter(t => t.col !== "feito").length, and: ts.filter(t => t.col === "andamento").length, tr: ts.filter(t => t.trava).length, ok: ts.filter(t => t.col === "ok").length }; };
+  if (v === "fluxo") corpo = `<div class="salas-grid">${SALAS.map(s => { const c = cts(s), n = N(s);
+      return `<a class="sc" href="#sala-${s.id}" style="text-decoration:none;filter:saturate(${sat(s).toFixed(2)})"><span class="glow" style="opacity:${sat(s).toFixed(2)}"></span>
+      <span class="t1"><span class="n">${s.n}</span><b>${esc(s.nome)}</b><span class="pill ${c.tr ? "travado" : (c.and || S.toque[s.id]) ? "andamento" : n === null ? "" : "esperando"}"><i></i>${c.tr ? "travada" : (c.and || S.toque[s.id]) ? "ativa" : n === null ? "fria" : "parada " + n + "d"}</span></span>
+      <span class="cts"><span><b>${c.ab}</b>abertas</span><span><b>${c.and}</b>andando</span><span><b>${c.ok}</b>esperando OK</span><span><b>${c.tr}</b>travadas</span></span>
+      <span class="avs">${s.membros.map(m => av(m)).join("")}</span><span class="desde">${esc(S.toque[s.id] ? "atividade agora (simulação)" : s.desde)}</span></a>`; }).join("")}</div>`;
+  else if (v === "orbita") {
+    const pos = a => ({ x: 50 + 36 * Math.cos(a * Math.PI / 180), y: 50 + 36 * Math.sin(a * Math.PI / 180) });
+    const linhas = [...new Set(T.filter(t => t.trava).map(t => T.find(x => x.id === t.trava).sala + ">" + t.sala))].filter(p => p.split(">")[0] !== p.split(">")[1]).map(p => { const [a, b] = p.split(">"); const A = pos(sala(a).ang), B = pos(sala(b).ang);
+      return `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#f08c6e" stroke-width=".5" stroke-dasharray="1.6 1.2"><animate attributeName="stroke-dashoffset" from="2.8" to="0" dur="1s" repeatCount="indefinite"/></line>`; }).join("");
+    corpo = `<section class="card"><div class="orb"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="rgba(222,240,230,.12)" stroke-width=".3"/><circle cx="50" cy="50" r="12" fill="rgba(217,180,108,.06)" stroke="rgba(217,180,108,.4)" stroke-width=".3"/>${linhas}</svg>
+      <span class="centro">ARVEX</span>${SALAS.map(s => { const p = pos(s.ang), c = cts(s); return `<a class="no" href="#sala-${s.id}" style="left:${p.x}%;top:${p.y}%;text-decoration:none;opacity:${(0.55 + 0.45 * sat(s)).toFixed(2)}"><b>${esc(s.nome)}</b><small>${c.ab} abertas${c.tr ? " · " + c.tr + (c.tr > 1 ? " travadas" : " travada") : ""}</small></a>`; }).join("")}</div>
+      <p class="rodape" style="padding:0 14px 12px">Linhas tracejadas: uma sala esperando outra. Brilho menor: sala parada há mais tempo.</p></section>`;
+  } else corpo = `<section class="card"><table class="tbl stack"><thead><tr><th>Sala</th><th>Dono</th><th class="r">Abertas</th><th class="r">Andando</th><th class="r">Travadas</th><th>Última atividade</th></tr></thead><tbody>${SALAS.map(s => { const c = cts(s);
+      return `<tr class="lk" data-go="sala-${s.id}"><td data-l="Sala"><a href="#sala-${s.id}"><b>${s.n} ${esc(s.nome)}</b></a></td><td data-l="Dono">${esc(s.dono)}</td><td class="r num" data-l="Abertas">${c.ab}</td><td class="r num" data-l="Andando">${c.and}</td><td class="r num" data-l="Travadas">${c.tr}</td><td data-l="Última">${esc(S.toque[s.id] ? "agora (simulação)" : s.desde)}</td></tr>`; }).join("")}</tbody></table></section>`;
+  return `<div class="h1"><h1>Salas</h1><p>6 áreas da ARVEX, cada uma com dono e funcionários.</p><div class="acoes">${seg}</div></div>${corpo}`;
+}
+function viewSala(id) {
+  const s = sala(id); if (!s) return viewVisao();
+  const ts = T.filter(t => t.sala === id);
+  const entra = ts.filter(t => t.trava && T.find(x => x.id === t.trava).sala !== id);
+  const ocup = new Set(ts.filter(t => t.col !== "feito").map(t => t.quem));
+  const mesas = s.membros.map(m => { const minhas = ts.filter(t => t.quem === m && t.col !== "feito"); const st = statusDe(m);
+    return `<button class="mesa" data-drawer="p:${m}"><span class="who">${av(m)}<span><b>${esc(nomeDe(m))}</b><small>${esc(PESSOAS[m] ? PESSOAS[m].cargo : IA[m].cargo)} · ${PESSOAS[m] ? "humano" : "IA"}</small></span></span>
+      ${minhas.length ? minhas.map(t => `<span class="tt"><span class="num" style="color:var(--lata);font-size:11px">${t.id}</span> ${esc(t.t)}</span>`).join("") : `<span class="tt" style="color:var(--mut)">Sem tarefa nesta semana.</span>`}
+      <span class="pill ${st.s}"><i></i>${esc(st.l)}</span></button>`; }).join("");
+  const sem = ts.filter(t => !t.quem && t.col !== "feito").map(t => `<button class="mesa vaga" data-drawer="t:${t.k}"><b>${t.id}</b><span>${esc(t.t)}</span><small>responsável a definir</small></button>`).join("");
+  const mini = FEED.filter(e => e.sala === id).slice(0, 8);
+  return `<div class="h1"><h1>${esc(s.nome)}</h1><p>Dono: ${esc(s.dono)}</p><div class="acoes"><a class="bt sm" href="#salas">Todas as salas</a></div></div>
+    ${entra.length ? `<div class="faixa">${I.lock}<span><b>Sala com trabalho travado:</b> ${[...new Set(entra.map(t => t.id))].join(", ")} esperam ${[...new Set(entra.map(t => t.trava))].join(", ")} (sala ${esc(sala(T.find(x => x.id === entra[0].trava).sala).nome)}).</span><a href="#sala-${T.find(x => x.id === entra[0].trava).sala}">ir à sala →</a></div>` : ""}
+    <div class="sala-top">
+      <section class="card"><div class="card-h"><h2>Mesas</h2><span class="sub">quem está aqui e no que está</span></div><div class="mesas">${mesas}${sem}</div></section>
+      <div style="display:grid;gap:12px">
+        <section class="card"><div class="card-h"><h2>Tarefas da sala</h2></div><div style="padding:10px;display:grid;gap:8px">${ts.map(cartao).join("") || '<div class="vazio">Nenhuma tarefa nesta semana.</div>'}</div></section>
+        <section class="card"><div class="card-h"><h2>Atividade</h2><span class="tag-sim" style="color:var(--live)">SIM</span></div><ul class="feed">${feedHTML(mini)}</ul></section>
+        ${s.humano ? `<div class="humano"><small>O que continua 100% humano</small>${esc(s.humano)}</div>` : ""}
+      </div>
+    </div>`;
+}
+function viewFunc() {
+  const lin = [...Object.keys(PESSOAS), ...Object.keys(IA)].map(c => { const st = statusDe(c); const t = st.t;
+    return `<tr class="lk" data-drawer-row="p:${c}"><td data-l="Nome"><button class="lnk" data-drawer="p:${c}" style="display:flex;gap:10px;align-items:center">${av(c)}${esc(nomeDe(c))}</button></td><td data-l="Cargo">${esc(PESSOAS[c] ? PESSOAS[c].cargo : IA[c].cargo)}</td><td data-l="Sala">${esc(PESSOAS[c] ? "todas" : sala(IA[c].sala).nome)}</td><td data-l="Agora"><span class="pill ${st.s}"><i></i>${esc(st.l)}</span></td><td data-l="Tarefa" class="num">${t ? t.id : "—"}</td><td data-l="Ficha">${IA[c] ? (IA[c].completo ? "completa" : "a preencher") : "—"}</td></tr>`; }).join("");
+  return `<div class="h1"><h1>Funcionários</h1><p>${Object.keys(IA).length} funcionários de IA e 2 diretores. Clique para abrir a ficha.</p></div>
+    <section class="card"><table class="tbl stack"><thead><tr><th>Nome</th><th>Cargo</th><th>Sala</th><th>Agora</th><th>Tarefa</th><th>Ficha</th></tr></thead><tbody>${lin}</tbody></table></section>`;
+}
+function viewSemana() {
+  const feitos = id => { const ts = T.filter(t => t.id === id); return ts.length && ts.every(t => t.col === "feito"); };
+  const ents = ENTREGAS.map(e => { const p = e.ids.filter(feitos).length / e.ids.length;
+    return `<div class="card ent"><span class="ids">${e.ids.join(" · ")}</span><b>${esc(e.t)}</b><span class="prog"><i style="width:${Math.round(p * 100)}%"></i></span><span class="rodape">${Math.round(p * 100)}% concluído</span></div>`; }).join("");
+  const dias = DIAS.map(([d, ids, hoje]) => `<div class="dia ${hoje ? "hoje" : ""}"><h3>${d}${hoje ? " · hoje" : ""}</h3>${[...new Set(ids)].map(id => { const t = T.find(x => x.id === id); return t ? `<button class="${feitos(id) ? "feito" : ""}" data-drawer="t:${t.k}"><span class="id">${id}</span>${esc(t.t)}</button>` : ""; }).join("") || '<span class="rodape">livre</span>'}</div>`).join("");
+  return `<div class="h1"><h1>Semana 07–13/12</h1><p>A semana valeu se essas 4 entregas saírem.</p></div>
+    <div class="entregas">${ents}</div>
+    <section class="card"><div class="card-h"><h2>Dia a dia</h2><span class="sub">da agenda da semana</span></div><div class="dias">${dias}</div></section>
+    <section class="card"><div class="card-h"><h2>Teto de itens só humanos</h2><span class="sub">máximo 5 por pessoa</span></div>
+      <div class="teto"><span>Vitor</span><span class="tr">${[1, 2, 3, 4, 5].map(() => '<i class="on"></i>').join("")}</span><span class="num">5/5</span><span style="margin-left:18px">Gabriel</span><span class="tr">${[1, 2, 3, 4, 5].map(() => "<i></i>").join("")}</span><span class="rodape">a combinar</span></div></section>`;
+}
+function viewClientes() {
+  const li = id => { const t = T.find(x => x.id === id); return t ? `<li><button data-drawer="t:${t.k}"><span class="id">${id}</span>${esc(t.t)}<span class="pill ${t.trava ? "travado" : t.col}" style="margin-left:auto"><i></i>${t.trava ? "travado" : COLS.find(c => c[0] === t.col)[1].toLowerCase()}</span></button></li>` : ""; };
+  return `<div class="h1"><h1>Clientes</h1><p>O que está sendo feito para cada cliente, sem dados pessoais.</p></div>
+    <div class="cl-grid">
+      <section class="card cl"><h3>Amigo do Carro</h3><span class="rodape">cliente de teste · edição de vídeo</span><ul>${li("OF-18")}${li("OF-19")}${li("OF-20")}</ul></section>
+      <section class="card cl"><h3>Refletto</h3><span class="rodape">cliente de teste · anúncios editados</span><ul>${li("OF-19")}</ul></section>
+      <section class="card cl"><h3>Conta Cindy</h3><span class="rodape">prédio próprio · entra na fatia 2</span><p class="rodape" style="font-size:13px">A operação da Cindy (comercial, CS, financeiro) vira uma conta separada. A equipe dela entra só lá.</p><button class="bt" data-predio="cindy">Trocar para o prédio Cindy</button></section>
+    </div>`;
+}
+function viewPredio() {
+  const c = S.predio === "cindy";
+  const salas = c ? ["Comercial", "CS", "Financeiro", "Gestão"] : ["Lingrow", "Viziom"];
+  return `<div class="h1"><h1>${c ? "Prédio Cindy" : "Vitor · outros projetos"}</h1><p>${c ? "Conta de cliente." : "Negócios do Vitor fora da ARVEX."}</p><div class="acoes"><button class="bt" data-predio="arvex">Voltar para a sede ARVEX</button></div></div>
+    <section class="card aviso-predio"><b>${c ? "Os dados da operação da Cindy entram aqui na fatia 2 (migração em 4 passos)." : "As frentes Lingrow e Viziom ficam neste prédio, fora da ARVEX."}</b>
+      <span>${c ? "Só a equipe dela e os diretores da ARVEX entram. Nada da ARVEX aparece aqui, e nada daqui aparece na sede." : "Membros: Vitor e Gabriel. O Viziom pode entrar na ARVEX no futuro, se for decidido."}</span></section>
+    <div class="salas-grid">${salas.map(n => `<div class="sc"><span class="t1"><b>${n}</b><span class="pill"><i></i>sem dados no modelo</span></span><span class="desde">${c ? "dados da conta Cindy · fatia 2" : "tarefas do Projetos (frentes LG e VZ)"}</span></div>`).join("")}</div>`;
+}
+
+/* ============ DRAWER ============ */
+function drawerHTML(d) {
+  const [tp, id] = d.split(":");
+  if (tp === "t") {
+    const t = T.find(x => x.k === id); if (!t) return "";
+    const ev = FEED.filter(e => e.k === t.k).slice(0, 8);
+    return `<div class="dr-h"><span class="av sys num" style="color:var(--lata);width:40px;height:40px">${t.id.split("-")[1]}</span><div><small>${t.id} · ${esc(sala(t.sala).nome)}</small><h2>${esc(t.t)}</h2></div><button class="ibt" data-act="fechar" aria-label="Fechar">${I.x}</button></div>
+      <div class="dr-b"><dl class="kv"><dt>Etapa</dt><dd><span class="pill ${t.trava ? "travado" : t.col}"><i></i>${t.trava ? "travado" : COLS.find(c => c[0] === t.col)[1]}</span></dd>
+        <dt>Responsável</dt><dd>${t.quem ? `<button class="lnk" data-drawer="p:${t.quem}" style="border:0;background:none;padding:0;color:var(--lata2);font-weight:700">${esc(nomeDe(t.quem))}</button>` : "a definir"}</dd>
+        <dt>Sala</dt><dd><a href="#sala-${t.sala}">${esc(sala(t.sala).nome)}</a></dd>
+        ${t.trava ? `<dt>Espera</dt><dd>${t.trava}, na sala ${esc(sala(T.find(x => x.id === t.trava).sala).nome)}</dd>` : ""}
+        ${t.prog != null && t.col === "andamento" ? `<dt>Progresso</dt><dd><span class="prog" style="display:block;margin-top:8px"><i style="width:${Math.round(t.prog * 100)}%;background:var(--and)"></i></span></dd>` : ""}
+        ${t.nota || t.d ? `<dt>Nota</dt><dd>${esc(t.nota || t.d)}</dd>` : ""}</dl>
+        <div class="dr-sec"><h3>Histórico</h3>${ev.length ? `<ul class="mini-feed">${ev.map(e => `<li>${esc(e.quem ? nomeDe(e.quem) + " " : "")}${esc(e.txt)}<small>${esc(e.quando)} · ${e.real ? "registro" : e.ap ? "sua ação" : "simulação"}</small></li>`).join("")}</ul>` : '<p style="color:var(--mut)">Sem eventos ainda.</p>'}</div>
+      </div>${t.col === "ok" ? `<div class="dr-acoes"><button class="bt pri" data-act="aprovar" data-k="${t.k}">${I.ok}Aprovar</button><button class="bt" data-act="adiar" data-k="${t.k}">Adiar</button></div>` : ""}`;
+  }
+  if (tp === "s") { const s = sala(id); return `<div class="dr-h"><span class="av sys num" style="width:40px;height:40px">${s.n}</span><div><small>sala</small><h2>${esc(s.nome)}</h2></div><button class="ibt" data-act="fechar" aria-label="Fechar">${I.x}</button></div>
+      <div class="dr-b"><dl class="kv"><dt>Dono</dt><dd>${esc(s.dono)}</dd><dt>Última</dt><dd>${esc(S.toque[s.id] ? "atividade agora (simulação)" : s.desde)}</dd></dl>
+      <div class="dr-sec"><h3>Tarefas</h3><div style="display:grid;gap:8px">${T.filter(t => t.sala === id).map(cartao).join("")}</div></div></div>
+      <div class="dr-acoes"><a class="bt pri" href="#sala-${id}" data-act="fechar">Abrir a sala</a></div>`; }
+  const c = id, h = !!PESSOAS[c], f = IA[c], st = statusDe(c);
+  const ev = FEED.filter(e => e.quem === c).slice(0, 8);
+  const pend = (x = "a preencher") => `<span class="pendente">${x}</span>`;
+  const lista = a => a ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : pend();
+  const ficha = h ? `<div class="dr-sec"><h3>Cargo</h3><p>${esc(PESSOAS[c].cargo)}</p></div><div class="dr-sec"><h3>Tarefas da semana</h3><div style="display:grid;gap:8px">${T.filter(t => t.quem === c).map(cartao).join("") || '<p style="color:var(--mut)">Nenhuma ainda.</p>'}</div></div>`
+    : `<div class="dr-sec"><h3>O que faz</h3><p>${esc(f.completo ? FICHA_GE.faz : f.faz)}</p><span class="fonte">fonte: ${esc(f.fonte)}</span></div>
+       <div class="dr-sec"><h3>No dia a dia, entrega</h3>${f.completo ? lista(FICHA_GE.entrega) : pend()}</div>
+       <div class="dr-sec"><h3>Pedidos prontos</h3>${f.completo ? lista(FICHA_GE.pedidos.map(p => "“" + p + "”")) : pend()}</div>
+       <div class="dr-sec"><h3>O que nunca faz sozinho</h3>${f.completo ? lista(FICHA_GE.nunca) : pend()}</div>
+       <dl class="kv"><dt>Rotina</dt><dd>${f.completo ? esc(FICHA_GE.rotina) : pend()}</dd><dt>Modelo</dt><dd>${f.completo ? esc(FICHA_GE.modelo) : pend()}</dd><dt>Custo</dt><dd>${pend()}</dd><dt>Status</dt><dd>${f.completo ? esc(FICHA_GE.estado) : f.estado ? "existente" : "desenho, não testado"}</dd></dl>`;
+  return `<div class="dr-h">${av(c)}<div><small>${h ? "diretor" : "funcionário de IA · " + esc(sala(f.sala).nome)}</small><h2>${esc(nomeDe(c))}${h ? "" : " · " + esc(f.cargo)}</h2></div><button class="ibt" data-act="fechar" aria-label="Fechar">${I.x}</button></div>
+    <div class="dr-b"><div class="dr-sec"><h3>Agora</h3><span class="pill ${st.s}"><i></i>${esc(st.l)}</span>${st.t ? `<div style="margin-top:8px">${cartao(st.t)}</div>` : ""}</div>${ficha}
+      <div class="dr-sec"><h3>Atividade recente</h3>${ev.length ? `<ul class="mini-feed">${ev.map(e => `<li>${esc(e.txt)}<small>${esc(e.quando)} · ${e.real ? "registro" : e.ap ? "sua ação" : "simulação"}</small></li>`).join("")}</ul>` : '<p style="color:var(--mut)">Sem notícia ainda.</p>'}</div></div>`;
+}
+function renderDrawer() {
+  const d = $("#drawer"), on = !!S.drawer;
+  const sc = d.querySelector(".dr-b")?.scrollTop || 0;
+  if (on) d.innerHTML = drawerHTML(S.drawer);
+  d.classList.toggle("on", on); d.setAttribute("aria-hidden", String(!on));
+  $("#scrim").classList.toggle("on", on || $("#side").classList.contains("on"));
+  const nb = d.querySelector(".dr-b"); if (nb) nb.scrollTop = sc;
+}
+
+/* ============ RENDER + FLIP ============ */
+function render() {
+  const antes = {};
+  if (!RM.matches) document.querySelectorAll("#board .tc[data-k]").forEach(e => antes[e.dataset.k] = e.getBoundingClientRect());
+  const r = rota();
+  renderSide(); renderTop();
+  let html;
+  if (S.predio !== "arvex") html = viewPredio();
+  else if (r === "fila") html = viewFila();
+  else if (r === "salas") html = viewSalas();
+  else if (r.startsWith("sala-")) html = viewSala(r.slice(5));
+  else if (r === "funcionarios") html = viewFunc();
+  else if (r === "semana") html = viewSemana();
+  else if (r === "clientes") html = viewClientes();
+  else html = viewVisao();
+  const fs = $("#feed")?.scrollTop || 0;
+  $("#view").innerHTML = html;
+  const nf = $("#feed"); if (nf) nf.scrollTop = fs;
+  if (!RM.matches) document.querySelectorAll("#board .tc[data-k]").forEach(e => {
+    const a = antes[e.dataset.k]; if (!a) return; const b = e.getBoundingClientRect();
+    const dx = a.left - b.left, dy = a.top - b.top; if (!dx && !dy) return;
+    e.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" });
+  });
+  renderDrawer();
+  S.flash = null; S.novo = 0;
+}
+let tt;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200); }
+
+/* ============ PALETA ============ */
+let palSel = 0, palItens = [];
+function palBase() {
+  const it = [];
+  [["visao", "Visão geral", "ao vivo"], ["salas", "Salas", ""], ["semana", "Semana", ""], ["fila", "Fila do OK", fila().length + " itens"], ["funcionarios", "Funcionários", ""], ["clientes", "Clientes", ""]].forEach(([h, l, d]) => it.push({ g: "Ir para", l, d, go: h }));
+  SALAS.forEach(s => it.push({ g: "Salas", l: "Sala " + s.nome, d: s.dono, go: "sala-" + s.id }));
+  Object.keys(IA).forEach(c => it.push({ g: "Funcionários", l: IA[c].nome + " · " + IA[c].cargo, d: sala(IA[c].sala).nome, dr: "p:" + c }));
+  T.forEach(t => it.push({ g: "Tarefas", l: t.id + " · " + t.t, d: sala(t.sala).nome, dr: "t:" + t.k }));
+  it.push({ g: "Ações", l: S.sim ? "Pausar simulação" : "Retomar simulação", act: "sim" });
+  Object.entries(PREDIOS).forEach(([id, p]) => it.push({ g: "Prédios", l: "Trocar para " + p.nome, act: "predio:" + id }));
+  return it;
+}
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function palRender(q) {
+  palItens = palBase().filter(i => !q || norm(i.l + " " + (i.d || "")).includes(norm(q))).slice(0, 40);
+  palSel = Math.min(palSel, Math.max(0, palItens.length - 1));
+  let g = "";
+  $("#pal-ls").innerHTML = palItens.map((i, n) => { const gh = i.g !== g ? `<li class="gp">${esc(i.g)}</li>` : ""; g = i.g;
+    return gh + `<li><button role="option" aria-selected="${n === palSel}" data-pal="${n}">${esc(i.l)}<span class="h">${esc(i.d || "")}</span></button></li>`; }).join("") || '<li class="vazio">Nada encontrado.</li>';
+  $("#pal-ls [aria-selected=true]")?.scrollIntoView({ block: "nearest" });
+}
+function palAbrir() {
+  const p = $("#pal"); p.hidden = false;
+  p.innerHTML = `<div class="pal-box"><div class="pal-in">${I.busca}<label class="sr" for="pal-q">Buscar</label><input id="pal-q" placeholder="Buscar sala, funcionário, tarefa ou ação…" autocomplete="off"><kbd class="num" style="font-size:11px;color:var(--mut)">Esc</kbd></div>
+    <ul class="pal-ls" id="pal-ls" role="listbox"></ul><div class="pal-ft"><span>↑↓ navegar</span><span>Enter abrir</span><span>Esc fechar</span></div></div>`;
+  palSel = 0; palRender(""); $("#pal-q").focus();
+}
+function palFechar() { $("#pal").hidden = true; }
+function palUsar(n) {
+  const i = palItens[n]; if (!i) return; palFechar();
+  if (i.go) { S.drawer = null; location.hash = i.go; }
+  else if (i.dr) { S.drawer = i.dr; render(); }
+  else if (i.act === "sim") { S.sim = !S.sim; render(); }
+  else if (i.act?.startsWith("predio:")) { S.predio = i.act.slice(7); S.drawer = null; location.hash = "visao"; render(); }
+}
+
+/* ============ EVENTOS ============ */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act],[data-drawer],[data-predio],[data-vista],[data-pal],[data-go],[data-drawer-row]");
+  if (e.target === $("#scrim")) { S.drawer = null; $("#side").classList.remove("on"); render(); return; }
+  if (e.target === $("#pal")) { palFechar(); return; }
+  if (!el) { if (S.predioMenu && !e.target.closest(".predio")) { S.predioMenu = false; render(); } return; }
+  if (el.dataset.pal != null) { palUsar(+el.dataset.pal); return; }
+  if (el.dataset.predio) { S.predio = el.dataset.predio; S.predioMenu = false; S.drawer = null; $("#side").classList.remove("on"); if (location.hash !== "#visao") location.hash = "visao"; render(); toast("Prédio: " + PREDIOS[S.predio].nome); return; }
+  if (el.dataset.vista) { S.vista = el.dataset.vista; render(); return; }
+  if (el.dataset.drawer) { e.preventDefault(); S.drawer = el.dataset.drawer; render(); return; }
+  if (el.dataset.drawerRow && !e.target.closest("a,button")) { S.drawer = el.dataset.drawerRow; render(); return; }
+  if (el.dataset.go && !e.target.closest("a")) { location.hash = el.dataset.go; return; }
+  const a = el.dataset.act;
+  if (a === "predio") { S.predioMenu = !S.predioMenu; render(); }
+  else if (a === "menu") { const s = $("#side"); s.classList.toggle("on"); $("#scrim").classList.toggle("on", s.classList.contains("on")); }
+  else if (a === "pal") palAbrir();
+  else if (a === "sim") { S.sim = !S.sim; toast(S.sim ? "Simulação retomada" : "Simulação pausada"); render(); }
+  else if (a === "fechar") { S.drawer = null; render(); }
+  else if (a === "aprovar") { aprovar(el.dataset.k); S.sel.delete(el.dataset.k); render(); }
+  else if (a === "adiar") { adiar(el.dataset.k); S.sel.delete(el.dataset.k); render(); }
+  else if (a === "lote") { const n = S.sel.size; [...S.sel].forEach(k => aprovar(k, true)); S.sel.clear(); toast(`${n} itens aprovados (simulação)`); render(); }
+  else if (a === "qcol") { S.qSala = ""; location.hash = "visao"; document.getElementById("board")?.scrollIntoView({ behavior: RM.matches ? "auto" : "smooth", block: "start" }); }
+});
+document.addEventListener("change", e => {
+  const f = e.target.dataset.f; if (f) { S[f] = e.target.value; render(); return; }
+  const k = e.target.dataset.selk; if (k) { e.target.checked ? S.sel.add(k) : S.sel.delete(k); render(); }
+});
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#pal").hidden ? palAbrir() : palFechar(); return; }
+  if (!$("#pal").hidden) {
+    if (e.key === "Escape") palFechar();
+    else if (e.key === "ArrowDown") { e.preventDefault(); palSel = Math.min(palSel + 1, palItens.length - 1); palRender($("#pal-q").value); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); palSel = Math.max(palSel - 1, 0); palRender($("#pal-q").value); }
+    else if (e.key === "Enter") { e.preventDefault(); palUsar(palSel); }
+    return;
+  }
+  if (e.key === "Escape" && S.drawer) { S.drawer = null; render(); }
+});
+document.addEventListener("input", e => { if (e.target.id === "pal-q") { palSel = 0; palRender(e.target.value); } });
+addEventListener("hashchange", () => { $("#side").classList.remove("on"); render(); $("#view").focus({ preventScroll: true }); scrollTo(0, 0); });
+
+/* ============ RELÓGIO DA SIMULAÇÃO ============ */
+const parado = new URLSearchParams(location.search).has("parado");
+const vq = new URLSearchParams(location.search).get("vista"); if (vq) S.vista = vq;
+if (parado) S.sim = false;
+setInterval(() => {
+  if (!S.sim || document.hidden || S.predio !== "arvex" || !$("#pal").hidden) return;
+  passoSim(); render();
+}, 3800);
+render();
+/* para capturas: ?passos=N roda N passos da simulação na abertura */
+const ps = +new URLSearchParams(location.search).get("passos") || 0;
+for (let i = 0; i < ps; i++) passoSim();
+if (ps) { const ag = Date.now(); let m = 0; FEED.filter(e => !e.real).forEach(e => { e.quando = new Date(ag - (m += 95000)).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }); }); S.novo = 0; render(); }
+const ab = new URLSearchParams(location.search).get("abrir");
+if (ab) { S.drawer = ab; render(); }
+if (new URLSearchParams(location.search).has("paleta")) palAbrir();
+}
+</script>
+</body>
+</html>
