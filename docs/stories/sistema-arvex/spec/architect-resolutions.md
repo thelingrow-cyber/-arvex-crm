@@ -161,3 +161,69 @@ O hook usa o **token do funcionário atribuído**, lido de `%LOCALAPPDATA%\ARVEX
 - Tarefa nova da ARVEX: o gatilho `conta_da_frente()` aplica o mesmo mapeamento; trilha fora do mapa deixa `area` nula e a tarefa aparece num aviso "sem sala" na sede (nunca numa sala por suposição).
 - A sede, as passagens e o esfriamento usam `area`; a `trilha` continua sendo a ordem de execução dentro da frente.
 - "Financeiro" não tem trilha hoje: a sala existe e aparece fria ("ninguém aqui ainda") até ter tarefa.
+
+---
+
+# Rodada 3 — resoluções para a crítica v3
+
+> Fase 5b, rodada 3 · @architect (Aria) · 07/12/2026
+> Entrada: `critique-3.json` (NEEDS_REVISION 3,8; commit 1028655). Resolve CRIT-24, CRIT-25 e CRIT-27; dá a base técnica da CRIT-26.
+> Conferido no código do CRM atual (`docs/crm/index.html`): o lead é editado por `updateLeadField(id, fields)` (~linha 2060, `update(fields)` genérico, que pode trocar `expert`); a venda por `salvarEditVenda()` (~linha 4932, `expert` em texto livre com `.trim()`); o Projetos lê `projetos_tarefas` com `select('*')` sem filtro em `loadProjetos()` (~linha 5097) e exclui com `.delete().eq('id', id)` em `excluirTarefa()` (~linha 5467), sem conferir quantas linhas saíram.
+
+## CRIT-24 · A conta acompanha a edição do expert enquanto for automática
+
+**Origem da conta passa a ter três valores** (substitui o booleano `conta_por_default` da rodada 2, com o mesmo papel no relatório e no portão):
+- coluna `conta_origem text not null` com `CHECK (conta_origem in ('expert','mae','padrao','explicita'))`:
+  - `expert` = derivada do campo `expert` da própria linha;
+  - `mae` = herdada da linha-mãe (parcela → venda; histórico → lead…);
+  - `padrao` = nenhum dos dois, caiu na conta Cindy;
+  - `explicita` = gravada com `conta_id` pelo gravador (Edge Function/n8n do passo 3, app novo, migração).
+- "Carimbada por padrão" no relatório e no portão (rodada 2) passa a significar `conta_origem in ('expert','mae','padrao')`, isto é, **qualquer conta automática**.
+
+**Normalização do expert** (a venda tem texto livre): `lower(trim(expert))`; `'arvex'` → conta ARVEX; vazio, nulo ou qualquer outro valor → conta Cindy (DEC-2), salvo o que a OQ-14 decidir para `'dr. alex'` e `'outro'`. A mesma função `conta_do_expert(text)` serve ao INSERT, ao UPDATE e ao relatório.
+
+**Gatilhos:**
+1. `carimbar_conta()` (rodada 2) passa a ser `BEFORE INSERT OR UPDATE OF expert`:
+   - INSERT: igual à rodada 2, gravando `conta_origem`.
+   - UPDATE com `NEW.expert IS DISTINCT FROM OLD.expert` e `OLD.conta_origem in ('expert','padrao')`: recalcula `NEW.conta_id := conta_do_expert(NEW.expert)` e `NEW.conta_origem := 'expert'`.
+   - UPDATE com `conta_origem = 'explicita'`: **não muda a conta**; a linha entra no relatório como **divergência** se `conta_do_expert(NEW.expert) <> NEW.conta_id`.
+2. `propagar_conta()` `AFTER UPDATE OF conta_id` nas tabelas-mãe com `expert` (leads, vendas, clientes_cs, agente_sdr — as 4 com a coluna, achado da fase 2): atualiza as linhas-filhas com `conta_origem = 'mae'` e chave estrangeira para a linha alterada. Filhas `explicita` não mudam (viram divergência no relatório se diferirem da mãe). Lista exata de pares mãe → filha fechada no ensaio, a partir das chaves estrangeiras do catálogo.
+- Os gatilhos são `security definer` com `search_path` fixo **só** para a propagação (a filha pode estar fora do que a RLS do editor enxerga); não aceitam conta vinda de parâmetro, só derivam de `expert` e das chaves estrangeiras.
+
+**Relatório diário** (rodada 2) ganha duas consultas:
+- **divergência**: linhas em que `conta_id <> conta_do_expert(expert)` (mãe) ou `conta_id <> conta da mãe` (filha);
+- **mudança de conta** nas últimas 24 h, por tabela, com expert antes e depois (tabela de auditoria `conta_mudancas`, gravada pelo gatilho).
+
+**Portão da fatia 4** (soma ao da rodada 2): **zero divergências** e, nas linhas de conta automática, `conta_id = conta_do_expert(expert)` para toda linha-mãe e `conta_id = conta da mãe` para toda filha — conferido sobre a conta **atual**, não sobre a da criação (era o furo apontado).
+
+**Volta:** passo 1 = remover os dois gatilhos, `conta_origem`, `conta_mudancas`; nada mais muda nas voltas.
+
+**Teste:** lead criado pelo webhook do Respondi sem expert → Cindy (`padrao`); editado no CRM para `ARVEX` → conta ARVEX, `conta_origem = 'expert'`, eventos e parcelas-filhas (`mae`) acompanham; venda com expert `" arvex "` → ARVEX; linha `explicita` com expert editado → conta mantida e divergência no relatório.
+
+## CRIT-25 · Tarefa excluída não volta no Projetos antigo
+
+**Decisão: esconder as excluídas na leitura, pelo banco, sem mexer no `index.html`.**
+- Política `AS RESTRICTIVE FOR SELECT TO authenticated USING (excluido_em IS NULL)` em `projetos_tarefas` (e, por coerência, em `eventos_trabalho` e `fila_ok`). Restritiva soma com E: nenhuma regra atual se amplia; o `select('*')` do Projetos antigo e do app novo passa a não trazer excluídas.
+- O gatilho `BEFORE DELETE` (rodada 2) faz o `UPDATE … SET excluido_em = now()` e cancela o DELETE (`RETURN NULL`). Para o UPDATE interno não depender das políticas de UPDATE nem da visibilidade da linha nova, a função do gatilho é `security definer`, com `search_path` fixo, e só altera `excluido_em` da própria linha: o gatilho só dispara para linhas que **já passaram** pela política de DELETE de quem pediu, então não abre permissão nova.
+- O `.delete()` do Projetos antigo continua sem erro (o PostgREST responde sucesso com 0 linhas removidas; `excluirTarefa()` não confere a contagem) e a recarga logo depois já não traz a tarefa.
+- Realtime: como o assinante não enxerga a linha marcada, ele **não recebe** o UPDATE de exclusão; a sede tira a tarefa na releitura (foco ou a cada 60 s, rodada 1). Fica dentro do AC-16 porque o AC-16 trata de status novo, não de exclusão; registrado na spec.
+- Limpeza física continua só por rotina de manutenção (rodada 2).
+- **Teste de regressão (fatia 0):** excluir uma tarefa no Projetos antigo → recarregar → ela não aparece; no banco a linha existe com `excluido_em` preenchido; o app novo também não a mostra. Confirmar no ensaio o comportamento do `RETURN NULL` com o PostgREST (contagem 0, sem erro).
+- Alternativa descartada: exceção no `index.html` (`.is('excluido_em', null)` nas leituras) — quebra o congelamento em mais de um ponto e esquece leitores futuros.
+
+## CRIT-26 · O gatilho da tarefa também reage à trilha
+
+`conta_da_frente()` passa a `BEFORE INSERT OR UPDATE OF frente, trilha`: a conta continua vindo da frente e a `area` é recalculada pelo mapeamento versionado sempre que a frente **ou** a trilha mudar. Teste: mover uma tarefa OF da trilha Social media para Comercial → `area` vai de Marketing para Comercial.
+
+## CRIT-27 · Regra antecipada: a equipe da Cindy não vê registros da ARVEX no CRM atual
+
+**Viável, sem quebrar o CRM atual, e entra no passo 1 da fatia 2** (não depende de aceite de risco):
+- Função `pode_ver_conta(conta uuid)` (`security definer`, `stable`, `search_path` fixo, `(select auth.uid())`): verdadeiro se a conta **não** é a ARVEX, ou se quem lê é membro da conta ARVEX (`membros`, criados na fatia 0: Vitor e Gabriel, DEC-4).
+- Política `AS RESTRICTIVE FOR SELECT TO authenticated USING (pode_ver_conta(conta_id))` nas 20 tabelas, criada no **mesmo passo 1** em que `conta_id` nasce.
+  - Restritiva soma com E às regras atuais (`is_admin`, `is_cs_or_admin`, `pode_frente`…): para linhas da Cindy nada muda; linhas da ARVEX somem para quem não é membro da ARVEX, mesmo admin da Cindy.
+  - Só `FOR SELECT`: inserir e editar seguem pelas regras atuais. Se alguém da equipe da Cindy trocar um expert para `ARVEX`, a edição passa e a linha some da tela dele na recarga (comportamento esperado; vai para o relatório de mudança de conta).
+  - Edge Functions e n8n usam `service_role` e não são afetados.
+- **Ordem que fecha a janela:** a linha `ARVEX` na constante `EXPERTS` do `index.html` (rodada 2) entra **no mesmo deploy do passo 1, depois** da política, e não antes. Assim nenhum registro da ARVEX é gravado enquanto a equipe da Cindy ainda o enxergaria. (Corrige a rodada 2, que pedia a linha "antes do passo 1".)
+- **Volta:** derrubar a política e a função (arquivo versionado do passo 1).
+- **Teste:** usuário de papel `cs` sem vínculo com a ARVEX não lê nenhum lead, venda, parcela ou cliente de CS com conta ARVEX (0 linhas pela API); Vitor e Gabriel leem; os 7 fluxos do AC-9 seguem iguais para a equipe da Cindy.
+- Risco residual: contagens e somas do `index.html` (dashboard, relatórios do financeiro) feitas no navegador deixam de incluir a ARVEX para a equipe da Cindy — desejado pela DEC-9; para Vitor e Gabriel, os números passam a somar Cindy + ARVEX, como hoje somam tudo. Registrado na spec.

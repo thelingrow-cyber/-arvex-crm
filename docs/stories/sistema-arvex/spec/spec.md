@@ -3,10 +3,10 @@
 > **Story ID:** sistema-arvex
 > **Complexity:** COMPLEX (22/25) — `complexity.json`
 > **Generated:** 2026-12-07 · @pm (Morgan) via spec-write-spec
-> **Status:** Draft (iteração 3, revisada após a crítica v2; aguardando a terceira crítica do @qa, só sobre CRIT-16 a CRIT-23)
-> **Inputs:** `requirements.json` · `complexity.json` · `assessment.md` · `research.json` · `research.md` · `../conceitos/README.md` · `critique.json` · `critique-2.json` · `architect-resolutions.md` (rodadas 1 e 2) · decisões do Vitor em 07/12 (citadas como **[Vitor 07/12]** ou DEC-n)
+> **Status:** Draft (iteração 4, revisada após a crítica v3; aguardando a quarta crítica do @qa, só sobre CRIT-24 a CRIT-28)
+> **Inputs:** `requirements.json` · `complexity.json` · `assessment.md` · `research.json` · `research.md` · `../conceitos/README.md` · `critique.json` · `critique-2.json` · `critique-3.json` · `architect-resolutions.md` (rodadas 1, 2 e 3) · decisões do Vitor em 07/12 (citadas como **[Vitor 07/12]** ou DEC-n)
 
-Legenda de rastreio: cada afirmação traz a origem entre colchetes. `[R]` = `research.json`; `[A]` = `assessment.md`/`complexity.json`; `[C]` = `conceitos/README.md`; `[AR]` = `architect-resolutions.md` (rodada 1); `[AR2]` = rodada 2; `[CRIT-n]` = item da crítica v1 (1–15) ou v2 (16–23).
+Legenda de rastreio: cada afirmação traz a origem entre colchetes. `[R]` = `research.json`; `[A]` = `assessment.md`/`complexity.json`; `[C]` = `conceitos/README.md`; `[AR]` = `architect-resolutions.md` (rodada 1); `[AR2]` = rodada 2; `[AR3]` = rodada 3; `[CRIT-n]` = item da crítica v1 (1–15), v2 (16–23) ou v3 (24–28).
 
 ---
 
@@ -105,7 +105,7 @@ Supabase (projeto arvex-crm, 32 MB)                                   [AR]
 ├─ eventos_trabalho               → "começou / terminou / esperando OK"          [A: OQ-1]
 ├─ semanas, fila_ok               → semana e decisões pendentes                  [A]
 ├─ projetos_frentes/_tarefas      → backlog (fonte única), com conta_id e area na fatia 0 [CON-4; AR: CRIT-8; AR2]
-├─ tabelas atuais (20)            → ganham conta_id + conta_por_default no passo 1 da fatia 2 [A; AR: CRIT-1; AR2: CRIT-16]
+├─ tabelas atuais (20)            → ganham conta_id + conta_origem no passo 1 da fatia 2 [A; AR: CRIT-1; AR2: CRIT-16; AR3: CRIT-24]
 └─ Edge Function registrar-evento → única porta de escrita dos funcionários de IA [AR: CRIT-6]
 
 Supabase arvex-crm-ensaio (ou branch)  → ensaio de cada passo da migração e da volta [AR: CRIT-2]
@@ -130,17 +130,18 @@ CI (GitHub Actions + supabase start)   → teste de acesso cruzado, build e orç
 - Papel de diretor checado em `membros` da conta, não em `profiles` [R].
 - **Três contas criadas aqui** [AR: CRIT-8; DEC-7 revista]: ARVEX (Vitor e Gabriel diretores [DEC-4]), Cindy (só o registro; a migração das 20 tabelas é da fatia 2; a equipe da Cindy só entra nela [DEC-9]) e "Vitor · outros projetos" (Vitor e Gabriel [DEC-3, DEC-8]).
 - `projetos_frentes` e `projetos_tarefas` ganham `conta_id` **aqui**: OF e MP → ARVEX; CD → Cindy; LG, VZ e PS → outros projetos [AR: CRIT-8; DEC-3]. Frente nova sem conta é recusada [AR2: CRIT-17].
-- **Gatilho `conta_da_frente()`** em `projetos_tarefas` (`BEFORE INSERT OR UPDATE OF frente`): a conta da tarefa vem sempre da frente, para o Projetos antigo, os scripts e o app novo, sem mudar nenhum deles [AR2: CRIT-17].
+- **Gatilho `conta_da_frente()`** em `projetos_tarefas` (`BEFORE INSERT OR UPDATE OF frente, trilha`): a conta da tarefa vem sempre da frente, e a `area` é recalculada sempre que a frente **ou a trilha** mudar, para o Projetos antigo, os scripts e o app novo, sem mudar nenhum deles [AR2: CRIT-17; AR3: CRIT-26].
 - **Coluna `area`** em `projetos_tarefas`, separada da `trilha`, com as 6 salas do FR-2 (Oferta, Comercial, Marketing, Entrega e clientes, Financeiro, Organização). Mapeamento versionado: trilhas Marketing e Social media → Marketing; demais trilhas da OF → sala de mesmo nome; toda a frente MP → Marketing (DEC-3); fora da ARVEX → nula. Trilha fora do mapa → área nula e aviso "sem sala" na sede, nunca sala por suposição [AR2: CRIT-18; AC-21].
 - **Regras dos `projetos_*`:** as novas, por conta, entram permissivas ao lado das atuais (`tem_projetos` + `pode_frente`); cada pessoa vê a união. Efeito desejado: o Gabriel, membro de ARVEX e de "outros projetos" (DEC-4, DEC-8), passa a ver OF, MP, LG, VZ e PS; o CD segue pelo escopo antigo até a OQ-6. As regras antigas saem no passo 4 da fatia 2 [AR2: CRIT-17].
-- **Exclusão lógica** em `projetos_tarefas` (`excluido_em`), com gatilho `BEFORE DELETE` que transforma o DELETE do Projetos antigo em marcação, para o Realtime não emitir exclusões sem passar pela RLS [AR2: CRIT-20].
+- **Exclusão lógica** em `projetos_tarefas` (`excluido_em`), com gatilho `BEFORE DELETE` (`security definer`, só altera `excluido_em` da própria linha) que transforma o DELETE do Projetos antigo em marcação, para o Realtime não emitir exclusões sem passar pela RLS [AR2: CRIT-20; AR3: CRIT-25].
+- **Excluída não volta:** política `AS RESTRICTIVE FOR SELECT TO authenticated USING (excluido_em IS NULL)` em `projetos_tarefas` (e depois em `eventos_trabalho` e `fila_ok`). O `select('*')` do Projetos antigo e do app novo deixa de trazer as excluídas, sem mudar o `index.html`; o `.delete()` antigo segue respondendo sucesso [AR3: CRIT-25; AC-22].
 - **Seletor mínimo** de contas; conta sem sede mostra uma tela simples com as frentes e tarefas dela [AR: CRIT-8].
 - App vazio publicado em `/sede` com o orçamento de peso já ligado no build [NFR-4].
 
 **B. Sede (fatia 1a)** — direção visual = conceito C com a órbita; sala aberta do A; ficha na linguagem C/A [DEC-1; C]
 - **Recepção** [FR-17]: saudação do gerente pelo nome e uma frase de estado montada por **modelo de texto fixo, sem IA**, a partir de fatos da fonte. Regras, em ordem, no máximo duas frases [CRIT-22]:
   1. itens na fila do OK da pessoa (n > 0): "A casa está esperando {n} decisão/decisões sua(s)." (da fatia 1c em diante; na 1a, o número vem de tarefas com executor humano e status aberto marcadas como decisão);
-  2. sala mais fria com N ≥ 3: "A sala {Sala} está parada há {N} dias.";
+  2. entre as salas **com histórico**, a mais fria com N ≥ 3: "A sala {Sala} está parada há {N} dias." Sala sem nenhum histórico nunca entra nesta regra (ela só aparece fria na órbita, com "ninguém aqui ainda") [AR3: CRIT-28];
   3. passagem travada: "{Sala X} segura {Sala Y}.";
   4. nada acima: "Tudo andando hoje."
   A fila do OK entra no balcão na fatia 1c.
@@ -161,7 +162,7 @@ CI (GitHub Actions + supabase start)   → teste de acesso cruzado, build e orç
 - Tokens fora do repositório (`%LOCALAPPDATA%\ARVEX\tokens\`); **nunca `service_role` em script local**; gerados e revogados pelo @devops na 1b e pelas chaves dos diretores a partir da fatia 4 [AR: CRIT-6].
 - Primeiras fontes: maestro e gerente, edição de vídeo, radar e hook de commit [A].
 - **Atribuição do commit** [AR2: CRIT-21]: (1) trailer `Funcionario: <slug>` na mensagem; (2) sem trailer, código da tarefa (`[OF-13]`) → `responsavel` da tarefa, se for funcionário de IA; (3) sem nenhum dos dois, nenhum evento (só log local). O hook usa o token **do funcionário atribuído** (`%LOCALAPPDATA%\ARVEX\tokens\<slug>`); sem token na máquina, nenhum evento.
-- **Atualização da sede**: Realtime `postgres_changes` em `eventos_trabalho`, `fila_ok` e `projetos_tarefas`; releitura ao voltar o foco e a cada 60 s com a sede aberta; novo status visível em até 10 s [AR: CRIT-5; AC-16]. As três tabelas usam **exclusão lógica** (`excluido_em`), porque o DELETE no Realtime não passa pela RLS e traz só o id; confirmar o comportamento na documentação durante o spike [AR2: CRIT-20].
+- **Atualização da sede**: Realtime `postgres_changes` em `eventos_trabalho`, `fila_ok` e `projetos_tarefas`; releitura ao voltar o foco e a cada 60 s com a sede aberta; novo status visível em até 10 s [AR: CRIT-5; AC-16]. As três tabelas usam **exclusão lógica** (`excluido_em`), porque o DELETE no Realtime não passa pela RLS e traz só o id; confirmar o comportamento na documentação durante o spike [AR2: CRIT-20]. Como a linha excluída fica invisível pela política restritiva, o assinante não recebe a exclusão em tempo real: a sede tira a tarefa na releitura (foco ou a cada 60 s); o prazo de 10 s do AC-16 vale para status novo, não para exclusão [AR3: CRIT-25].
 
 **D. Semana e fila do OK (fatia 1c)** [FR-5, FR-6, FR-17]
 - Abrir a semana na segunda escolhendo itens do backlog da conta por área e dono; aviso acima de 5 itens humanos por pessoa; fechar na sexta com os números [FR-5].
@@ -170,18 +171,23 @@ CI (GitHub Actions + supabase start)   → teste de acesso cruzado, build e orç
 **E. Contas de cliente e migração Cindy (fatia 2)** [A; AR: CRIT-1, CRIT-2, CRIT-3]
 - Conta Cindy (criada na fatia 0) ganha o molde de áreas: Comercial, CS e Financeiro ligados [FR-8].
 - **Invariante:** do fim do passo 1 em diante, toda linha das 20 tabelas tem `conta_id`, e nenhuma inserção nasce sem ele [AR: CRIT-1].
-- **Carimbo com origem registrada** [AR2: CRIT-16]: sem DEFAULT; gatilho `BEFORE INSERT` `carimbar_conta()` preenche a conta que vier nula e marca `conta_por_default = true`. Derivação: `expert = 'ARVEX'` → ARVEX; outro valor ou vazio → Cindy (DEC-2; "Dr. Alex" e "Outro" pela OQ-14); sem `expert`, a conta da linha-mãe; sem nada, Cindy. O gatilho não usa `auth.uid()` e vale para qualquer gravador, inclusive `service_role`.
-- **Comercial da ARVEX até ter sala própria** [AR2: CRIT-16]: grava no CRM atual com `expert = 'ARVEX'` (uma linha nova na constante `EXPERTS` do `index.html`, única exceção ao congelamento, no ar antes do passo 1). O site da ARVEX (OF-04) e fluxos novos gravam conta explícita pela Edge Function, de mapeamento confiável.
-- **Relatório diário** das linhas carimbadas por padrão (tabela, `expert`, origem, hora) [AR2: CRIT-16].
+- **Carimbo com origem registrada** [AR2: CRIT-16; AR3: CRIT-24]: sem DEFAULT; coluna `conta_origem` (`expert | mae | padrao | explicita`). Gatilho `carimbar_conta()` **`BEFORE INSERT OR UPDATE OF expert`**:
+  - no INSERT, preenche a conta que vier nula. Derivação por `conta_do_expert(lower(trim(expert)))`: `'arvex'` → ARVEX; outro valor ou vazio → Cindy (DEC-2; "Dr. Alex" e "Outro" pela OQ-14); sem `expert`, a conta da linha-mãe (`mae`); sem nada, Cindy (`padrao`). Não usa `auth.uid()` e vale para qualquer gravador, inclusive `service_role`;
+  - no UPDATE do `expert`, enquanto a conta for automática (`expert` ou `padrao`), **recalcula a conta**; conta `explicita` não muda e, se divergir do expert, entra no relatório;
+  - gatilho `propagar_conta()` `AFTER UPDATE OF conta_id` nas 4 tabelas com `expert` leva a conta às linhas-filhas com origem `mae` (pares mãe → filha fechados no ensaio pelas chaves estrangeiras); cada mudança fica em `conta_mudancas`.
+  - "Conta automática" = `conta_origem in ('expert','mae','padrao')`; é o que o relatório e os portões chamavam de "carimbada por padrão".
+- **Comercial da ARVEX até ter sala própria** [AR2: CRIT-16; AR3: CRIT-27]: grava no CRM atual com `expert = 'ARVEX'` (uma linha nova na constante `EXPERTS` do `index.html`, única exceção ao congelamento). A linha entra **no mesmo deploy do passo 1, depois** da regra antecipada abaixo, nunca antes, para nenhum registro da ARVEX existir enquanto a equipe da Cindy ainda o enxergaria.
+- **Regra antecipada: a equipe da Cindy não vê a ARVEX no CRM atual** [AR3: CRIT-27; DEC-9]: no passo 1, política `AS RESTRICTIVE FOR SELECT TO authenticated USING (pode_ver_conta(conta_id))` nas 20 tabelas; `pode_ver_conta` é falsa só para linha da conta ARVEX lida por quem não é membro da ARVEX (membros da fatia 0: Vitor e Gabriel). Soma com E às regras atuais: nada muda para as linhas da Cindy; inserir e editar seguem as regras atuais; Edge Functions e n8n (`service_role`) não são afetados. Efeito colateral desejado: dashboards e somas do `index.html` deixam de contar a ARVEX para a equipe da Cindy [AC-23]. O site da ARVEX (OF-04) e fluxos novos gravam conta explícita pela Edge Function, de mapeamento confiável.
+- **Relatório diário** [AR2: CRIT-16; AR3: CRIT-24]: linhas com conta automática criadas nas últimas 24 h (tabela, `expert`, origem, hora); **mudanças de conta** das últimas 24 h (`conta_mudancas`, expert antes e depois); e **divergências** (conta diferente da que o expert atual daria, ou filha diferente da mãe).
 
 | Passo | O que muda | Carimbo da conta | Critério de saída |
 |---|---|---|---|
-| 1 | `conta_id` + `conta_por_default` nas 20 tabelas e gatilho `carimbar_conta()`; preenchimento das linhas antigas pela DEC-2 e OQ-14; `NOT NULL` ao fim (`CHECK NOT VALID` → `VALIDATE` → `SET NOT NULL`) | gatilho cobre o index.html, Edge Functions e n8n sem mudá-los, registrando a origem | zero nulos + roteiro AC-9 |
+| 1 | `conta_id` + `conta_origem` nas 20 tabelas; gatilhos `carimbar_conta()` (INSERT e UPDATE do expert) e `propagar_conta()`; regra antecipada `pode_ver_conta` (restritiva, SELECT); depois, a linha `ARVEX` em `EXPERTS`; preenchimento das linhas antigas pela DEC-2 e OQ-14; `NOT NULL` ao fim (`CHECK NOT VALID` → `VALIDATE` → `SET NOT NULL`) | gatilho cobre o index.html, Edge Functions e n8n sem mudá-los, registrando a origem | zero nulos + roteiro AC-9 + AC-23 |
 | 2 | regras novas por conta convivendo com as antigas | gatilho | zero nulos + AC-9 + acesso cruzado das tabelas novas |
-| 3 | Edge Functions e n8n gravam `conta_id` explícito, de mapeamento confiável (nunca do corpo) [R] | explícito + gatilho de rede | zero nulos + AC-9 + **7 dias corridos com zero linhas `conta_por_default` nas tabelas gravadas só por Edge Function/n8n** (lista fechada no ensaio) e toda linha carimbada das demais conferida no relatório [AR2: CRIT-16] |
+| 3 | Edge Functions e n8n gravam `conta_id` explícito, de mapeamento confiável (nunca do corpo) [R] | explícito + gatilho de rede | zero nulos + AC-9 + **7 dias corridos com zero linhas de conta automática nas tabelas gravadas só por Edge Function/n8n** (lista fechada no ensaio) e toda linha carimbada das demais conferida no relatório [AR2: CRIT-16] |
 | 4 | retirada das regras antigas (`is_admin`, `is_cs_or_admin`, `pode_frente` …, inclusive as de `projetos_*`) | explícito + gatilho | zero nulos + AC-9 + teste de acesso cruzado completo (§6.2) |
 
-- **Volta:** passo 1 = remover o gatilho e as duas colunas; passos 2 e 4 = recriar/derrubar políticas pelos arquivos versionados; passo 3 = reimplantar a versão anterior das Edge Functions e fluxos n8n, exportados antes [AR: CRIT-1].
+- **Volta:** passo 1 = remover os gatilhos, a regra antecipada, a tabela `conta_mudancas` e as colunas (`conta_id`, `conta_origem`); passos 2 e 4 = recriar/derrubar políticas pelos arquivos versionados; passo 3 = reimplantar a versão anterior das Edge Functions e fluxos n8n, exportados antes [AR: CRIT-1].
 - **Ensaio:** cada passo e a volta rodam antes no projeto `arvex-crm-ensaio` (ou branch do Supabase, se o plano permitir — OQ-13), restaurado por `pg_dump`; backup completo antes de cada passo em produção, guardado fora do repositório [AR: CRIT-2].
 - O carimbo automático fica restrito às tabelas que o index.html ainda grava no portão da fatia 4 e sai de vez quando o index.html deixar de gravar (fora desta spec) [AR2: CRIT-16].
 - **Regra de migração:** registros sem `expert` (435 de 854 leads e valores soltos de `vendas`) vão para a conta Cindy [DEC-2]; `expert = 'Dr. Alex'` e `'Outro'` aguardam a OQ-14.
@@ -194,9 +200,10 @@ CI (GitHub Actions + supabase start)   → teste de acesso cruzado, build e orç
 **G. Chaves e login de cliente (fatia 4)** [FR-11, FR-13]
 - Chaves (criar conta, convidar, dar papel, ligar áreas, gerar e revogar tokens de funcionário) só para membros com papel `diretor` na ARVEX: Vitor e Gabriel [DEC-4; AR: CRIT-6].
 - **Portão:** login de cliente só depois que o teste de acesso cruzado (§6.2) passar no CI [DEC-7; R] **e** [AR2: CRIT-16; AC-20]:
-  - zero linhas carimbadas por padrão, nos últimos 14 dias, cuja conta derivada não seja a Cindy;
+  - zero linhas de conta automática, nos últimos 14 dias, cuja conta não seja a Cindy;
   - carimbo automático restrito às tabelas que o index.html ainda grava; nas demais, `conta_id` nulo é recusado;
-  - toda linha antiga com `conta_por_default = true` revisada uma vez; as que forem da ARVEX mudam de conta.
+  - toda linha antiga com conta automática revisada uma vez; as que forem da ARVEX mudam de conta;
+  - **zero divergências**, conferidas sobre a conta **atual** e não sobre a da criação: em toda linha-mãe de conta automática, `conta_id = conta_do_expert(expert)`; em toda filha, `conta_id` = conta da mãe [AR3: CRIT-24; AC-23].
 
 **H. Funcionários instalados (fatia 5)** [FR-14]
 - Moram na conta do cliente e aparecem resumidos na sala Clientes, sem detalhes de construção [CON-5].
@@ -258,7 +265,7 @@ Diretor abre/fecha semana ──────────────────
 | migrations SQL fatia 0: `contas`, `membros`, função de pertencimento, índices, `conta_id` e `area` em `projetos_*`, gatilho `conta_da_frente()`, mapeamento trilha → sala, exclusão lógica em `projetos_tarefas`, 3 contas | [R; AR: CRIT-8; AR2: CRIT-17, 18, 20] |
 | migrations SQL fatia 1: `funcionarios_ia`, `funcionarios_ia_tokens`, `eventos_trabalho`, `semanas`, `fila_ok`, publicação Realtime | [A; AR: CRIT-5, CRIT-6] |
 | Edge Function `registrar-evento` | FR-16 [AR: CRIT-6] |
-| migrations SQL fatia 2: 4 passos com volta, gatilho `carimbar_conta()`, coluna `conta_por_default` e consulta do relatório diário | [AR: CRIT-1; AR2: CRIT-16] |
+| migrations SQL fatia 2: 4 passos com volta, gatilhos `carimbar_conta()` e `propagar_conta()`, coluna `conta_origem`, tabela `conta_mudancas`, regra antecipada `pode_ver_conta` e consultas do relatório diário (automáticas, mudanças, divergências) | [AR: CRIT-1; AR2: CRIT-16] |
 | `tests/acesso-cruzado/` (pgTAP gerado do catálogo + `excecoes.sql` + teste pela API) | NFR-1 [AR: CRIT-4] |
 | `tests/regressao-cindy/` (roteiro dos 7 fluxos do AC-9) | NFR-5 [CRIT-10] |
 | workflow de CI (testes, build, orçamento de peso) | [CON-8; OQ-9] |
@@ -304,7 +311,11 @@ Diretor abre/fecha semana ──────────────────
 | `registrar-evento` | Edge Function + tokens | token da conta A não grava na conta B; corpo com outra conta é ignorado; token revogado é recusado [AR: CRIT-6] |
 | Migração passo a passo | ensaio + produção | cada passo aplica, passa no critério de saída e reverte no ensaio antes da produção; zero nulos [AR: CRIT-1, CRIT-2] |
 | Regressão Cindy | index.html + Edge Functions | os 7 fluxos do AC-9 antes e depois de cada passo [CRIT-10] |
-| Carimbo com origem | gatilho `carimbar_conta()` | inserção sem conta: `expert='ARVEX'` → ARVEX com `conta_por_default`; vazio → Cindy com `conta_por_default`; com conta explícita → `conta_por_default = false` [AR2: CRIT-16; AC-20] |
+| Carimbo com origem | gatilho `carimbar_conta()` | inserção sem conta: `expert='ARVEX'` → ARVEX com `conta_origem='expert'`; vazio → Cindy (`expert`/`padrao`); com conta explícita → `explicita` [AR2: CRIT-16; AC-20] |
+| Carimbo na edição do expert | `carimbar_conta()` + `propagar_conta()` | lead do Respondi sem expert → Cindy; editado para "ARVEX" → conta ARVEX e filhas `mae` acompanham, mudança em `conta_mudancas`; venda com " arvex " → ARVEX; linha `explicita` editada → conta mantida e divergência no relatório [AR3: CRIT-24; AC-23] |
+| Regra antecipada | `pode_ver_conta` + API | usuário `cs` sem vínculo com a ARVEX lê 0 linhas da conta ARVEX nas 20 tabelas; Vitor e Gabriel leem; os 7 fluxos do AC-9 seguem iguais [AR3: CRIT-27; AC-23] |
+| Excluída não volta | Projetos antigo + `projetos_tarefas` | excluir no board → recarregar → a tarefa não aparece; no banco `excluido_em` preenchido; `.delete()` responde sucesso sem erro; o app novo também não mostra [AR3: CRIT-25; AC-22] |
+| Área segue a trilha | `conta_da_frente()` | mover tarefa OF de Social media para Comercial → `area` de Marketing para Comercial [AR3: CRIT-26] |
 | Conta da tarefa pela frente | gatilho `conta_da_frente()` | tarefa nova em LG → "outros projetos"; mudar de CD para OF → ARVEX; frente sem conta recusada [AR2: CRIT-17] |
 | Exclusão lógica | `projetos_tarefas` + Realtime | DELETE do Projetos antigo vira `excluido_em`; o assinante recebe UPDATE filtrado pela RLS, nunca DELETE de outra conta [AR2: CRIT-20] |
 | `/sede` na Vercel | rewrite + service worker | CRM na raiz segue funcionando; app instala no iPhone [R; spike] |
@@ -425,8 +436,9 @@ Feature: Sistema ARVEX
   Scenario: Carimbo automático auditável e portão do login de cliente (AC-20)
     Given a migração da conta Cindy entre o passo 1 e a fatia 4
     When um registro é gravado sem conta explícita
-    Then o gatilho grava a conta, marca conta_por_default = true e a linha entra no relatório diário
-    And antes do login de cliente há zero linhas carimbadas por padrão, nos últimos 14 dias, que não sejam da Cindy,
+    Then o gatilho grava a conta, registra conta_origem automática e a linha entra no relatório diário
+    And antes do login de cliente há zero linhas de conta automática, nos últimos 14 dias, que não sejam da Cindy,
+        zero divergências entre a conta atual e a do expert atual (ou da mãe),
         e o carimbo fica restrito às tabelas que o index.html ainda grava
 
   Scenario: Sala vem da área, não da trilha (AC-21)
@@ -434,9 +446,22 @@ Feature: Sistema ARVEX
     When a sede monta as salas, as passagens e o esfriamento
     Then todas aparecem na sala Marketing
     And uma tarefa com trilha fora do mapa aparece no aviso "sem sala", nunca numa sala por suposição
+
+  Scenario: Tarefa excluída não volta (AC-22)
+    Given uma tarefa aberta no Projetos antigo
+    When o diretor a exclui pelo board e a tela recarrega
+    Then a tarefa não aparece no Projetos antigo nem na sede
+    And no banco a linha continua com excluido_em preenchido
+
+  Scenario: A conta acompanha o expert e a equipe da Cindy não vê a ARVEX (AC-23)
+    Given um lead que chegou pelo Respondi sem expert (conta Cindy, automática) com um evento registrado
+    When alguém edita o expert para "ARVEX" no CRM atual
+    Then o lead e o evento passam para a conta ARVEX e a mudança aparece no relatório diário
+    And um usuário da equipe da Cindy que não é membro da ARVEX deixa de ver esse lead pela tela e pela API
+    And Vitor e Gabriel continuam vendo o lead
 ```
 
-**NFRs testáveis:** NFR-1 pelo acesso cruzado gerado do catálogo e pelo AC-20; NFR-2 pelos fluxos P0 em 390px e 1440px e AC-19; NFR-3 pela aprovação do Vitor no protótipo; NFR-4 pela medição em 4G após a 1a e pelo orçamento de peso fixado no spike; NFR-5 pelo ensaio com volta e pelo AC-9; NFR-6 pelos testes de status, passagens, recepção e ficha.
+**NFRs testáveis:** NFR-1 pelo acesso cruzado gerado do catálogo, pelo AC-20 e pelo AC-23; NFR-2 pelos fluxos P0 em 390px e 1440px e AC-19; NFR-3 pela aprovação do Vitor no protótipo; NFR-4 pela medição em 4G após a 1a e pelo orçamento de peso fixado no spike; NFR-5 pelo ensaio com volta e pelo AC-9; NFR-6 pelos testes de status, passagens, recepção e ficha.
 
 ---
 
@@ -452,7 +477,9 @@ Quatro funções `security definer` do CRM atual (`registrar_evento_lead`, `move
 |---|---|---|---|
 | Dados de um cliente aparecerem para outro com cliente logado | Med | High | RLS por membros; acesso cruzado gerado do catálogo como portão da fatia 4 [R; AR: CRIT-4] |
 | Registros sem conta somem para a Cindy no passo 4 | Med | High | gatilho de carimbo desde o passo 1, NOT NULL ao fim do passo 1, zero nulos como critério de saída de cada passo [AR: CRIT-1; AR2: CRIT-16] |
-| Registro da ARVEX carimbado como Cindy e exposto à equipe dela na fatia 4 | Med | High | `expert = 'ARVEX'` no CRM atual; `conta_por_default` + relatório diário; portão da fatia 4 com zero linhas não-Cindy carimbadas em 14 dias e revisão das antigas [AR2: CRIT-16] |
+| Registro da ARVEX carimbado como Cindy e exposto à equipe dela | Med | High | `expert = 'ARVEX'` no CRM atual; conta que acompanha a edição do expert, com propagação às filhas; regra antecipada `pode_ver_conta` desde o passo 1 (linha `ARVEX` em `EXPERTS` só depois dela); relatório diário com mudanças e divergências; portão da fatia 4 com zero divergências na conta atual [AR2: CRIT-16; AR3: CRIT-24, CRIT-27] |
+| Tarefa excluída voltar no Projetos antigo (regressão da exclusão lógica) | Med | Med | política restritiva `excluido_em IS NULL` no SELECT; teste de regressão na fatia 0 (AC-22) [AR3: CRIT-25] |
+| Dashboards do CRM atual mudarem de número para a equipe da Cindy | High | Low | efeito desejado (DEC-9): deixam de contar a ARVEX; Vitor e Gabriel seguem vendo o total [AR3: CRIT-27] |
 | Gabriel passa a ver frentes novas no Projetos antigo (união das regras) | High | Low | efeito desejado pelas DEC-4 e DEC-8; documentado; regras antigas saem no passo 4 [AR2: CRIT-17] |
 | Volta de um passo nunca ensaiada | Med | High | projeto de ensaio (ou branch) + backup antes de cada passo [AR: CRIT-2] |
 | Funções `security definer` virando atalho entre contas | Med | High | regra de checagem de conta + teste do catálogo [AR: CRIT-3, CRIT-4] |
@@ -496,27 +523,27 @@ Quatro funções `security definer` do CRM atual (`registrar_evento_lead`, `move
 - [ ] Pré-requisito: story de segurança das 4 funções expostas (§7.1), fora desta spec
 - [ ] Pré-requisito: liberar disco na máquina do Vitor antes do spike [CRIT-11]
 - [ ] Spike de 1 dia: Vite + PWA em `/sede` com deploy de prévia na Vercel, login único e instalação no iPhone; **fixar versões** ao fim [R; CRIT-14]
-- [ ] Fatia 0: `contas`, `membros`, função de pertencimento, índices; 3 contas com membros (DEC-4, DEC-8); `conta_id`, `area`, gatilho `conta_da_frente()` e exclusão lógica em `projetos_*`; seletor mínimo; app vazio em `/sede` com orçamento de peso no build
+- [ ] Fatia 0: `contas`, `membros`, função de pertencimento, índices; 3 contas com membros (DEC-4, DEC-8); `conta_id`, `area`, gatilho `conta_da_frente()` (frente e trilha) e exclusão lógica com política restritiva em `projetos_*`, com o teste de regressão do AC-22; seletor mínimo; app vazio em `/sede` com orçamento de peso no build
 - [ ] Fatia 1a: recepção (saudação e estado), órbita com passagens travadas, salas com o essencial, sala aberta, fichas C/A, esfriamento, clique para Conteúdo, alternativa acessível — lendo `projetos_*`
 - [ ] Fatia 1b: `eventos_trabalho`, `funcionarios_ia_tokens`, `registrar-evento`, fontes (maestro, gerente, edição, radar, hook de commit), Realtime ≤ 10 s
 - [ ] Fatia 1c: semana (abrir/fechar, teto de 5) e fila do OK no balcão com aprovação em lote
-- [ ] Antes do passo 1: linha `ARVEX` em `EXPERTS` no index.html; OQ-14 respondida
-- [ ] Fatia 2: ensaio pronto (OQ-13) → passos 1 a 4 com backup, critério de saída e volta; gatilho de carimbo e relatório diário; regra DEC-2; funções `security definer` com checagem; seletor completo
+- [ ] Antes do passo 1: OQ-14 respondida. A linha `ARVEX` em `EXPERTS` entra **no deploy do passo 1, depois** da regra antecipada [AR3: CRIT-27]
+- [ ] Fatia 2: ensaio pronto (OQ-13) → passos 1 a 4 com backup, critério de saída e volta; gatilhos de carimbo (INSERT e edição do expert) e de propagação, regra antecipada `pode_ver_conta`, relatório diário com mudanças e divergências; regra DEC-2; funções `security definer` com checagem; seletor completo
 - [ ] Fatia 3: sala Clientes
 - [ ] Fatia 4: acesso cruzado gerado do catálogo passando no CI + portão do carimbo (AC-20) → chaves dos diretores (incluindo tokens) → login de cliente
 - [ ] Fatia 5: funcionários instalados no cliente
-- [ ] Testes para FR-1 a FR-18 e AC-1 a AC-21 conforme §6
+- [ ] Testes para FR-1 a FR-18 e AC-1 a AC-23 conforme §6
 - [ ] Documentação: onboarding do login no iPhone; guia de tokens visuais; guia de tokens de funcionário
 
 ---
 
 ## Metadata
 
-- **Generated by:** @pm (Morgan) via spec-write-spec; revisões 5b (rodadas 1 e 2) com @architect (Aria)
-- **Inputs:** requirements.json, complexity.json, assessment.md, research.json, research.md, conceitos/README.md, critique.json, critique-2.json, architect-resolutions.md (rodadas 1 e 2), decisões do Vitor em 07/12 (DEC-1 a DEC-9)
-- **Iteration:** 3
-- **Validação:** 18/18 FR referenciados; 21/21 AC em Given/When/Then; 6/6 NFR com teste; 8/8 CON refletidos (CON-8 agora no requirements.json); 23/23 CRIT tratados (change log); perguntas sem resposta em §8 e no requirements.json.
-- **Próxima fase:** terceira crítica (@qa), só sobre CRIT-16 a CRIT-23
+- **Generated by:** @pm (Morgan) via spec-write-spec; revisões 5b (rodadas 1, 2 e 3) com @architect (Aria)
+- **Inputs:** requirements.json, complexity.json, assessment.md, research.json, research.md, conceitos/README.md, critique.json, critique-2.json, critique-3.json, architect-resolutions.md (rodadas 1, 2 e 3), decisões do Vitor em 07/12 (DEC-1 a DEC-9)
+- **Iteration:** 4
+- **Validação:** 18/18 FR referenciados; 23/23 AC em Given/When/Then; 6/6 NFR com teste; 8/8 CON refletidos; 28/28 CRIT tratados (change log); perguntas sem resposta em §8 e no requirements.json.
+- **Próxima fase:** quarta crítica (@qa), só sobre CRIT-24 a CRIT-28
 
 ---
 
@@ -556,3 +583,15 @@ Quatro funções `security definer` do CRM atual (`registrar_evento_lead`, `move
 | CRIT-23 | LOW | 200 KB virou meta a validar no spike (sem fonte externa); critério principal segue 2 s em 4G; CON-8 no requirements.json | NFR-4, §2.3 |
 
 Também na v3: DEC-8 e DEC-9 registradas; OQ-6 e OQ-7 parcialmente respondidas; **OQ-14 nova** (destino dos registros "Dr. Alex" e "Outro"), que trava o passo 1 da fatia 2.
+
+### v3 → v4 (07/12/2026, após a crítica NEEDS_REVISION 3,8)
+
+| CRIT | Sev. | Como foi tratado | Onde |
+|---|---|---|---|
+| CRIT-24 | MED | `conta_origem` (`expert`, `mae`, `padrao`, `explicita`) no lugar do booleano; `carimbar_conta()` também no UPDATE do expert, recalculando a conta enquanto for automática; expert normalizado (`lower(trim())`); `propagar_conta()` leva a conta às filhas `mae`; `conta_mudancas`; relatório com mudanças e divergências; portão da fatia 4 com zero divergências sobre a conta **atual**; AC-23 | §3.2-E, §3.2-G, §5, §6, §7.2; AR3 |
+| CRIT-25 | MED | Política `AS RESTRICTIVE FOR SELECT … excluido_em IS NULL` em `projetos_tarefas` (e nas tabelas novas): o `select('*')` antigo não traz excluídas, sem mexer no `index.html`; gatilho de exclusão `security definer` só sobre `excluido_em`; exclusão chega à sede na releitura; teste de regressão e AC-22 | §3.2-A, §3.2-C, §6, §7.2, §9; AR3 |
+| CRIT-26 | LOW | `conta_da_frente()` dispara em `UPDATE OF frente, trilha` e recalcula a `area` | §3.2-A, §6.2; AR3 |
+| CRIT-27 | LOW | Regra antecipada no passo 1: `pode_ver_conta` restritiva no SELECT das 20 tabelas esconde a conta ARVEX de quem não é membro dela; a linha `ARVEX` em `EXPERTS` entra no mesmo deploy, depois da regra (corrige a ordem da v3); sem depender de aceite de risco; AC-23 | §3.2-E, §6, §7.2, §9; AR3 |
+| CRIT-28 | LOW | Regra 2 da recepção considera só salas com histórico; sala sem histórico só aparece fria na órbita | §3.2-B |
+
+Também na v4: AC-22 e AC-23 novos no requirements.json; arestas EC-7 e EC-8.

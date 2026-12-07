@@ -49,7 +49,8 @@
       "description": "Semana: itens da semana por área e por dono, com status e limite de 5 itens humanos por pessoa. Abre na segunda e fecha na sexta, com os números de cada área.",
       "rationale": "Rituais propostos para Vitor e Gabriel; reaproveita o módulo Projetos (projetos_frentes, projetos_tarefas).",
       "acceptance": [
-        "AC-5"
+        "AC-5",
+        "AC-22"
       ]
     },
     {
@@ -86,7 +87,8 @@
       "rationale": "Decisão do Vitor em 07/12: a operação da Cindy vira a conta Cindy.",
       "acceptance": [
         "AC-9",
-        "AC-20"
+        "AC-20",
+        "AC-23"
       ]
     },
     {
@@ -104,7 +106,8 @@
       "description": "O cliente tem login próprio e vê somente a conta dele e as áreas liberadas para ele.",
       "rationale": "Decisão do Vitor em 07/12: cliente entra também.",
       "acceptance": [
-        "AC-11"
+        "AC-11",
+        "AC-23"
       ]
     },
     {
@@ -307,6 +310,20 @@
       "when": "a sede monta as salas, as passagens e o esfriamento",
       "then": "usa a coluna area (uma das 6 salas), nunca a trilha; as tarefas da frente MP aparecem na sala Marketing",
       "source": "CRIT-18; DEC-3"
+    },
+    {
+      "id": "AC-22",
+      "given": "uma tarefa aberta no Projetos antigo",
+      "when": "o diretor a exclui pelo board e a tela recarrega",
+      "then": "a tarefa não aparece no Projetos antigo nem na sede; no banco a linha segue com excluido_em preenchido",
+      "source": "CRIT-25; architect-resolutions rodada 3"
+    },
+    {
+      "id": "AC-23",
+      "given": "um lead que chegou pelo Respondi sem expert (conta Cindy, automática) com um evento registrado",
+      "when": "alguém edita o expert para ARVEX no CRM atual",
+      "then": "o lead e o evento passam para a conta ARVEX, a mudança aparece no relatório diário, a equipe da Cindy que não é membro da ARVEX deixa de ver o lead pela tela e pela API, e Vitor e Gabriel continuam vendo",
+      "source": "CRIT-24; CRIT-27; DEC-9; architect-resolutions rodada 3"
     }
   ],
   "nonFunctional": [
@@ -648,6 +665,18 @@
       "id": "EC-6",
       "scenario": "Celular com conexão ruim.",
       "handling": "a sede carrega o essencial primeiro e indica quando os dados estão desatualizados",
+      "severity": "medium"
+    },
+    {
+      "id": "EC-7",
+      "scenario": "Expert de um lead ou venda é editado depois da criação (inclusive texto livre com maiúsculas ou espaços).",
+      "handling": "enquanto a conta for automática, ela é recalculada pelo expert normalizado e propagada às linhas-filhas; conta explícita não muda e vira divergência no relatório (CRIT-24)",
+      "severity": "high"
+    },
+    {
+      "id": "EC-8",
+      "scenario": "Tarefa excluída no Projetos antigo, que lê tudo sem filtro.",
+      "handling": "política restritiva esconde linhas com excluido_em; a tarefa não volta ao recarregar (CRIT-25)",
       "severity": "medium"
     }
   ],
