@@ -1,0 +1,39 @@
+{
+  "storyId": "sistema-arvex",
+  "assessedAt": "2026-12-07T00:00:00-03:00",
+  "assessedBy": "@architect",
+  "result": "COMPLEX",
+  "overridden": false,
+  "dimensions": {
+    "scope": {
+      "score": 5,
+      "notes": "Cross-cutting: app novo da sede + 20 tabelas do banco ganhando conta, 23 funções SQL e as políticas de acesso reescritas, 9 Edge Functions (analyze-meeting, cindy-de-bolso, coach-chat, distill-knowledge, evolution-proxy, ingest-meeting, lembrete-call, respondi-webhook, sdr-webhook), fluxos n8n do agente SDR e scripts de tools/maquina (gerente, maestro). Bem mais de 20 arquivos."
+    },
+    "integration": {
+      "score": 4,
+      "notes": "Supabase Auth com papel por conta, Edge Functions e webhooks externos (Respondi, Kiwify, Evolution/WhatsApp, Meet) que passam a carimbar a conta, n8n, e captura de status vinda de scripts locais e commits. Não é orquestração de sistemas novos, mas toca em todos os existentes."
+    },
+    "infrastructure": {
+      "score": 4,
+      "notes": "Mudança de schema em quase todas as tabelas (conta_id, contas, membros, funcionarios_ia, eventos de trabalho) e migração dos dados para a conta Cindy. Front novo na Vercel sob o mesmo domínio; nenhum servidor novo."
+    },
+    "knowledge": {
+      "score": 4,
+      "notes": "Multi-conta com isolamento por linha e cliente logado é padrão novo neste codebase (hoje zero colunas de conta; papel global em profiles). Stack de front moderna também é nova para o CRM (hoje um index.html vanilla de ~6.300 linhas com supabase-js via CDN). Há base: RLS por frente em projetos (pode_frente) e template tmpl-rls-tenant.sql no AIOX."
+    },
+    "risk": {
+      "score": 5,
+      "notes": "Core do sistema e operação da Cindy em produção (854 leads, 125 parcelas, 40 clientes de CS, atendimento ao vivo). Erro de isolamento com cliente logado expõe dados de terceiros; a auditoria de 23/07 já achou vazamento em view. Migração precisa ser reversível."
+    }
+  },
+  "totalScore": 22,
+  "pipelinePhases": ["gather", "assess", "research", "spec", "critique_1", "revise", "critique_2", "plan"],
+  "flags": [
+    "Requer revisão arquitetural antes de qualquer código (fase plan com @data-engineer para DDL e RLS).",
+    "Quebrar em fatias pequenas: fundação → sede → migração Cindy em etapas → sala Clientes → chaves → login de cliente → funcionários instalados.",
+    "Spike recomendado: isolamento por conta com teste automatizado de acesso cruzado antes de liberar login de cliente.",
+    "ASM-1 não se sustenta sozinha: 435 de 854 leads têm a coluna expert vazia; a regra de migração precisa de decisão humana.",
+    "OQ-1 e OQ-2 são bloqueantes para a fatia da sede; recomendações em assessment.md."
+  ],
+  "estimatedEffort": "3+ dias por fatia; o conjunto é de semanas"
+}
