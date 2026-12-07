@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sede ARVEX — modelo navegável</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<div class="aviso" id="aviso" role="status"></div>
+
+<script>
+/* =====================================================================
+   DADOS — tirados da semana de 07/12 (docs/semanas/AGENDA-semana-2026-12-07.md,
+   arvex-semana-2026-12-07.md), do módulo Projetos do CRM (códigos, trilhas, status)
+   e das personas reais nas pastas de agentes dos squads. O que ainda não existe na fonte está
+   marcado com "exemplo" na tela.
+   ===================================================================== */
+const HOJE = "Segunda, 07/12 · semana 07–13/12";
+
+const PESSOAS = {
+  VS: { nome: "Vitor", tipo: "humano", cargo: "Diretor de Produto, Marca e Tecnologia" },
+  GA: { nome: "Gabriel", tipo: "humano", cargo: "Diretor de Receita (proposto, a combinar)", prop: true },
+};
+
+/* Funcionários de IA. "faz" = papel declarado na persona (fonte entre parênteses).
+   Campos sem fonte ficam null → aparecem como "a preencher". */
+const IA = {
+  GR: { nome: "Grand", cargo: "Offer Strategist", sala: "oferta", fonte: "squads/comercial/agents/offer-strategist.md",
+        faz: "Desenha e audita ofertas usando o framework $100M — value equation, garantias, bônus, naming e pricing." },
+  CO: { nome: "Costa", cargo: "Pricing Analyst", sala: "oferta", fonte: "squads/financas/agents/pricing-analyst.md",
+        faz: "Precifica ofertas por custo de entrega e margem, mede a margem real por expert/oferta e simula cenários de ticket, churn e mix." },
+  BL: { nome: "Blake", cargo: "Sales Director", sala: "comercial", fonte: "squads/comercial/agents/sales-director.md",
+        faz: "Orquestrador do squad comercial — diagnostica o funil, define metas por closer e mantém os rituais do time comercial real." },
+  QU: { nome: "Quill", cargo: "Proposal Writer", sala: "comercial", fonte: "squads/comercial/agents/proposal-writer.md",
+        faz: "Redige propostas comerciais, minutas de contrato e sequências de follow-up pós-envio." },
+  WO: { nome: "Wolf", cargo: "Closer Coach", sala: "comercial", fonte: "squads/comercial/agents/closer-coach.md",
+        faz: "Treina os closers a partir de calls reais — analisa transcrições, cria roleplays por objeção e mantém o talk track de fechamento." },
+  CY: { nome: "Cady", cargo: "SDR Playbook Manager", sala: "comercial", fonte: "squads/comercial/agents/sdr-playbook-manager.md",
+        faz: "Dona do playbook de pré-vendas — cadências de follow-up, critérios de qualificação e o system prompt do agente de IA da Carol." },
+  NI: { nome: "Nina", cargo: "Social Content Strategist", sala: "marketing", fonte: "squads/marketing/agents/social-content-strategist.md",
+        faz: "Conteúdo orgânico — calendário, roteiros de short-form e repurpose alinhados à marca pessoal." },
+  HA: { nome: "Halbert", cargo: "Copy Chief", sala: "marketing", fonte: "squads/marketing/agents/copy-chief.md",
+        faz: "Direct response cross-canal (anúncios, e-mails, VSL, scripts) e revisor final de todo o copy da casa." },
+  TE: { nome: "Téo", ini: "TÉ", cargo: "Roteirista de Reels", sala: "marketing", fonte: "squads/conteudo/agents/roteirista.md",
+        faz: "Transforma pauta ou obra em roteiro gravável, no formato do dia e na voz do Vitor." },
+  CA: { nome: "Caio", cargo: "Pauteiro da manhã", sala: "marketing", fonte: "squads/conteudo/agents/pauteiro.md",
+        faz: "Colhe o fato de fronteira do dia e entrega pauta pronta — com a fonte primária conferida." },
+  BI: { nome: "Bia", cargo: "Analista de referências", sala: "marketing", fonte: "squads/conteudo/agents/analista-referencias.md",
+        faz: "Disseca criadores, mede desempenho e transforma isso em mecânica nomeada e reaproveitável." },
+  RU: { nome: "Rui", cargo: "Editor de vídeo", sala: "entrega", fonte: "squads/conteudo/agents/editor-video.md", estado: "existente",
+        estadoFonte: "edições entregues ao Amigo do Carro (docs/sessions/CURRENT.md)",
+        faz: "Recebe o take gravado e o roteiro, monta a receita de edição e entrega o Reels renderizado." },
+  LE: { nome: "Ledger", cargo: "Controller", sala: "financeiro", fonte: "squads/financas/agents/controller.md",
+        faz: "Integra os dados do módulo financeiro do CRM (vendas + parcelas), categoriza o fluxo de caixa, concilia contra o extrato e produz o relatório mensal." },
+  GE: { nome: "Gerente", cargo: "a fila do seu OK", sala: "organizacao", fonte: "docs/organizacao/gerente/ficha.md", completo: true },
+};
+
+/* Ficha completa só existe para o gerente (texto real de docs/organizacao/gerente/ficha.md). */
+const FICHA_GERENTE = {
+  etiqueta: "a fila do seu OK",
+  faz: "Lê tudo o que as frentes do Vitor deixaram esperando por ele (roteiros e vídeos sem resposta no WhatsApp, peças prontas para revisão, ações das aulas, pendências que cada frente anotou) e devolve uma mensagem só, curta, que se lê no celular em 1 minuto: o que só ele decide, o que o gerente resolve se ele deixar, e onde a lista pode estar errada.",
+  entrega: [
+    "Fila do dia: no máximo 7 itens em “Só você decide”, do mais urgente ao menos urgente.",
+    "“Eu resolvo, com o seu ok”: ações pequenas e reversíveis que tiram peso.",
+    "Ressalvas: o que é suposição e o que o gerente não enxerga.",
+    "Aprovação em lote: uma frase no fim (“Responda pode os 2…”).",
+    "Arquivo do dia em docs/organizacao/gerente/filas/.",
+  ],
+  pedidos: ["O que está esperando por mim?", "Só o que vence hoje.", "Junta tudo de conteúdo e me diz o que dá para jogar fora."],
+  nunca: [
+    "Enviar, publicar, pagar, apagar ou mandar mensagem para outra pessoa. Ele só lista e propõe.",
+    "Inventar pendência ou prazo que não esteja nas fontes. Se deduziu, escreve “suposição”.",
+    "Citar dado pessoal (telefone, e-mail, senha, valor de cliente).",
+    "Repetir item já resolvido.",
+  ],
+  rotina: "Desligada por padrão. Quando o Vitor ligar: todo dia às 8h, uma mensagem no WhatsApp.",
+  modelo: "Sonnet, via claude -p (tools/maquina/gerente.py)",
+  custo: null,
+  estado: "existente · em prévia (nada enviado ainda)",
+};
+
+/* As 6 salas da sede. N = dias desde a última atualização da área (exemplo: medido pelas
+   datas do backlog de 07/12; no sistema vem de projetos_tarefas/eventos). null = sem histórico. */
+const SALAS = [
+  { id: "oferta", n: "01", nome: "Oferta", ang: -90, N: 54, desde: "sem decisão desde 14/10",
+    dono: "Vitor, decide junto com o Gabriel", membros: ["VS", "GR", "CO"],
+    humano: null },
+  { id: "comercial", n: "02", nome: "Comercial", ang: -30, N: 0, desde: "tarefas abertas hoje",
+    dono: "Gabriel, diretor de receita (proposto, a combinar)", membros: ["BL", "QU", "WO", "CY", "VS", "GA"],
+    humano: "Conduzir a call, negociar fora da faixa combinada e prometer qualquer coisa que não esteja na ficha da oferta." },
+  { id: "entrega", n: "04", nome: "Entrega", ang: 30, N: 4, desde: "última entrega em 03/12",
+    dono: "Vitor na parte técnica, Gabriel no relacionamento", membros: ["RU", "VS"], humano: null },
+  { id: "financeiro", n: "05", nome: "Financeiro", ang: 90, N: null, desde: "ninguém aqui ainda",
+    dono: "Gabriel (proposto, a combinar)", membros: ["LE", "GA"], humano: null },
+  { id: "organizacao", n: "06", nome: "Organização", ang: 150, N: 3, desde: "fila do OK em prévia desde 04/12",
+    dono: "Vitor e Gabriel", membros: ["GE", "VS"], humano: null },
+  { id: "marketing", n: "03", nome: "Marketing", ang: 210, N: 4, desde: "carrosséis prontos desde 03/12",
+    dono: "Vitor", membros: ["NI", "HA", "TE", "CA", "BI", "VS"], humano: null },
+];
+
+/* Tarefas reais da semana (códigos e dependências do Projetos). quem = quem senta à mesa. */
+const TAREFAS = [
+  { id: "OF-01", sala: "oferta", quem: "VS", t: "Decidir a oferta: porta de entrada, pacote, setup, mensalidade e garantia", st: "ok" },
+  { id: "OF-01", sala: "oferta", quem: "GR", t: "Preparar a folha de decisões sim/não da oferta", st: "fila", nota: "para a sessão de segunda" },
+  { id: "OF-09", sala: "oferta", quem: "VS", t: "Decidir de onde vem o próximo lead", st: "ok" },
+  { id: "OF-13", sala: "comercial", quem: "BL", t: "Demonstração da operação para a call", st: "fila", nota: "mostra só o resultado, nunca a construção" },
+  { id: "OF-14", sala: "comercial", quem: "QU", t: "Kit comercial: roteiro da call, proposta e follow-up", st: "travado", bloq: "OF-01" },
+  { id: "OF-15", sala: "comercial", quem: "VS", t: "Marcar e fazer 3 conversas de venda", st: "travado", bloq: "OF-01" },
+  { id: "OF-06", sala: "marketing", quem: "NI", t: "Publicar BIS v7 e Riemann v2 no perfil da ARVEX", st: "andamento" },
+  { id: "OF-16", sala: "marketing", quem: "VS", t: "Aprovar a direção visual e congelar o template do carrossel", st: "ok" },
+  { id: "OF-05", sala: "marketing", quem: "HA", t: "Escrever o copy do criativo da oferta", st: "travado", bloq: "OF-01" },
+  { id: "MP-02", sala: "marketing", quem: "TE", t: "Roteiros do lote do plano v2", st: "andamento" },
+  { id: "MP-03", sala: "marketing", quem: "VS", t: "Gravar o lote da semana (quarta)", st: "andamento" },
+  { id: "OF-04", sala: "marketing", quem: null, t: "Página de aplicação (destino do link da bio)", st: "travado", bloq: "OF-01" },
+  { id: "OF-18", sala: "entrega", quem: "RU", t: "Edições do Amigo do Carro, sob demanda", st: "andamento" },
+  { id: "OF-19", sala: "entrega", quem: "VS", t: "Combinar a contrapartida com Álvaro e Refletto", st: "ok" },
+  { id: "OF-20", sala: "entrega", quem: null, t: "Escrever o case do Amigo do Carro", st: "travado", bloq: "OF-19" },
+  { id: "OF-21", sala: "organizacao", quem: "VS", t: "Aprovar o formato da fila do OK", st: "ok" },
+  { id: "OF-22", sala: "organizacao", quem: "GE", t: "Entender “pode A” e ligar a rotina das 8h", st: "travado", bloq: "OF-21" },
+];
+const SALA_DE = { "OF-01": "oferta", "OF-09": "oferta", "OF-19": "entrega", "OF-21": "organizacao" };
+
+/* Fila do OK (itens reais esperando o Vitor). */
+const FILA = [
+  { t: "Oferta (OF-01)", d: "porta, pacote, setup, mensalidade, garantia" },
+  { t: "BIS v7 e Riemann v2", d: "prontos desde 02–03/12" },
+  { t: "Formato da fila do OK", d: "prévia desde 04/12" },
+  { t: "Congelar OF-11/12?", d: "vídeo de posicionamento aberto desde 28/09" },
+  { t: "@arvexcompany no Zernio", d: "conta não ligada" },
+];
+
+const ST = {
+  andamento: ["andamento", "em andamento"],
+  ok: ["ok", "esperando o seu OK"],
+  travado: ["travado", "travado"],
+  fila: ["fila", "na fila da semana"],
+  livre: ["livre", "sem tarefa nesta semana"],
+};
+
+/* ============ REGRAS DA SPEC ============ */
+// AC-7: saturação = max(0,25; 1 − N/14); sem histórico = piso
+const saturacao = N => N === null ? 0.25 : Math.max(0.25, 1 - N / 14);
+
+// AC-18: passagem X → Y se existe tarefa aberta da sala Y bloqueada por tarefa aberta da sala X
+function passagens() {
+  const set = new Map();
+  TAREFAS.forEach(t => {
+    if (!t.bloq) return;
+    const x = SALA_DE[t.bloq]; const y = t.sala;
+    if (x && x !== y) set.set(x + ">" + y, { de: x, para: y, por: t.bloq });
+  });
+  return [...set.values()];
+}
+
+// AC-17: frase da recepção por modelo fixo (4 regras, no máximo duas frases)
+function fraseRecepcao() {
+  const f = [];
+  const n = FILA.length;
+  if (n > 0) f.push(`A casa está esperando ${n} ${n === 1 ? "decisão sua" : "decisões suas"}.`);
+  const comHist = SALAS.filter(s => s.N !== null && s.N >= 3).sort((a, b) => b.N - a.N);
+  if (comHist.length && f.length < 2) f.push(`A sala ${comHist[0].nome} está parada há ${comHist[0].N} dias.`);
+  const p = passagens();
+  if (p.length && f.length < 2) f.push(`${nomeSala(p[0].de)} segura ${nomeSala(p[0].para)}.`);
+  if (!f.length) f.push("Tudo andando hoje.");
+  return f.join(" ");
+}
+
+const nomeSala = id => SALAS.find(s => s.id === id).nome;
+// estado curto da sala na órbita e na lista
+function estadoSala(s, pas, c) {
+  if (s.N === null) return "ninguém aqui ainda";
+  const p = pas.find(x => x.para === s.id);
+  if (p && c.and) return `ativa · parte espera a ${p.por}`;
+  if (p) return `travada pela ${p.por}`;
+  return s.N >= 3 ? `parada há ${s.N} dias` : "ativa hoje";
+}
+const ini = c => (IA[c] && IA[c].ini) || c;
+const avatar = (c, cls = "") => {
+  if (PESSOAS[c]) return `<span class="av humano ${PESSOAS[c].prop ? "prop" : ""} ${cls}" aria-hidden="true">${c}</span>`;
+  return `<span class="av ia ${cls}" aria-hidden="true">${ini(c)}</span>`;
+};
+const nomeDe = c => PESSOAS[c] ? PESSOAS[c].nome : IA[c].nome;
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+function avisar(msg) {
+  const a = document.getElementById("aviso");
+  a.textContent = msg; a.classList.add("on");
+  clearTimeout(avisar.t); avisar.t = setTimeout(() => a.classList.remove("on"), 2600);
+}
+
+/* ============ TELAS ============ */
+function telaEntrada() {
+  return `
+  <section class="entrada">
+    <div class="topo"><span class="wordmark">ARVEX</span><span class="micro" style="color:var(--latao)">Vitor · diretor</span></div>
+    <h1>Em qual prédio você vai trabalhar hoje?</h1>
+    <p class="sub">Cada conta é um prédio separado. Ao entrar, tudo o que aparece é só daquele prédio.</p>
+    <div class="predios">
+      <a class="predio principal" href="#/sede">
+        <div class="fachada"><i style="height:100%"></i><i style="height:78%"></i><i style="height:92%"></i><i style="height:64%"></i></div>
+        <div class="micro" style="color:var(--latao-2)">A sede</div>
+        <h2>ARVEX</h2>
+        <p>6 salas, você e o Gabriel como diretores, ${Object.keys(IA).length} funcionários de IA trabalhando.</p>
+        <div class="rodape"><span>você: diretor · com as chaves</span><span>entrar →</span></div>
+      </a>
+      <a class="predio" href="#/conta/cindy">
+        <div class="fachada"><i style="height:70%"></i><i style="height:88%"></i><i style="height:58%"></i></div>
+        <div class="micro" style="color:var(--latao)">Cliente</div>
+        <h2>Cindy</h2>
+        <p>Comercial, CS, Financeiro e Gestão da operação dela. A equipe da Cindy só enxerga este prédio.</p>
+        <div class="rodape"><span>você: diretor da ARVEX</span><span>entrar →</span></div>
+      </a>
+      <a class="predio" href="#/conta/outros">
+        <div class="fachada"><i style="height:62%"></i><i style="height:80%"></i></div>
+        <div class="micro" style="color:var(--latao)">Fora da ARVEX</div>
+        <h2>Vitor · outros projetos</h2>
+        <p>Lingrow e Viziom. Membros: Vitor e Gabriel.</p>
+        <div class="rodape"><span>você: dono</span><span>entrar →</span></div>
+      </a>
+    </div>
+    <p class="nota"><span class="ex">modelo</span> tela de escolha da conta (FR-1). Quem tem acesso a um prédio só entra direto nele.</p>
+  </section>`;
+}
+
+function telaSede(vista) {
+  const pas = passagens();
+  const travadas = new Set(pas.map(p => p.para));
+  const pos = a => ({ x: 50 + 36 * Math.cos(a * Math.PI / 180), y: 50 + 36 * Math.sin(a * Math.PI / 180) });
+
+  // arcos das passagens sobre o anel, aparados nas pontas
+  const arcos = pas.map(p => {
+    const a1 = SALAS.find(s => s.id === p.de).ang, a2 = SALAS.find(s => s.id === p.para).ang;
+    let d = ((a2 - a1 + 540) % 360) - 180; // menor caminho
+    const ini_ = a1 + Math.sign(d) * 10, fim = a2 - Math.sign(d) * 10;
+    const P1 = pos(ini_), P2 = pos(fim);
+    const sweep = d > 0 ? 1 : 0;
+    return `<path class="passagem" d="M${P1.x.toFixed(2)} ${P1.y.toFixed(2)} A36 36 0 0 ${sweep} ${P2.x.toFixed(2)} ${P2.y.toFixed(2)}"
+      fill="none" stroke="#D9825B" stroke-width=".55" stroke-dasharray="1.2 1.2" marker-end="url(#seta)"/>`;
+  }).join("");
+
+  const contar = id => {
+    const ts = TAREFAS.filter(t => t.sala === id);
+    const c = k => ts.filter(t => t.st === k).length;
+    return { and: c("andamento"), ok: c("ok"), trav: c("travado") };
+  };
+
+  const salasOrbita = SALAS.map(s => {
+    const p = pos(s.ang), sat = saturacao(s.N), c = contar(s.id);
+    const estado = estadoSala(s, pas, c);
+    return `<a class="sala-o ${travadas.has(s.id) ? "trava" : ""}" href="#/sala/${s.id}"
+        style="left:${p.x}%;top:${p.y}%;--calor:${(sat * .5).toFixed(2)};filter:saturate(${sat.toFixed(2)});opacity:${(.45 + .55 * sat).toFixed(2)}"
+        aria-label="Sala ${s.nome}: ${estado}. ${c.and} em andamento, ${c.ok} esperando OK, ${c.trav} travadas.">
+      <div class="porta"><b>${s.n}</b></div><h2>${s.nome}</h2><div class="estado">${estado}</div>
+      <div class="rostos">${s.membros.map(m => avatar(m)).join("")}</div>
+      <div class="conta" aria-hidden="true">${c.and ? `<span>● ${c.and}</span>` : ""}${c.ok ? `<span style="color:#E8A07E">● ${c.ok}</span>` : ""}${c.trav ? `<span>○ ${c.trav}</span>` : ""}</div>
+    </a>`;
+  }).join("");
+
+  const lista = SALAS.slice().sort((a, b) => a.n.localeCompare(b.n)).map(s => {
+    const c = contar(s.id);
+    const estado = estadoSala(s, pas, c);
+    return `<li><a href="#/sala/${s.id}"><span class="num">${s.n}</span><div><b>${s.nome}</b><span>${estado} · ${c.and} em andamento · ${c.ok} esperando OK · ${c.trav} travadas</span></div><span class="seta">→</span></a></li>`;
+  }).join("");
+
+  const emLista = vista === "lista";
+  return `
+  <div class="sede">
+    <section class="recepcao" aria-label="Recepção">
+      <div class="topo"><span class="wordmark">ARVEX</span><a class="chip" href="#/entrada" aria-label="Trocar de prédio">Sede ARVEX ▾</a></div>
+      <div class="saudacao">
+        <div class="micro">${HOJE}</div>
+        <h1>Bom dia, Vitor.</h1>
+        <p>${fraseRecepcao()}</p>
+      </div>
+      <div class="gerente">${avatar("GE")}<span>O gerente separou o que só você decide.</span><a class="ex" href="#/ficha/GE">ver ficha</a></div>
+      <div class="balcao">
+        <div class="micro"><span>No balcão</span><span>${FILA.length} itens</span></div>
+        <ol>${FILA.map((f, i) => `<li><span class="n">${i + 1}</span><div><b>${f.t}</b><span>${f.d}</span></div></li>`).join("")}</ol>
+        <div class="mais" style="display:none;font-size:12px;color:rgba(246,236,217,.6);padding:6px 0 0 28px">+ ${FILA.length - 3} itens no balcão</div>
+        <div class="acoes"><button class="btn cheio" data-acao="comecar">Começar pela 1</button><button class="btn" data-acao="lote">pode 3 e 4</button></div>
+      </div>
+      <div class="atalhos">
+        <a class="chip" href="https://radar-vs.vercel.app" target="_blank" rel="noopener">Conteúdo ↗</a>
+        <a class="chip" href="#/sala/organizacao">A semana</a>
+      </div>
+      <div class="teto"><span><b>Vitor</b> 5/5 itens humanos</span><span><b>Gabriel</b> a combinar</span></div>
+    </section>
+
+    <section class="orbita-wrap" aria-label="As salas">
+      <div class="titulo">
+        <span class="serif">As salas, e o trabalho passando entre elas</span>
+        <div class="vistas" role="group" aria-label="Como ver as salas">
+          <button aria-pressed="${!emLista}" data-vista="orbita">Órbita</button>
+          <button aria-pressed="${emLista}" data-vista="lista">Lista</button>
+        </div>
+      </div>
+      ${emLista ? `<ul class="lista-salas">${lista}</ul>` : `
+      <div class="orbita-palco">
+        <div class="orbita">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs><marker id="seta" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+              <path d="M0 0 L6 3 L0 6 z" fill="#D9825B"/></marker></defs>
+            <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(246,236,217,.10)" stroke-width=".25"/>
+            <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(246,236,217,.05)" stroke-width=".25"/>
+            ${arcos}
+          </svg>
+          <div class="nucleo"><div><span class="wordmark">ARVEX</span><span class="s">sede · 6 salas</span></div></div>
+          ${salasOrbita}
+        </div>
+      </div>
+      <ul class="sr">${lista}</ul>`}
+      <div class="legenda">
+        <span><i class="l"></i>passagem travada: uma sala esperando outra</span>
+        <span>brilho = sala ativa · cinza = sala parada</span>
+        <span><span class="ex">exemplo</span> dias parados medidos pelas datas do backlog de 07/12</span>
+      </div>
+    </section>
+  </div>`;
+}
+
+function mesaHTML(t) {
+  const [cls, txt] = ST[t.st];
+  if (!t.quem) {
+    return `<div class="mesa"><span class="cadeira"></span>
+      <div class="quem"><span class="av ia" style="color:var(--cinza);border-style:dashed" aria-hidden="true">?</span><div><b>Responsável a definir</b><span>funcionário de IA</span></div><span class="st ${cls}"><i></i>${txt}</span></div>
+      <div class="faz">${esc(t.t)}</div>
+      <div class="prox"><span class="id">${t.id}</span>${t.bloq ? `espera a ${t.bloq}` : ""}</div></div>`;
+  }
+  const ia = !!IA[t.quem];
+  const tag = ia ? "a" : "div";
+  const href = ia ? ` href="#/ficha/${t.quem}"` : "";
+  return `<${tag} class="mesa"${href}><span class="cadeira"></span>
+    <div class="quem">${avatar(t.quem)}<div><b>${nomeDe(t.quem)}</b><span>${ia ? IA[t.quem].cargo + " · IA" : "Diretor · humano"}</span></div><span class="st ${cls}"><i></i>${txt}</span></div>
+    <div class="faz">${esc(t.t)}</div>
+    <div class="prox"><span class="id">${t.id}</span>${t.bloq ? `espera a ${t.bloq}` : (t.nota || "")}</div>
+    ${ia ? `<span class="abrir">ficha →</span>` : ""}</${tag}>`;
+}
+
+function telaSala(id) {
+  const s = SALAS.find(x => x.id === id);
+  if (!s) return telaSede();
+  const pas = passagens();
+  const entra = pas.filter(p => p.para === id), sai = pas.filter(p => p.de === id);
+  const ts = TAREFAS.filter(t => t.sala === id);
+  const comTarefa = new Set(ts.map(t => t.quem));
+  const livres = s.membros.filter(m => !comTarefa.has(m));
+
+  const faixas = entra.map(p => `<div class="faixa trava"><span class="st travado"><i></i></span><span><b>Sala travada pela ${p.por}.</b> O trabalho daqui espera a sala ${nomeSala(p.de)}.</span><a href="#/sala/${p.de}">ir à sala ${nomeSala(p.de)} →</a></div>`).join("")
+    + (sai.length ? `<div class="faixa segura"><span><b>Esta sala segura ${sai.map(p => nomeSala(p.para)).join(" e ")}.</b> Decidir a ${sai[0].por} destrava o resto.</span></div>` : "");
+
+  const mesasLivres = livres.map(m => {
+    if (m === "GA") return `<div class="mesa vazia">Mesa do Gabriel<br>entra quando a divisão de cargos for combinada</div>`;
+    const ia = !!IA[m];
+    return `<${ia ? "a" : "div"} class="mesa"${ia ? ` href="#/ficha/${m}"` : ""}><span class="cadeira"></span>
+      <div class="quem">${avatar(m)}<div><b>${nomeDe(m)}</b><span>${ia ? IA[m].cargo + " · IA" : "Diretor"}</span></div><span class="st livre"><i></i>${ST.livre[1]}</span></div>
+      <div class="faz vazio">Sem tarefa nesta semana.</div>${ia ? `<span class="abrir">ficha →</span>` : ""}</${ia ? "a" : "div"}>`;
+  }).join("");
+
+  const cadeia = ts.map(t => `<li class="${t.st === "travado" ? "travado" : t.st === "andamento" ? "andamento" : ""}"><b>${t.id} · ${esc(t.t)}</b><span>${t.quem ? nomeDe(t.quem) : "responsável a definir"} · ${ST[t.st][1]}${t.bloq ? " (espera " + t.bloq + ")" : ""}</span></li>`).join("");
+
+  return `
+  <div class="pagina-clara">
+    <header class="barra">
+      <a class="voltar" href="#/sede" aria-label="Voltar para a sede">← Sede</a>
+      <span class="trilha">Sede ARVEX › <b>${s.nome}</b></span>
+      <a class="chip" href="#/entrada">trocar de prédio</a>
+    </header>
+    <div class="sala-main">
+      <section>
+        <div class="sala-tit"><h1>${s.nome}</h1><p>Dono: ${s.dono}. ${s.N === null ? "Ninguém aqui ainda." : s.desde[0].toUpperCase() + s.desde.slice(1) + "."}</p></div>
+        ${faixas}
+        <div class="chao">${ts.map(mesaHTML).join("")}${mesasLivres}</div>
+        <p class="rodape-nota"><span class="ex">exemplo</span> tarefas, códigos e dependências vêm da semana de 07/12. "Em andamento" vem do status no Projetos; quem está trabalhando agora, ao vivo, chega na fatia 1b.</p>
+      </section>
+      <aside class="lado">
+        <div class="micro">O caminho desta semana</div>
+        <h3>O que precisa acontecer, em ordem</h3>
+        <ol class="cadeia">${cadeia || `<li><b>Nada nesta sala esta semana</b><span>ninguém aqui ainda</span></li>`}</ol>
+        <div class="micro">Números da sexta</div>
+        <div class="numeros"><div><strong>—</strong><span>abertas</span></div><div><strong>—</strong><span>feitas</span></div><div><strong>—</strong><span>travadas</span></div><div><strong>—</strong><span>dias parada</span></div></div>
+        <div class="so-humano"><span class="micro">O que continua 100% humano</span>${s.humano ? s.humano : `<span style="opacity:.7">a preencher</span>`}</div>
+      </aside>
+    </div>
+  </div>`;
+}
+
+const pend = (t = "a preencher") => `<span class="pendente">${t}</span>`;
+
+function telaFicha(cod) {
+  const f = IA[cod];
+  if (!f) return telaSede();
+  const g = f.completo ? FICHA_GERENTE : null;
+  const sala = SALAS.find(s => s.id === f.sala);
+  const tarefas = TAREFAS.filter(t => t.quem === cod);
+  const estado = g ? g.estado : f.estado ? f.estado : null;
+
+  return `
+  <div class="pagina-clara">
+    <header class="barra">
+      <a class="voltar" href="#/sala/${f.sala}" aria-label="Voltar para a sala ${sala.nome}">← ${sala.nome}</a>
+      <span class="trilha">Sede ARVEX › ${sala.nome} › <b>${f.nome}</b></span>
+      <a class="chip" href="#/sede">sede</a>
+    </header>
+    <div class="ficha">
+      <aside class="id-lado">
+        <div class="grande" aria-hidden="true">${ini(cod)}</div>
+        <div><div class="micro" style="color:var(--latao)">Funcionário de IA</div><h1>${f.nome}</h1><div class="cargo">${f.cargo}</div></div>
+        ${g && g.etiqueta.toLowerCase() !== f.cargo.toLowerCase() ? `<span class="etiqueta">${g.etiqueta}</span>` : ""}
+        <dl class="meta">
+          <dt>Sala</dt><dd>${sala.nome}</dd>
+          <dt>Status</dt><dd>${estado ? `<span class="estado-tag"><span class="st andamento"><i></i></span>${estado}</span>` : pend("a preencher (existente ou desenho)")}</dd>
+          <dt>Modelo</dt><dd>${g ? g.modelo : pend()}</dd>
+          <dt>Custo</dt><dd>${g && g.custo ? g.custo : pend()}</dd>
+          <dt>Responde a</dt><dd>${sala.dono}</dd>
+        </dl>
+        <p style="font-size:11.5px;color:rgba(246,236,217,.5);margin-top:auto">Fonte: ${f.fonte}${f.estadoFonte ? " · status: " + f.estadoFonte : ""}</p>
+      </aside>
+      <section class="conteudo">
+        <div class="bloco largo"><div class="micro">O que faz</div><h2>${g ? "Uma mensagem só, todo dia" : f.cargo}</h2><p>${esc(g ? g.faz : f.faz)}</p></div>
+        <div class="bloco"><div class="micro">No dia a dia, entrega</div><h2>Entregas</h2>${g ? `<ul>${g.entrega.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : pend()}</div>
+        <div class="bloco"><div class="micro">Pedidos que você pode fazer</div><h2>Peça assim</h2>${g ? `<div class="pedidos">${g.pedidos.map(p => `<div class="pedido">“${esc(p)}”<button data-copiar="${esc(p)}">copiar</button></div>`).join("")}</div>` : pend()}</div>
+        <div class="bloco nunca"><div class="micro" style="color:#9A5B3C">O que nunca faz sozinho</div><h2>Limites</h2>${g ? `<ul>${g.nunca.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : pend()}</div>
+        <div class="bloco"><div class="micro">Rotina</div><h2>Quando trabalha</h2>${g ? `<p>${g.rotina}</p>` : pend()}</div>
+        <div class="bloco largo"><div class="micro">Nesta semana</div><h2>Na mesa dele</h2>${tarefas.length ? `<ul>${tarefas.map(t => `<li><span class="id">${t.id}</span> ${esc(t.t)} · ${ST[t.st][1]}${t.bloq ? " (espera " + t.bloq + ")" : ""}</li>`).join("")}</ul>` : `<p style="color:var(--cinza)">Sem tarefa nesta semana.</p>`}</div>
+      </section>
+    </div>
+  </div>`;
+}
+
+function telaConta(qual) {
+  if (qual === "cindy") {
+    const salas = [
+      ["01", "Comercial", "leads, pipeline, atendimento e Sales Coach da operação dela"],
+      ["02", "CS", "clientes da mentoria e acompanhamento"],
+      ["03", "Financeiro", "vendas e parcelas da operação dela"],
+      ["04", "Gestão", "tarefas da frente Cindy"],
+    ];
+    return `
+    <section class="outro" style="background:radial-gradient(circle at 80% 0%, rgba(127,165,143,.12), transparent 45%), var(--verde-1)">
+      <div class="faixa-topo"><span class="wordmark">ARVEX</span><a class="voltar" href="#/entrada" style="color:var(--marfim)">← prédios</a><a class="chip escuro" href="#/sede">ir à sede ARVEX</a></div>
+      <div class="cab"><div class="micro" style="color:var(--latao)">Prédio do cliente</div><h1>Cindy</h1>
+        <p>Você entrou como diretor da ARVEX. Tudo o que aparece aqui é só da operação da Cindy, e nada daqui aparece na sede da ARVEX.</p></div>
+      <div class="salas-grade">${salas.map(s => `<div class="cartao"><span class="num">${s[0]}</span><h2>${s[1]}</h2><p>${s[2]}</p><div class="rod">dados da conta Cindy</div></div>`).join("")}</div>
+      <div class="quadro-quem"><span class="ex" style="margin-top:3px">modelo</span><span>Quem entra aqui: a equipe da Cindy (só este prédio) e os diretores da ARVEX. Os papéis da equipe dela ainda vão ser definidos. Funcionários de IA instalados para a Cindy moram neste prédio.</span></div>
+    </section>`;
+  }
+  return `
+  <section class="outro">
+    <div class="faixa-topo"><span class="wordmark">ARVEX</span><a class="voltar" href="#/entrada" style="color:var(--marfim)">← prédios</a><a class="chip escuro" href="#/sede">ir à sede ARVEX</a></div>
+    <div class="cab"><div class="micro" style="color:var(--latao)">Fora da ARVEX</div><h1>Vitor · outros projetos</h1>
+      <p>Negócios do Vitor que não fazem parte da ARVEX. O Gabriel é membro deste prédio também.</p></div>
+    <div class="salas-grade duas">
+      <div class="cartao"><span class="num">01</span><h2>Lingrow</h2><p>pré-lançamento na loja</p><div class="rod">tarefas da frente LG</div></div>
+      <div class="cartao"><span class="num">02</span><h2>Viziom</h2><p>SaaS do nicho óptico</p><div class="rod">tarefas da frente VZ</div></div>
+    </div>
+  </section>`;
+}
+
+/* ============ NAVEGAÇÃO ============ */
+let vistaSede = (window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "lista" : "orbita";
+function render() {
+  const h = location.hash.replace(/^#\/?/, "") || "entrada";
+  const [rota, arg] = h.split("/");
+  const app = document.getElementById("app");
+  const telas = { entrada: telaEntrada, sede: () => telaSede(vistaSede), sala: () => telaSala(arg), ficha: () => telaFicha(arg), conta: () => telaConta(arg) };
+  app.innerHTML = (telas[rota] || telaEntrada)();
+  document.title = "Sede ARVEX — " + ({ entrada: "escolha o prédio", sede: "sede", sala: "sala", ficha: "ficha", conta: "prédio" }[rota] || "modelo");
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", render);
+document.addEventListener("click", e => {
+  const v = e.target.closest("[data-vista]");
+  if (v) { vistaSede = v.dataset.vista; render(); return; }
+  const c = e.target.closest("[data-copiar]");
+  if (c) { navigator.clipboard && navigator.clipboard.writeText(c.dataset.copiar).catch(() => {}); avisar("Pedido copiado. É só colar na conversa com o funcionário."); return; }
+  const a = e.target.closest("[data-acao]");
+  if (a) avisar(a.dataset.acao === "lote" ? "Modelo: no sistema, isto aprova os itens 3 e 4 de uma vez." : "Modelo: no sistema, isto abre a sala Oferta com a folha de decisões.");
+});
+render();
+</script>
+</body>
+</html>
