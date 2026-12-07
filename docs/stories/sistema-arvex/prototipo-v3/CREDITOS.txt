@@ -1,0 +1,13 @@
+Protótipo v3 da sede ARVEX — créditos
+
+Fontes (arquivos locais em fonts/):
+- Geist e Geist Mono — Vercel, licença SIL Open Font License 1.1 (OFL).
+  Baixadas do Google Fonts (fonts.gstatic.com), subconjuntos latin e latin-ext.
+- Instrument Serif — Instrument, licença SIL Open Font License 1.1 (OFL). Só no logotipo.
+
+Dados: tarefas reais da semana 07–13/12 (docs/semanas/), personas reais dos squads,
+ficha do gerente (docs/organizacao/gerente/ficha.md) e rotinas registradas em
+docs/sessions/CURRENT.md. Atividades ao vivo, movimento das tarefas e replay são simulação.
+
+Referências de mecanismo (nenhum visual copiado): docs/stories/sistema-arvex/referencias/REFERENCIAS-TOP.md
+e o post "O mapa do marketing com IA" (só a ideia de cascata memória → app → áreas → agentes → saídas).
