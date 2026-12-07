@@ -1,0 +1,168 @@
+{
+  "storyId": "sistema-arvex",
+  "critiquedAt": "2026-12-07T00:00:00-03:00",
+  "critiquedBy": "@qa",
+  "specVersion": 2,
+  "critiqueRound": 2,
+  "basedOn": {
+    "spec": "spec.md v2 (commit 451a92c)",
+    "previousCritique": "critique.json (commit 39be6f9, BLOCKED 3.4)",
+    "inputs": ["requirements.json", "architect-resolutions.md", "complexity.json", "assessment.md", "research.json", "research.md", "conceitos/README.md"]
+  },
+
+  "verdict": "NEEDS_REVISION",
+  "verdictReason": "O HIGH da v1 (CRIT-1) foi fechado para a operação da Cindy e os 14 demais itens foram tratados. A revisão introduziu 3 problemas MEDIUM novos, todos estreitos e corrigíveis no texto: o DEFAULT constante = conta Cindy carimba como Cindy qualquer gravação não-Cindy e continua valendo até a fatia 4 (quando o cliente passa a logar); conta_id em projetos_* na fatia 0 sem regra de derivação nas inserções; e a regra 'área = trilha' não cobre as trilhas atuais (ex.: MP em Base/Produção/Escala, que pela DEC-3 vai para a sala Marketing). Sem HIGH; média 3,8.",
+
+  "scores": {
+    "accuracy": 4,
+    "completeness": 4,
+    "consistency": 3,
+    "feasibility": 4,
+    "alignment": 4,
+    "average": 3.8
+  },
+  "weights": { "accuracy": 0.25, "completeness": 0.25, "consistency": 0.20, "feasibility": 0.15, "alignment": 0.15 },
+
+  "previousIssuesStatus": [
+    { "id": "CRIT-1", "previousSeverity": "HIGH", "status": "closed", "note": "Invariante 'toda linha tem conta' com DEFAULT no passo 1, NOT NULL ao fim do passo 1 e zero nulos por passo fecha o desaparecimento de registros da Cindy. Efeito colateral do DEFAULT constante virou CRIT-16." },
+    { "id": "CRIT-2", "previousSeverity": "MEDIUM", "status": "closed", "note": "Ensaio em arvex-crm-ensaio (ou branch) por pg_dump de 32 MB + backup por passo. OQ-13 trava a fatia 2, como deve." },
+    { "id": "CRIT-3", "previousSeverity": "MEDIUM", "status": "closed", "note": "Inventário das 15 funções e regra da fatia 2 em diante. As 4 funções expostas ao anon são risco externo (ver externalRisks); a spec não depende da correção delas para funcionar, e o teste do catálogo (item 3) as pegaria no portão da fatia 4." },
+    { "id": "CRIT-4", "previousSeverity": "MEDIUM", "status": "closed", "note": "Teste gerado do catálogo cobre tabelas, views (security_invoker), funções, publicação Realtime e Storage, com exceções versionadas." },
+    { "id": "CRIT-5", "previousSeverity": "MEDIUM", "status": "closed", "note": "postgres_changes sem Broadcast/Presence, releitura no foco e a cada 60 s, ≤ 10 s no AC-16. Ressalva menor em CRIT-20." },
+    { "id": "CRIT-6", "previousSeverity": "MEDIUM", "status": "closed", "note": "Token por funcionário preso à conta, hash, conta vinda do token, nunca service_role local. Ressalva menor em CRIT-21 (atribuição do hook de commit)." },
+    { "id": "CRIT-7", "previousSeverity": "MEDIUM", "status": "closed", "note": "FR-15/AC-15 reescritos como 'um clique, senha lembrada no aparelho'." },
+    { "id": "CRIT-8", "previousSeverity": "MEDIUM", "status": "partial", "note": "Momento único decidido (fatia 0), mas faltou a derivação de conta_id nas inserções de projetos_* e a convivência com pode_frente: CRIT-17. A mudança também diverge do texto da DEC-7: CRIT-19." },
+    { "id": "CRIT-9", "previousSeverity": "MEDIUM", "status": "closed", "note": "FR-17/FR-18 com AC-17/AC-18 e testes unitários. Regra das passagens depende da definição de área: CRIT-18." },
+    { "id": "CRIT-10", "previousSeverity": "MEDIUM", "status": "closed", "note": "AC-2, AC-7 (fórmula) e AC-9 (7 fluxos) verificáveis. Detalhe de N indefinido em CRIT-22." },
+    { "id": "CRIT-11", "previousSeverity": "MEDIUM", "status": "closed", "note": "Fatia 1 em 1a/1b/1c; build e prévias fora da máquina; CON-8." },
+    { "id": "CRIT-12", "previousSeverity": "MEDIUM", "status": "closed", "note": "AC-19 com toque ≥ 44 px, prefers-reduced-motion e lista acessível." },
+    { "id": "CRIT-13", "previousSeverity": "LOW", "status": "closed", "note": "OQ-7 a OQ-13 no requirements.json. CON-8 ficou fora dele: CRIT-23." },
+    { "id": "CRIT-14", "previousSeverity": "LOW", "status": "closed", "note": "Versões fixadas no fim do spike." },
+    { "id": "CRIT-15", "previousSeverity": "LOW", "status": "closed", "note": "Orçamento de 200 KB no build desde a 1a. Rastreio do número em CRIT-23." }
+  ],
+
+  "issues": [
+    {
+      "id": "CRIT-16",
+      "severity": "MEDIUM",
+      "category": "consistency",
+      "check": "cons-2",
+      "description": "O DEFAULT constante = conta Cindy (passo 1) carimba como Cindy toda gravação que chegar sem conta_id, inclusive de origem não-Cindy: lead da própria ARVEX registrado no index.html congelado (a spec não dá outro lugar para o comercial da ARVEX antes da fatia 2+), formulário/webhook novo (ex.: site de diagnóstico da ARVEX) ou fluxo n8n não mapeado. O DEFAULT continua até 'o index.html deixar de gravar (fora desta spec)', portanto atravessa a fatia 4, quando usuários da conta Cindy passam a logar: um lead da ARVEX mal carimbado fica legítimamente visível para a equipe da Cindy, e o teste de acesso cruzado não detecta (a linha 'é' da conta Cindy). O critério do passo 3 ('48 h sem gravação de fluxo não-Cindy caindo no DEFAULT') não tem mecanismo de detecção descrito.",
+      "location": "spec.md#3.2-E (tabela de passos e 'O DEFAULT só sai...'); architect-resolutions.md#CRIT-1",
+      "suggestion": "(1) Marcar a origem do carimbo: coluna ou log que registre quando conta_id veio do DEFAULT, para o passo 3 medir de verdade. (2) Definir onde o comercial da própria ARVEX grava antes de existir sala Comercial com dados no app novo (ou proibir explicitamente lead da ARVEX no index.html até lá). (3) Pôr no portão da fatia 4: DEFAULT removido ou restrito a gravadores conhecidos da Cindy, e zero linhas carimbadas pelo DEFAULT de origem não-Cindy nos últimos 14 dias.",
+      "autoFixable": false,
+      "owner": "@architect + @pm"
+    },
+    {
+      "id": "CRIT-17",
+      "severity": "MEDIUM",
+      "category": "completeness",
+      "check": "comp-3",
+      "description": "Na fatia 0, projetos_frentes e projetos_tarefas ganham conta_id, mas a spec não diz como as inserções existentes (módulo Projetos do index.html, scripts e sessões do Claude que gravam tarefas) passam a preencher a coluna. Um DEFAULT constante não serve (as frentes vão para 3 contas diferentes). Também não diz se as regras novas por conta substituem ou convivem com pode_frente/tem_projetos nessas 2 tabelas, nem o que acontece com o escopo atual do Gabriel ({CD,VZ}) entre a fatia 0 e a OQ-12.",
+      "location": "spec.md#3.2-A; architect-resolutions.md#CRIT-8",
+      "suggestion": "Gatilho BEFORE INSERT que deriva conta_id da frente (mapa OF/MP→ARVEX, CD→Cindy, LG/VZ/PS→outros projetos) + NOT NULL; regras por conta convivendo com pode_frente até o passo 4 (como nas 20 tabelas); declarar explicitamente que o index.html segue com o escopo antigo do Gabriel até a decisão da OQ-12.",
+      "autoFixable": true,
+      "owner": "@architect"
+    },
+    {
+      "id": "CRIT-18",
+      "severity": "MEDIUM",
+      "category": "consistency",
+      "check": "cons-1",
+      "description": "A sede, as passagens (FR-18/AC-18) e o esfriamento por sala dependem de 'a área de uma tarefa é a trilha dela'. As trilhas reais não são as 6 áreas: OF usa Definir/Construir/Distribuir e MP usa Base/Produção/Escala/Newsletter. A DEC-3 põe a marca pessoal (MP) na sala Marketing, mas nada mapeia as trilhas de MP para Marketing; reescrever as trilhas de MP para 'Marketing' apagaria a organização atual da frente. A dependência está listada como 'pendente de permissão', sem regra.",
+      "location": "spec.md#3.2-B (Passagens), #4.2",
+      "suggestion": "Separar área de trilha: coluna `area` em projetos_tarefas (uma das 6), preenchida por regra (MP → Marketing; OF pela trilha nova) e editável; passagens e esfriamento leem `area`. Acrescentar ao AC-2 ou a um AC novo: 'tarefa da frente MP aparece na sala Marketing'.",
+      "autoFixable": true,
+      "owner": "@pm + @architect"
+    },
+    {
+      "id": "CRIT-19",
+      "severity": "LOW",
+      "category": "consistency",
+      "check": "cons-3",
+      "description": "A DEC-7 registrada no requirements.json diz 'fatia 0 = contas + membros, só ARVEX'; a spec v2 cria 3 contas na fatia 0 (resolução da CRIT-8). É uma alteração de decisão atribuída ao Vitor sem registro de concordância. Na mesma linha, a OQ-12 é marcada como não bloqueante mas 'decidir antes da fatia 0'.",
+      "location": "requirements.json#decisions DEC-7; spec.md#8 OQ-12",
+      "suggestion": "Atualizar a DEC-7 com nota de alteração (motivo: CRIT-8) e pedir o ok do Vitor; marcar OQ-12 como bloqueante da fatia 0.",
+      "autoFixable": true,
+      "owner": "@pm"
+    },
+    {
+      "id": "CRIT-20",
+      "severity": "LOW",
+      "category": "accuracy",
+      "check": "acc-3",
+      "description": "Realtime postgres_changes aplica RLS por assinante para INSERT/UPDATE, mas pela documentação do Supabase eventos de DELETE não são filtrados por RLS (o payload traz só a chave primária). Assinantes de uma conta podem receber ids apagados de outra. A spec afirma isolamento do Realtime sem essa ressalva. (Comportamento a confirmar na doc atual durante o spike.)",
+      "location": "spec.md#3.2-C, #6.2 (Realtime)",
+      "suggestion": "Nas tabelas publicadas (eventos_trabalho, fila_ok, projetos_tarefas, agente_sdr_historico) usar exclusão lógica ou aceitar e documentar o vazamento só de id (UUID); incluir o caso DELETE no teste de Realtime.",
+      "autoFixable": true,
+      "owner": "@architect"
+    },
+    {
+      "id": "CRIT-21",
+      "severity": "LOW",
+      "category": "completeness",
+      "check": "comp-2",
+      "description": "O hook de commit usa 'o token do funcionário dono do repositório': todos os commits (de @dev, roteirista, editor etc.) seriam atribuídos a um só funcionário, contrariando FR-3 (status por funcionário).",
+      "location": "spec.md#3.2-C; architect-resolutions.md#CRIT-6",
+      "suggestion": "Atribuir pelo trailer do commit (ex.: `Funcionario: roteirista`) ou pelo responsável da tarefa citada `[OF-13]`; sem atribuição possível, registrar como 'sem notícia' do funcionário, não do dono do repositório.",
+      "autoFixable": true,
+      "owner": "@architect"
+    },
+    {
+      "id": "CRIT-22",
+      "severity": "LOW",
+      "category": "completeness",
+      "check": "comp-4",
+      "description": "AC-17 exige que a frase de estado 'cite só fatos da fonte', mas a spec não diz se a frase é montada por modelo determinístico ou por LLM; com LLM o critério não é testável. AC-7 não define N para sala sem nenhuma tarefa ou evento (ex.: Financeiro sem ninguém).",
+      "location": "spec.md#3.2-B, AC-7, AC-17",
+      "suggestion": "Frase de estado por modelo de texto com lacunas preenchidas por consulta (sem LLM na 1a); sala sem histórico = saturação mínima (0,25) e rótulo 'ninguém aqui'.",
+      "autoFixable": true,
+      "owner": "@pm"
+    },
+    {
+      "id": "CRIT-23",
+      "severity": "LOW",
+      "category": "accuracy",
+      "check": "acc-1",
+      "description": "Art. IV: o orçamento de 200 KB (NFR-4) cita 'número proposto pelo @architect', mas architect-resolutions.md não o contém; CON-8 existe na spec e não existe no requirements.json.",
+      "location": "spec.md#2.2 NFR-4, #2.3 CON-8; requirements.json#constraints",
+      "suggestion": "Registrar a origem do 200 KB (architect-resolutions ou decisão do @pm com justificativa) e acrescentar CON-8 ao requirements.json.",
+      "autoFixable": true,
+      "owner": "@pm"
+    }
+  ],
+
+  "externalRisks": [
+    {
+      "id": "EXT-1",
+      "description": "Achado pré-existente: 4 funções SECURITY DEFINER (registrar_evento_lead, mover_lead_para_cs, registrar_tentativa, atualizar_status_parcelas) executáveis pela chave pública sem login, gravando em leads, CS e parcelas; 6 funções sem search_path fixo.",
+      "specDependsOnIt": false,
+      "note": "A spec o trata como não-objetivo e pré-requisito de sequência (§1.2, §7.1, §9). Nenhum requisito ou passo da migração depende da correção para funcionar; o teste do catálogo (item 3) bloquearia a fatia 4 se ainda existir. Risco ativo em produção hoje, independente desta spec: story de segurança separada, aprovação do Vitor."
+    }
+  ],
+
+  "traceability": {
+    "articleIV": "Quase tudo rastreia a FR/NFR/CON/achado/DEC. Lacunas: origem do 200 KB e CON-8 fora do requirements.json (CRIT-23); DEC-7 divergente do texto da spec (CRIT-19)."
+  },
+
+  "summary": {
+    "highIssues": 0,
+    "mediumIssues": 3,
+    "lowIssues": 5,
+    "autoFixable": 7,
+    "previousClosed": 14,
+    "previousPartial": 1
+  },
+
+  "nextAction": "NEEDS_REVISION → fase 5b de novo, estreita: @architect resolve CRIT-16, CRIT-17, CRIT-20 e CRIT-21 (com o @pm em CRIT-16 e CRIT-18); @pm aplica os autoFixes, atualiza a DEC-7 com o ok do Vitor e gera a spec v3; @qa faz a terceira crítica só sobre CRIT-16 a CRIT-23. Se APPROVED, segue para a fase 6 (plano do @architect).",
+
+  "autoFixes": [
+    { "issueId": "CRIT-17", "location": "spec.md#3.2-A", "original": "`projetos_frentes` e `projetos_tarefas` ganham `conta_id` **aqui**", "suggested": "`projetos_frentes` e `projetos_tarefas` ganham `conta_id` **aqui**, preenchido nas inserções por gatilho que deriva a conta da frente; regras por conta convivem com `pode_frente` até o passo 4" },
+    { "issueId": "CRIT-18", "location": "spec.md#3.2-B (Passagens)", "original": "A área de uma tarefa é a `trilha` dela na conta ARVEX (as trilhas passam a ser as 6 áreas; ver dependência em §4.2)", "suggested": "A área de uma tarefa é a coluna `area` (uma das 6 salas), separada da trilha; regra inicial: MP → Marketing; OF pela trilha de área" },
+    { "issueId": "CRIT-19", "location": "spec.md#8 OQ-12", "original": "Não (decidir antes da fatia 0)", "suggested": "Sim (fatia 0)" },
+    { "issueId": "CRIT-20", "location": "spec.md#6.2 Realtime", "original": "assinante da conta A não recebe evento da conta B", "suggested": "assinante da conta A não recebe INSERT/UPDATE da conta B; DELETE tratado por exclusão lógica (ou vazamento só de id documentado)" },
+    { "issueId": "CRIT-21", "location": "spec.md#3.2-C", "original": "hook de commit que lê o código da tarefa (`[OF-13]`)", "suggested": "hook de commit que lê o código da tarefa (`[OF-13]`) e atribui o evento pelo trailer `Funcionario:` ou pelo responsável da tarefa" },
+    { "issueId": "CRIT-22", "location": "spec.md AC-7", "original": "Then a saturação da sala é max(0,25; 1 − N/14)", "suggested": "Then a saturação da sala é max(0,25; 1 − N/14); sala sem nenhum histórico fica em 0,25 com o rótulo 'ninguém aqui'" },
+    { "issueId": "CRIT-23", "location": "requirements.json#constraints", "original": "(CON-8 ausente)", "suggested": "{ \"id\": \"CON-8\", \"type\": \"technical\", \"description\": \"Máquina do Vitor com pouca RAM e disco: build e prévias na Vercel/CI; testes com Docker só no CI.\" }" }
+  ]
+}
