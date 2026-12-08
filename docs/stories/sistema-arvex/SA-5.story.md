@@ -14,7 +14,7 @@ Sem eventos, a sede só sabe se a rotina está ligada. Com eles, o Maestro, o Ge
 - [x] **AC-2 (4.2):** Edge Function `registrar-evento`: funcionário e conta saem do token, nunca do corpo; 401 sem token, inválido ou revogado; 429 acima de 30/min; 400/405/413 nos demais casos.
 - [x] **AC-3 (4.3):** token da conta A não grava em B; corpo com outra conta é ignorado; token revogado recusado (pgTAP + testes da função).
 - [x] **AC-4 (4.4):** cliente `tools/sede/registrar.py` (nunca derruba o script) e guia de geração e revogação, com `supabase/aplicar/token.mjs`.
-- [ ] **AC-5:** na produção — fatia 1 **gravada** (08/12); falta publicar a função (`npx supabase functions deploy registrar-evento --no-verify-jwt --project-ref sgeoikzyahhdrncesbpn`, depois de `npx supabase login`).
+- [x] **AC-5:** na produção — fatia 1 gravada e função `registrar-evento` publicada pelo Vitor (08/12). Conferido: sem token 401, token falso 401 (vindo do banco), tipo errado 400, GET 405. Falta só gerar os tokens dos funcionários.
 
 ## Tarefas
 - [x] **4.1** `supabase/migrations/20261214000100_eventos_tokens.sql` + volta + `supabase/tests/fatia1/eventos_tokens.sql` (18 testes)
@@ -39,3 +39,5 @@ Sem eventos, a sede só sabe se a rotina está ligada. Com eles, o Maestro, o Ge
 | 08/12/2026 | @sm (River) · @po (Pax) | desenhada e validada (9/10) |
 | 08/12/2026 | @data-engineer (Dara) · @dev (Dex) | 4.1–4.4 feitas; 87 pgTAP verdes local e ensaio; InReview |
 | 08/12/2026 | @data-engineer (Dara) | **gravado na produção** pelo Vitor (gravar-fatia1.ps1, 14h48): 57 funcionários, 2 rotinas ligadas, 5 ligações, eventos/fila/semanas vazios e no Realtime, 95 tarefas intactas |
+| 08/12/2026 | @devops (Gage) | função publicada pelo Vitor (
+px supabase functions deploy registrar-evento --no-verify-jwt --remote=… --yes); recusas conferidas de fora |

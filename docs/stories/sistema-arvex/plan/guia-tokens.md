@@ -40,8 +40,9 @@ Autoteste sem rede: `python tools/sede/registrar.py --teste`.
 | tipo fora da lista, JSON quebrado | 400 |
 | corpo acima de 4 KB | 413 |
 
-## Publicar a função (uma vez, @devops)
+## Publicar a função (feito em 08/12; para republicar)
 ```
-supabase functions deploy registrar-evento --no-verify-jwt --project-ref sgeoikzyahhdrncesbpn
+npx supabase login
+npx supabase functions deploy registrar-evento --no-verify-jwt --remote=sgeoikzyahhdrncesbpn --yes
 ```
 `--no-verify-jwt` porque o token não é JWT. A função usa `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`, que o Supabase já injeta: nenhum segredo novo.
