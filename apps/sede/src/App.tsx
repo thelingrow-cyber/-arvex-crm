@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { sb } from "./lib/supabase";
 import { emDemo, minhasContas } from "./dados/fonte";
@@ -7,6 +7,7 @@ import Entrar, { NovaSenha } from "./telas/Entrar";
 import SemConta from "./telas/SemConta";
 import SeletorContas from "./telas/SeletorContas";
 import TelaConta from "./telas/Conta";
+import "./prototipo.css";
 import "./estilo.css";
 
 // Casca do app /sede (SA-2). Rotas por hash: #/ (contas), #/conta/<conta> (sede ou tela simples) e #/conta/<conta>/(sala/<sala>|mesa|ficha/<funcionário>) (SA-3, SA-4).
@@ -38,32 +39,23 @@ export default function App() {
 
   const m = r.match(/^conta\/([^/]+)(?:\/(.*))?$/);
   const aberta = m ? contas?.find(c => c.slug === decodeURIComponent(m[1])) : undefined;
-  let corpo;
-  if (!pronto) corpo = <p className="fraco">Lendo a sessão…</p>;
-  else if (recuperando) corpo = <NovaSenha aoTerminar={() => setRecuperando(false)} />;
-  else if (!logado) corpo = <Entrar />;
-  else if (erro) corpo = <p className="erro" role="alert">Não carregou as contas: {erro}</p>;
-  else if (!contas) corpo = <p className="fraco">Carregando suas contas…</p>;
-  else if (!contas.length) corpo = <SemConta email={sessao?.user.email} />;
-  else if (aberta) corpo = <TelaConta key={aberta.id} conta={aberta} resto={m?.[2] ? decodeURIComponent(m[2]) : ""} varias={contas.length > 1} />;
-  else corpo = <SeletorContas contas={contas} />;
-
-  return (
+  const sair = sessao ? () => { sb.auth.signOut(); } : undefined;
+  const moldura = (filho: ReactNode) => (
     <main className="pagina">
       <header className="topo">
         <span className="marca">ARVEX <small>sede{emDemo ? " · demonstração" : ""}</small></span>
-        {contas && contas.length > 1 && aberta && (
-          <select className="seletor-conta" value={aberta.slug} aria-label="Trocar de empresa" onChange={e => {
-            // troca de empresa e fica na mesma tela (Agora, Mesa, Semana, Estrutura); sala e ficha são de cada empresa
-            const vista = (m?.[2] ?? "").split("/")[0];
-            location.hash = `#/conta/${e.target.value}${["mesa", "semana", "estrutura"].includes(vista) ? "/" + vista : ""}`;
-          }}>
-            {contas.map(c => <option key={c.id} value={c.slug}>{c.nome}</option>)}
-          </select>
-        )}
-        {sessao && <button className="botao leve" onClick={() => sb.auth.signOut()}>Sair</button>}
+        {contas && contas.length > 1 && aberta && <a className="botao leve" href="#/">Trocar de empresa</a>}
+        {sair && <button className="botao leve" onClick={sair}>Sair</button>}
       </header>
-      {corpo}
+      {filho}
     </main>
   );
+  if (!pronto) return moldura(<p className="fraco">Lendo a sessão…</p>);
+  if (recuperando) return moldura(<NovaSenha aoTerminar={() => setRecuperando(false)} />);
+  if (!logado) return moldura(<Entrar />);
+  if (erro) return moldura(<p className="erro" role="alert">Não carregou as contas: {erro}</p>);
+  if (!contas) return moldura(<p className="fraco">Carregando suas contas…</p>);
+  if (!contas.length) return moldura(<SemConta email={sessao?.user.email} />);
+  if (aberta) return <TelaConta key={aberta.id} conta={aberta} contas={contas} resto={m?.[2] ? decodeURIComponent(m[2]) : ""} onSair={sair} moldura={moldura} />;
+  return moldura(<SeletorContas contas={contas} />);
 }

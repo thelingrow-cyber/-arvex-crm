@@ -3,10 +3,13 @@ import { test, expect, type Page } from "@playwright/test";
 
 const SEDE = "/sede/?demo=1#/conta/arvex";
 const largo = (p: Page) => (p.viewportSize()?.width ?? 0) > 900;
+// trocar de empresa: no computador pelo cartão do menu lateral; no celular pelo logo do topo
+const abrirEmpresas = (p: Page) => (largo(p) ? p.locator(".side .predio") : p.locator(".top .mlogo")).click();
 
-test("recepção: saudação e frase de estado do modelo fixo (AC-17), com o número da fila do OK", async ({ page }) => {
+test("Agora: frase de estado do modelo fixo (AC-17), números no topo e a fila do OK", async ({ page }) => {
   await page.goto(SEDE);
-  await expect(page.locator(".saud")).toContainText("Vitor.");
+  await expect(page.locator(".top .nums .me")).toHaveText("3 com você");
+  await expect(page.locator(".rail .qrow")).toHaveCount(3);
   await expect(page.locator(".frase")).toHaveText("A casa está esperando 3 decisões suas. A sala Oferta está parada há 54 dias.");
   await expect(page.locator(".stage .olab.core-l em")).toHaveText("3 decisões com você");
 });
@@ -25,49 +28,55 @@ test("entrar numa sala: link muda, portal da trava, Esc volta (AC-18)", async ({
   await page.getByRole("button", { name: /^Entrar na sala Comercial/ }).click();
   await expect(page).toHaveURL(/#\/conta\/arvex\/sala\/comercial$/);
   await expect(page.getByRole("button", { name: /^Ir para a sala Oferta: OF-01 trava esta sala/ })).toBeVisible();
-  await expect(page.locator(".insp h2")).toHaveText("Comercial");
+  await expect(page.locator(".insp .dh .tt b")).toHaveText("Comercial");
+  await expect(page.locator(".top .crumb")).toContainText("Agora / Comercial");
   await page.keyboard.press("Escape");
   await expect(page).toHaveURL(/#\/conta\/arvex$/);
 });
 
 test("lista equivalente: mesmas salas, estado e trava (AC-19)", async ({ page }) => {
   await page.goto(SEDE);
-  await expect(page.locator(".lista .linha-sala:not(.centro)")).toHaveCount(6); // no documento mesmo na Órbita
+  await expect(page.locator(".olist .sala-l")).toHaveCount(6); // no documento mesmo na Órbita
   await page.getByRole("button", { name: "Lista", exact: true }).click();
   await expect(page.locator(".stage")).toHaveCount(0);
-  const fin = page.locator(".linha-sala", { hasText: "Financeiro" });
+  await expect(page.locator(".olist .sala-l").first()).toBeVisible();
+  const fin = page.locator(".sala-l", { hasText: "Financeiro" });
   await expect(fin).toContainText("ninguém aqui ainda");
-  await expect(page.locator(".linha-sala", { hasText: "Comercial" })).toContainText("espera OF-01");
+  await expect(page.locator(".sala-l", { hasText: "Comercial" })).toContainText("espera OF-01");
 });
 
 test("Mesa: 4 colunas, filtro por sala, trava no cartão (AC-2 da SA-4)", async ({ page }) => {
   await page.goto(SEDE + "/mesa");
-  await expect(page.locator(".coluna")).toHaveCount(4);
-  if (largo(page)) await expect(page.locator(".coluna").first().locator(".cartao-t")).toHaveCount(6);
-  await page.locator(".mesa .chip", { hasText: "Comercial" }).click();
-  await expect(page.locator(".cartao-t", { hasText: "OF-14" })).toContainText("espera OF-01 · Oferta");
-  await expect(page.locator(".cartao-t", { hasText: "OF-09" })).toHaveCount(0);
+  await expect(page.locator(".board .col")).toHaveCount(4);
+  await expect(page.locator(".board .col").first().locator(".card")).toHaveCount(6);
+  await page.locator(".seg button", { hasText: "Comercial" }).click();
+  await expect(page.locator(".card", { hasText: "OF-14" }).locator(".lock")).toHaveText("OF-01");
+  await expect(page.locator(".card", { hasText: "OF-09" })).toHaveCount(0);
 });
 
 test("ficha por link: campos do FR-4, vazio = pendente (AC-3 da SA-4)", async ({ page }) => {
   await page.goto(SEDE + "/ficha/gerente");
-  await expect(page.locator(".pagina-ficha h2")).toHaveText("Gerente");
+  await expect(page.locator(".dh .tt b")).toContainText("Gerente");
+  await expect(page.getByRole("tab", { name: "Ficha" })).toHaveAttribute("aria-selected", "true");
+  const sec = (k: string) => page.locator(".det > div", { has: page.locator("h4", { hasText: k }) });
+  await expect(sec("Pedidos prontos")).toContainText("a preencher");
+  await expect(page.locator(".det > p").first()).not.toHaveText("—");
   const dd = (k: string) => page.locator(".kv dt", { hasText: k }).locator("xpath=following-sibling::dd[1]");
-  await expect(dd("pedidos prontos")).toHaveText("pendente");
-  await expect(dd("o que faz")).not.toHaveText("pendente");
-  await expect(dd("rotina")).toContainText("desligada");
+  await expect(dd("Rotina")).toContainText("desligada");
 });
 
 test("menu: Agora, Mesa e Conteúdo em outra aba; no celular, barra embaixo sem rolar de lado", async ({ page }) => {
   await page.goto(SEDE);
+  if (!largo(page)) await abrirEmpresas(page);   // no celular, Conteúdo fica no menu do topo
   const conteudo = page.getByRole("link", { name: /Conteúdo/ });
   await expect(conteudo).toHaveAttribute("href", "https://radar-vs.vercel.app/");
   await expect(conteudo).toHaveAttribute("target", "_blank");
-  await page.getByRole("link", { name: "Mesa" }).click();
+  if (!largo(page)) await abrirEmpresas(page);
+  await page.getByRole("link", { name: /^Mesa/ }).click();
   await expect(page).toHaveURL(/\/mesa$/);
   const larg = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(larg).toBeLessThanOrEqual(0);
-  if (!largo(page)) { const r = (await page.locator(".menu").boundingBox())!; expect(r.y + r.height).toBeGreaterThan(800); }
+  if (!largo(page)) { const r = (await page.locator(".bottom").boundingBox())!; expect(r.y + r.height).toBeGreaterThan(800); }
 });
 
 test("sem animação com prefers-reduced-motion (AC-19)", async ({ page }) => {
@@ -81,32 +90,33 @@ test("ao vivo (SA-6): especialista trabalhando vira lua; Maestro esperando OK; f
   await page.goto(SEDE);
   await expect(page.locator(".stage .hit.lua.trab[data-nome^='Téo']")).toHaveCount(1);
   await expect(page.locator(".stage .hit.lua.voce[data-nome^='Maestro']")).toHaveCount(1);
-  const feed = page.locator(".atividade li");
+  const feed = page.locator(".insp .tline .it");
   await expect(feed.first()).toContainText("Téo");
-  await expect(feed.first()).toContainText("começou");
+  await expect(page.locator(".tl-wrap .track .tick")).not.toHaveCount(0);
   await page.goto(SEDE + "/mesa");
-  if ((page.viewportSize()?.width ?? 0) <= 900) await page.locator(".abas-mesa button", { hasText: "Em andamento" }).click();
-  await expect(page.locator(".cartao-t", { hasText: "MP-02" }).locator(".sessao")).toContainText("Téo");
+  await expect(page.locator(".sess .srow", { hasText: "Téo" })).toContainText("MP-02");
+  await expect(page.locator(".sess .srow").first()).toContainText("Maestro");   // quem espera você vem primeiro
 });
 
 test("Estrutura (SA-6): bots por sala, banco de especialistas e link para a ficha", async ({ page }) => {
   await page.goto(SEDE + "/estrutura");
-  const mkt = page.locator(".grupo-e", { hasText: "Marketing" });
-  await expect(mkt.locator(".linha-f", { hasText: "Maestro" })).toContainText("esperando seu OK");
-  await mkt.locator("details.banco summary").click();
-  await expect(mkt.locator("details.banco .linha-f", { hasText: "Téo" })).toContainText("trabalhando");
-  await mkt.locator(".linha-f", { hasText: "Revisor" }).click();
+  await expect(page.locator(".mapa .salas-row .mn.sala")).toHaveCount(6);
+  await expect(page.locator(".mapa .func-row .mn", { hasText: "Maestro" })).toHaveClass(/voce/);
+  await expect(page.locator(".banco .tile", { hasText: "Marketing" }).locator(".chip", { hasText: "Téo" })).toHaveCount(1);
+  await page.locator(".mapa .func-row .mn", { hasText: "Revisor" }).click();
+  await expect(page.locator(".drawer.on .dh .tt b")).toContainText("Revisor");
+  await page.getByRole("link", { name: /abrir a ficha em página própria/ }).click();
   await expect(page).toHaveURL(/\/ficha\/revisor$/);
 });
 test("fila do OK (AC-6): aprova em lote e a frase acompanha", async ({ page }) => {
   await page.goto(SEDE);
-  const balcao = page.locator(".balcao");
-  await expect(balcao.locator(".item-ok")).toHaveCount(3);
-  await balcao.getByLabel("Selecionar: Prévia do MP-02").check();
-  await balcao.getByLabel("Selecionar: arquivar os 6 roteiros sem resposta de 26/11").check();
-  await balcao.getByRole("button", { name: /^Aprovar 2$/ }).click();
+  const balcao = page.locator(".rail");
+  await expect(balcao.locator(".qrow")).toHaveCount(3);
+  await balcao.getByLabel("Selecionar: Prévia do MP-02").click();
+  await balcao.getByLabel("Selecionar: arquivar os 6 roteiros sem resposta de 26/11").click();
+  await balcao.getByRole("button", { name: /Aprovar 2$/ }).click();
   await expect(balcao.getByRole("status")).toHaveText("2 itens aprovados.");
-  await expect(balcao.locator(".item-ok")).toHaveCount(1);
+  await expect(balcao.locator(".qrow")).toHaveCount(1);
   await expect(page.locator(".frase")).toHaveText("A casa está esperando 1 decisão sua. A sala Oferta está parada há 54 dias.");
 });
 
@@ -130,8 +140,7 @@ test("semana (AC-5): aberta por sala e dono; fechar dá os números; abrir avisa
 
 test("Mesa: 'Com você' mostra a fila do OK", async ({ page }) => {
   await page.goto(SEDE + "/mesa");
-  if ((page.viewportSize()?.width ?? 0) <= 900) await page.locator(".abas-mesa button", { hasText: "Com você" }).click();
-  await expect(page.locator(".coluna", { hasText: "Com você" }).locator(".cartao-t.voce")).toHaveCount(3);
+  await expect(page.locator(".board .col", { hasText: "Com você" }).locator(".card.voce")).toHaveCount(3);
 });
 test("sala Clientes (AC-12): um cartão por cliente, parado primeiro, ficha com andamento e travas", async ({ page }) => {
   await page.goto(SEDE + "/clientes");
@@ -156,21 +165,22 @@ test("SA-15: funcionários no cartão do cliente, sem construção", async ({ pa
   await expect(page.locator(".cartao-cli", { hasText: "Cliente B" }).locator(".func-cli")).toContainText("em desenho");
   await expect(page.locator("main")).not.toContainText(/modelo|prompt|custo/i);
 });
-test("empresas: troca no topo e vê a sede de cada uma, na mesma tela", async ({ page }) => {
+test("empresas: troca no menu e vê a sede de cada uma, na mesma tela", async ({ page }) => {
   await page.goto(SEDE + "/mesa");
-  const seletor = page.getByLabel("Trocar de empresa");
-  await expect(seletor).toHaveValue("arvex");
-  await expect(seletor.locator("option")).toHaveText(["Sede ARVEX", "Viziom", "Cindy", "Vitor · outros projetos"]);
-  await seletor.selectOption("cindy");
+  await expect(page.locator(largo(page) ? ".side .predio" : ".top .mlogo")).toContainText("Sede ARVEX");
+  await abrirEmpresas(page);
+  await expect(page.getByRole("menuitem")).toHaveText([/^Sede ARVEX/, /^Viziom/, /^Cindy/, /^Vitor · outros projetos/]);
+  await page.getByRole("menuitem", { name: /^Cindy/ }).click();
   await expect(page).toHaveURL(/#\/conta\/cindy\/mesa$/);
-  await expect(page.locator(".cartao-t", { hasText: "CD-02" })).toHaveCount(1);   // no celular a coluna fica numa aba
-  await page.getByRole("link", { name: "Agora" }).click();
+  await expect(page.locator(".card", { hasText: "CD-02" })).toHaveCount(1);
+  await page.getByRole("link", { name: /^Agora/ }).click();
   await expect(page.locator(".stage .hit.sala")).toHaveCount(4);
   await expect(page.getByRole("button", { name: /^Entrar na sala Mentoria/ })).toBeVisible();
   await page.getByRole("button", { name: /^Entrar na sala Comercial/ }).click();
   await expect(page.locator(".stage").getByRole("button", { name: /^Follow-up, .*da Sede ARVEX/ })).toBeVisible();
   await expect(page.locator(".stage").getByRole("button", { name: /^Agente SDR/ })).toBeVisible();
-  await seletor.selectOption("viziom");
+  await abrirEmpresas(page);
+  await page.getByRole("menuitem", { name: /^Viziom/ }).click();
   await expect(page).toHaveURL(/#\/conta\/viziom$/);
   await expect(page.locator(".stage .hit.sala")).toHaveCount(5);
   await expect(page.locator(".frase")).toContainText("Produto segura Comercial");
