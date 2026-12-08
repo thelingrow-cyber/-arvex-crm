@@ -28,13 +28,13 @@ As salas são cadastro (emenda-03): criar, renomear ou arquivar uma sala leva mi
 | Sala | Coordenador | O que continua 100% humano | Status do time |
 |---|---|---|---|
 | Oferta | Vitor | decidir porta de entrada, preço e garantia (OF-01) | desenho |
-| Comercial | Gabriel (proposto) | conduzir a call, negociar fora da faixa e prometer o que não está na ficha da oferta | desenho · **próximo time** |
+| Comercial | Gabriel | conduzir a call, negociar fora da faixa e prometer o que não está na ficha da oferta | desenho · **próximo time** |
 | Marketing | Vitor | gravar; aprovar roteiro, texto de disparo e post | **existente** (máquina de conteúdo) |
 | Entrega | Vitor | combinar escopo e contrapartida com o cliente | existente em parte (edição) |
-| Financeiro | Gabriel (proposto) | pagar e cobrar | desenho |
+| Financeiro | Gabriel | pagar e cobrar | desenho |
 | Organização | Vitor | abrir e fechar a semana; cargos dos sócios | existente em parte |
 
-O papel do Gabriel nas salas depende da conversa entre os sócios (`socios-cargos-rascunho.md`).
+**Decidido (Vitor, 08/12):** o Gabriel coordena Comercial e Financeiro.
 
 ## 3. Bots (rotina + memória + canal)
 
@@ -87,6 +87,5 @@ Ficam **fora da sede**: Karen (vida pessoal) e os clones de pensadores (são con
 
 ## 7. O que depende do Vitor
 
-- Gabriel como coordenador de Comercial e Financeiro (conversa dos sócios).
 - Criar a sala **Tecnologia**? (hoje os agentes de desenvolvimento e segurança ficam sem sala)
 - Ester (suporte) na Entrega ou numa sala própria de Suporte.

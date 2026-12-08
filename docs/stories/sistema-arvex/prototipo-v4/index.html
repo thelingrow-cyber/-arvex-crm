@@ -32,7 +32,7 @@
    ===================================================================== */
 const PESSOAS = {
   VS: { nome: "Vitor", cargo: "Diretor de Produto, Marca e Tecnologia" },
-  GA: { nome: "Gabriel", cargo: "Diretor de Receita (proposto, a combinar)" },
+  GA: { nome: "Gabriel", cargo: "Diretor · coordena Comercial e Financeiro" },
 };
 const IA = {
   GR: { tipo: "esp", nome: "Grand", cargo: "Offer Strategist", sala: "oferta", fonte: "squads/comercial/agents/offer-strategist.md", faz: "Desenha e audita ofertas: value equation, garantias, bônus, naming e preço." },
@@ -234,7 +234,7 @@ const TIPO_NOME = { pensou: "pensou", ferramenta: "usou ferramenta", pediu: "ped
 
 function statusDe(c) {
   if (c === "VS") { const n = fila().length; return { s: n ? "voce" : "trab", l: n ? `${n} decisões com você` : "nada esperando você" }; }
-  if (c === "GA") return { s: "sem", l: "cargo a combinar" };
+  if (c === "GA") return { s: "sem", l: "coordena Comercial e Financeiro" };
   if (S.pausados.has(c)) return { s: "sem", l: "pausado por você" };
   const ts = T.filter(t => t.quem === c && t.col !== "feito");
   const u = ultimo(c), idade = u && u.ts ? (agoraMs() - u.ts) / 60000 : Infinity;

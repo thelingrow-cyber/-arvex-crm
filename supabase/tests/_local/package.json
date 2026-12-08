@@ -1,0 +1,8 @@
+{
+  "name": "sede-testes-banco-local",
+  "private": true,
+  "type": "module",
+  "description": "Testes da fatia 0 do Sistema ARVEX num Postgres em memória (PGlite), enquanto o ensaio não existe.",
+  "scripts": { "test": "node rodar.mjs" },
+  "devDependencies": { "@electric-sql/pglite": "0.6.2" }
+}
