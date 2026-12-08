@@ -147,3 +147,12 @@ test("sala Clientes (AC-12): um cartão por cliente, parado primeiro, ficha com 
   await expect(page.locator(".ficha-cli h2")).toHaveText("Cliente A");
   await expect(page.locator(".ficha-cli .st.trava")).toHaveText("espera CA-04");
 });
+test("SA-15: funcionários no cartão do cliente, sem construção", async ({ page }) => {
+  await page.goto(SEDE + "/clientes");
+  const a = page.locator(".cartao-cli", { hasText: "Cliente A" });
+  await expect(a.locator(".func-cli")).toHaveCount(2);
+  await expect(a.locator(".func-cli", { hasText: "Atendente do WhatsApp" })).toContainText("instalado · 42 na semana");
+  await expect(a.locator(".func-cli", { hasText: "Disparo" })).toContainText("da ARVEX");
+  await expect(page.locator(".cartao-cli", { hasText: "Cliente B" }).locator(".func-cli")).toContainText("em desenho");
+  await expect(page.locator("main")).not.toContainText(/modelo|prompt|custo/i);
+});

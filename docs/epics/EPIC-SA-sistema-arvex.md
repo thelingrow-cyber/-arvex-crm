@@ -51,7 +51,7 @@ As tarefas vivem no módulo Projetos do CRM, mas não existe um lugar que mostre
 | SA-12 | Sala Clientes (a Cindy entra como cliente; ficha no modelo do CS) | 3 | @data-engineer + @dev | SA-7 (emenda-02) | **InReview** · cartão por cliente, saúde, só diretores da ARVEX |
 | SA-13 | Portão de segurança e chaves dos diretores (modelo de contas da Viziom) | 4 | @data-engineer + @dev | SA-11 (emenda-02) | — |
 | SA-14 | Login de cliente (tela nova no padrão v4) | 4 | @dev + @devops | SA-13 | — |
-| SA-15 | Funcionários instalados no cliente (resumo no cartão) | 5 | @data-engineer + @dev | SA-12 e SA-6 (emenda-02) | — |
+| SA-15 | Funcionários instalados no cliente (resumo no cartão) | 5 | @data-engineer + @dev | SA-12 e SA-6 (emenda-02) | **InReview** · tipo instalado, resumo sem construção no cartão |
 
 **Ordem de execução (emenda-02):** SA-0 → SA-7 → SA-12 → SA-15 → SA-8 → SA-11 → SA-13 → SA-14. Reaproveitamento: código da v4 na SA-3/SA-4; modelo de contas da Viziom na SA-1/SA-13/SA-14; modelo do CS na SA-12.
 

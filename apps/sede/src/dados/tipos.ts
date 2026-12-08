@@ -40,6 +40,9 @@ export interface ResumoCliente {
   atualizado_em: string | null; quem: string[]; em_andamento: { codigo: string; titulo: string }[]; travas: { codigo: string; titulo: string; espera: string }[];
 }
 
+/** SA-15: funcionário instalado no cliente (ou da ARVEX atendendo ele), só com resultado: nunca prompt, modelo ou custo. */
+export interface Instalado { conta_id: string; funcionario_id: string; nome: string; cargo: string | null; origem: "instalado" | "atende"; status: "existente" | "desenho"; eventos_7d: number; ultimo_em: string | null; ultimo_tipo: string | null }
+
 /** Tudo o que a sede de uma conta lê. `semCadastro` = a fatia 1 (funcionários) ainda não está no banco. */
 export interface DadosSede {
   frentes: Frente[]; tarefas: Tarefa[]; salas: Sala[];

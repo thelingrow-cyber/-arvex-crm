@@ -261,3 +261,8 @@ a.botao { text-decoration: none; display: inline-flex; align-items: center; }
 .saude.parado { color: var(--warn); background: rgba(229,154,114,.1); }
 .ficha-cli { max-width: 760px; }
 @media (max-width: 900px) { .menu { overflow-x: auto; justify-content: flex-start; } .menu-item { flex: 0 0 auto; } }
+
+/* ---- SA-15: funcionários no cartão do cliente ---- */
+.cli-funcs { display: grid; gap: 4px; margin-top: 4px; }
+.func-cli { display: flex; align-items: center; gap: 6px; font-size: 12px; flex-wrap: wrap; }
+.func-cli.ativo .bolinha { background: var(--live); box-shadow: 0 0 8px var(--live); }

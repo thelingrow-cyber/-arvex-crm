@@ -67,6 +67,13 @@ export async function resumoClientes(): Promise<import("./tipos").ResumoCliente[
   return (data ?? []) as import("./tipos").ResumoCliente[];
 }
 
+/** SA-15: funcionários no cartão de cada cliente. Lista vazia se a fatia 5 ainda não estiver no banco. */
+export async function resumoInstalados(): Promise<import("./tipos").Instalado[]> {
+  if (emDemo) return demo.instalados;
+  const { data, error } = await sb.rpc("resumo_instalados");
+  return error ? [] : ((data ?? []) as import("./tipos").Instalado[]);
+}
+
 // ---- ações da fatia 1c (a RLS e as funções do banco decidem quem pode) ----
 /** Decide itens da fila do OK, em lote. Devolve quantos mudaram (itens de outra pessoa são ignorados pelo banco). */
 export async function decidir(ids: string[], decisao: "aprovado" | "recusado" | "adiado"): Promise<number> {

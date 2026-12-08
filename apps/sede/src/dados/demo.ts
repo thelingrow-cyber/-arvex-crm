@@ -96,6 +96,12 @@ export const resumoClientes = [
     quem: ["IA"], em_andamento: [{ codigo: "CC-02", titulo: "Página de captura" }], travas: [] },
 ];
 
+export const instalados = [
+  { conta_id: "c-a", funcionario_id: "i1", nome: "Atendente do WhatsApp", cargo: "Responde os leads", origem: "instalado" as const, status: "existente" as const, eventos_7d: 42, ultimo_em: minAtras(12), ultimo_tipo: "terminou" },
+  { conta_id: "c-a", funcionario_id: "f-disparo", nome: "Disparo", cargo: "Mensagens nos grupos", origem: "atende" as const, status: "existente" as const, eventos_7d: 3, ultimo_em: minAtras(60 * 26), ultimo_tipo: "terminou" },
+  { conta_id: "c-b", funcionario_id: "i2", nome: "Editor de cortes", cargo: "Cortes da semana", origem: "instalado" as const, status: "desenho" as const, eventos_7d: 0, ultimo_em: null, ultimo_tipo: null },
+];
+
 export function decidir(ids: string[], decisao: ItemOk["status"]): number {
   const n = fila.filter(i => ids.includes(i.id) && (i.status === "esperando" || i.status === "adiado")).length;
   fila = fila.map(i => ids.includes(i.id) ? { ...i, status: decisao } : i).filter(i => i.status === "esperando" || i.status === "adiado");
