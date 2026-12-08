@@ -1,0 +1,63 @@
+// Aplica a fatia 1 (SA-3 · 3.1: funcionários de IA, rotinas, ligações) na PRODUÇÃO.
+// Padrão = ENSAIO: tudo numa transação, confere e desfaz (ROLLBACK). Só grava com --gravar, depois do OK do Vitor.
+// Antes de qualquer coisa, salva um backup das salas (a única tabela existente que a fatia altera: ganha uma unique).
+// Uso: node supabase/aplicar/fatia1.mjs            (ensaio, desfaz no fim)
+//      node supabase/aplicar/fatia1.mjs --gravar   (grava)
+import pg from "pg";
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
+const GRAVAR = process.argv.includes("--gravar");
+const url = process.env.SUPABASE_DB_URL;
+if (!url) { console.error("falta SUPABASE_DB_URL"); process.exit(2); }
+const migs = readdirSync(join(raiz, "migrations")).filter(f => f.startsWith("2026121000") && f.endsWith(".sql")).sort();
+const db = new pg.Client({ connectionString: url, ssl: { rejectUnauthorized: false } });
+await db.connect();
+const um = async (sql, p) => (await db.query(sql, p)).rows[0];
+let falhas = 0; const ok = (b, m) => { console.log((b ? "ok     " : "FALHOU ") + m); if (!b) falhas++; };
+
+// 0. pré-condições e backup (só leitura), fora do repositório
+ok(!!(await um("select to_regclass('public.salas') is not null e")).e, "a fatia 0 está na produção");
+ok(!(await um("select to_regclass('public.funcionarios_ia') is not null e")).e, "a fatia 1 ainda não está na produção");
+ok(migs.length === 2, `migrations da fatia 1: ${migs.join(", ")}`);
+const pasta = join(process.env.LOCALAPPDATA || ".", "ARVEX", "backups");
+mkdirSync(pasta, { recursive: true });
+const salas = (await db.query("select * from public.salas")).rows;
+const arq = join(pasta, `salas-antes-fatia1-${new Date().toISOString().replace(/[:.]/g, "-")}.json`); writeFileSync(arq, JSON.stringify(salas));
+ok(salas.length > 0, `backup: ${salas.length} salas em ${arq}`);
+const nTarefas = (await um("select count(*)::int n from public.projetos_tarefas")).n;
+const diretores = (await db.query("select m.user_id from public.membros m join public.contas c on c.id = m.conta_id where c.slug = 'arvex' and m.papel = 'diretor' and m.arquivado_em is null")).rows.map(r => r.user_id);
+ok(diretores.length >= 2, `${diretores.length} diretores na ARVEX`);
+if (falhas) { await db.end(); process.exit(1); }
+
+await db.query("begin");
+try {
+  for (const m of migs) { await db.query(readFileSync(join(raiz, "migrations", m), "utf8")); ok(true, "migration " + m); }
+  const f = await um(`select count(*)::int n, count(*) filter (where tipo = 'bot')::int bots, count(*) filter (where tipo = 'especialista')::int esp,
+                      count(*) filter (where centro)::int centro, string_agg(slug, ',') filter (where centro) quem from public.funcionarios_ia`);
+  ok(f.n === 57 && f.bots === 8 && f.esp === 49, `57 funcionários: ${f.bots} bots e ${f.esp} especialistas`);
+  ok(f.centro === 1 && f.quem === "gerente", `um só no centro: ${f.quem}`);
+  const r = await um(`select count(*)::int n, string_agg(f.slug, ',' order by f.slug) filter (where r.ligada) ligadas from public.rotinas r join public.funcionarios_ia f on f.id = r.funcionario_id`);
+  ok(r.ligadas === "maestro,rui", `rotinas: ${r.n}, ligadas só ${r.ligadas}`);
+  const l = (await um("select count(*)::int n from public.ligacoes")).n;
+  ok(l === 5, `${l} ligações do MAPA`);
+  ok((await um("select count(*)::int n from public.funcionarios_ia f left join public.salas s on s.id = f.sala_id where f.sala_id is not null and s.id is null")).n === 0, "todo funcionário com sala aponta para sala que existe");
+  ok((await um("select count(*)::int n from public.projetos_tarefas")).n === nTarefas, "nenhuma tarefa mudou de número");
+  // RLS: cada diretor vê os 57; quem não é membro não vê nada
+  const como = async (uid) => {
+    await db.query("savepoint ver");
+    await db.query("select set_config('request.jwt.claim.sub', $1, true)", [uid]); await db.query("set local role authenticated");
+    const x = await um("select (select count(*) from public.funcionarios_ia)::int f, (select count(*) from public.rotinas)::int r, (select count(*) from public.ligacoes)::int l");
+    await db.query("rollback to savepoint ver");
+    return x;
+  };
+  for (const [i, d] of diretores.entries()) { const x = await como(d); ok(x.f === 57 && x.r === r.n && x.l === l, `diretor ${i + 1} vê ${x.f} funcionários, ${x.r} rotinas, ${x.l} ligações`); }
+  const fora = await como("00000000-0000-0000-0000-0000000000ff");
+  ok(fora.f === 0 && fora.r === 0 && fora.l === 0, "quem não é membro não vê nenhum funcionário");
+} catch (e) { ok(false, "erro: " + e.message); }
+
+if (GRAVAR && !falhas) { await db.query("commit"); console.log("\nGRAVADO na produção."); }
+else { await db.query("rollback"); console.log(`\n${falhas ? falhas + " FALHA(S) · " : ""}ensaio: nada gravado (ROLLBACK).`); }
+await db.end(); process.exit(falhas ? 1 : 0);
