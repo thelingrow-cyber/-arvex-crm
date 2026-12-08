@@ -15,7 +15,7 @@ Pôr a casca do `/sede` no ar, já lendo as contas reais, e a rede de segurança
 - [x] **AC-3:** quem não é membro de nenhuma conta vê como pedir acesso. *(EC-4)*
 - [x] **AC-4:** modo demonstração `?demo=1` com dados fictícios, para testar sem banco. *(padrão da casa)*
 - [x] **AC-5:** o JS inicial fica abaixo do orçamento de 200 KB gzip (medido: 123,4 KB). *(NFR-4)*
-- [ ] **AC-6:** o CI roda o build com orçamento e os testes do banco a cada push em `apps/sede` ou `supabase`. *(2.8)*
+- [x] **AC-6:** o CI roda o build com orçamento e os testes do banco a cada push em `apps/sede` ou `supabase`. *(2.8)*
 - [ ] **AC-7:** a fatia 0 está aplicada em produção, com backup antes e OK do Vitor, e a regressão do board antigo foi feita por Vitor e Gabriel. *(2.9)*
 
 ## Tarefas
@@ -36,4 +36,4 @@ A Órbita, a Mesa e as fichas (SA-3 e SA-4); publicar `/sede` no `main` (depende
 |---|---|---|
 | 08/12/2026 | @sm (River) · @po (Pax) | desenhada e validada (9/10, GO) |
 | 08/12/2026 | @dev (Dex) | 2.7 feita; typecheck, build e peso verdes; telas conferidas no modo demonstração |
-| 08/12/2026 | @devops (Gage) | 2.8 escrita; ensaio da 2.9 verde na produção, gravação aguardando o Vitor |
+| 08/12/2026 | @devops (Gage) | 2.8 escrita e verde no GitHub Actions (run 47998421545: app e banco ok); ensaio da 2.9 verde na produção, gravação aguardando o Vitor |
