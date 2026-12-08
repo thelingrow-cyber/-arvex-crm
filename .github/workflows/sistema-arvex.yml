@@ -1,0 +1,31 @@
+# Sistema ARVEX (sede): build do app /sede com orçamento de peso e testes da fatia 0 num Postgres em memória.
+# Não usa segredo nenhum e não toca em banco real. [SA-2 · 2.8 · OQ-9: GitHub Actions do repositório]
+name: sistema-arvex
+on:
+  push:
+    branches: [master, main]
+    paths: ["apps/sede/**", "supabase/**", ".github/workflows/sistema-arvex.yml"]
+  pull_request:
+    paths: ["apps/sede/**", "supabase/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: apps/sede/package-lock.json }
+      - run: npm --prefix apps/sede ci --no-audit --no-fund
+      - run: npm --prefix apps/sede run typecheck
+      - run: npm --prefix apps/sede run build
+      - run: npm --prefix apps/sede run size
+  banco:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: supabase/tests/_local/package-lock.json }
+      - run: npm --prefix supabase/tests/_local ci --no-audit --no-fund
+      - run: node supabase/tests/_local/rodar.mjs

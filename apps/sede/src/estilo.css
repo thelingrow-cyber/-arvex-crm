@@ -1,0 +1,35 @@
+/* Sede ARVEX — base visual da casca (tokens da v4). A Órbita entra na SA-3. */
+:root { --bg: #030706; --bg2: #0B100E; --linha: rgba(255,255,255,.08); --tx: #E6EAE8; --tx2: #AEB6B2; --tx3: #7A8480; --brass: #D4B67C; --live: #8FD3C1; --warn: #E59A72;
+  --ui: system-ui, -apple-system, "Segoe UI", sans-serif; --serif: "Instrument Serif", Georgia, serif; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--tx); font: 15px/1.5 var(--ui); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+.pagina { min-height: 100dvh; padding: max(28px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom)); max-width: 980px; margin: 0 auto; display: grid; align-content: start; gap: 24px; }
+.marca { display: flex; align-items: baseline; gap: 8px; font: 400 22px var(--serif); letter-spacing: .02em; }
+.marca small { font: 12px var(--mono); color: var(--tx3); }
+h1 { margin: 0; font: 400 34px/1.15 var(--serif); }
+.sub { color: var(--tx2); margin: 0; }
+.fraco { color: var(--tx3); }
+.mono { font-family: var(--mono); font-size: 12px; }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.cartao { display: grid; gap: 6px; text-align: left; padding: 18px; border-radius: 14px; border: 1px solid var(--linha); background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)); text-decoration: none; cursor: pointer; transition: border-color .2s, transform .2s; min-height: 44px; }
+.cartao:hover, .cartao:focus-visible { border-color: rgba(212,182,124,.45); transform: translateY(-1px); outline: none; }
+.cartao b { font: 400 22px var(--serif); }
+.etiqueta { display: inline-flex; width: fit-content; padding: 2px 8px; border-radius: 999px; font: 11px var(--mono); color: var(--tx2); background: rgba(255,255,255,.05); }
+.etiqueta.brass { color: var(--brass); background: rgba(212,182,124,.1); }
+.form { display: grid; gap: 10px; max-width: 420px; }
+.campo { padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: var(--bg2); color: inherit; font: inherit; min-height: 44px; }
+.botao { padding: 12px 16px; border-radius: 10px; border: 0; background: var(--brass); color: #17140D; font-weight: 500; min-height: 44px; cursor: pointer; }
+.botao.leve { background: rgba(255,255,255,.07); color: var(--tx); }
+.erro { color: var(--warn); margin: 0; }
+.topo { display: flex; align-items: center; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
+.frente { display: grid; gap: 8px; }
+.frente h2 { margin: 0; display: flex; align-items: center; gap: 8px; font: 500 15px var(--ui); }
+.ponto { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--tx3)); }
+.tarefas { display: grid; gap: 1px; border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; }
+.tarefa { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 14px; background: rgba(255,255,255,.02); }
+.tarefa .st { font: 11px var(--mono); color: var(--tx3); }
+.tarefa .st.fazendo { color: var(--live); }
+.tarefa .st.trava { color: var(--brass); }
+.aviso { padding: 12px 14px; border-radius: 10px; border: 1px dashed rgba(212,182,124,.4); color: var(--tx2); }
