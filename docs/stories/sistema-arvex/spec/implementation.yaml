@@ -5,13 +5,14 @@
 #  - caminho: spec/implementation.yaml (pedido do orquestrador) em vez de plan/implementation.yaml
 #  - storyId "sistema-arvex" segue o padrão de stories do projeto, não o regex ^[A-Z]+-\d+$ do schema
 #  - fases = spike + fatias da spec (DEC-7, CRIT-11), não o template genérico setup/core/testing
-#  - passo 8 (aprovação) fica com o Vitor: status pending até ele aprovar
+#  - passo 8 (aprovação) fica com o Vitor: aprovado em 07/12 junto com a emenda-01 (spec/emenda-01-visual-v4.md)
 # Rastreio entre colchetes: FR/NFR/CON/AC/DEC da spec, [CRIT-n] das críticas, [AR] resoluções do architect, [R] pesquisa.
 
 storyId: sistema-arvex
 createdAt: "2026-12-07T00:00:00-03:00"
 createdBy: "@architect"
-status: pending
+status: approved
+approvedBy: "Vitor, 07/12/2026 (\"vamos começar\"), com a emenda-01 (visual v4)"
 complexity: COMPLEX
 estimatedEffort: "3+ dias por fatia; o conjunto é de semanas (complexity.json). Fatia 2 tem espera obrigatória de 7 dias no passo 3."
 
@@ -292,9 +293,9 @@ phases:
 
   # ═══════════════════════════════════════════════════════════════════════
   - id: phase-3
-    name: "Fatia 1a — A sede (recepção, órbita, salas e fichas)"
-    description: "O Vitor abre /sede e vê a recepção, as 6 salas em órbita com quem está em cada uma, as passagens travadas, as salas que esfriam, a sala aberta, as fichas e o clique para o Conteúdo, no celular e no computador. Lê só projetos_* e funcionarios_ia. Tamanho: L (4–6 dias)."
-    preRequisitoDoVitor: "Aprovar o protótipo navegável da sede (conceito C com a órbita, sala do A, ficha na linguagem C/A) em 390 e 1440 px; referências visuais dele aplicadas nos tokens antes (OQ-8). [NFR-3; DEC-1]"
+    name: "Fatia 1a — A sede (Órbita de entrada, zoom por sala, Mesa e fichas)"
+    description: "O Vitor abre /sede e entra pela Órbita: a sede no centro, as 6 salas como esferas com quem está em cada uma (funcionários como luas), as passagens travadas, as salas que esfriam e a frase de estado; clica numa sala e a câmera entra nela; a Mesa mostra o fluxo da semana; fichas e clique para o Conteúdo, no celular e no computador. Lê só projetos_* e funcionarios_ia. Tamanho: L (4–6 dias). [emenda-01]"
+    preRequisitoDoVitor: "Protótipo v4 aprovado como referência (docs/stories/sistema-arvex/prototipo-v4/, emenda-01). [NFR-3; DEC-1]"
     criteriosDeSaida:
       - "AC-2, AC-3 (com status de projetos_*), AC-4, AC-7, AC-15, AC-17 (parte da saudação e estado), AC-18, AC-19, AC-21 passando"
       - "Fluxos P0 completos em 390 e 1440 px [NFR-2]"
@@ -349,7 +350,7 @@ phases:
         status: pending
         notes: "FR-3; FR-7: max(0,25; 1 − N/14), sala sem histórico no piso; FR-18: passagem só com bloqueado_por entre áreas diferentes e ambas abertas [AC-7; AC-18; CRIT-10]."
       - id: "3.5"
-        description: "Implementar a frase de estado da recepção por modelo fixo de 4 regras, sem IA"
+        description: "Implementar a frase de estado (modelo fixo de 4 regras, sem IA), exibida no topo do palco da Órbita [emenda-01]"
         service: frontend
         files:
           - apps/sede/src/regras/recepcao.ts
@@ -371,24 +372,24 @@ phases:
         dependencies: ["3.4", "3.5"]
         notes: "spec §6.1."
       - id: "3.7"
-        description: "Construir a recepção (saudação do gerente e frase de estado)"
+        description: "Construir a casca da sede (menu lateral Agora/Mesa/Estrutura/Empresa/Salas, topo com números e busca Ctrl+K, inspetor à direita) e a saudação com a frase de estado no palco [emenda-01]"
         service: frontend
         files:
-          - apps/sede/src/sede/Recepcao.tsx
-          - apps/sede/src/sede/Recepcao.css
+          - apps/sede/src/sede/Casca.tsx
+          - apps/sede/src/sede/Casca.css
         verification:
           type: browser
           url: "{preview}/sede/"
-          instructions: "Saudação com o nome; frase igual ao modelo para o estado atual."
+          instructions: "Menu e topo iguais ao protótipo v4; saudação com o nome e frase igual ao modelo para o estado atual."
         status: pending
         dependencies: ["3.2", "3.3", "3.5"]
       - id: "3.8"
-        description: "Construir a órbita das 6 salas com o essencial de cada uma, as passagens travadas e o esfriamento"
+        description: "Construir a Órbita em canvas 2D (sem biblioteca): sede no centro, 6 salas como esferas de partículas em órbita inclinada, funcionários como luas, pulso do trabalho, passagens travadas em latão e esfriamento pelo brilho; camada HTML clicável por cima [emenda-01]"
         service: frontend
         files:
           - apps/sede/src/sede/Orbita.tsx
+          - apps/sede/src/sede/palco.ts
           - apps/sede/src/sede/Orbita.css
-          - apps/sede/src/sede/Passagem.tsx
         verification:
           type: browser
           url: "{preview}/sede/"
@@ -410,16 +411,16 @@ phases:
         dependencies: ["3.8"]
         notes: "AC-19; NFR-2."
       - id: "3.10"
-        description: "Construir a sala aberta com as mesas de cada pessoa e funcionário, e o aviso 'sem sala'"
+        description: "Construir o zoom por sala (câmera entra na sala: dono no centro, pessoas e funcionários em volta com tarefa e status, portais das salas que travam ou esperam esta, inspetor da sala) e o aviso 'sem sala' [emenda-01]"
         service: frontend
         files:
           - apps/sede/src/sala/Sala.tsx
-          - apps/sede/src/sala/Mesa.tsx
+          - apps/sede/src/sala/Portal.tsx
           - apps/sede/src/sala/SemSala.tsx
         verification:
           type: browser
-          url: "{preview}/sede/sala/comercial"
-          instructions: "Mesas com funcionário, tarefa e status iguais à fonte (AC-3); tarefa de trilha fora do mapa aparece em 'sem sala' (AC-21)."
+          url: "{preview}/sede/#sala-comercial"
+          instructions: "Membros com tarefa e status iguais à fonte (AC-3); portal Oferta enquanto OF-14 espera OF-01; Esc volta à sede; tarefa de trilha fora do mapa aparece em 'sem sala' (AC-21)."
         status: pending
         dependencies: ["3.8"]
         notes: "DEC-1 (sala do A)."
@@ -456,7 +457,7 @@ phases:
           testFile: tests/e2e/sede-1a.spec.ts
           command: "npx --prefix apps/sede playwright test sede-1a"
         status: pending
-        dependencies: ["3.9", "3.10", "3.11", "3.12"]
+        dependencies: ["3.9", "3.10", "3.11", "3.12", "3.15"]
         notes: "Roda no CI [CON-8]."
       - id: "3.14"
         description: "Publicar a fatia 1a em produção e medir a primeira tela em 4G"
@@ -468,6 +469,18 @@ phases:
           instructions: "Vitor abre /sede no celular em 4G: primeira tela útil ≤ 2 s; aprova a sede (NFR-3, NFR-4)."
         status: pending
         dependencies: ["3.13"]
+      - id: "3.15"
+        description: "Construir a Mesa com o fluxo da semana (A fazer / Em andamento / Com você / Feito, filtro por sala); a fila entra na 1c e as sessões na 1b [emenda-01]"
+        service: frontend
+        files:
+          - apps/sede/src/mesa/Mesa.tsx
+          - apps/sede/src/mesa/Cartao.tsx
+        verification:
+          type: browser
+          url: "{preview}/sede/#mesa"
+          instructions: "Cartões iguais às tarefas de projetos_* com dono, delegado, trava e progresso."
+        status: pending
+        dependencies: ["3.3", "3.7"]
 
   # ═══════════════════════════════════════════════════════════════════════
   - id: phase-4
@@ -1074,19 +1087,19 @@ storiesProposta:
       subtasks: ["2.7", "2.8", "2.9"]
       executor: "@dev + @devops"
     - id: SA-3
-      titulo: "Sede 1a: recepção, órbita, passagens e esfriamento"
+      titulo: "Sede 1a: casca, Órbita de entrada, passagens e esfriamento"
       subtasks: ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9"]
       executor: "@dev (+ @data-engineer em 3.1)"
     - id: SA-4
-      titulo: "Sede 1a: sala aberta, fichas e acesso ao Conteúdo"
-      subtasks: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+      titulo: "Sede 1a: zoom por sala, Mesa, fichas e acesso ao Conteúdo"
+      subtasks: ["3.10", "3.11", "3.12", "3.15", "3.13", "3.14"]
       executor: "@dev + @devops"
     - id: SA-5
       titulo: "Eventos dos funcionários de IA: tokens e registrar-evento"
       subtasks: ["4.1", "4.2", "4.3", "4.4"]
       executor: "@data-engineer + @dev"
     - id: SA-6
-      titulo: "Fontes de eventos e sede ao vivo"
+      titulo: "Fontes de eventos, sede ao vivo, sessões na Mesa e aba Estrutura"
       subtasks: ["4.5", "4.6", "4.7", "4.8", "4.9"]
       executor: "@dev"
     - id: SA-7
@@ -1134,9 +1147,9 @@ dependeDoVitor:
   - antes: "spike"
     item: "Aprovar a lista do que liberar no disco (1.1) e instalar no iPhone (1.6)"
   - antes: "fatia 0"
-    item: "Aprovar este plano; OQ-9 (CI no GitHub Actions do repositório?)"
+    item: "Plano aprovado em 07/12. Falta OQ-9 (CI no GitHub Actions do repositório? recomendação: sim)"
   - antes: "fatia 1a"
-    item: "Aprovar o protótipo navegável da sede (C + sala do A + ficha C/A) em 390 e 1440 px; mandar as referências visuais (OQ-8); nome do sistema é opcional (OQ-5)"
+    item: "FEITO 07/12: protótipo v4 aprovado como referência (emenda-01). Nome do sistema segue opcional (OQ-5)"
   - antes: "fatia 1c"
     item: "Ritual de segunda e sexta combinado com o Gabriel"
   - antes: "fatia 2"
@@ -1172,4 +1185,4 @@ validacao:
   frCobertos: "FR-1 a FR-18"
   acCobertos: "AC-1 a AC-23"
   critsLevadosAoPlano: ["CRIT-29", "CRIT-30", "CRIT-31"]
-  pendente: "aprovação do Vitor (passo 8 da task)"
+  pendente: "nenhum — aprovado em 07/12 com a emenda-01"
