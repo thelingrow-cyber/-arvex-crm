@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sede ARVEX — Órbita, Mesa e Estrutura (v4)</title>
+<meta name="claude:search" content="Protótipo navegável da sede de uma empresa operada por pessoas e funcionários de IA. A tela de entrada é uma órbita em profundidade: a sede no centro, seis salas como esferas de partículas e os funcionários de IA como luas de cada sala; clicar numa sala faz a câmera entrar nela, com o dono humano, os funcionários e o que trava a sala. A Mesa é onde se trabalha (fila de decisões, fluxo da semana, sessões) e a Estrutura mostra a empresa em cascata. Atalhos de teclado, busca rápida e simulação ao vivo. Visual escuro com acento latão, como um centro de controle.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-modo="sistema">
+<div class="app">
+  <aside class="side" id="side" aria-label="Menu principal"></aside>
+  <div class="main">
+    <header class="top" id="top"></header>
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+</div>
+<nav class="bottom" id="bottom" aria-label="Navegação"></nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Detalhe"></aside>
+<div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-label="Busca rápida"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* =====================================================================
+   DADOS REAIS — semana de 07/12 (docs/semanas/AGENDA-semana-2026-12-07.md,
+   arvex-semana-2026-12-07.md, módulo Projetos do CRM), personas dos squads,
+   ficha do gerente (docs/organizacao/gerente/ficha.md) e rotinas registradas
+   em docs/sessions/CURRENT.md. SIMULAÇÃO — atividades ao vivo, movimento das
+   tarefas e replay. A etiqueta "simulação" aparece uma vez, no topo.
+   ===================================================================== */
+const PESSOAS = {
+  VS: { nome: "Vitor", cargo: "Diretor de Produto, Marca e Tecnologia" },
+  GA: { nome: "Gabriel", cargo: "Diretor de Receita (proposto, a combinar)" },
+};
+const IA = {
+  GR: { nome: "Grand", cargo: "Offer Strategist", sala: "oferta", fonte: "squads/comercial/agents/offer-strategist.md", faz: "Desenha e audita ofertas: value equation, garantias, bônus, naming e preço." },
+  CO: { nome: "Costa", cargo: "Pricing Analyst", sala: "oferta", fonte: "squads/financas/agents/pricing-analyst.md", faz: "Precifica ofertas por custo de entrega e margem e simula cenários de ticket e mix." },
+  BL: { nome: "Blake", cargo: "Sales Director", sala: "comercial", fonte: "squads/comercial/agents/sales-director.md", faz: "Orquestra o comercial: diagnostica o funil, define metas e mantém os rituais do time." },
+  QU: { nome: "Quill", cargo: "Proposal Writer", sala: "comercial", fonte: "squads/comercial/agents/proposal-writer.md", faz: "Redige propostas, minutas de contrato e sequências de follow-up." },
+  WO: { nome: "Wolf", cargo: "Closer Coach", sala: "comercial", fonte: "squads/comercial/agents/closer-coach.md", faz: "Treina closers a partir de calls reais: transcrições, roleplays e talk track." },
+  CY: { nome: "Cady", cargo: "SDR Playbook Manager", sala: "comercial", fonte: "squads/comercial/agents/sdr-playbook-manager.md", faz: "Dona do playbook de pré-vendas: cadências, qualificação e o prompt do atendimento." },
+  NI: { nome: "Nina", cargo: "Social Content Strategist", sala: "marketing", fonte: "squads/marketing/agents/social-content-strategist.md", faz: "Conteúdo orgânico: calendário, roteiros curtos e repurpose alinhados à marca." },
+  HA: { nome: "Halbert", cargo: "Copy Chief", sala: "marketing", fonte: "squads/marketing/agents/copy-chief.md", faz: "Copy de resposta direta e revisão final de todo o copy da casa." },
+  TE: { nome: "Téo", ini: "TÉ", cargo: "Roteirista de Reels", sala: "marketing", fonte: "squads/conteudo/agents/roteirista.md", faz: "Transforma pauta em roteiro gravável, no formato do dia e na voz do Vitor." },
+  CA: { nome: "Caio", cargo: "Pauteiro", sala: "marketing", fonte: "squads/conteudo/agents/pauteiro.md", faz: "Colhe o fato do dia e entrega a pauta com a fonte primária conferida." },
+  BI: { nome: "Bia", cargo: "Analista de referências", sala: "marketing", fonte: "squads/conteudo/agents/analista-referencias.md", faz: "Disseca criadores, mede desempenho e nomeia a mecânica reaproveitável." },
+  RU: { nome: "Rui", cargo: "Editor de vídeo", sala: "entrega", fonte: "squads/conteudo/agents/editor-video.md", faz: "Recebe o take e o roteiro, monta a edição no molde e entrega o vídeo renderizado.", estado: "existente" },
+  LE: { nome: "Ledger", cargo: "Controller", sala: "financeiro", fonte: "squads/financas/agents/controller.md", faz: "Integra vendas e parcelas do CRM, concilia o caixa e fecha o relatório do mês." },
+  GE: { nome: "Gerente", cargo: "Fila do seu OK", sala: "organizacao", fonte: "docs/organizacao/gerente/ficha.md", completo: true },
+};
+const FICHA_GE = {
+  faz: "Lê tudo o que as frentes deixaram esperando pelo Vitor e devolve uma mensagem só, curta, que se lê no celular em 1 minuto: o que só ele decide, o que o gerente resolve se ele deixar, e onde a lista pode estar errada.",
+  entrega: ["Fila do dia: no máximo 7 itens em “Só você decide”, do mais urgente ao menos.", "“Eu resolvo, com o seu ok”: ações pequenas e reversíveis.", "Ressalvas: o que é suposição e o que ele não enxerga.", "Aprovação em lote: uma frase no fim (“Responda pode os 2…”)."],
+  pedidos: ["O que está esperando por mim?", "Só o que vence hoje.", "Junta tudo de conteúdo e me diz o que dá para jogar fora."],
+  nunca: ["Enviar, publicar, pagar, apagar ou mandar mensagem para outra pessoa.", "Inventar pendência ou prazo que não esteja nas fontes.", "Citar dado pessoal (telefone, e-mail, senha, valor de cliente).", "Repetir item já resolvido."],
+  rotina: "Desligada por padrão. Quando ligada: todo dia às 8h, uma mensagem no WhatsApp.",
+  modelo: "Sonnet, via claude -p (tools/maquina/gerente.py)",
+  estado: "existente · em prévia (nada enviado ainda)",
+};
+const SALAS = [
+  { id: "oferta", nome: "Oferta", cor: "#A99BE0", N: 54, desde: "sem decisão desde 14/10", dono: "VS", membros: ["VS", "GR", "CO"], ang: -90 },
+  { id: "comercial", nome: "Comercial", cor: "#79A8E0", N: 0, desde: "tarefas abertas hoje", dono: "GA", membros: ["GA", "BL", "QU", "WO", "CY", "VS"], ang: -30, humano: "Conduzir a call, negociar fora da faixa combinada e prometer o que não estiver na ficha da oferta." },
+  { id: "marketing", nome: "Marketing", cor: "#D9A3C4", N: 4, desde: "carrosséis prontos desde 03/12", dono: "VS", membros: ["VS", "NI", "HA", "TE", "CA", "BI"], ang: 210 },
+  { id: "entrega", nome: "Entrega", cor: "#9CC97F", N: 4, desde: "última entrega em 03/12", dono: "VS", membros: ["VS", "RU"], ang: 30 },
+  { id: "financeiro", nome: "Financeiro", cor: "#C9C27F", N: null, desde: "ninguém aqui ainda", dono: "GA", membros: ["GA", "LE"], ang: 90 },
+  { id: "organizacao", nome: "Organização", cor: "#8FB5B5", N: 3, desde: "fila do OK em prévia desde 04/12", dono: "VS", membros: ["VS", "GE"], ang: 150 },
+];
+const TAREFAS = [
+  { id: "OF-01", sala: "oferta", quem: "VS", t: "Decidir a oferta: porta de entrada, pacote, setup, mensalidade e garantia", st: "ok", d: "folha de decisões sim/não, uma sessão" },
+  { id: "OF-01", sala: "oferta", quem: "GR", t: "Preparar a folha de decisões sim/não da oferta", st: "fila" },
+  { id: "OF-09", sala: "oferta", quem: "VS", t: "Decidir de onde vem o próximo lead", st: "ok", d: "de onde vêm os 3 primeiros nomes" },
+  { id: "OF-13", sala: "comercial", quem: "BL", t: "Demonstração da operação para a call", st: "fila" },
+  { id: "OF-14", sala: "comercial", quem: "QU", t: "Kit comercial: roteiro da call, proposta e follow-up", st: "travado", bloq: "OF-01" },
+  { id: "OF-15", sala: "comercial", quem: "VS", t: "Marcar e fazer 3 conversas de venda", st: "travado", bloq: "OF-01" },
+  { id: "OF-06", sala: "marketing", quem: "NI", t: "Publicar BIS v7 e Riemann v2 no perfil da ARVEX", st: "andamento" },
+  { id: "OF-16", sala: "marketing", quem: "VS", t: "Aprovar a direção visual e congelar o template do carrossel", st: "ok", d: "BIS v7 e Riemann v2 prontos desde 02–03/12" },
+  { id: "OF-05", sala: "marketing", quem: "HA", t: "Escrever o copy do criativo da oferta", st: "travado", bloq: "OF-01" },
+  { id: "MP-02", sala: "marketing", quem: "TE", t: "Roteiros do lote do plano v2", st: "andamento" },
+  { id: "MP-03", sala: "marketing", quem: "VS", t: "Gravar o lote da semana (quarta)", st: "fila" },
+  { id: "OF-04", sala: "marketing", quem: null, t: "Página de aplicação (destino do link da bio)", st: "travado", bloq: "OF-01" },
+  { id: "OF-18", sala: "entrega", quem: "RU", t: "Edições do Amigo do Carro, sob demanda", st: "andamento" },
+  { id: "OF-19", sala: "entrega", quem: "VS", t: "Combinar a contrapartida com Álvaro e Refletto", st: "ok", d: "preço, números de antes, depoimento ou indicação" },
+  { id: "OF-20", sala: "entrega", quem: null, t: "Escrever o case do Amigo do Carro", st: "travado", bloq: "OF-19" },
+  { id: "OF-21", sala: "organizacao", quem: "VS", t: "Aprovar o formato da fila do OK", st: "ok", d: "prévia do gerente desde 04/12" },
+  { id: "OF-22", sala: "organizacao", quem: "GE", t: "Entender “pode A” e ligar a rotina das 8h", st: "travado", bloq: "OF-21" },
+];
+const EXTRAS = [
+  { k: "x-congelar", id: "OF-12", t: "Congelar OF-11/12?", d: "vídeo de posicionamento aberto desde 28/09", sala: "marketing" },
+  { k: "x-zernio", id: "OF-06", t: "Ligar a @arvexcompany no Zernio", d: "sem ela, o post sai só pelo celular", sala: "marketing" },
+];
+const ENTREGAS = [
+  { t: "Oferta fechada e fonte do lead decidida", ids: ["OF-01", "OF-09"] },
+  { t: "Demonstração e kit comercial prontos", ids: ["OF-13", "OF-14"] },
+  { t: "2 carrosséis publicados no perfil", ids: ["OF-16", "OF-06"] },
+  { t: "3 conversas de venda marcadas", ids: ["OF-15"] },
+];
+const DIAS = [["Seg 07", ["OF-01", "OF-09", "OF-21"], true], ["Ter 08", ["OF-14", "OF-13", "OF-16", "OF-06", "OF-22", "MP-02"]], ["Qua 09", ["MP-03", "OF-19", "OF-15"]], ["Qui 10", ["OF-13", "OF-06"]], ["Sex 11", ["OF-15"]], ["Sáb 12", []], ["Dom 13", []]];
+const PREDIOS = { arvex: { nome: "Sede ARVEX", sub: "a empresa trabalhando", ini: "AR" }, cindy: { nome: "Cindy", sub: "conta de cliente", ini: "CI" }, outros: { nome: "Vitor · outros projetos", sub: "Lingrow e Viziom", ini: "VO" } };
+/* Mapa: fontes reais da memória, depósitos, rotinas e saídas */
+const MEMORIA = [
+  { id: "m-brand", t: "Brand book v2", f: "docs/ecossistema/brand-book-marca-pessoal.md", d: "Categoria Negócios AI Native, tese, voz e o que nunca dizer." },
+  { id: "m-oferta", t: "Oferta", f: "docs/ecossistema/oferta-v1-catalogo-instalacao.md", d: "Catálogo de funcionários de IA, setup e mensalidade (v1, a fechar na OF-01)." },
+  { id: "m-crm", t: "CRM e Projetos", f: "arvex-crm (Supabase)", d: "Leads, vendas, CS e as tarefas da semana por área." },
+  { id: "m-fichas", t: "Fichas dos funcionários", f: "squads/*/agents · docs/organizacao/gerente/ficha.md", d: "O que cada funcionário faz, entrega e nunca faz sozinho." },
+  { id: "m-pautas", t: "Banco de pautas", f: "docs/conteudo/banco-pautas/", d: "Pautas, ganchos prontos e referências estudadas." },
+  { id: "m-voz", t: "Voz do Vitor", f: "squads/conteudo/voz.md", d: "Como ele fala; base de todo roteiro gravado." },
+];
+const DEPOSITOS = [
+  { id: "d-supa", t: "Supabase", s: "CRM, Projetos, Cindy de Bolso", lado: "e" },
+  { id: "d-drive", t: "Google Drive", s: "Carros/Crus e Prontos", lado: "e" },
+  { id: "d-zernio", t: "Zernio", s: "Instagram: posts e placar", lado: "d" },
+  { id: "d-repo", t: "Repositório", s: "docs, squads, ferramentas", lado: "d" },
+];
+const ROTINAS = [
+  { id: "r-avisa", v: "Avisa", quem: "GE", s: "fila do OK às 8h", on: false, est: "desligada · em prévia", sala: "organizacao", para: ["o-fila"] },
+  { id: "r-registra", v: "Registra", quem: null, nome: "Maestro", s: "WhatsApp: links de reel e pedidos", on: true, est: "ligado", sala: "marketing", para: ["o-videos"] },
+  { id: "r-pesquisa", v: "Pesquisa", quem: null, nome: "Radar", s: "virais e notícias do dia", on: false, est: "desligado desde 01/12", sala: "marketing", para: ["o-videos", "o-carrosseis"] },
+  { id: "r-roda", v: "Roda", quem: "RU", s: "edição sob demanda", on: true, est: "ligado · sob demanda", sala: "entrega", para: ["o-videos"] },
+];
+const SAIDAS = [
+  { id: "o-carrosseis", t: "Carrosséis", ids: ["OF-06", "OF-16"], sala: "marketing" },
+  { id: "o-videos", t: "Vídeos", ids: ["MP-02", "MP-03", "OF-18"], sala: "marketing" },
+  { id: "o-propostas", t: "Propostas", ids: ["OF-14"], sala: "comercial" },
+  { id: "o-fila", t: "Fila do OK", ids: [], sala: "organizacao" },
+];
+
+/* ============ ESTADO ============ */
+const qs = new URLSearchParams(location.search);
+const S = { predio: "arvex", sim: !qs.has("parado"), sel: qs.get("sel") || null, aba: "sessao", foco: 0, lote: new Set(), pausados: new Set(), assumidos: new Set(), replay: null, flui: {}, par: [], lista: qs.has("lista"), pmenu: false, novo: 0, fSala: "" };
+const DONO = Object.fromEntries(SALAS.map(s => [s.id, s.dono]));
+const T = TAREFAS.map(t => ({ ...t, k: t.id + "-" + (t.quem || "x"), col: t.st === "andamento" ? "andamento" : t.st === "ok" ? "ok" : "afazer", trava: t.st === "travado" ? t.bloq : null, prog: t.st === "andamento" ? 0.35 : null, nota: null }));
+const X = EXTRAS.map(e => ({ ...e, fim: false }));
+let FEED = [
+  { id: 1, ts: null, quando: "hoje", quem: null, sala: "organizacao", txt: "Semana 07–13/12 gravada no Projetos, com as 6 áreas como trilhas", tipo: "entregou", real: true },
+  { id: 2, ts: null, quando: "hoje", quem: null, sala: "organizacao", txt: "Correção de segurança aplicada no CRM: 4 funções fechadas para acesso sem login", tipo: "entregou", real: true },
+  { id: 3, ts: null, quando: "04/12", quem: "GE", sala: "organizacao", txt: "montou a prévia da fila do OK (nada enviado)", tipo: "entregou", real: true },
+  { id: 4, ts: null, quando: "03/12", quem: "RU", sala: "entrega", k: "OF-18-RU", txt: "entregou o vídeo Chevrolet Joy EV ao Amigo do Carro", tipo: "entregou", real: true },
+  { id: 5, ts: null, quando: "03/12", quem: "NI", sala: "marketing", k: "OF-06-NI", txt: "carrossel Riemann v2 pronto para revisão", tipo: "entregou", real: true },
+];
+let fid = 6;
+const SIM = [
+  { quem: "TE", k: "MP-02-TE", tipo: "ferramenta", txt: "escrevendo o roteiro 3 de 5 do lote", prog: 0.5 },
+  { quem: "GR", k: "OF-01-GR", mover: "andamento", tipo: "pensou", txt: "comparando a oferta v1 com a Ótica Nativa", prog: 0.15 },
+  { quem: "NI", k: "OF-06-NI", tipo: "ferramenta", txt: "gerou as legendas do BIS v7 e do Riemann v2", prog: 0.6 },
+  { quem: "RU", k: "OF-18-RU", tipo: "ferramenta", txt: "baixou um bruto novo de Carros/Crus e começou a limpeza", prog: 0.2 },
+  { quem: "CA", sala: "marketing", tipo: "pensou", txt: "separou 3 pautas para a Notícia comentada de amanhã" },
+  { quem: "BL", k: "OF-13-BL", mover: "andamento", tipo: "pensou", txt: "esboçou a sequência da demonstração da operação", prog: 0.25 },
+  { quem: "BI", sala: "marketing", tipo: "pensou", txt: "anotou a mecânica de 4 referências da semana" },
+  { quem: "RU", k: "OF-18-RU", tipo: "erro", txt: "a cota do Drive recusou o envio; tenta de novo em 5 min" },
+  { quem: "TE", k: "MP-02-TE", tipo: "ferramenta", txt: "terminou o roteiro 4 de 5", prog: 0.8 },
+  { quem: "GR", k: "OF-01-GR", mover: "ok", tipo: "entregou", txt: "entregou a folha de decisões da oferta", prog: 1, nota: "folha de decisões pronta para a sessão" },
+  { quem: "GE", sala: "organizacao", tipo: "pediu", txt: () => `atualizou a fila: ${fila().length} decisões esperando você` },
+  { quem: "RU", k: "OF-18-RU", tipo: "ferramenta", txt: "renderizou o vídeo e conferiu o áudio", prog: 0.75 },
+  { quem: "TE", k: "MP-02-TE", mover: "ok", tipo: "entregou", txt: "entregou os 5 roteiros do lote", prog: 1, nota: "5 roteiros para aprovar antes da gravação" },
+  { quem: "BL", k: "OF-13-BL", tipo: "ferramenta", txt: "montou a etapa 2 de 4 da demonstração", prog: 0.5 },
+  { quem: "RU", k: "OF-18-RU", mover: "ok", tipo: "pediu", txt: "vídeo pronto: pede seu OK para enviar ao cliente", prog: 1, nota: "vídeo pronto para enviar ao cliente" },
+];
+let passo = 0, tick = 0;
+
+/* ============ AJUDAS ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const RM = matchMedia("(prefers-reduced-motion: reduce)");
+const MOB = matchMedia("(max-width: 760px)");
+const sala = id => SALAS.find(s => s.id === id);
+const nomeDe = c => c ? (PESSOAS[c] ? PESSOAS[c].nome : IA[c] ? IA[c].nome : c) : "Sistema";
+const ini = c => c ? ((IA[c] && IA[c].ini) || c) : "·";
+const agoraMs = () => Date.now();
+const hhmm = ms => new Date(ms).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+const ha = ms => { const m = Math.round((agoraMs() - ms) / 60000); return m < 1 ? "agora" : m < 60 ? m + " min" : Math.floor(m / 60) + " h"; };
+const quando = e => e.ts ? ha(e.ts) : e.quando;
+const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const rota = () => (location.hash || "#agora").slice(1);
+/* página atual: #sala-x é a Órbita com a câmera dentro da sala x */
+const pag = () => { const r = rota(); return r.startsWith("sala-") ? "agora" : r; };
+const nivel = () => { const r = rota(); return r.startsWith("sala-") && sala(r.slice(5)) ? r.slice(5) : "sede"; };
+const fila = () => [...T.filter(t => t.col === "ok").map(t => ({ k: t.k, id: t.id, t: t.t, d: t.nota || t.d || "", sala: t.sala, quem: t.quem, task: t })), ...X.filter(x => !x.fim)];
+const delegado = t => { if (t.quem && IA[t.quem]) return t.quem; const ia = T.find(x => x.id === t.id && x.quem && IA[x.quem]); return ia ? ia.quem : null; };
+const donoDe = t => t.quem && PESSOAS[t.quem] ? t.quem : DONO[t.sala];
+const ultimo = c => FEED.find(e => e.quem === c && (!S.replay || !e.ts || e.ts <= S.replay));
+const evs = () => FEED.filter(e => !S.replay || !e.ts || e.ts <= S.replay);
+const I = {
+  agora: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>',
+  salas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8.5" stroke-dasharray="2 3"/></svg>',
+  func: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/><path d="M15 7h5M4 17h5"/></svg>',
+  semana: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  mesa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l1.5 2.5h5L16 13h4"/><path d="M6 5h12l2 8v6H4v-6z"/></svg>',
+  estrutura: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1.5"/><rect x="3" y="16" width="6" height="5" rx="1.5"/><rect x="15" y="16" width="6" height="5" rx="1.5"/><path d="M12 8v4M6 16v-2.5h12V16"/></svg>',
+  clientes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M10 20v-6h4v6"/></svg>',
+  busca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-3.8-3.8"/></svg>',
+  pausa: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  pensou: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>',
+  ferramenta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>',
+  pediu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.3 2.1c-.7.4-1.1.9-1.1 1.7M12 16.5v.01"/></svg>',
+  entregou: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>',
+  erro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.01"/></svg>',
+};
+const act = tipo => `<span class="act ${tipo || ""}" aria-hidden="true">${I[tipo] || I.pensou}</span>`;
+const TIPO_NOME = { pensou: "pensou", ferramenta: "usou ferramenta", pediu: "pediu você", entregou: "entregou", erro: "erro" };
+
+function statusDe(c) {
+  if (c === "VS") { const n = fila().length; return { s: n ? "voce" : "trab", l: n ? `${n} decisões com você` : "nada esperando você" }; }
+  if (c === "GA") return { s: "sem", l: "cargo a combinar" };
+  if (S.pausados.has(c)) return { s: "sem", l: "pausado por você" };
+  const ts = T.filter(t => t.quem === c && t.col !== "feito");
+  const u = ultimo(c), idade = u && u.ts ? (agoraMs() - u.ts) / 60000 : Infinity;
+  if (ts.some(t => t.col === "ok")) return { s: "voce", l: "pediu você", t: ts.find(t => t.col === "ok") };
+  if (u && u.tipo === "erro" && idade < 30) return { s: "erro", l: "erro, tentando de novo", t: ts.find(t => t.col === "andamento") };
+  const an = ts.find(t => t.col === "andamento");
+  if (an && idade < 30) return { s: "trab", l: "trabalhando", t: an };
+  if (an) return { s: "sem", l: u && u.ts ? `sem notícia há ${ha(u.ts)}` : "sem notícia", t: an };
+  const tr = ts.find(t => t.trava); if (tr) return { s: "sem", l: "parado · espera " + tr.trava, t: tr };
+  if (ts.length) return { s: "sem", l: "na fila da semana", t: ts[0] };
+  return { s: "sem", l: "sem notícia" };
+}
+const av = (c, cls = "") => {
+  if (!c) return `<span class="av ${cls}" aria-hidden="true">·</span>`;
+  const st = statusDe(c).s;
+  return `<span class="av ${PESSOAS[c] ? "h" : "ia"} ${cls}" aria-hidden="true">${esc(ini(c))}<i class="${st}"></i></span>`;
+};
+const idTag = (id, salaId) => `<span class="id"><i class="dot" style="--c:${sala(salaId)?.cor || "#6B7470"}"></i>${esc(id)}</span>`;
+const progSala = s => { const ts = T.filter(t => t.sala === s.id); if (!ts.length) return 0; return ts.reduce((a, t) => a + (t.col === "feito" ? 1 : t.col === "ok" ? 0.9 : t.col === "andamento" ? (t.prog || 0.3) : 0), 0) / ts.length; };
+const diasParada = s => { const u = evs().find(e => e.sala === s.id && e.ts); if (u && agoraMs() - u.ts < 6 * 3600e3) return 0; return s.N; };
+const calor = s => { const n = diasParada(s); return n === null ? 0.25 : Math.max(0.25, 1 - n / 14); };
+
+/* ============ AÇÕES ============ */
+function evento(e, ts) {
+  FEED.unshift({ id: fid++, ts: ts || agoraMs(), ...e }); S.novo = FEED[0].id;
+  if (e.sala && !ts) S.flui[e.sala] = agoraMs() + 6000;
+}
+function aprovar(k, silencio) {
+  const x = X.find(e => e.k === k);
+  if (x) { x.fim = true; evento({ quem: "VS", sala: x.sala, txt: `resolveu: ${x.t}`, tipo: "entregou", voce: true }); if (!silencio) toast("Resolvido"); return; }
+  const t = T.find(e => e.k === k); if (!t) return;
+  t.col = "feito"; t.prog = 1;
+  evento({ quem: "VS", sala: t.sala, k: t.k, txt: `aprovou ${t.id}: ${t.t}`, tipo: "entregou", voce: true });
+  const dono = T.find(e => e.id === t.id && e.quem === "VS");
+  if (!dono || dono.col === "feito") {
+    const deps = T.filter(e => e.trava === t.id);
+    if (deps.length) {
+      deps.forEach(e => { e.trava = null; });
+      const alvos = [...new Set(deps.map(e => e.sala))];
+      S.par = alvos.filter(a => a !== t.sala).map(a => ({ de: t.sala, para: a, ate: agoraMs() + 9000 }));
+      evento({ quem: null, sala: t.sala, txt: `${t.id} decidida: ${deps.length} tarefas destravadas (${[...new Set(deps.map(e => e.id))].join(", ")})`, tipo: "entregou" });
+      deps.filter(e => e.quem && IA[e.quem]).forEach(e => SIM.splice(passo, 0, { quem: e.quem, k: e.k, mover: "andamento", tipo: "pensou", txt: "começou: " + e.t.charAt(0).toLowerCase() + e.t.slice(1), prog: 0.1 }));
+    }
+  }
+  if (!silencio) toast(`${t.id} aprovada`);
+}
+function adiar(k) {
+  const x = X.find(e => e.k === k) || T.find(e => e.k === k); if (!x) return;
+  if (x.col) { x.col = "afazer"; x.nota = "adiado para amanhã"; } else x.fim = true;
+  evento({ quem: "VS", sala: x.sala, k: x.col ? x.k : null, txt: `adiou para amanhã: ${x.t}`, tipo: "pensou", voce: true });
+  toast("Adiado para amanhã");
+}
+function passoSim(ts) {
+  let p = SIM[passo];
+  if (!p) {
+    tick++;
+    const vivos = T.filter(t => t.col === "andamento" && !S.pausados.has(t.quem));
+    if (tick % 2 && vivos.length) { const t = vivos[tick % vivos.length]; t.prog = Math.min(0.95, (t.prog || 0.3) + 0.08); evento({ quem: t.quem, sala: t.sala, k: t.k, tipo: "ferramenta", txt: `avançou em ${t.id}: ${t.t.charAt(0).toLowerCase() + t.t.slice(1)}` }, ts); }
+    else evento({ quem: "GE", sala: "organizacao", tipo: "pediu", txt: `lembrete: ${fila().length} decisões esperando você` }, ts);
+    return;
+  }
+  passo++;
+  if (S.pausados.has(p.quem)) { SIM.push(p); return passoSim(ts); }
+  const t = p.k ? T.find(e => e.k === p.k) : null;
+  if (t && t.col === "feito") return passoSim(ts);
+  if (t) { if (p.mover) t.col = p.mover; if (p.prog != null) t.prog = p.prog; if (p.nota) t.nota = p.nota; }
+  evento({ quem: p.quem, sala: t ? t.sala : p.sala, k: t ? t.k : null, tipo: p.tipo, txt: typeof p.txt === "function" ? p.txt() : p.txt }, ts);
+}
+/* histórico simulado do dia: os primeiros passos aconteceram nas últimas horas */
+[24, 21, 17, 12, 95, 8, 150].forEach(m => passoSim(agoraMs() - m * 60000));
+FEED.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+const nPassos = +qs.get("passos") || 0; for (let i = 0; i < nPassos; i++) passoSim(agoraMs() - (nPassos - i) * 20000);
+const T0 = FEED.filter(e => e.ts).reduce((a, e) => Math.min(a, e.ts), agoraMs()) - 10 * 60000;
+
+/* ============ BARRA LATERAL, TOPO, BARRA INFERIOR ============ */
+function renderSide() {
+  const r = rota(), pr = PREDIOS[S.predio], n = fila().length;
+  const lnk = (h, ic, l, ct, me) => `<a href="#${h}" aria-current="${r === h ? "page" : "false"}">${ic}<span>${l}</span>${ct != null ? `<span class="ct ${me ? "me" : ""}">${ct}</span>` : ""}</a>`;
+  const salasNav = S.predio === "arvex" ? SALAS.map(s => { const c = calor(s), ab = T.filter(t => t.sala === s.id && t.col !== "feito").length;
+    return `<a href="#sala-${s.id}" aria-current="${r === "sala-" + s.id ? "page" : "false"}"><span class="heat" style="opacity:${c.toFixed(2)};background:${c > .6 ? "var(--live)" : "var(--tx3)"}"></span><span>${esc(s.nome)}</span><span class="ct">${ab}</span></a>`; }).join("")
+    : (S.predio === "cindy" ? ["Comercial", "CS", "Financeiro", "Gestão"] : ["Lingrow", "Viziom"]).map(x => `<a href="#agora" aria-current="false"><span class="heat" style="background:var(--tx3);opacity:.4"></span><span>${x}</span></a>`).join("");
+  $("#side").innerHTML = `
+    <div class="logo"><b>ARVEX</b><span>sede</span></div>
+    <button class="predio" data-act="pmenu" aria-expanded="${S.pmenu}"><span class="pi">${pr.ini}</span><span class="pn"><b>${esc(pr.nome)}</b><small>${esc(pr.sub)}</small></span><span class="t3">⌄</span></button>
+    ${S.pmenu ? `<div class="pmenu" role="menu">${Object.entries(PREDIOS).map(([id, p]) => `<button role="menuitem" data-predio="${id}" aria-current="${S.predio === id}"><span>${esc(p.nome)}</span><span class="t3 mono">${p.ini}</span></button>`).join("")}</div>` : ""}
+    <nav class="nav" aria-label="Seções">
+      ${lnk("agora", I.salas, "Agora", null)}
+      ${lnk("mesa", I.mesa, "Mesa", n || null, true)}
+      ${lnk("estrutura", I.estrutura, "Estrutura", null)}
+      <div class="h">Empresa</div>
+      ${lnk("funcionarios", I.func, "Funcionários", Object.keys(IA).length)}
+      ${lnk("semana", I.semana, "Semana", null)}
+      ${lnk("clientes", I.clientes, "Clientes", 3)}
+      <div class="h">Salas · entrar</div>
+      ${salasNav}
+    </nav>
+    <div class="side-foot">${["VS", "GA"].map(c => `<button data-sel="p:${c}">${av(c)}<span><b style="font-weight:500">${PESSOAS[c].nome}</b><small>${esc(statusDe(c).l)}</small></span></button>`).join("")}</div>`;
+}
+function renderTop() {
+  const r = rota(), pr = PREDIOS[S.predio];
+  const nomes = { agora: "Agora", mesa: "Mesa", estrutura: "Estrutura", funcionarios: "Funcionários", semana: "Semana", clientes: "Clientes" };
+  const atual = nivel() !== "sede" ? `Agora / <b>${esc(sala(nivel()).nome)}</b>` : `<b>${nomes[r] || "Agora"}</b>`;
+  const ab = T.filter(t => t.col !== "feito").length, an = T.filter(t => t.col === "andamento").length, tr = T.filter(t => t.trava).length, me = fila().length;
+  $("#top").innerHTML = `
+    <span class="mlogo">ARVEX <small>${esc(pr.nome === "Sede ARVEX" ? "sede" : pr.nome)}</small></span><span class="crumb">${esc(pr.nome)} / ${atual}</span>
+    <span class="nums" aria-label="Números da semana"><span><b>${ab}</b> abertas</span><span><b>${an}</b> em andamento</span><span><b>${tr}</b> travadas</span><span class="me"><b>${me}</b> com você</span></span>
+    <span class="sp"></span>
+    <button class="busca" data-act="pal" aria-label="Buscar (Ctrl+K)">${I.busca}<span>Buscar ou ir para…</span><span class="kbd">Ctrl K</span></button>
+    <span class="live ${S.sim ? "" : "off"}"><span class="pulse"></span><span class="lt">${S.sim ? "ao vivo" : "pausado"} · simulação</span><button class="ib" data-act="sim" aria-label="${S.sim ? "Pausar" : "Retomar"} simulação">${S.sim ? I.pausa : I.play}</button></span>`;
+}
+function renderBottom() {
+  const r = rota(), n = fila().length;
+  const b = (h, ic, l, bd) => `<a href="#${h}" aria-current="${pag() === h ? "page" : "false"}">${ic}<span>${l}</span>${bd ? `<span class="bd">${bd}</span>` : ""}</a>`;
+  $("#bottom").innerHTML = b("agora", I.salas, "Agora") + b("mesa", I.mesa, "Mesa", n) + b("estrutura", I.estrutura, "Estrutura") + b("funcionarios", I.func, "Equipe") + b("semana", I.semana, "Semana");
+}
+
+/* ============ COMPONENTES ============ */
+function filaHTML(compacta) {
+  const f = fila();
+  if (!f.length) return `<div class="vazio">Nada esperando você. A casa segue andando.</div>`;
+  S.foco = Math.min(S.foco, f.length - 1);
+  const rows = f.map((x, i) => `<div class="qrow ${i === S.foco ? "foco" : ""}" data-foco="${i}">
+      <button class="ck ${S.lote.has(x.k) ? "on" : ""}" data-act="lote" data-k="${x.k}" aria-label="Selecionar ${esc(x.id)} para aprovar em lote" aria-pressed="${S.lote.has(x.k)}">${S.lote.has(x.k) ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#17140D" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ""}</button>
+      <span class="idc">${idTag(x.id, x.sala)}</span>
+      <button class="tt" ${x.task ? `data-sel="t:${x.k}"` : `data-sel="q:${x.k}"`}><b>${compacta ? `<span class="mono t3" style="font-weight:400">${esc(x.id)}</span> ` : ""}${esc(x.t)}</b><span>${esc(x.d)}</span></button>
+      ${compacta ? "" : `<span class="who">${x.task ? `<span class="duo">${av(donoDe(x.task))}${delegado(x.task) ? av(delegado(x.task)) : ""}</span>` : av("VS")}</span>`}
+      <span class="ac"><button class="bt" data-act="adiar" data-k="${x.k}">Adiar <span class="kbd">A</span></button><button class="bt br" data-act="aprovar" data-k="${x.k}">${I.ok}Aprovar <span class="kbd" style="background:rgba(0,0,0,.12);color:#17140D">↵</span></button></span>
+    </div>`).join("");
+  const lote = S.lote.size ? `<div class="lote"><span>${S.lote.size} selecionadas</span><span style="flex:1"></span><button class="bt" data-act="limpar">Limpar</button><button class="bt br" data-act="aprovar-lote">${I.ok}Aprovar ${S.lote.size}</button></div>` : "";
+  return rows + lote;
+}
+function cartao(t) {
+  const dg = delegado(t), dn = donoDe(t), vc = t.col === "ok";
+  const pg = t.col === "andamento" ? (t.prog || .3) : t.col === "ok" ? 1 : 0;
+  return `<button class="card ${vc ? "voce" : ""} ${S.sel === "t:" + t.k ? "sel" : ""}" data-flip="${t.k}" data-sel="t:${t.k}">
+    <span style="display:flex;align-items:center;gap:8px">${idTag(t.id, t.sala)}<span class="t3" style="font-size:12px">${esc(sala(t.sala).nome)}</span></span>
+    <span class="tl">${esc(t.t)}</span>
+    <span class="ft"><span class="duo">${av(dn)}${dg && dg !== dn ? av(dg) : ""}</span><span>${esc(nomeDe(dg || dn))}${S.assumidos.has(t.k) ? " · você assumiu" : ""}</span><span class="sp"></span>${t.trava ? `<span class="lock">${I.lock}${esc(t.trava)}</span>` : vc ? `<span class="pill voce">com você</span>` : t.col === "andamento" ? `<span class="mono">${Math.round(pg * 100)}%</span>` : ""}</span>
+    ${pg ? `<span class="bar ${vc ? "voce" : ""}" style="width:${(pg * 100).toFixed(0)}%"></span>` : ""}
+  </button>`;
+}
+function sessoesHTML(lim) {
+  const ordem = { voce: 0, erro: 1, trab: 2, sem: 3 };
+  const lista = Object.keys(IA).map(c => ({ c, st: statusDe(c), u: ultimo(c) })).sort((a, b) => (ordem[a.st.s] - ordem[b.st.s]) || ((b.u?.ts || 0) - (a.u?.ts || 0)));
+  return lista.slice(0, lim || 99).map(({ c, st, u }) => {
+    const t = st.t, pg = t ? (t.col === "andamento" ? (t.prog || .3) : t.col === "ok" ? 1 : 0) : 0;
+    return `<button class="srow ${u && u.id === S.novo && !RM.matches ? "novo" : ""}" data-sel="p:${c}">${av(c)}
+      <span><span class="nm"><b>${esc(IA[c].nome)}</b><span class="mono">${t ? esc(t.id) : esc(sala(IA[c].sala).nome.toLowerCase())}</span></span>
+      <span class="la">${u ? act(u.tipo) : act("pensou")}<span>${u ? esc(u.txt) : `<span class="pill ${st.s}">${esc(st.l)}</span>`}</span></span></span>
+      <span class="tm">${st.s === "voce" ? '<span class="pill voce">você</span>' : st.s === "erro" ? '<span class="pill erro">erro</span>' : u ? quando(u) : "—"}</span>
+      ${pg ? `<span class="pb"><i style="width:${(pg * 100).toFixed(0)}%;${st.s === "voce" ? "background:var(--brass)" : ""}"></i></span>` : ""}
+    </button>`; }).join("");
+}
+
+/* ============ AGORA · SISTEMA ============ */
+function viewSistema() {
+  const colunas = [["afazer", "A fazer"], ["andamento", "Em andamento"], ["ok", "Com você"], ["feito", "Feito"]];
+  const ts = T.filter(t => !S.fSala || t.sala === S.fSala);
+  const feitos = ts.filter(t => t.col === "feito").length;
+  return `<div class="ag">
+    <div class="hd"><h1>Mesa</h1><span class="mono">onde você trabalha · seg 07/12 · semana 07–13/12</span></div>
+    <section aria-labelledby="h-fila"><div class="sec-h"><h2 id="h-fila">Só você decide</h2><span class="mono">${fila().length}</span><span class="sp"></span><span class="mono hint">J/K navega · ↵ aprova · A adia · X seleciona</span></div>
+      <div class="inbox">${filaHTML(false)}</div></section>
+    <div class="work">
+      <section aria-labelledby="h-fluxo"><div class="sec-h"><h2 id="h-fluxo">Fluxo da semana</h2><span class="sp"></span>
+        <span class="seg">${[["", "Todas"], ...SALAS.map(s => [s.id, s.nome])].map(([id, l]) => `<button data-fsala="${id}" aria-pressed="${S.fSala === id}">${esc(l)}</button>`).join("")}</span></div>
+        <div class="board ${feitos ? "feito-on" : ""}">${colunas.map(([c, l]) => { const cs = ts.filter(t => t.col === c);
+          if (c === "feito" && !cs.length) return `<div class="col feito min" aria-label="Feito, nenhuma tarefa">Feito <span class="num">0</span></div>`;
+          return `<div class="col"><div class="col-h"><span class="dot" style="--c:${c === "andamento" ? "var(--live)" : c === "ok" ? "var(--brass)" : c === "feito" ? "#7FA894" : "var(--tx3)"}"></span>${l}<span class="num">${cs.length}</span></div><div class="cards">${cs.map(cartao).join("")}</div></div>`; }).join("")}</div>
+      </section>
+      <section aria-labelledby="h-sess"><div class="sec-h"><h2 id="h-sess">Sessões</h2><span class="mono">${Object.keys(IA).length} funcionários</span><span class="sp"></span><a class="mono t3" href="#funcionarios">ver todos</a></div>
+        <div class="sess">${sessoesHTML(9)}</div></section>
+    </div>
+  </div>`;
+}
+
+function telemetria() {
+  const ab = T.filter(t => t.col !== "feito").length, an = T.filter(t => t.col === "andamento").length, tr = T.filter(t => t.trava).length, me = fila().length;
+  const trab = Object.keys(IA).filter(c => statusDe(c).s === "trab").length;
+  return `<div class="glass" style="padding:16px;display:grid;gap:16px"><div class="sec-h" style="margin:0"><h2>Operação</h2><span class="sp"></span><span class="mono t3">${S.replay ? "replay " + hhmm(S.replay) : "agora"}</span></div>
+    <div class="tele"><div class="me"><b>${me}</b><span>com você</span></div><div class="lv"><b>${trab}</b><span>trabalhando</span></div><div><b>${an}</b><span>em andamento</span></div><div><b>${tr}</b><span>travadas</span></div><div><b>${ab}</b><span>abertas na semana</span></div><div><b>${Object.keys(IA).length}</b><span>funcionários</span></div></div>
+    <div><h4 style="margin:0 0 8px;font:400 12px var(--ui);color:var(--tx3)">Últimas atividades</h4>${evs().slice(0, 5).map(e => `<button class="srow" style="padding:8px 0;grid-template-columns:22px minmax(0,1fr) auto" data-sel="${e.quem && IA[e.quem] ? "p:" + e.quem : e.k ? "t:" + e.k : "s:" + e.sala}">${av(e.quem)}<span class="la" style="margin:0">${act(e.tipo)}<span><b style="font-weight:500;color:var(--tx)">${esc(e.quem ? nomeDe(e.quem) : "")}</b> ${esc(e.txt)}</span></span><span class="tm">${quando(e)}</span></button>`).join("")}</div>
+    <p class="t3" style="margin:0;font-size:12px">Clique numa sala para entrar nela, ou numa lua (funcionário) para ver a sessão aqui.</p></div>`;
+}
+function timeline() {
+  const ag = agoraMs(), span = ag - T0, v = S.replay ? Math.round((S.replay - T0) / span * 1000) : 1000;
+  const ticks = FEED.filter(e => e.ts).map(e => `<span class="tick ${e.tipo} ${e.voce ? "voce" : ""} ${S.replay && e.ts > S.replay ? "fut" : ""}" style="left:${((e.ts - T0) / span * 100).toFixed(2)}%" title="${esc(hhmm(e.ts))} · ${esc(nomeDe(e.quem))} ${esc(e.txt)}"></span>`).join("");
+  return `<div class="tl-wrap"><div class="tl-h"><span>linha do tempo do dia</span><span>${hhmm(T0)}</span><span class="sp"></span>${S.replay ? `<button class="bt" data-act="ao-vivo">voltar ao vivo</button>` : ""}<span>agora ${hhmm(ag)}</span></div>
+    <div class="track"><span class="base"></span>${ticks}<span class="hd2 ${v > 930 ? "fim" : ""}" style="left:${v / 10}%" data-h="${S.replay ? hhmm(S.replay) : "agora"}"></span><input type="range" min="0" max="1000" value="${v}" aria-label="Rever o dia: arraste para escolher a hora" data-act="replay"></div></div>`;
+}
+/* ============ AGORA · ÓRBITA (palco em canvas) ============
+   Uma cena só, com profundidade: a sede no centro, as salas como esferas de
+   partículas numa órbita inclinada e os funcionários de IA como luas de cada
+   sala. Clicar numa sala faz a câmera entrar nela (#sala-x): o dono no centro,
+   quem trabalha ali em volta e as salas que travam ou esperam esta como portais.
+   O palco é um elemento persistente: o render() troca o resto da tela, mas o
+   canvas e a animação continuam. */
+const ST = { el: null, cv: null, ctx: null, ov: null, cr: null, rt: null, W: 0, H: 0, dpr: 1, nivel: "sede", trans: null, raf: null, t0: performance.now(), movers: [], Ls: null, Lz: {} };
+const COR = { core: "#9ED8CA", live: "#8FD3C1", brass: "#D4B67C", warn: "#E59A72", sem: "#5D6A65", humano: "#E3D3AE" };
+const rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const rgba = (h, a) => { const [r, g, b] = rgb(h); return `rgba(${r},${g},${b},${Math.max(0, Math.min(1, a)).toFixed(3)})`; };
+const claro = (h, k = .55) => { const [r, g, b] = rgb(h); const m = (x, y) => Math.round(x * (1 - k) + y * k); return "#" + [m(r, 238), m(g, 243), m(b, 240)].map(v => v.toString(16).padStart(2, "0")).join(""); };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ESF = {};
+function pontos(n) { if (ESF[n]) return ESF[n]; const p = [], g = Math.PI * (3 - Math.sqrt(5)); for (let i = 0; i < n; i++) { const y = 1 - (i / (n - 1)) * 2, r = Math.sqrt(1 - y * y), th = g * i; p.push([Math.cos(th) * r, y, Math.sin(th) * r]); } return (ESF[n] = p); }
+
+/* ---- desenho ---- */
+function esfera(c, x, y, r, cor, o = {}) {
+  const t = o.t || 0, br = o.br ?? 1, gl = o.glow || 2.6;
+  const g = c.createRadialGradient(x, y, r * .55, x, y, r * gl);
+  const ga = o.ga ?? .42; g.addColorStop(0, rgba(cor, ga * br)); g.addColorStop(.45, rgba(cor, ga * .28 * br)); g.addColorStop(1, rgba(cor, 0));
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, r * gl, 0, 7); c.fill();
+  const b = c.createRadialGradient(x - r * .35, y - r * .45, r * .05, x, y, r);
+  b.addColorStop(0, "#132120"); b.addColorStop(1, "#030706");
+  c.fillStyle = b; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+  c.strokeStyle = rgba(cor, .42 * br); c.lineWidth = 1; c.stroke();
+  const n = Math.max(26, Math.min(320, Math.round(r * r * .22))), P = pontos(n);
+  const a = t * (o.vel || .22) + (o.seed || 0), ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(.42), stt = Math.sin(.42);
+  const ds = Math.max(1, r * .05), [cr, cg, cb] = rgb(o.dot || "#EAF1EE");
+  for (let i = 0; i < P.length; i++) {
+    const px = P[i][0], py = P[i][1], pz = P[i][2];
+    const x1 = px * ca + pz * sa, z1 = -px * sa + pz * ca, y2 = py * ct - z1 * stt, z2 = py * stt + z1 * ct;
+    if (z2 < -.05) continue;
+    c.fillStyle = `rgba(${cr},${cg},${cb},${((.16 + .84 * (z2 + .05) / 1.05) * br).toFixed(3)})`;
+    c.fillRect(x + x1 * r * .88 - ds / 2, y + y2 * r * .88 - ds / 2, ds, ds);
+  }
+}
+function anel(c, x, y, r, cor, al, lw = 1.5, dash) { c.save(); c.strokeStyle = rgba(cor, al); c.lineWidth = lw; if (dash) c.setLineDash(dash); c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); c.restore(); }
+function halo(c, x, y, r, cor, t, seed, forte) {
+  if (forte) { const g = c.createRadialGradient(x, y, r * 1.15, x, y, r * 1.7); g.addColorStop(0, rgba(cor, .2)); g.addColorStop(1, rgba(cor, 0)); c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 1.7, 0, 7); c.fill(); }
+  anel(c, x, y, r * 1.3, cor, forte ? .9 : .7, forte ? 1.8 : 1.2);
+  const k = (t * .4 + seed) % 1; anel(c, x, y, r * (1.3 + .45 * k), cor, (forte ? .4 : .25) * (1 - k), 1);
+}
+function pulso(c, x, y, r, cor, t, seed) { const k = (t * .55 + seed) % 1; anel(c, x, y, r * (1.12 + .7 * k), cor, .5 * (1 - k), 1.2); }
+function orbitaEl(c, x, y, rx, ry, al, passo = 8) { c.save(); c.strokeStyle = `rgba(214,232,226,${al})`; c.lineWidth = 1.7; c.lineCap = "round"; c.setLineDash([.1, passo]); c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.stroke(); c.restore(); }
+const quad = (A, Q, B, u) => ({ x: (1 - u) * (1 - u) * A.x + 2 * (1 - u) * u * Q.x + u * u * B.x, y: (1 - u) * (1 - u) * A.y + 2 * (1 - u) * u * Q.y + u * u * B.y });
+function linha(c, a, ra, b, rb, cor, o) {
+  const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+  const A = { x: a.x + ux * ra * 1.08, y: a.y + uy * ra * 1.08 }, B = { x: b.x - ux * rb * 1.12, y: b.y - uy * rb * 1.12 };
+  let Q = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+  const k = o.k ?? .1;
+  if (k) { const q1 = { x: Q.x - uy * L * k, y: Q.y + ux * L * k }, q2 = { x: Q.x + uy * L * k, y: Q.y - ux * L * k }; const C = o.C; Q = C && Math.hypot(q2.x - C.x, q2.y - C.y) < Math.hypot(q1.x - C.x, q1.y - C.y) ? q2 : q1; }
+  c.save();
+  const g = c.createLinearGradient(A.x, A.y, B.x, B.y); g.addColorStop(0, rgba(o.de || cor, o.al * .45)); g.addColorStop(1, rgba(cor, o.al));
+  c.strokeStyle = g; c.lineWidth = o.lw || 1.5; c.lineCap = "round";
+  if (o.dash) { c.setLineDash(o.dash); c.lineDashOffset = -(o.t || 0) * (o.dv || 14); }
+  c.beginPath(); c.moveTo(A.x, A.y); c.quadraticCurveTo(Q.x, Q.y, B.x, B.y); c.stroke(); c.restore();
+  if (o.part) for (let j = 0; j < (o.np || 1); j++) {
+    const u = ((o.t || 0) * o.pv + (o.seed || 0) + j / (o.np || 1)) % 1, p = quad(A, Q, B, u), R = o.pr || 7;
+    const pg = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
+    pg.addColorStop(0, "rgba(255,255,255,.95)"); pg.addColorStop(.28, rgba(cor, .9)); pg.addColorStop(1, rgba(cor, 0));
+    c.fillStyle = pg; c.beginPath(); c.arc(p.x, p.y, R, 0, 7); c.fill();
+  }
+}
+
+/* ---- dados de cada cena ---- */
+const corStatus = s => s === "trab" ? COR.live : s === "voce" ? COR.brass : s === "erro" ? COR.warn : COR.sem;
+function travasEntreSalas() { const trv = new Set(); T.filter(t => t.trava).forEach(t => { const b = T.find(x => x.id === t.trava); if (b && b.sala !== t.sala) trv.add(b.sala + ">" + t.sala); }); return [...trv].map(p => p.split(">")); }
+function layoutSede() {
+  const { W, H } = ST, m = Math.min(W, H), C = { x: W / 2, y: H * .5 };
+  const rx = Math.min(W * .4, H * .64), ry = Math.min(rx * (W < 520 ? .8 : .6), H * .33), rc = m * .088;
+  const f = fila();
+  const salas = SALAS.map(s => {
+    const a = s.ang * Math.PI / 180, d = (Math.sin(a) + 1) / 2, sc = .8 + .32 * d;
+    const luas = Object.keys(IA).filter(c => IA[c].sala === s.id).map(c => ({ c, st: statusDe(c).s }));
+    return { s, x: C.x + rx * Math.cos(a), y: C.y + ry * Math.sin(a), r: m * (W < 520 ? .056 : .06) * sc, d, br: (.7 + .3 * d) * (.5 + .5 * calor(s)), luas,
+      vc: f.filter(x => x.sala === s.id).length, trab: luas.some(l => l.st === "trab"), erro: luas.some(l => l.st === "erro") };
+  });
+  return { C, rx, ry, rc, m, salas, travas: travasEntreSalas() };
+}
+function posLua(o, i, n, t) { const a = t * .11 + i * 2 * Math.PI / n + o.d * 3.1, s = Math.sin(a); return { x: o.x + Math.cos(a) * o.r * 2.2, y: o.y + s * o.r * .82, frente: s > 0, k: .82 + .18 * (s + 1) / 2 }; }
+function layoutSala(id) {
+  const s = sala(id), { W, H } = ST, m = Math.min(W, H), C = { x: W / 2, y: H * .5 };
+  const rx = Math.min(W * (W < 520 ? .36 : .35), H * .6), ry = Math.min(rx * (W < 520 ? 1 : .8), H * .34), rc = m * .088;
+  const n = s.membros.length;
+  const mem = s.membros.map((c, i) => {
+    const a = (90 + (i + .5) * 360 / n) * Math.PI / 180, d = (Math.sin(a) + 1) / 2, sc = .84 + .26 * d, st = statusDe(c);
+    return { c, st: st.s, l: st.l, t: st.t, h: !!PESSOAS[c], x: C.x + rx * Math.cos(a), y: C.y + ry * Math.sin(a), r: m * .052 * sc, d };
+  });
+  const port = [];
+  const inc = {}; T.filter(t => t.sala === id && t.trava).forEach(t => { const b = T.find(x => x.id === t.trava); if (!b || b.sala === id) return; const g = (inc[b.sala] ||= { ids: new Set(), alvos: new Set() }); g.ids.add(t.trava); g.alvos.add(t.quem || ""); });
+  const out = {}; T.filter(t => t.trava && t.sala !== id).forEach(t => { const b = T.find(x => x.id === t.trava); if (!b || b.sala !== id) return; const g = (out[t.sala] ||= { ids: new Set(), n: 0 }); g.ids.add(t.trava); g.n++; });
+  const px = W < 520 ? .15 : .13, py0 = W < 520 ? .12 : .17, pdy = W < 520 ? .14 : .15;
+  Object.entries(inc).forEach(([sid, g], i) => port.push({ dir: "in", s: sala(sid), ids: [...g.ids], alvos: [...g.alvos], x: W * px, y: H * (py0 + i * pdy), r: m * .03 }));
+  Object.entries(out).forEach(([sid, g], i) => port.push({ dir: "out", s: sala(sid), ids: [...g.ids], n: g.n, x: W * (1 - px), y: H * (py0 + i * pdy), r: m * .03 }));
+  return { s, C, rx, ry, rc, m, mem, port, vc: fila().filter(x => x.sala === id).length };
+}
+const LS = () => ST.Ls || (ST.Ls = layoutSede());
+const LZ = id => ST.Lz[id] || (ST.Lz[id] = layoutSala(id));
+
+/* ---- cenas ---- */
+function cenaSede(c, L, t) {
+  const { C, rx, ry, rc } = L, ag = Date.now();
+  orbitaEl(c, C.x, C.y, rx * 1.45, ry * 1.45, .08, 9);
+  orbitaEl(c, C.x, C.y, rx, ry, .2, 8);
+  orbitaEl(c, C.x, C.y, rx * .55, ry * .55, .07, 7);
+  L.salas.forEach(o => {
+    const flui = (S.flui[o.s.id] || 0) > ag;
+    if (flui || o.trab) linha(c, C, rc, o, o.r, claro(o.s.cor, .25), { de: COR.core, al: flui ? .85 : .42, part: true, pv: flui ? .7 : .22, np: flui ? 2 : 1, seed: o.d, t, k: .14, C: { x: C.x, y: C.y - 999 } });
+    else if (o.vc) linha(c, C, rc, o, o.r, COR.brass, { al: .4, dash: [2, 7], t, dv: 8, k: 0 });
+  });
+  const por = id => L.salas.find(o => o.s.id === id);
+  L.travas.forEach(([a, b]) => { const A = por(a), B = por(b); if (A && B) linha(c, A, A.r, B, B.r, COR.brass, { al: .85, dash: [7, 8], dv: 20, k: .2, C, t, lw: 1.6 }); });
+  S.par.filter(p => p.ate > ag).forEach(p => { const A = por(p.de), B = por(p.para); if (A && B) linha(c, A, A.r, B, B.r, COR.live, { al: .95, part: true, pv: .9, np: 2, k: .2, C, t }); });
+  const itens = [{ y: C.y, f: () => { esfera(c, C.x, C.y, rc, COR.core, { t, vel: .1, glow: 3.8, dot: "#F1F6F3", ga: .55 }); anel(c, C.x, C.y, rc * 1.22, COR.core, .2, 1); } }];
+  L.salas.forEach(o => itens.push({ y: o.y, f: () => grupoSala(c, o, t) }));
+  itens.sort((a, b) => a.y - b.y).forEach(i => i.f());
+}
+function grupoSala(c, o, t) {
+  const n = o.luas.length, ms = o.luas.map((l, i) => ({ l, ...posLua(o, i, n, t) }));
+  if (n) orbitaEl(c, o.x, o.y, o.r * 2.2, o.r * .82, .09, 5);
+  const lua = q => { const r = Math.max(5, o.r * .27) * q.k, cor = corStatus(q.l.st); esfera(c, q.x, q.y, r, cor, { t, seed: q.k * 7, br: q.l.st === "sem" ? .5 : 1, glow: q.l.st === "sem" ? 1.8 : 3, dot: claro(cor, .5) }); if (q.l.st === "voce") anel(c, q.x, q.y, r * 1.6, COR.brass, .9, 1.3); };
+  ms.filter(q => !q.frente).forEach(lua);
+  esfera(c, o.x, o.y, o.r, o.s.cor, { t, seed: o.d * 9, br: o.br, dot: claro(o.s.cor, .4), ga: .6 });
+  if (o.vc) halo(c, o.x, o.y, o.r, COR.brass, t, o.d); else if (o.trab) pulso(c, o.x, o.y, o.r, COR.live, t, o.d); else if (o.erro) pulso(c, o.x, o.y, o.r, COR.warn, t, o.d);
+  ms.filter(q => q.frente).forEach(lua);
+}
+function cenaSala(c, L, t) {
+  const { C, rx, ry, rc, s, mem, port } = L;
+  orbitaEl(c, C.x, C.y, rx * 1.38, ry * 1.38, .07, 9);
+  orbitaEl(c, C.x, C.y, rx, ry, .2, 8);
+  mem.forEach(m => {
+    if (m.st === "trab") linha(c, C, rc, m, m.r, COR.live, { de: s.cor, al: .75, part: true, pv: .4, seed: m.d, t, k: .08 });
+    else if (m.st === "voce") linha(c, C, rc, m, m.r, COR.brass, { al: .55, dash: [2, 7], dv: 8, t, k: .08 });
+    else if (m.st === "erro") linha(c, C, rc, m, m.r, COR.warn, { al: .55, dash: [4, 6], t, k: .08 });
+    else linha(c, C, rc, m, m.r, s.cor, { al: .1, k: .08 });
+  });
+  port.forEach(p => {
+    if (p.dir === "in") { const alvos = p.alvos.map(a => mem.find(m => m.c === a)).filter(Boolean); (alvos.length ? alvos : [{ x: C.x, y: C.y, r: rc }]).forEach(a => linha(c, p, p.r, a, a.r, COR.brass, { al: .85, dash: [7, 8], dv: 20, t, k: .16, C })); }
+    else linha(c, C, rc, p, p.r, COR.brass, { al: .7, dash: [7, 8], dv: 20, t, k: .16, C });
+  });
+  const itens = [{ y: C.y, f: () => { esfera(c, C.x, C.y, rc, s.cor, { t, vel: .12, glow: 3.8, dot: claro(s.cor, .45), ga: .62 }); } }];
+  mem.forEach(m => itens.push({ y: m.y, f: () => {
+    const cor = m.h ? COR.humano : m.st === "sem" ? s.cor : corStatus(m.st);
+    esfera(c, m.x, m.y, m.r, cor, { t, seed: m.d * 5, br: m.st === "sem" ? .55 : 1, dot: claro(cor, .5), glow: m.st === "sem" ? 2 : 2.8 });
+    if (m.st === "voce") halo(c, m.x, m.y, m.r, COR.brass, t, m.d, true); else if (m.st === "trab") pulso(c, m.x, m.y, m.r, COR.live, t, m.d); else if (m.st === "erro") pulso(c, m.x, m.y, m.r, COR.warn, t, m.d);
+    if (m.h) anel(c, m.x, m.y, m.r * 1.18, COR.humano, .35, 1, [2, 3]);
+  } }));
+  port.forEach(p => itens.push({ y: p.y, f: () => { esfera(c, p.x, p.y, p.r, p.s.cor, { t, seed: 2, br: .6, glow: 2.2, dot: claro(p.s.cor) }); anel(c, p.x, p.y, p.r * 1.5, COR.brass, .5, 1, [3, 4]); } }));
+  itens.sort((a, b) => a.y - b.y).forEach(i => i.f());
+}
+
+/* ---- câmera, quadro a quadro ---- */
+function camada(c, s, tx, ty, a, fn) { if (a <= .01) return; const d = ST.dpr; c.save(); c.setTransform(d * s, 0, 0, d * s, d * tx, d * ty); c.globalAlpha = a; fn(); c.restore(); }
+function desenhar(now = performance.now()) {
+  const c = ST.ctx, { W, H } = ST; if (!c || !W || !H) return;
+  const t = RM.matches ? 0 : (now - ST.t0) / 1000;
+  c.setTransform(ST.dpr, 0, 0, ST.dpr, 0, 0); c.clearRect(0, 0, W, H);
+  const tr = ST.trans;
+  if (tr) {
+    const p = Math.min(1, (now - tr.t0) / tr.dur), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    if (tr.de === "sede" || tr.para === "sede") {
+      const X = tr.de === "sede" ? tr.para : tr.de, k = tr.de === "sede" ? e : 1 - e, Ls = LS(), o = Ls.salas.find(q => q.s.id === X), C = Ls.C, Z = 4.2;
+      const zoom = Math.pow(Z, k), cx = C.x + (o.x - C.x) * k, cy = C.y + (o.y - C.y) * k;
+      camada(c, zoom, C.x - cx * zoom, C.y - cy * zoom, clamp(1 - k * 1.6, 0, 1), () => cenaSede(c, Ls, t));
+      camada(c, zoom / Z, C.x + (o.x - C.x / Z - cx) * zoom, C.y + (o.y - C.y / Z - cy) * zoom, Math.pow(k, 1.5), () => cenaSala(c, LZ(X), t));
+    } else {
+      const C = { x: W / 2, y: H / 2 }, s1 = 1 + .18 * e, s2 = .86 + .14 * e;
+      camada(c, s1, C.x * (1 - s1), C.y * (1 - s1), 1 - e, () => cenaSala(c, LZ(tr.de), t));
+      camada(c, s2, C.x * (1 - s2), C.y * (1 - s2), e, () => cenaSala(c, LZ(tr.para), t));
+    }
+    if (p >= 1) { ST.trans = null; ST.ov.classList.remove("off"); }
+  } else if (ST.nivel === "sede") cenaSede(c, LS(), t);
+  else cenaSala(c, LZ(ST.nivel), t);
+  if (!ST.trans) ST.movers.forEach(([el, o, i, n]) => { const q = posLua(o, i, n, t); el.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px) translate(-50%,-50%)`; el.style.zIndex = q.frente ? 4 : 2; });
+}
+function loop() {
+  ST.raf = requestAnimationFrame(now => {
+    if (!ST.el || !ST.el.isConnected) { ST.raf = null; return; }
+    desenhar(now);
+    if (RM.matches && !ST.trans) { ST.raf = null; return; }
+    loop();
+  });
+}
+
+/* ---- camada clicável (HTML por cima do canvas) ---- */
+const em = (x, y) => `transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`;
+const ab = (x, y) => `transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translateX(-50%)" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}`;
+/* rótulo nunca sai do palco: mede a largura real e encosta na borda */
+function encostar() { ST.ov.querySelectorAll(".olab[data-x]").forEach(el => { const w = el.offsetWidth, x = clamp(+el.dataset.x, w / 2 + 8, ST.W - w / 2 - 8); el.style.transform = `translate(${x.toFixed(1)}px,${(+el.dataset.y).toFixed(1)}px) translateX(-50%)`; }); }
+const hitD = r => Math.max(30, r * 2.2).toFixed(0);
+function montarOverlay() {
+  if (!ST.ov || !ST.W) return;
+  ST.Ls = null; ST.Lz = {}; ST.movers = [];
+  let h = "";
+  if (ST.nivel === "sede") {
+    const L = LS(), me = fila().length;
+    h += `<button class="hit" style="${em(L.C.x, L.C.y)};width:${hitD(L.rc)}px;height:${hitD(L.rc)}px" data-sel="m:sede" aria-label="Sede ARVEX: ${me} decisões com você"></button>
+      <div class="olab core-l" style="${ab(L.C.x, L.C.y + L.rc + 12)}"><b>SEDE ARVEX</b>${me ? `<em>${me} decisões com você</em>` : `<span>nada esperando você</span>`}</div>`;
+    L.salas.forEach(o => {
+      const s = o.s, abs = T.filter(t => t.sala === s.id && t.col !== "feito").length, tr = T.filter(t => t.sala === s.id && t.trava).length, dp = diasParada(s);
+      h += `<button class="hit sala" style="${em(o.x, o.y)};width:${hitD(o.r)}px;height:${hitD(o.r)}px" data-zoom="${s.id}" aria-label="Entrar na sala ${esc(s.nome)}: dono ${esc(nomeDe(s.dono))}, ${abs} abertas, ${o.vc} com você, ${tr} travadas"></button>
+        <div class="olab" style="${ab(o.x, o.y + o.r + 9)}"><b>${esc(s.nome)}</b><span>${esc(nomeDe(s.dono))} · ${dp === null ? "sem histórico" : dp ? dp + "d parada" : abs + " abertas"}</span>${o.vc ? `<em>${o.vc} com você</em>` : tr ? `<span class="trv">${tr} travada${tr > 1 ? "s" : ""}</span>` : ""}</div>`;
+    });
+    h += `<div class="luas"></div>`;
+  } else {
+    const L = LZ(ST.nivel), s = L.s, abs = T.filter(t => t.sala === s.id && t.col !== "feito").length;
+    h += `<button class="hit" style="${em(L.C.x, L.C.y)};width:${hitD(L.rc)}px;height:${hitD(L.rc)}px" data-sel="s:${s.id}" aria-label="Sala ${esc(s.nome)}"></button>
+      <div class="olab core-l" style="${ab(L.C.x, L.C.y + L.rc + 12)}"><b>${esc(s.nome.toUpperCase())}</b><span>dono: ${esc(nomeDe(s.dono))} · ${abs} abertas</span>${L.vc ? `<em>${L.vc} com você</em>` : ""}</div>`;
+    L.mem.forEach(m => {
+      const cargo = m.h ? (m.c === s.dono ? "dono da sala" : "diretor") : IA[m.c].cargo;
+      h += `<button class="hit ${S.sel === "p:" + m.c ? "sel" : ""}" style="${em(m.x, m.y)};width:${hitD(m.r)}px;height:${hitD(m.r)}px" data-sel="p:${m.c}" aria-label="${esc(nomeDe(m.c))}, ${esc(cargo)}: ${esc(m.l)}"></button>
+        <div class="olab" style="${ab(m.x, m.y + m.r + 8)}"><b>${esc(nomeDe(m.c))}</b><span>${esc(cargo)}</span><span class="st ${m.st}">${m.t ? esc(m.t.id) + " · " : ""}${esc(m.l)}</span></div>`;
+    });
+    L.port.forEach(p => {
+      const ids = p.ids.join(", ");
+      h += `<button class="hit sala" style="${em(p.x, p.y)};width:${hitD(p.r)}px;height:${hitD(p.r)}px" data-zoom="${p.s.id}" aria-label="Ir para a sala ${esc(p.s.nome)}"></button>
+        <div class="olab" style="${ab(p.x, p.y + p.r + 8)}"><b>${esc(p.s.nome)}</b><span class="trv">${p.dir === "in" ? `${esc(ids)} trava esta sala` : `espera ${esc(ids)} daqui`}</span></div>`;
+    });
+  }
+  ST.ov.innerHTML = h; encostar();
+  if (ST.nivel === "sede") {
+    const box = ST.ov.querySelector(".luas"), L = LS();
+    L.salas.forEach(o => o.luas.forEach((l, i) => {
+      const b = document.createElement("button"), st = statusDe(l.c);
+      b.className = `hit lua ${l.st} ${S.sel === "p:" + l.c ? "sel" : ""}`; b.dataset.sel = "p:" + l.c; b.dataset.nome = `${IA[l.c].nome} · ${st.l}`;
+      b.setAttribute("aria-label", `${IA[l.c].nome}, ${IA[l.c].cargo}, sala ${o.s.nome}: ${st.l}`);
+      box.appendChild(b); ST.movers.push([b, o, i, o.luas.length]);
+    }));
+  }
+  if (ST.trans) ST.ov.classList.add("off");
+}
+function medir() {
+  const r = ST.el.getBoundingClientRect(); if (!r.width || !r.height) return false;
+  const d = Math.min(2, devicePixelRatio || 1);
+  if (r.width === ST.W && r.height === ST.H && d === ST.dpr) return false;
+  ST.W = r.width; ST.H = r.height; ST.dpr = d; ST.cv.width = Math.round(r.width * d); ST.cv.height = Math.round(r.height * d);
+  return true;
+}
+function montarPalco() {
+  if (ST.el) return;
+  const el = document.createElement("div"); el.className = "stage";
+  el.innerHTML = `<canvas aria-hidden="true"></canvas><div class="ov"></div><div class="crumbs"></div><span class="rtag"></span>
+    <div class="legend" aria-hidden="true"><span><i class="lg-vc"></i>halo latão = com você</span><span><i style="border-color:var(--live)"></i>trabalho passando</span><span><i style="border-color:var(--brass);border-top-style:dashed"></i>travado</span><span>brilho = calor da sala</span></div>`;
+  ST.el = el; ST.cv = el.querySelector("canvas"); ST.ctx = ST.cv.getContext("2d"); ST.ov = el.querySelector(".ov"); ST.cr = el.querySelector(".crumbs"); ST.rt = el.querySelector(".rtag");
+  new ResizeObserver(() => { if (medir()) { montarOverlay(); desenhar(); } }).observe(el);
+}
+function syncPalco(niv) {
+  medir();
+  if (ST.nivel !== niv) { if (ST.W && !RM.matches && S.predio === "arvex") ST.trans = { de: ST.nivel, para: niv, t0: performance.now(), dur: 760 }; ST.nivel = niv; }
+  const s = niv !== "sede" ? sala(niv) : null;
+  ST.cr.innerHTML = s
+    ? `<button data-zoom="">Sede ARVEX</button><span class="t3">/</span><b>${esc(s.nome)}</b><button class="bt" data-zoom="" style="margin-left:8px">← voltar <span class="kbd">Esc</span></button>`
+    : `<b>Sede ARVEX</b><span class="t3">· clique numa sala para entrar</span>`;
+  ST.rt.textContent = S.replay ? "replay · " + hhmm(S.replay) : ""; ST.rt.hidden = !S.replay;
+  montarOverlay();
+  if (!ST.raf) loop(); else if (RM.matches) desenhar();
+}
+function viewOrbita(niv) {
+  const me = fila().length;
+  const inspetor = S.sel && !MOB.matches ? `<div class="glass" style="padding:16px">${detalhe(S.sel, true)}</div>`
+    : niv !== "sede" ? `<div class="glass" style="padding:16px">${detalhe("s:" + niv, true, true)}</div>` : telemetria();
+  return `<div class="orb ${S.lista ? "lista" : ""}">
+    <div class="tabsm seg" role="group" aria-label="Modo da órbita"><button data-act="olista" data-v="0" aria-pressed="${!S.lista}">Órbita</button><button data-act="olista" data-v="1" aria-pressed="${S.lista}">Lista</button></div>
+    <div class="rail"><div class="sec-h" style="margin:0 4px"><h2>Só você decide</h2><span class="mono" style="color:var(--brass)">${me}</span></div><div class="glass">${filaHTML(true)}</div>
+      <p class="mono t3 hint" style="font-size:11px;margin:0 4px">J/K · ↵ aprova · A adia · X lote</p></div>
+    <div id="stage-ph"></div>
+    <div class="olist" style="padding:12px;display:grid;gap:8px">${SALAS.map(s => { const pg = progSala(s), vc = fila().filter(f => f.sala === s.id).length; return `<a class="tile" href="#sala-${s.id}"><span class="row"><i class="dot" style="--c:${s.cor}"></i><b style="font-weight:500">${esc(s.nome)}</b><span class="sp"></span>${vc ? `<span class="pill voce">${vc} com você</span>` : `<span class="mono t3" style="font-size:12px">${T.filter(t => t.sala === s.id && t.col !== "feito").length} abertas</span>`}</span><span class="meter"><i style="width:${(pg * 100).toFixed(0)}%"></i></span><span class="duo">${Object.keys(IA).filter(c => IA[c].sala === s.id).map(c => av(c)).join("")}</span></a>`; }).join("")}</div>
+    <div class="insp">${inspetor}</div>
+    ${timeline()}
+  </div>`;
+}
+
+/* ============ AGORA · MAPA ============ */
+function viewMapa() {
+  const ag = agoraMs(), vivo = id => (S.flui[id] || 0) > ag;
+  const algum = SALAS.some(s => vivo(s.id));
+  const dep = lado => DEPOSITOS.filter(d => d.lado === lado).map(d => `<button class="mn ${S.sel === "m:" + d.id ? "sel" : ""}" data-node="${d.id}" data-sel="m:${d.id}"><span class="k">depósito</span><b>${esc(d.t)}</b><span class="sub">${esc(d.s)}</span></button>`).join("");
+  const ent = [["e-vs", "Você", "Vitor · diretor", "VS"], ["e-ga", "Seu sócio", "Gabriel · diretor", "GA"], ["e-pub", "Clientes e público", "leads, alunos, seguidores", null]];
+  const nTask = s => T.filter(t => t.sala === s.id).slice(0, 4);
+  return `<div class="mapa" id="mapa"><svg class="links" id="links" aria-hidden="true"></svg>
+    <div class="hd" style="position:relative;z-index:1;margin-bottom:22px"><h1>Estrutura</h1><span class="mono">como a ARVEX funciona · de cima para baixo · as linhas mostram o trabalho passando</span></div>
+    <p class="mlabel">ENTRADAS</p>
+    <div class="mrow ent"><span class="spacer"></span>${ent.map(([id, t, s, c]) => `<button class="mn ${c === "VS" && fila().length ? "voce" : ""} ${S.sel === "m:" + id ? "sel" : ""}" data-node="${id}" data-sel="${c ? "p:" + c : "m:" + id}"><span class="k">${c ? av(c) : ""}${esc(t)}</span><span class="sub">${esc(s)}</span></button>`).join("")}<span class="spacer"></span></div>
+    <p class="mlabel">MEMÓRIA · tudo consulta antes de agir</p>
+    <div class="mrow mem-row"><div class="dep">${dep("e")}</div>
+      <button class="mn mem ${algum ? "vivo" : ""} ${S.sel === "m:mem" ? "sel" : ""}" data-node="mem" data-sel="m:mem"><span class="k">company brain</span><b>Memória da ARVEX</b><span class="chips">${MEMORIA.map(m => `<span class="chip" data-sel="m:${m.id}">${esc(m.t)}</span>`).join("")}</span></button>
+      <div class="dep">${dep("d")}</div></div>
+    <div class="mrow sede-row"><span class="spacer"></span><button class="mn sede ${algum ? "vivo" : ""}" data-node="sede" data-sel="m:sede"><span class="k">app</span><b>Sede ARVEX</b><span class="sub">a sede roda tudo isso · 6 salas · ${Object.keys(IA).length} funcionários · <span style="color:var(--brass)">${fila().length} com você</span></span></button><span class="spacer"></span></div>
+    <p class="mlabel">SALAS · tarefas da semana</p>
+    <div class="mrow salas-row">${SALAS.map(s => { const vc = fila().some(f => f.sala === s.id); return `<button class="mn sala ${vivo(s.id) ? "vivo" : vc ? "voce" : ""} ${S.sel === "s:" + s.id ? "sel" : ""}" data-node="s-${s.id}" data-sel="s:${s.id}"><span class="k"><i class="dot" style="--c:${s.cor}"></i>${esc(s.nome)}</span>
+      <span class="ts">${nTask(s).map(t => `<span class="${t.trava ? "trv" : t.col === "ok" ? "vc" : ""}">${idTag(t.id, s.id)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.trava ? "espera " + t.trava : esc(t.t)}</span></span>`).join("") || '<span class="t3">ninguém aqui ainda</span>'}</span></button>`; }).join("")}</div>
+    <p class="mlabel">FUNCIONÁRIOS PROATIVOS · rotinas reais</p>
+    <div class="mrow func-row">${ROTINAS.map(r => { const st = r.quem ? statusDe(r.quem) : null; return `<button class="mn ${r.quem && st.s === "trab" ? "vivo" : ""} ${S.sel === "m:" + r.id ? "sel" : ""}" data-node="${r.id}" data-sel="${r.quem ? "p:" + r.quem : "m:" + r.id}"><span class="k">${r.quem ? av(r.quem) : ""}${esc(r.v)}</span><b>${esc(r.quem ? nomeDe(r.quem) : r.nome)}</b><span class="sub">${esc(r.s)}</span><span class="chip ${r.on ? "" : "off"}">${r.on ? '<span class="pulse" style="animation:none"></span>' : ""}${esc(r.est)}</span></button>`; }).join("")}</div>
+    <p class="mlabel">SAÍDAS</p>
+    <div class="mrow said-row">${SAIDAS.map(o => { const n = o.id === "o-fila" ? fila().length : o.ids.length; return `<button class="mn ${o.id === "o-fila" && n ? "voce" : ""} ${S.sel === "m:" + o.id ? "sel" : ""}" data-node="${o.id}" data-sel="m:${o.id}"><span class="k">${o.id === "o-fila" ? "decisões" : "entrega"}</span><b>${esc(o.t)}</b><span class="sub mono">${o.id === "o-fila" ? n + " esperando você" : o.ids.join(" · ")}</span></button>`; }).join("")}</div>
+  </div>`;
+}
+function ligarMapa() {
+  const m = $("#mapa"), svg = $("#links"); if (!m || !svg || MOB.matches) return;
+  const R = m.getBoundingClientRect(), ag = agoraMs();
+  const box = id => { const el = m.querySelector(`[data-node="${id}"]`); if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left - R.left, y: r.top - R.top, w: r.width, h: r.height }; };
+  const V = (a, b, cls) => { const A = box(a), B = box(b); if (!A || !B) return ""; const x1 = A.x + A.w / 2, y1 = A.y + A.h, x2 = B.x + B.w / 2, y2 = B.y, dy = (y2 - y1) / 2; return `<path class="lk ${cls || ""}" d="M${x1},${y1} C${x1},${y1 + dy} ${x2},${y2 - dy} ${x2},${y2}"/>`; };
+  const Hz = (a, b, cls) => { const A = box(a), B = box(b); if (!A || !B) return ""; const fromLeft = A.x < B.x; const x1 = fromLeft ? A.x + A.w : A.x, y1 = A.y + A.h / 2, x2 = fromLeft ? B.x : B.x + B.w, y2 = B.y + B.h / 2, dx = (x2 - x1) / 2; return `<path class="lk ${cls || ""}" d="M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}"/>`; };
+  const Arc = (a, b, cls) => { const A = box(a), B = box(b); if (!A || !B) return ""; const x1 = A.x + A.w / 2, x2 = B.x + B.w / 2, y = Math.max(A.y + A.h, B.y + B.h); const y1 = A.y + A.h, y2 = B.y + B.h; return `<path class="lk ${cls}" d="M${x1},${y1} C${x1},${y + 26} ${x2},${y + 26} ${x2},${y2}"/>`; };
+  const vivo = id => (S.flui[id] || 0) > ag, algum = SALAS.some(s => vivo(s.id));
+  let h = "";
+  ["e-vs", "e-ga", "e-pub"].forEach(e => h += V(e, "mem", algum && e === "e-vs" ? "on" : ""));
+  DEPOSITOS.forEach(d => h += Hz(d.id, "mem", ""));
+  h += V("mem", "sede", algum ? "flui" : "on");
+  SALAS.forEach(s => h += V("sede", "s-" + s.id, vivo(s.id) ? "flui" : ""));
+  const trv = new Set(); T.filter(t => t.trava).forEach(t => { const de = T.find(x => x.id === t.trava).sala; if (de !== t.sala) trv.add(de + ">" + t.sala); });
+  trv.forEach(p => { const [a, b] = p.split(">"); h += Arc("s-" + a, "s-" + b, "trava"); });
+  S.par.filter(p => p.ate > ag).forEach(p => h += Arc("s-" + p.de, "s-" + p.para, "flui"));
+  ROTINAS.forEach(r => { h += V("s-" + r.sala, r.id, vivo(r.sala) && r.on ? "flui" : ""); r.para.forEach(o => h += V(r.id, o, vivo(r.sala) && r.on ? "flui" : "")); });
+  [["r-pesquisa", "o-carrosseis"], ["s-comercial", "o-propostas"]].forEach(([a, b]) => h += V(a, b, vivo(a === "s-comercial" ? "comercial" : "marketing") ? "flui" : ""));
+  svg.setAttribute("viewBox", `0 0 ${R.width} ${m.scrollHeight}`); svg.style.height = m.scrollHeight + "px"; svg.innerHTML = h;
+}
+
+/* ============ OUTRAS TELAS ============ */
+function viewFuncionarios() {
+  return `<div class="page"><div class="hd"><h1>Funcionários</h1><span class="mono">sessões · ${Object.keys(IA).length} de IA + 2 diretores</span></div>
+    <table class="tbl"><thead><tr><th>Funcionário</th><th>Sala</th><th>Agora</th><th>Última atividade</th><th>Ficha</th></tr></thead><tbody>
+    ${[...Object.keys(IA), "VS", "GA"].map(c => { const st = statusDe(c), u = ultimo(c);
+      return `<tr class="lkr" data-sel="p:${c}"><td><span style="display:flex;gap:10px;align-items:center">${av(c)}<span><b style="font-weight:500">${esc(nomeDe(c))}</b><br><span class="t3" style="font-size:12px">${esc(PESSOAS[c] ? PESSOAS[c].cargo : IA[c].cargo)}</span></span></span></td><td>${esc(PESSOAS[c] ? "todas" : sala(IA[c].sala).nome)}</td><td><span class="pill ${st.s}">${esc(st.l)}</span></td>
+      <td><span class="la" style="display:flex;gap:6px;color:var(--tx2);font-size:12px">${u ? act(u.tipo) + esc(u.txt) + ` <span class="mono t3">${quando(u)}</span>` : '<span class="t3">—</span>'}</span></td><td>${IA[c] ? (IA[c].completo ? "completa" : '<span class="tag af">a preencher</span>') : "—"}</td></tr>`; }).join("")}</tbody></table></div>`;
+}
+function viewSemana() {
+  const feito = id => T.filter(t => t.id === id).every(t => t.col === "feito");
+  return `<div class="page"><div class="hd"><h1>Semana</h1><span class="mono">07–13/12 · teto: 5 itens só humanos por pessoa</span></div>
+    <section><div class="sec-h"><h2>A semana valeu se</h2></div><div class="grid3">${ENTREGAS.map(e => `<div class="tile"><span>${esc(e.t)}</span><span class="row">${e.ids.map(id => { const t = T.find(x => x.id === id); return `<button data-sel="t:${t.k}">${idTag(id, t.sala)}</button>`; }).join(" ")}<span class="sp"></span><span class="pill ${e.ids.every(feito) ? "trab" : "sem"}">${e.ids.every(feito) ? "feito" : "aberto"}</span></span></div>`).join("")}</div></section>
+    <section><div class="sec-h"><h2>Dia a dia</h2></div><div class="dias">${DIAS.map(([d, ids, hoje]) => `<div class="dia ${hoje ? "hoje" : ""}"><h3>${d}${hoje ? " · hoje" : ""}</h3>${[...new Set(ids)].map(id => { const t = T.find(x => x.id === id); return `<button data-sel="t:${t.k}">${idTag(id, t.sala)}<span>${esc(t.t)}</span></button>`; }).join("") || '<span class="t3" style="font-size:12px">livre</span>'}</div>`).join("")}</div></section>
+    <section><div class="sec-h"><h2>Itens só humanos</h2></div><div class="tile"><span class="row">${av("VS")}<b style="font-weight:500">Vitor</b><span class="sp"></span><span class="mono" style="color:var(--brass)">5/5</span></span><span class="row">${av("GA")}<b style="font-weight:500">Gabriel</b><span class="sp"></span><span class="mono t3">a combinar</span></span></div></section></div>`;
+}
+function viewClientes() {
+  const cs = [["Cindy", "conta de cliente prevista (migração na fatia 2)", null], ["Amigo do Carro", "edição de vídeo, sob demanda", "OF-18-RU"], ["Refletto", "teste de anúncios editados", null]];
+  return `<div class="page"><div class="hd"><h1>Clientes</h1><span class="mono">sem dados pessoais neste modelo</span></div>
+    <div class="grid3">${cs.map(([n, d, k]) => { const t = k ? T.find(x => x.k === k) : null; return `<button class="tile" ${t ? `data-sel="t:${k}"` : ""}><span class="row"><b style="font-weight:500;font-size:15px">${esc(n)}</b><span class="sp"></span>${t ? `<span class="pill ${statusDe(t.quem).s}">${esc(statusDe(t.quem).l)}</span>` : '<span class="tag">prevista</span>'}</span><span class="t3">${esc(d)}</span>${t ? `<span>${idTag(t.id, t.sala)} ${esc(t.t)}</span>` : ""}</button>`; }).join("")}</div></div>`;
+}
+function viewPredioVazio() {
+  const p = PREDIOS[S.predio];
+  return `<div class="page"><div class="hd"><h1>${esc(p.nome)}</h1><span class="mono">${esc(p.sub)}</span></div><div class="empty-p">Neste modelo o prédio ${esc(p.nome)} não tem dados.<br>Quando a conta existir, ele abre com as próprias salas (${S.predio === "cindy" ? "Comercial, CS, Financeiro e Gestão" : "Lingrow e Viziom"}) e só quem for membro entra.<br><br><button class="bt" data-predio="arvex">Voltar à Sede ARVEX</button></div></div>`;
+}
+
+/* ============ DETALHE (painel lateral e inspetor) ============ */
+function detalhe(sel, insp, voltar) {
+  const [tp, id] = [sel.slice(0, 1), sel.slice(2)];
+  const fechar = voltar ? `<button class="bt" data-zoom="">← Sede</button>` : `<button class="ib" data-act="fechar" aria-label="Fechar">${I.x}</button>`;
+  const cab = (a, s, b) => `<div class="dh" style="${insp ? "padding:0 0 12px;border:0" : ""}">${a}<span class="tt"><small>${s}</small><b>${b}</b></span>${fechar}</div>`;
+  const tl = lista => lista.length ? `<div class="tline">${lista.map(e => `<div class="it">${act(e.tipo)}<p>${e.quem ? `<b style="font-weight:500;color:var(--tx)">${esc(nomeDe(e.quem))}</b> ` : ""}${esc(e.txt)}${e.real ? ' <span class="tag">registro</span>' : ""}<small>${esc(TIPO_NOME[e.tipo] || "")}</small></p><span class="mono">${quando(e)}</span></div>`).join("")}</div>` : `<p class="t3">Sem atividade registrada.</p>`;
+  if (tp === "t") {
+    const t = T.find(x => x.k === id); if (!t) return "";
+    const dg = delegado(t), dn = donoDe(t), s = sala(t.sala);
+    return cab(idTag(t.id, t.sala), esc(s.nome), esc(t.t)) + `<div class="det">
+      <dl class="kv"><dt>Dono</dt><dd>${esc(nomeDe(dn))}</dd><dt>Delegado</dt><dd>${dg ? `<button class="mono" data-sel="p:${dg}" style="color:var(--live)">${esc(nomeDe(dg))} →</button>` : "—"}</dd><dt>Estado</dt><dd>${t.trava ? `travada · espera ${esc(t.trava)}` : { afazer: "a fazer", andamento: "em andamento", ok: "com você", feito: "feito" }[t.col]}</dd>${t.col === "andamento" ? `<dt>Progresso</dt><dd class="mono">${Math.round((t.prog || .3) * 100)}%</dd>` : ""}${t.nota || t.d ? `<dt>Nota</dt><dd>${esc(t.nota || t.d)}</dd>` : ""}</dl>
+      ${t.col === "ok" ? `<div class="btns"><button class="bt br" data-act="aprovar" data-k="${t.k}">${I.ok}Aprovar</button><button class="bt" data-act="adiar" data-k="${t.k}">Adiar para amanhã</button></div>` : ""}
+      ${dg && t.col !== "feito" && t.col !== "ok" ? `<div class="btns"><button class="bt" data-act="assumir" data-k="${t.k}">Assumir a tarefa</button></div>` : ""}
+      <div><h4>Atividade</h4>${tl(evs().filter(e => e.k === t.k || (e.k && e.k.startsWith(t.id + "-"))).slice(0, 10))}</div></div>`;
+  }
+  if (tp === "q") { const x = X.find(e => e.k === id); if (!x) return "";
+    return cab(idTag(x.id, x.sala), "decisão sua", esc(x.t)) + `<div class="det"><p>${esc(x.d)}</p><div class="btns"><button class="bt br" data-act="aprovar" data-k="${x.k}">${I.ok}Resolver</button><button class="bt" data-act="adiar" data-k="${x.k}">Adiar</button></div></div>`; }
+  if (tp === "s") {
+    const s = sala(id); if (!s) return ""; const dp = diasParada(s);
+    return cab(`<i class="dot" style="--c:${s.cor};width:10px;height:10px"></i>`, "sala", esc(s.nome)) + `<div class="det">
+      <dl class="kv"><dt>Dono</dt><dd>${esc(nomeDe(s.dono))}</dd><dt>Progresso</dt><dd class="mono">${Math.round(progSala(s) * 100)}%</dd><dt>Calor</dt><dd>${dp === null ? "sem histórico" : dp ? dp + " dias parada" : "ativa agora"}</dd></dl>
+      <div><h4>Quem está aqui</h4>${s.membros.map(m => { const st = statusDe(m); return `<button class="srow" style="padding:8px 0" data-sel="p:${m}">${av(m)}<span><span class="nm"><b>${esc(nomeDe(m))}</b><span class="mono">${st.t ? esc(st.t.id) : ""}</span></span></span><span class="pill ${st.s}">${esc(st.l)}</span></button>`; }).join("")}</div>
+      <div><h4>Tarefas</h4>${T.filter(t => t.sala === id).map(t => `<button class="srow" style="padding:8px 0;grid-template-columns:auto minmax(0,1fr) auto" data-sel="t:${t.k}">${idTag(t.id, t.sala)}<span>${esc(t.t)}</span><span class="mono t3">${t.trava ? "trav." : { afazer: "a fazer", andamento: Math.round((t.prog || .3) * 100) + "%", ok: "você", feito: "feito" }[t.col]}</span></button>`).join("")}</div>
+      ${s.humano ? `<div><h4>O que continua 100% humano</h4><p>${esc(s.humano)}</p></div>` : ""}
+      ${nivel() !== s.id || pag() !== "agora" ? `<a class="bt" href="#sala-${s.id}">Entrar na sala</a>` : ""}</div>`;
+  }
+  if (tp === "p") {
+    const c = id, h = !!PESSOAS[c], st = statusDe(c);
+    if (h) return cab(av(c, "lg"), "diretor", esc(PESSOAS[c].nome)) + `<div class="det"><p>${esc(PESSOAS[c].cargo)}</p><span class="pill ${st.s}">${esc(st.l)}</span>
+      ${c === "VS" ? `<div><h4>Esperando você</h4>${fila().map(x => `<button class="srow" style="padding:8px 0;grid-template-columns:auto minmax(0,1fr)" data-sel="${x.task ? "t:" : "q:"}${x.k}">${idTag(x.id, x.sala)}<span>${esc(x.t)}</span></button>`).join("")}</div>` : `<p class="t3">Cargos e áreas a combinar na conversa entre os sócios (docs/organizacao/socios-cargos-rascunho.md).</p>`}
+      <div><h4>Atividade</h4>${tl(evs().filter(e => e.quem === c).slice(0, 8))}</div></div>`;
+    const f = IA[c], ga = c === "GE", rot = ROTINAS.find(r => r.quem === c);
+    const sess = `<div class="det">
+      ${st.t ? `<button class="card ${st.t.col === "ok" ? "voce" : ""}" data-sel="t:${st.t.k}" style="cursor:pointer">${idTag(st.t.id, st.t.sala)}<span class="tl">${esc(st.t.t)}</span>${st.t.col === "andamento" ? `<span class="bar" style="width:${Math.round((st.t.prog || .3) * 100)}%"></span>` : ""}</button>` : `<p class="t3">Sem tarefa aberta nesta semana.</p>`}
+      <div class="btns"><button class="bt" data-act="pausar" data-c="${c}">${S.pausados.has(c) ? I.play + "Retomar funcionário" : I.pausa + "Pausar funcionário"}</button>${st.t && st.t.col === "andamento" ? `<button class="bt" data-act="assumir" data-k="${st.t.k}">Assumir a tarefa</button>` : ""}</div>
+      <div><h4>Linha do tempo da sessão</h4>${tl(evs().filter(e => e.quem === c).slice(0, 12))}</div>
+      <div><h4>Entregas ligadas</h4>${(() => { const ent = FEED.filter(e => e.quem === c && e.tipo === "entregou"); return ent.length ? ent.map(e => `<p style="margin:0 0 4px">${act("entregou")} ${esc(e.txt)} <span class="mono t3">${quando(e)}</span></p>`).join("") : '<p class="t3">Nenhuma entrega registrada ainda.</p>'; })()}</div></div>`;
+    const ficha = `<div class="det"><p>${esc(ga ? FICHA_GE.faz : f.faz)}</p><p class="mono t3" style="font-size:12px">fonte: ${esc(f.fonte)}</p>
+      ${ga ? `<div><h4>No dia a dia, entrega</h4><ul>${FICHA_GE.entrega.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>Pedidos prontos</h4><ul>${FICHA_GE.pedidos.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>O que nunca faz sozinho</h4><ul>${FICHA_GE.nunca.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+      <dl class="kv">${ga ? "" : `<dt>Entrega</dt><dd><span class="tag af">a preencher</span></dd><dt>Pedidos</dt><dd><span class="tag af">a preencher</span></dd><dt>Nunca sozinho</dt><dd><span class="tag af">a preencher</span></dd>`}
+        <dt>Rotina</dt><dd>${ga ? esc(FICHA_GE.rotina) : rot ? esc(rot.s + " · " + rot.est) : '<span class="tag af">a preencher</span>'}</dd><dt>Modelo</dt><dd>${ga ? esc(FICHA_GE.modelo) : '<span class="tag af">a preencher</span>'}</dd><dt>Custo</dt><dd><span class="tag af">a preencher</span></dd><dt>Status</dt><dd>${ga ? esc(FICHA_GE.estado) : f.estado || "desenho, não testado"}</dd></dl></div>`;
+    return cab(av(c, "lg"), `funcionário de IA · ${esc(sala(f.sala).nome)}`, `${esc(f.nome)} · ${esc(f.cargo)}`) + `<span class="pill ${st.s}" style="margin-bottom:4px">${esc(st.l)}</span>
+      <div class="tabs" role="tablist"><button role="tab" data-aba="sessao" aria-selected="${S.aba === "sessao"}">Sessão</button><button role="tab" data-aba="ficha" aria-selected="${S.aba === "ficha"}">Ficha</button></div>${S.aba === "ficha" ? ficha : sess}`;
+  }
+  if (tp === "m") {
+    const mem = MEMORIA.find(x => x.id === id), dep = DEPOSITOS.find(x => x.id === id), rot = ROTINAS.find(x => x.id === id), sai = SAIDAS.find(x => x.id === id);
+    if (id === "mem") return cab("", "company brain", "Memória da ARVEX") + `<div class="det"><p>Tudo que um funcionário precisa saber antes de agir. Cada um consulta estas fontes, não a cabeça de alguém.</p>${MEMORIA.map(m => `<button class="srow" style="padding:8px 0;grid-template-columns:minmax(0,1fr) auto" data-sel="m:${m.id}"><span><b style="font-weight:500">${esc(m.t)}</b><br><span class="mono t3" style="font-size:12px">${esc(m.f)}</span></span><span class="t3">→</span></button>`).join("")}</div>`;
+    if (id === "sede") return cab("", "app", "Sede ARVEX") + `<div class="det"><p>O lugar onde a empresa trabalha: 6 salas, ${Object.keys(IA).length} funcionários de IA e 2 diretores. Este modelo é a referência da fatia 1a da spec.</p></div>`;
+    if (mem) return cab("", "memória · fonte real", esc(mem.t)) + `<div class="det"><p>${esc(mem.d)}</p><p class="mono t3">${esc(mem.f)}</p></div>`;
+    if (dep) return cab("", "depósito de dados", esc(dep.t)) + `<div class="det"><p>${esc(dep.s)}</p></div>`;
+    if (rot) return cab("", "funcionário proativo · " + esc(rot.v), esc(rot.nome || nomeDe(rot.quem))) + `<div class="det"><p>${esc(rot.s)}</p><span class="pill ${rot.on ? "trab" : "sem"}">${esc(rot.est)}</span></div>`;
+    if (sai) return cab("", "saída", esc(sai.t)) + `<div class="det">${sai.id === "o-fila" ? fila().map(x => `<button class="srow" style="padding:8px 0;grid-template-columns:auto minmax(0,1fr)" data-sel="${x.task ? "t:" : "q:"}${x.k}">${idTag(x.id, x.sala)}<span>${esc(x.t)}</span></button>`).join("") : sai.ids.map(i => { const t = T.find(x => x.id === i); return `<button class="srow" style="padding:8px 0;grid-template-columns:auto minmax(0,1fr) auto" data-sel="t:${t.k}">${idTag(i, t.sala)}<span>${esc(t.t)}</span><span class="t3">→</span></button>`; }).join("")}</div>`;
+    if (id === "e-pub") return cab("", "entrada", "Clientes e público") + `<div class="det"><p>Leads, alunos e seguidores entram pelo CRM e pelo Instagram. Sem dados pessoais neste modelo.</p></div>`;
+  }
+  return "";
+}
+
+/* ============ RENDER ============ */
+let resizeObs = null;
+function usaDrawer() { return MOB.matches || pag() !== "agora"; }
+function render() {
+  const rects = {}; document.querySelectorAll("[data-flip]").forEach(el => rects[el.dataset.flip] = el.getBoundingClientRect());
+  const r = pag(), v = $("#view");
+  document.body.dataset.modo = r === "agora" ? "orbita" : r === "estrutura" ? "mapa" : "sistema";
+  renderSide(); renderTop(); renderBottom();
+  v.className = "view " + (r === "agora" || r === "estrutura" ? "agora" : "");
+  if (S.predio !== "arvex") v.innerHTML = viewPredioVazio();
+  else if (r === "agora") v.innerHTML = viewOrbita(nivel());
+  else if (r === "mesa") v.innerHTML = viewSistema();
+  else if (r === "estrutura") v.innerHTML = viewMapa();
+  else if (r === "funcionarios") v.innerHTML = viewFuncionarios();
+  else if (r === "semana") v.innerHTML = viewSemana();
+  else if (r === "clientes") v.innerHTML = viewClientes();
+  else { document.body.dataset.modo = "orbita"; v.className = "view agora"; v.innerHTML = viewOrbita("sede"); }
+  const ph = $("#stage-ph"); if (ph) { montarPalco(); ph.replaceWith(ST.el); syncPalco(r === "agora" ? nivel() : "sede"); }
+  const d = $("#drawer"), aberto = !!(S.sel && usaDrawer());
+  d.classList.toggle("on", aberto); d.setAttribute("aria-hidden", String(!aberto)); $("#scrim").classList.toggle("on", aberto && MOB.matches);
+  if (aberto) { const h = detalhe(S.sel, false); d.innerHTML = h ? h.replace(/^(<div class="dh"[\s\S]*?<\/div>)/, "$1<div class=\"db\">") + "</div>" : ""; }
+  if (!RM.matches) document.querySelectorAll("[data-flip]").forEach(el => { const a = rects[el.dataset.flip]; if (!a) return; const b = el.getBoundingClientRect(); const dx = a.left - b.left, dy = a.top - b.top; if (Math.abs(dx) > 2 || Math.abs(dy) > 2) el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], { duration: 220, easing: "cubic-bezier(.2,.7,.2,1)" }); });
+  if ($("#mapa")) { requestAnimationFrame(ligarMapa); if (!resizeObs) { resizeObs = new ResizeObserver(() => ligarMapa()); } resizeObs.disconnect(); resizeObs.observe($("#mapa")); }
+}
+let tt;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2000); }
+function selecionar(s) { S.sel = s; if (s && s.startsWith("p:")) S.aba = "sessao"; render(); }
+
+/* ============ PALETA ============ */
+const P = { aberto: false, q: "", i: 0 };
+function itensPaleta() {
+  const it = [];
+  [["agora", "Agora · órbita da sede"], ["mesa", "Mesa · onde você trabalha"], ["estrutura", "Estrutura · como a ARVEX funciona"], ["funcionarios", "Funcionários"], ["semana", "Semana"], ["clientes", "Clientes"]].forEach(([h, l]) => it.push({ g: "Ir para", l, run: () => { location.hash = h; } }));
+  it.push({ g: "Ações", l: S.sim ? "Pausar simulação" : "Retomar simulação", run: () => { S.sim = !S.sim; render(); } });
+  if (fila().length) it.push({ g: "Ações", l: "Aprovar a decisão em foco: " + fila()[S.foco]?.id, run: () => { aprovar(fila()[S.foco].k); render(); } });
+  SALAS.forEach(s => it.push({ g: "Salas", l: "Entrar na sala " + s.nome, run: () => { location.hash = "sala-" + s.id; } }));
+  Object.keys(IA).forEach(c => it.push({ g: "Funcionários", l: `${IA[c].nome} · ${IA[c].cargo}`, run: () => selecionar("p:" + c) }));
+  T.forEach(t => it.push({ g: "Tarefas", l: `${t.id} · ${t.t}`, run: () => selecionar("t:" + t.k) }));
+  const q = norm(P.q.trim());
+  return q ? it.filter(x => norm(x.g + " " + x.l).includes(q)) : it;
+}
+function renderPal() {
+  const el = $("#pal"); if (!P.aberto) { el.hidden = true; return; }
+  const it = itensPaleta(); P.i = Math.max(0, Math.min(P.i, it.length - 1));
+  let g = "", li = "";
+  it.slice(0, 40).forEach((x, i) => { if (x.g !== g) { g = x.g; li += `<li class="grp">${esc(g)}</li>`; } li += `<li><button role="option" data-pi="${i}" aria-selected="${i === P.i}">${esc(x.l)}<span class="sp"></span>${x.k ? `<span class="kbd">${x.k}</span>` : ""}</button></li>`; });
+  el.hidden = false;
+  if (!el.querySelector("input")) el.innerHTML = `<div class="pbox"><input id="palq" placeholder="Buscar tarefas, salas, funcionários ou ações…" aria-label="Buscar" autocomplete="off"><ul role="listbox" id="pall"></ul></div>`;
+  $("#pall").innerHTML = li || `<li class="grp">Nada encontrado</li>`;
+  const s = el.querySelector('[aria-selected="true"]'); if (s) s.scrollIntoView({ block: "nearest" });
+}
+function abrirPal() { P.aberto = true; P.q = ""; P.i = 0; $("#pal").innerHTML = ""; renderPal(); $("#palq").focus(); }
+function fecharPal() { P.aberto = false; renderPal(); }
+function rodarPal(i) { const x = itensPaleta()[i]; fecharPal(); if (x) x.run(); }
+
+/* ============ EVENTOS ============ */
+document.addEventListener("click", e => {
+  const pi = e.target.closest("[data-pi]"); if (pi) { rodarPal(+pi.dataset.pi); return; }
+  if (e.target.id === "pal") { fecharPal(); return; }
+  const a = e.target.closest("[data-act]");
+  if (a) {
+    const k = a.dataset.k, act = a.dataset.act;
+    if (act === "aprovar") { aprovar(k); S.lote.delete(k); }
+    else if (act === "adiar") adiar(k);
+    else if (act === "lote") { S.lote.has(k) ? S.lote.delete(k) : S.lote.add(k); }
+    else if (act === "limpar") S.lote.clear();
+    else if (act === "aprovar-lote") { const n = S.lote.size; [...S.lote].forEach(x => aprovar(x, true)); S.lote.clear(); toast(`${n} decisões aprovadas`); }
+    else if (act === "fechar") S.sel = null;
+    else if (act === "sim") S.sim = !S.sim;
+    else if (act === "pal") { abrirPal(); return; }
+    else if (act === "pmenu") S.pmenu = !S.pmenu;
+    else if (act === "pausar") { const c = a.dataset.c; S.pausados.has(c) ? S.pausados.delete(c) : S.pausados.add(c); evento({ quem: "VS", sala: IA[c].sala, txt: `${S.pausados.has(c) ? "pausou" : "retomou"} ${IA[c].nome}`, tipo: "pensou", voce: true }); }
+    else if (act === "assumir") { const t = T.find(x => x.k === k); S.assumidos.add(k); evento({ quem: "VS", sala: t.sala, k, txt: `assumiu ${t.id}: o funcionário fica aguardando`, tipo: "pensou", voce: true }); if (IA[t.quem]) S.pausados.add(t.quem); toast("Você assumiu a tarefa"); }
+    else if (act === "ao-vivo") S.replay = null;
+    else if (act === "olista") S.lista = a.dataset.v === "1";
+    else if (act === "replay") return;
+    render(); return;
+  }
+  const z = e.target.closest("[data-zoom]"); if (z) { location.hash = z.dataset.zoom ? "sala-" + z.dataset.zoom : "agora"; return; }
+  const pr = e.target.closest("[data-predio]"); if (pr) { S.predio = pr.dataset.predio; S.pmenu = false; S.sel = null; location.hash = "agora"; render(); return; }
+  const ab = e.target.closest("[data-aba]"); if (ab) { S.aba = ab.dataset.aba; render(); return; }
+  const fs = e.target.closest("[data-fsala]"); if (fs) { S.fSala = fs.dataset.fsala; render(); return; }
+  const fo = e.target.closest("[data-foco]"); const sl = e.target.closest("[data-sel]");
+  if (fo && !sl) { S.foco = +fo.dataset.foco; render(); return; }
+  if (sl) { if (fo) S.foco = +fo.dataset.foco; e.preventDefault(); selecionar(sl.dataset.sel === S.sel && usaDrawer() ? null : sl.dataset.sel); return; }
+  if (e.target.id === "scrim") { S.sel = null; render(); }
+});
+document.addEventListener("input", e => {
+  if (e.target.dataset.act === "replay") { const v = +e.target.value; S.replay = v >= 1000 ? null : T0 + (agoraMs() - T0) * v / 1000; render(); const r = document.querySelector('[data-act="replay"]'); if (r) r.focus(); }
+  if (e.target.id === "palq") { P.q = e.target.value; P.i = 0; renderPal(); }
+});
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); P.aberto ? fecharPal() : abrirPal(); return; }
+  if (P.aberto) {
+    const n = itensPaleta().length;
+    if (e.key === "ArrowDown") { e.preventDefault(); P.i = (P.i + 1) % n; renderPal(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); P.i = (P.i - 1 + n) % n; renderPal(); }
+    else if (e.key === "Enter") { e.preventDefault(); rodarPal(P.i); }
+    else if (e.key === "Escape") fecharPal();
+    return;
+  }
+  const tag = (e.target.tagName || "").toLowerCase(); if (tag === "input" || tag === "textarea" || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "Escape") { if (S.sel || S.pmenu) { S.sel = null; S.pmenu = false; render(); } else if (nivel() !== "sede") location.hash = "agora"; return; }
+  if ((pag() !== "agora" && pag() !== "mesa") || S.predio !== "arvex") return;
+  const f = fila(); if (!f.length) return;
+  if (e.key === "j" || e.key === "J") { S.foco = Math.min(f.length - 1, S.foco + 1); render(); }
+  else if (e.key === "k" || e.key === "K") { S.foco = Math.max(0, S.foco - 1); render(); }
+  else if (e.key === "Enter" && (e.target === document.body || e.target.id === "view")) { e.preventDefault(); aprovar(f[S.foco].k); render(); }
+  else if (e.key === "a" || e.key === "A") { adiar(f[S.foco].k); render(); }
+  else if (e.key === "x" || e.key === "X") { const k = f[S.foco].k; S.lote.has(k) ? S.lote.delete(k) : S.lote.add(k); render(); }
+});
+addEventListener("hashchange", () => { S.pmenu = false; S.sel = null; render(); $("#view").scrollTop = 0; });
+MOB.addEventListener("change", render);
+addEventListener("resize", () => { if ($("#mapa")) ligarMapa(); });
+
+/* ============ SIMULAÇÃO AO VIVO ============ */
+setInterval(() => { if (!S.sim || S.replay || P.aberto) return; passoSim(); render(); }, 4200);
+setInterval(() => { if (S.sim && !S.replay && !P.aberto && (pag() === "agora" || pag() === "estrutura")) render(); }, 9000);
+render();
+if (qs.has("pal")) abrirPal();
+}
+</script>
+</body>
+</html>
