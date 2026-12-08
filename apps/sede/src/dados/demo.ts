@@ -1,5 +1,5 @@
-// Dados fictícios do modo demonstração (?demo=1). Nada aqui é de cliente real.
-import type { Conta, Frente, Sala, Tarefa } from "./tipos";
+// Dados fictícios do modo demonstração (?demo=1). Nada aqui é de cliente real; as datas são relativas a hoje.
+import type { Conta, DadosSede, Frente, Funcionario, Ligacao, Rotina, Sala, Tarefa } from "./tipos";
 
 export const contas: Conta[] = [
   { id: "c-arvex", slug: "arvex", nome: "Sede ARVEX", tipo: "arvex", status: "ativa" },
@@ -11,19 +11,63 @@ const frentes: Frente[] = [
   { key: "LG", nome: "Lingrow", cor: "#3E7CB1", ordem: 1, ativo: true, conta_id: "c-outros" },
   { key: "VZ", nome: "Viziom", cor: "#8B5CF6", ordem: 2, ativo: true, conta_id: "c-outros" },
 ];
-const salas: Sala[] = ["Oferta", "Comercial", "Marketing", "Entrega", "Financeiro", "Organização"].map((nome, i) => ({
-  id: "s-" + i, conta_id: "c-arvex", slug: nome.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""), nome, cor: null, ordem: i + 1,
-}));
-const t = (frente: string, codigo: string, titulo: string, trilha: string | null, status: Tarefa["status"], conta: string, sala: string | null, bloq: string | null = null): Tarefa =>
-  ({ id: codigo, frente, codigo, titulo, trilha, status, bloqueado_por: bloq, conta_id: conta, sala_id: sala, ordem: 0 });
-const tarefas: Tarefa[] = [
-  t("OF", "OF-01", "Decidir a oferta", "Oferta", "aberto", "c-arvex", "s-0"),
-  t("OF", "OF-14", "Kit comercial: roteiro da call, proposta e follow-up", "Comercial", "aberto", "c-arvex", "s-1", "OF-01"),
-  t("OF", "OF-06", "Publicar os carrosséis no perfil", "Social media", "fazendo", "c-arvex", "s-2"),
-  t("MP", "MP-02", "Roteiros do lote da semana", "Produção", "fazendo", "c-arvex", "s-2"),
-  t("LG", "LG-10", "Contrato de apps pagos", "Lançamento na loja", "aberto", "c-outros", null),
-  t("VZ", "VZ-06", "Estressar a plataforma", "Produto", "fazendo", "c-outros", null),
+const SALAS: [string, string, string, string | null][] = [
+  ["oferta", "Oferta", "#A99BE0", "p-v"], ["comercial", "Comercial", "#79A8E0", "p-g"], ["marketing", "Marketing", "#D9A3C4", "p-v"],
+  ["entrega", "Entrega", "#9CC97F", "p-v"], ["financeiro", "Financeiro", "#C9C27F", "p-g"], ["organizacao", "Organização", "#8FB5B5", "p-v"],
 ];
-export function daConta(contaId: string) {
-  return { frentes: frentes.filter(f => f.conta_id === contaId), tarefas: tarefas.filter(x => x.conta_id === contaId), salas: salas.filter(s => s.conta_id === contaId) };
+const salas: Sala[] = SALAS.map(([slug, nome, cor, coord], i) => ({ id: "s-" + slug, conta_id: "c-arvex", slug, nome, cor, ordem: i + 1, coordenador: coord, humano: null }));
+const ha = (dias: number) => new Date(Date.now() - dias * 86_400_000).toISOString();
+const t = (frente: string, codigo: string, titulo: string, trilha: string | null, status: Tarefa["status"], conta: string, sala: string | null, dias: number, bloq: string | null = null): Tarefa =>
+  ({ id: codigo, frente, codigo, titulo, trilha, status, bloqueado_por: bloq, executor: "eu", conta_id: conta, sala_id: sala && "s-" + sala, ordem: 0, atualizado_em: ha(dias) });
+const tarefas: Tarefa[] = [
+  t("OF", "OF-01", "Decidir a oferta", "Oferta", "aberto", "c-arvex", "oferta", 54),
+  t("OF", "OF-14", "Kit comercial: roteiro da call, proposta e follow-up", "Comercial", "aberto", "c-arvex", "comercial", 1, "OF-01"),
+  t("OF", "OF-15", "Lista de leads quentes", "Comercial", "fazendo", "c-arvex", "comercial", 0),
+  t("OF", "OF-04", "Página da oferta", "Marketing", "aberto", "c-arvex", "marketing", 2, "OF-01"),
+  t("OF", "OF-06", "Publicar os carrosséis no perfil", "Social media", "fazendo", "c-arvex", "marketing", 0),
+  t("MP", "MP-02", "Roteiros do lote da semana", null, "fazendo", "c-arvex", "marketing", 1),
+  t("MP", "MP-03", "Gravar o lote", null, "aberto", "c-arvex", "marketing", 1, "MP-02"),
+  t("OF", "OF-09", "Entregar o vídeo do cliente", "Entrega e clientes", "aberto", "c-arvex", "entrega", 4),
+  t("OF", "OF-21", "Fechar a semana", "Organização", "feito", "c-arvex", "organizacao", 1),
+  t("OF", "OF-22", "Cargos dos sócios", "Organização", "aberto", "c-arvex", "organizacao", 1),
+  t("LG", "LG-10", "Contrato de apps pagos", "Lançamento na loja", "aberto", "c-outros", null, 3),
+  t("VZ", "VZ-06", "Estressar a plataforma", "Produto", "fazendo", "c-outros", null, 2),
+];
+const F = (slug: string, nome: string, cargo: string, sala: string, o: Partial<Funcionario> = {}): Funcionario => ({
+  id: "f-" + slug, slug, nome, cargo, etiqueta: null, tipo: "bot", centro: false, sala_id: "s-" + sala,
+  faz: null, entrega: null, pedidos: null, nunca_sozinho: null, canal: null, memoria: null, modelo: null, custo: null, fonte: null,
+  status: "existente", status_nota: null, cliente_id: null, ...o,
+});
+const funcionarios: Funcionario[] = [
+  F("gerente", "Gerente", "Fila do seu OK", "organizacao", { centro: true, faz: "Junta o que espera decisão sua numa fila só e manda de manhã.", canal: "WhatsApp do Vitor", entrega: ["fila do OK da manhã"], nunca_sozinho: ["Aprovar no seu lugar."] }),
+  F("maestro", "Maestro", "Ponte da máquina de conteúdo", "marketing", { faz: "Faz a ponte da máquina de conteúdo com o Vitor.", canal: "WhatsApp", memoria: "banco de pautas e ganchos" }),
+  F("radar", "Radar", "Referências do dia", "marketing"),
+  F("revisor", "Revisor", "Auditor dos roteiros", "marketing", { faz: "Confere cada roteiro antes de chegar ao Vitor." }),
+  F("disparo", "Disparo", "Mensagens nos grupos", "marketing"),
+  F("gestor-trafego", "Gestor de tráfego", "Tráfego pago", "marketing", { status: "desenho", nunca_sozinho: ["Gastar, subir orçamento, ligar ou pausar campanha."] }),
+  F("rui", "Rui", "Editor de vídeo", "entrega"),
+  F("ester", "Ester", "Suporte ao cliente", "entrega", { status: "desenho" }),
+  F("teo", "Téo", "Roteirista de Reels", "marketing", { tipo: "especialista" }),
+];
+const rotinas: Rotina[] = [
+  { id: "r1", funcionario_id: "f-maestro", descricao: "roteiro da manhã", quando: "todo dia às 8h", ligada: true, ligada_em: ha(20) },
+  { id: "r2", funcionario_id: "f-rui", descricao: "edita o bruto que chega", quando: "quando chega bruto", ligada: true, ligada_em: ha(20) },
+  { id: "r3", funcionario_id: "f-gerente", descricao: "fila do OK", quando: "todo dia às 8h", ligada: false, ligada_em: null },
+  { id: "r4", funcionario_id: "f-radar", descricao: "coleta das referências", quando: "todo dia às 6h", ligada: false, ligada_em: null },
+  { id: "r5", funcionario_id: "f-revisor", descricao: "parecer sobre cada roteiro", quando: "junto do roteiro da manhã", ligada: false, ligada_em: null },
+];
+const ligacoes: Ligacao[] = [
+  { id: "l1", de_id: "f-revisor", para_id: "f-maestro", tipo: "parecer", nota: null },
+  { id: "l2", de_id: "f-rui", para_id: "f-ester", tipo: "passagem", nota: null },
+  { id: "l3", de_id: "f-disparo", para_id: "f-gerente", tipo: "passagem", nota: null },
+];
+
+export function daConta(contaId: string): DadosSede {
+  const arvex = contaId === "c-arvex";
+  return {
+    frentes: frentes.filter(f => f.conta_id === contaId), tarefas: tarefas.filter(x => x.conta_id === contaId),
+    salas: salas.filter(s => s.conta_id === contaId),
+    funcionarios: arvex ? funcionarios : [], rotinas: arvex ? rotinas : [], ligacoes: arvex ? ligacoes : [],
+    pessoas: [{ id: "p-v", nome: "Vitor" }, { id: "p-g", nome: "Gabriel" }], semCadastro: false,
+  };
 }

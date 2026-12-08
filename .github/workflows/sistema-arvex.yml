@@ -19,6 +19,7 @@ jobs:
         with: { node-version: 24, cache: npm, cache-dependency-path: apps/sede/package-lock.json }
       - run: npm --prefix apps/sede ci --no-audit --no-fund
       - run: npm --prefix apps/sede run typecheck
+      - run: npm --prefix apps/sede test
       - run: npm --prefix apps/sede run build
       - run: npm --prefix apps/sede run size
   banco:

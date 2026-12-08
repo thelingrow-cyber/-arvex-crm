@@ -9,6 +9,7 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "size": "node scripts/peso.mjs",
+    "test": "node --test \"testes/*.test.ts\"",
     "preview": "vite preview"
   },
   "dependencies": {
