@@ -22,6 +22,8 @@ jobs:
       - run: npm --prefix apps/sede test
       - run: npm --prefix apps/sede run build
       - run: npm --prefix apps/sede run size
+      - name: testes de tela (390 e 1440 px, Chrome do runner)
+        run: npm --prefix apps/sede run e2e
   banco:
     runs-on: ubuntu-latest
     steps:

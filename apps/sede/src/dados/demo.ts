@@ -18,7 +18,7 @@ const SALAS: [string, string, string, string | null][] = [
 const salas: Sala[] = SALAS.map(([slug, nome, cor, coord], i) => ({ id: "s-" + slug, conta_id: "c-arvex", slug, nome, cor, ordem: i + 1, coordenador: coord, humano: null }));
 const ha = (dias: number) => new Date(Date.now() - dias * 86_400_000).toISOString();
 const t = (frente: string, codigo: string, titulo: string, trilha: string | null, status: Tarefa["status"], conta: string, sala: string | null, dias: number, bloq: string | null = null): Tarefa =>
-  ({ id: codigo, frente, codigo, titulo, trilha, status, bloqueado_por: bloq, executor: "eu", conta_id: conta, sala_id: sala && "s-" + sala, ordem: 0, atualizado_em: ha(dias) });
+  ({ id: codigo, frente, codigo, titulo, trilha, status, bloqueado_por: bloq, executor: codigo === "OF-01" || codigo === "MP-03" ? "vitor" : "eu", responsavel: null, conta_id: conta, sala_id: sala && "s-" + sala, ordem: 0, atualizado_em: ha(dias) });
 const tarefas: Tarefa[] = [
   t("OF", "OF-01", "Decidir a oferta", "Oferta", "aberto", "c-arvex", "oferta", 54),
   t("OF", "OF-14", "Kit comercial: roteiro da call, proposta e follow-up", "Comercial", "aberto", "c-arvex", "comercial", 1, "OF-01"),

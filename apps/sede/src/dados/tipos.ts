@@ -5,7 +5,7 @@ export interface Frente { key: string; nome: string; cor: string; ordem: number;
 export type StatusTarefa = "aberto" | "fazendo" | "feito" | "congelado";
 export interface Tarefa {
   id: string; frente: string; codigo: string; titulo: string; trilha: string | null;
-  status: StatusTarefa; bloqueado_por: string | null; executor: string;
+  status: StatusTarefa; bloqueado_por: string | null; executor: string; responsavel: string | null;
   conta_id: string; sala_id: string | null; ordem: number; atualizado_em: string;
 }
 export interface Sala {

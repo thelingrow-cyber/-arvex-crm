@@ -40,7 +40,7 @@ As tarefas vivem no módulo Projetos do CRM, mas não existe um lugar que mostre
 | SA-1 | Fundação de contas: contas, membros, salas como cadastro e conta/área nas tarefas | 0 | @data-engineer | SA-0 | **InReview** · 38 testes verdes no ensaio (pgTAP real); QA CONCERNS, liberada para aplicar na SA-2 |
 | SA-2 | App /sede no ar com seletor mínimo e CI | 0 | @dev + @devops | SA-1, OQ-9 | **InProgress** · app e CI feitos; fatia 0 com ensaio verde na produção, gravação com o Vitor |
 | SA-3 | Sede 1a: casca, Órbita de entrada, passagens e esfriamento | 1a | @dev (+ @data-engineer) | SA-2 | **InReview** · QA CONCERNS: Órbita com dados reais no app; falta gravar a fatia 1 na produção (gravar-fatia1.ps1) |
-| SA-4 | Sede 1a: zoom por sala, Mesa, fichas e acesso ao Conteúdo | 1a | @dev + @devops | SA-3 | — |
+| SA-4 | Sede 1a: zoom por sala, Mesa, fichas e acesso ao Conteúdo | 1a | @dev + @devops | SA-3 | **InReview** · menu, Mesa, ficha por link, 16 testes de tela; publicar no main espera o OK |
 | SA-5 | Eventos dos funcionários de IA: tokens e registrar-evento | 1b | @data-engineer + @dev | SA-4 | — |
 | SA-6 | Fontes de eventos, sede ao vivo, sessões na Mesa e aba Estrutura | 1b | @dev | SA-5 | — |
 | SA-7 | Semana e fila do OK na sede | 1c | @data-engineer + @dev | SA-6 | — |

@@ -25,7 +25,7 @@ export async function minhasContas(): Promise<Conta[]> {
   return ler<Conta>(sb.from("contas").select("id, slug, nome, tipo, status").eq("status", "ativa").order("tipo").order("nome"));
 }
 
-const COL_TAREFA = "id, frente, codigo, titulo, trilha, status, bloqueado_por, executor, conta_id, sala_id, ordem, atualizado_em";
+const COL_TAREFA = "id, frente, codigo, titulo, trilha, status, bloqueado_por, executor, responsavel, conta_id, sala_id, ordem, atualizado_em";
 const COL_F = "id, slug, nome, cargo, etiqueta, tipo, centro, sala_id, faz, entrega, pedidos, nunca_sozinho, canal, memoria, modelo, custo, fonte, status, status_nota, cliente_id";
 
 export async function dadosDaSede(contaId: string): Promise<DadosSede> {

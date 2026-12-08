@@ -9,7 +9,7 @@ import SeletorContas from "./telas/SeletorContas";
 import TelaConta from "./telas/Conta";
 import "./estilo.css";
 
-// Casca do app /sede (SA-2). Rotas por hash: #/ (contas), #/conta/<conta> (sede ou tela simples) e #/conta/<conta>/sala/<sala> (SA-3).
+// Casca do app /sede (SA-2). Rotas por hash: #/ (contas), #/conta/<conta> (sede ou tela simples) e #/conta/<conta>/(sala/<sala>|mesa|ficha/<funcionário>) (SA-3, SA-4).
 const rota = () => location.hash.replace(/^#\/?/, "");
 
 export default function App() {
@@ -33,7 +33,7 @@ export default function App() {
   // uma conta só: entra direto nela
   useEffect(() => { if (contas?.length === 1 && !r.startsWith("conta/")) location.hash = `#/conta/${contas[0].slug}`; }, [contas, r]);
 
-  const m = r.match(/^conta\/([^/]+)(?:\/sala\/([^/]+))?/);
+  const m = r.match(/^conta\/([^/]+)(?:\/(.*))?$/);
   const aberta = m ? contas?.find(c => c.slug === decodeURIComponent(m[1])) : undefined;
   let corpo;
   if (!pronto) corpo = <p className="fraco">Lendo a sessão…</p>;
@@ -41,7 +41,7 @@ export default function App() {
   else if (erro) corpo = <p className="erro" role="alert">Não carregou as contas: {erro}</p>;
   else if (!contas) corpo = <p className="fraco">Carregando suas contas…</p>;
   else if (!contas.length) corpo = <SemConta email={sessao?.user.email} />;
-  else if (aberta) corpo = <TelaConta key={aberta.id} conta={aberta} salaSlug={m?.[2] ? decodeURIComponent(m[2]) : ""} varias={contas.length > 1} />;
+  else if (aberta) corpo = <TelaConta key={aberta.id} conta={aberta} resto={m?.[2] ? decodeURIComponent(m[2]) : ""} varias={contas.length > 1} />;
   else corpo = <SeletorContas contas={contas} />;
 
   return (
