@@ -38,3 +38,4 @@
 |---|---|---|
 | 08/12/2026 | @sm (River) · @po (Pax) | desenhada e validada (9/10) |
 | 08/12/2026 | @dev (Dex) · @data-engineer (Dara) | 4.5–4.9 feitas; 93 pgTAP no ensaio, 20 testes de tela; InReview |
+| 08/12/2026 | @devops (Gage) | ponta a ponta na produção: token do Maestro gerado pelo Vitor; `registrar.py maestro nota` → 201 → evento em eventos_trabalho (maestro, conta arvex, pelo token). Falta medir os 10 s com a sede aberta (AC-6) |
