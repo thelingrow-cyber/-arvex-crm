@@ -51,3 +51,11 @@ A sede usa o mesmo projeto e a mesma chave publicável do CRM. Com a mesma URL, 
 ## Realtime com RLS (AC-5)
 
 **Bloqueado:** precisa do projeto de ensaio (OQ-13). A conta do Supabase tem hoje só o `arvex-crm` (produção). O teste nunca roda em produção. Recomendação: criar um projeto gratuito `arvex-crm-ensaio`.
+
+## Prévia na Vercel (07/12, commit f234e09)
+
+- Build da prévia **concluído com sucesso** nos dois projetos ligados ao repositório (`arvex-crm` e `cindy-de-bolso`). A produção dos dois sai do `main` (branch padrão do repositório) e continua respondendo 200, sem mudança.
+- URL da prévia: `https://arvex-crm-git-master-compromissiondigital-3107s-projects.vercel.app/` (CRM) e `…/sede/` (sede).
+- **A prévia é protegida pelo login da Vercel** (Deployment Protection): sem sessão na Vercel, ela devolve 302. Por isso a verificação de AC-1 e AC-3 na prévia fica para o Vitor, logado.
+- **Impacto no iPhone (AC-4):** o app instalado tem armazenamento separado do Safari e pode cair no login da Vercel. Duas saídas: (a) no painel da Vercel, gerar um link de compartilhamento da prévia (Share), que dispensa o login; (b) desligar a proteção das prévias do projeto `arvex-crm` durante o teste.
+- O projeto `cindy-de-bolso` também passa a montar esta prévia nos pushes do `master`. Isso não afeta nada (a produção dele sai do `main`/CLI), mas gera ruído. Na SA-2, o @devops limita o build desse projeto à pasta dele (Root Directory ou Ignored Build Step).
