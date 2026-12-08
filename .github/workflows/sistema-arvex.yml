@@ -4,7 +4,7 @@ name: sistema-arvex
 on:
   push:
     branches: [master, main]
-    paths: ["apps/sede/**", "supabase/**", ".github/workflows/sistema-arvex.yml"]
+    paths: ["apps/sede/**", "supabase/**", "tools/sede/**", ".github/workflows/sistema-arvex.yml"]
   pull_request:
     paths: ["apps/sede/**", "supabase/**"]
   workflow_dispatch:
@@ -32,3 +32,7 @@ jobs:
         with: { node-version: 24, cache: npm, cache-dependency-path: supabase/tests/_local/package-lock.json }
       - run: npm --prefix supabase/tests/_local ci --no-audit --no-fund
       - run: node supabase/tests/_local/rodar.mjs
+      - name: Edge Function registrar-evento (tratamento)
+        run: node --test supabase/functions/registrar-evento/tratar.test.ts
+      - name: cliente registrar (sem rede)
+        run: python3 tools/sede/registrar.py --teste

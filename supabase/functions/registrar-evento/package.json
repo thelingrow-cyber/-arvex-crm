@@ -1,0 +1,1 @@
+{ "private": true, "type": "module", "description": "só para os testes no Node (node --test); a função roda no Deno" }

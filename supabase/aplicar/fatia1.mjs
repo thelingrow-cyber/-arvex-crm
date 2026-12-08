@@ -1,4 +1,4 @@
-// Aplica a fatia 1 (SA-3 · 3.1: funcionários de IA, rotinas, ligações) na PRODUÇÃO.
+// Aplica a fatia 1 na PRODUÇÃO: SA-3 · 3.1 (funcionários de IA, rotinas, ligações) e SA-5 · 4.1 (eventos e tokens).
 // Padrão = ENSAIO: tudo numa transação, confere e desfaz (ROLLBACK). Só grava com --gravar, depois do OK do Vitor.
 // Antes de qualquer coisa, salva um backup das salas (a única tabela existente que a fatia altera: ganha uma unique).
 // Uso: node supabase/aplicar/fatia1.mjs            (ensaio, desfaz no fim)
@@ -12,7 +12,7 @@ const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
 const GRAVAR = process.argv.includes("--gravar");
 const url = process.env.SUPABASE_DB_URL;
 if (!url) { console.error("falta SUPABASE_DB_URL"); process.exit(2); }
-const migs = readdirSync(join(raiz, "migrations")).filter(f => f.startsWith("2026121000") && f.endsWith(".sql")).sort();
+const migs = readdirSync(join(raiz, "migrations")).filter(f => (f.startsWith("2026121000") || f.startsWith("2026121400")) && f.endsWith(".sql")).sort();
 const db = new pg.Client({ connectionString: url, ssl: { rejectUnauthorized: false } });
 await db.connect();
 const um = async (sql, p) => (await db.query(sql, p)).rows[0];
@@ -21,7 +21,7 @@ let falhas = 0; const ok = (b, m) => { console.log((b ? "ok     " : "FALHOU ") +
 // 0. pré-condições e backup (só leitura), fora do repositório
 ok(!!(await um("select to_regclass('public.salas') is not null e")).e, "a fatia 0 está na produção");
 ok(!(await um("select to_regclass('public.funcionarios_ia') is not null e")).e, "a fatia 1 ainda não está na produção");
-ok(migs.length === 2, `migrations da fatia 1: ${migs.join(", ")}`);
+ok(migs.length === 3, `migrations da fatia 1: ${migs.join(", ")}`);
 const pasta = join(process.env.LOCALAPPDATA || ".", "ARVEX", "backups");
 mkdirSync(pasta, { recursive: true });
 const salas = (await db.query("select * from public.salas")).rows;
@@ -54,6 +54,11 @@ try {
     return x;
   };
   for (const [i, d] of diretores.entries()) { const x = await como(d); ok(x.f === 57 && x.r === r.n && x.l === l, `diretor ${i + 1} vê ${x.f} funcionários, ${x.r} rotinas, ${x.l} ligações`); }
+  // eventos e tokens (SA-5): tabelas vazias, ninguém grava direto, registrar_evento só para o servidor, Realtime ligado
+  ok((await um("select (select count(*) from public.eventos_trabalho) + (select count(*) from public.funcionarios_ia_tokens) n")).n == 0, "eventos e tokens nascem vazios");
+  ok(!(await um("select has_function_privilege('authenticated', 'public.registrar_evento(text,text,text,text)', 'execute') p")).p, "usuário logado não chama registrar_evento");
+  ok((await um("select has_function_privilege('service_role', 'public.registrar_evento(text,text,text,text)', 'execute') p")).p, "o servidor (service_role) chama registrar_evento");
+  ok((await um("select count(*)::int n from pg_publication_tables where pubname = 'supabase_realtime' and tablename = 'eventos_trabalho'")).n === 1, "eventos_trabalho no Realtime");
   const fora = await como("00000000-0000-0000-0000-0000000000ff");
   ok(fora.f === 0 && fora.r === 0 && fora.l === 0, "quem não é membro não vê nenhum funcionário");
 } catch (e) { ok(false, "erro: " + e.message); }

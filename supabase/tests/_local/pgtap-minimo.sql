@@ -2,11 +2,11 @@
 -- No ensaio e no CI roda o pgTAP de verdade (supabase test db).
 create schema if not exists tap;
 create table tap.res (n serial, ok boolean, descr text);
-grant usage on schema tap to authenticated, anon;
+grant usage on schema tap to authenticated, anon, service_role;
 create function tap.registra(p_ok boolean, p_descr text) returns text language plpgsql security definer as $$
 begin insert into tap.res (ok, descr) values (coalesce(p_ok, false), p_descr);
   return (case when coalesce(p_ok, false) then 'ok' else 'not ok' end) || ' - ' || p_descr; end $$;
-grant execute on function tap.registra(boolean, text) to authenticated, anon;
+grant execute on function tap.registra(boolean, text) to authenticated, anon, service_role;
 create function public.plan(int) returns text language sql as $$ select '1..' || $1 $$;
 create function public.ok(boolean, text) returns text language sql as $$ select tap.registra($1, $2) $$;
 create function public.is(anyelement, anyelement, text) returns text language sql as $$
@@ -24,4 +24,4 @@ declare f int; begin
   select count(*) into f from tap.res where not ok;
   if f > 0 then raise exception 'FALHOU % teste(s): %', f, (select string_agg(descr, ' | ') from tap.res where not ok); end if;
   return next (select count(*) || ' testes ok' from tap.res); delete from tap.res; end $$;
-grant execute on function public.finish() to authenticated, anon;
+grant execute on function public.finish() to authenticated, anon, service_role;

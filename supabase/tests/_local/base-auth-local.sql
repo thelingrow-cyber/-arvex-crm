@@ -8,4 +8,4 @@ $$;
 grant usage on schema auth to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
 grant usage on schema public to anon, authenticated;
-
+grant usage on schema public, auth to service_role;
