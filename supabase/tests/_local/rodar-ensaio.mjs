@@ -47,6 +47,7 @@ await db.query("create extension if not exists pgtap with schema extensions");
 // --limpar: desfaz a fatia 0 que já estiver no ensaio antes de começar (para testar migrations alteradas)
 if (process.argv.includes("--limpar") && (await existe("public.contas"))) for (const m of [...migs].reverse()) await db.query(ler(join(raiz, "rollback", m)));
 if (!(await existe("public.projetos_frentes"))) { await db.query(ler(join(aqui, "base-crm.sql"))); ok(true, "base do CRM aplicada no ensaio"); }
+if (!(await existe("public.leads"))) { await db.query(ler(join(aqui, "base-crm-pipeline.sql"))); ok(true, "base da pipeline aplicada no ensaio"); }
 const base = await retrato();
 if (!(await existe("public.contas"))) for (const m of migs) {
   try { await db.query(ler(join(raiz, "migrations", m))); ok(true, "migration " + m); } catch (e) { ok(false, "migration " + m + ": " + e.message); }

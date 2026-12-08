@@ -27,6 +27,7 @@ const ok = (b, m) => { console.log((b ? "ok     " : "FALHOU ") + m); if (!b) fal
 const db = new PGlite();
 await db.exec(ler(join(aqui, "base-auth-local.sql")));
 await db.exec(ler(join(aqui, "base-crm.sql")));
+await db.exec(ler(join(aqui, "base-crm-pipeline.sql")));
 const antes = await retrato(db);
 await db.exec(ler(join(aqui, "pgtap-minimo.sql")));
 const comTap = await retrato(db);
