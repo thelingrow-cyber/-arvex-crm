@@ -1,0 +1,31 @@
+storyId: SA-1
+gate: qa
+reviewer: "@qa (Quinn)"
+date: 2026-12-08
+verdict: CONCERNS
+summary: >
+  Fundação de contas aprovada para aplicar em produção (SA-2), com 2 observações documentadas.
+  38 testes pgTAP verdes no ensaio (arvex-crm-ensaio, pgTAP real) e no Postgres local (PGlite);
+  cada migration desfaz e reaplica sem erro (AC-9). Produção só foi lida.
+checks:
+  code_review: PASS      # security definer com search_path vazio, conta sempre vinda do login, sem chave de serviço
+  unit_tests: PASS       # 38 testes: contas 13, conta e sala 13, exclusão lógica 6, regras somadas 6
+  acceptance_criteria: PASS  # AC-1 a AC-10
+  no_regressions: PASS   # board antigo (index.html do main) conferido: leitura, insert, update, delete e geração de código
+  performance: PASS      # índices em conta_id, sala_id, membros(user_id/conta_id) e tarefas vivas
+  security: PASS         # RLS em todas as tabelas novas; anon sem execute nas funções; escrita só para diretor
+  documentation: PASS
+issues:
+  - severity: high
+    category: code
+    status: corrigido
+    description: "Tarefa excluída guardava o código; o board calcula o próximo código pelo maior visível e criaria um repetido (erro de chave única)."
+    recommendation: "Feito: o código da excluída ganha sufixo ~id e fica livre. Teste novo cobre (exclusao_logica.sql, 6 testes)."
+  - severity: low
+    category: requirements
+    description: "Desfazer a 20261208000400 apaga de verdade as tarefas já excluídas pelo board (é o que o DELETE faria antes da fatia 0)."
+    recommendation: "Aceito e escrito no arquivo de volta. Só roda com OK do Vitor."
+  - severity: low
+    category: requirements
+    description: "Frente com tarefas não pode mais ser apagada de verdade (a cascata é cancelada); o board não apaga frentes hoje."
+    recommendation: "Arquivar frente com ativo = false. Documentado na migration."

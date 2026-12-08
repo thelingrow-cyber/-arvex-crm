@@ -53,7 +53,7 @@ Antes de construir a sede, é preciso provar em 1 dia que ela vive ao lado do CR
 | Depende de | Quem | Situação |
 |---|---|---|
 | Lista do disco aprovada (1.1) | Vitor | **não precisou**: 11,7 GB livres, acima da meta |
-| Projeto de ensaio do Supabase (1.7, OQ-13). Recomendação: projeto gratuito `arvex-crm-ensaio`, separado da produção | Vitor cria ou autoriza a criação na conta dele | aberto |
+| Projeto de ensaio do Supabase (1.7, OQ-13). Recomendação: projeto gratuito `arvex-crm-ensaio`, separado da produção | Vitor cria ou autoriza a criação na conta dele | **feito** em 08/12 (ref `sfmernwozkrkbdhkekyi`); o teste de Realtime da 1.7 ainda precisa de dois usuários de teste no ensaio |
 | iPhone em mãos para o teste (1.6) | Vitor | aberto |
 
 ## Riscos

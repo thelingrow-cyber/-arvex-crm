@@ -1,6 +1,6 @@
 # SA-1: Fundação de contas (contas, membros, salas como cadastro e conta e sala nas tarefas)
 
-**Status:** InProgress
+**Status:** InReview · QA: CONCERNS (aprovada para aplicar na SA-2)
 **Épico:** [EPIC-SA](../../epics/EPIC-SA-sistema-arvex.md) · **Fatia:** 0 · **Tamanho:** M (2–3 dias)
 **Executor:** @data-engineer (Dara) · aplicação com @devops (Gage) na SA-2
 **Fonte:** `spec/implementation.yaml → phase-2` (subtasks 2.1–2.6) · spec §3.2-A · [emenda-02](spec/emenda-02-reaproveitamento.md) (modelo de contas da Viziom) · [emenda-03](spec/emenda-03-salas-como-dado.md) (salas como cadastro) · DEC-3, DEC-4, DEC-8, DEC-9 · CRIT-8, CRIT-17, CRIT-18, CRIT-20, CRIT-25, CRIT-26
@@ -82,13 +82,15 @@ Os ACs 1 a 10 passam nos testes pgTAP, num Postgres local e depois no ensaio. Ca
 - `supabase/migrations/20261208000300_projetos_conta_sala.sql` + rollback
 - `supabase/migrations/20261208000400_projetos_exclusao_logica.sql` + rollback
 - `supabase/migrations/20261208000500_projetos_rls_conta.sql` + rollback
-- `supabase/tests/fatia0/contas.sql` (13) · `projetos_conta_sala.sql` (13) · `exclusao_logica.sql` (4) · `projetos_rls.sql` (6)
-- `supabase/tests/_local/` (base do CRM espelhada da produção, pgTAP mínimo, executor `rodar.mjs` em PGlite, `package.json`)
+- `supabase/tests/fatia0/contas.sql` (13) · `projetos_conta_sala.sql` (13) · `exclusao_logica.sql` (6) · `projetos_rls.sql` (6)
+- `supabase/tests/_local/` (base do CRM espelhada da produção, `base-auth-local.sql`, pgTAP mínimo, `rodar.mjs` em PGlite, `rodar-ensaio.mjs` no ensaio com pgTAP real, `package.json`)
+- `docs/stories/sistema-arvex/qa/SA-1-gate.yaml`
 
 ### Dev Notes (@data-engineer, 08/12)
 - **Inspeção de produção, só leitura** (`begin read only`): colunas, políticas e gatilhos de `projetos_*`, as 6 frentes, as 22 trilhas e as colunas de `profiles`. Nada gravado.
 - **Teste local verde:** `npm --prefix supabase/tests/_local ci && node supabase/tests/_local/rodar.mjs`. Aplica a base, as 6 migrations, roda os 36 testes, desfaz tudo em ordem inversa (AC-9: o esquema volta idêntico) e reaplica.
-- **AC-1 a AC-10 passam localmente.** Falta rodar o mesmo pacote no ensaio (pgTAP real, `supabase test db`), o que depende da OQ-13.
+- **AC-1 a AC-10 passam no ensaio** (`arvex-crm-ensaio`, ref `sfmernwozkrkbdhkekyi`, criado em 08/12; pgTAP real): 38 testes, voltas e reaplicação verdes. `node supabase/tests/_local/rodar-ensaio.mjs [--limpar]`; recusa o ref da produção. A variável `SUPABASE_ENSAIO_DB_URL` do Vitor guarda só a senha; o script monta o endereço.
+- **Achado do @qa, corrigido:** o código da tarefa excluída fica livre (sufixo `~` + 8 letras do id), porque o board calcula o próximo código pelo maior visível. Desfazer a 0400 apaga de verdade as já excluídas (escrito no arquivo de volta).
 - **Decisões de implementação:** a coluna `area` virou `sala_id`, ligada ao cadastro de salas (emenda-03). O preenchimento das tarefas atuais desliga o carimbo `trg_projetos_touch` para não mexer em `atualizado_em`. Sala arquivada devolve as tarefas para "sem sala". Escrita por conta só para diretor.
 - **Consequência conhecida da exclusão lógica:** frente com tarefas não pode mais ser apagada de verdade, porque a cascata é cancelada. Frente se arquiva com `ativo = false`. Código de tarefa excluída continua reservado (`codigo` é único).
 - **Para a SA-2:** script local que insere Vitor e Gabriel como diretores nas contas ARVEX e outros projetos e põe o coordenador das salas, lendo os e-mails de variável de ambiente. Backup antes; OK do Vitor na hora.
@@ -110,6 +112,10 @@ Os ACs 1 a 10 passam nos testes pgTAP, num Postgres local e depois no ensaio. Ca
 
 **Veredito:** GO (10/10). Status Draft → Ready.
 
+## QA Results
+
+**@qa (Quinn), 08/12/2026: CONCERNS.** Liberada para aplicar em produção na SA-2. Detalhe em `qa/SA-1-gate.yaml`: 7 checagens PASS; 1 achado alto (código repetido depois de excluir) corrigido e coberto por teste; 2 observações baixas aceitas (volta da 0400 apaga as já excluídas; frente com tarefas não se apaga mais).
+
 ## Change Log
 
 | Data | Quem | O quê |
@@ -117,3 +123,5 @@ Os ACs 1 a 10 passam nos testes pgTAP, num Postgres local e depois no ensaio. Ca
 | 08/12/2026 | @sm (River) | story desenhada a partir da phase-2, com as emendas 02 e 03 e a inspeção de produção, só leitura |
 | 08/12/2026 | @po (Pax) | validada 10/10, GO; Draft → Ready |
 | 08/12/2026 | @data-engineer (Dara) | 2.1 a 2.6 escritas; 36 testes verdes no Postgres local; Ready → InProgress (falta o ensaio) |
+| 08/12/2026 | @data-engineer (Dara) | ensaio criado pelo Vitor; 38 testes verdes com pgTAP real; correção do código liberado |
+| 08/12/2026 | @qa (Quinn) | gate CONCERNS (1 alta corrigida, 2 baixas aceitas); InProgress → InReview, liberada para a SA-2 |

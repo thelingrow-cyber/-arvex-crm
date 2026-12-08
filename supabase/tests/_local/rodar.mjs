@@ -25,6 +25,7 @@ let falhas = 0;
 const ok = (b, m) => { console.log((b ? "ok     " : "FALHOU ") + m); if (!b) falhas++; };
 
 const db = new PGlite();
+await db.exec(ler(join(aqui, "base-auth-local.sql")));
 await db.exec(ler(join(aqui, "base-crm.sql")));
 const antes = await retrato(db);
 await db.exec(ler(join(aqui, "pgtap-minimo.sql")));

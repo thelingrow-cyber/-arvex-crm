@@ -1,16 +1,6 @@
--- SÓ PARA TESTE LOCAL (PGlite): o que a produção já tem antes da fatia 0.
+-- BASE DE TESTE (PGlite local e projeto de ensaio): o que a produção já tem antes da fatia 0. NUNCA aplicar em produção.
 -- Espelha a inspeção só-leitura de produção de 08/12/2026 (colunas, políticas e trilhas de projetos_*)
 -- e docs/crm/setup-projetos-v1.sql + setup-projetos-v2-escopo.sql. Nunca aplicar em produção.
-create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
-create schema auth;
-create table auth.users (id uuid primary key, email text);
-create function auth.uid() returns uuid language sql stable as $$
-  select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
-$$;
-grant usage on schema auth to anon, authenticated;
-grant execute on function auth.uid() to anon, authenticated;
-grant usage on schema public to anon, authenticated;
-
 create table public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   role text not null default 'sdr',
