@@ -1,0 +1,7 @@
+{
+  "name": "sede-aplicar",
+  "private": true,
+  "type": "module",
+  "description": "Aplicação das fatias do Sistema ARVEX em produção (ensaio por padrão; --gravar só com OK do Vitor).",
+  "dependencies": { "pg": "8.23.1" }
+}
