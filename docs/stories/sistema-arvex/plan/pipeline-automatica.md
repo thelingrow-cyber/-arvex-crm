@@ -33,3 +33,9 @@ A IA roda pelo plano do Claude do Vitor (`claude -p`, Sonnet), em lotes de 6 lea
 2. `! node supabase/aplicar/token.mjs gerar follow-up --rotulo 'máquina do Vitor' --gravar`
 3. Prévia: `! python tools/maquina/pipeline.py --limite 10` → conferir com a Thalita e o Gabriel.
 4. Aplicar: `! python tools/maquina/pipeline.py --aplicar`
+
+## Registro
+- 08/12 17h58: gravada na produção pelo Vitor (backup dos 854 leads).
+- 08/12 18h15: **primeira rodada dos fatos pelo pg_cron: 35 leads volta_depois → contato**, todos com por = pipeline-auto no histórico.
+- 08/12: correção gravada: mantendo a etapa, a IA só preenche o próximo passo vazio (nunca troca o que uma pessoa escreveu).
+- 08/12: prévia da conversa (10 leads, duas vezes): IA prudente; trava a maior parte por falta do lado da equipe na conversa. Pendente: saber por onde o time fala com os leads.
