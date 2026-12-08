@@ -184,4 +184,26 @@ test("empresas: troca no menu e vê a sede de cada uma, na mesma tela", async ({
   await expect(page).toHaveURL(/#\/conta\/viziom$/);
   await expect(page.locator(".stage .hit.sala")).toHaveCount(5);
   await expect(page.locator(".frase")).toContainText("Produto segura Comercial");
+});test("Comercial ao vivo (demo): o agente conversa sozinho; a equipe assume, responde e move o card", async ({ page }) => {
+  await page.goto("/sede/?demo=1#/conta/cindy/sala/comercial/ao-vivo");
+  await expect(page.locator(".vivo .vcol")).toHaveCount(9);
+  await expect(page.locator(".top .crumb")).toContainText("Comercial / Ao vivo");
+  // a operação anda sozinha: chega mensagem nova sem ninguém clicar
+  const antes = await page.locator(".vivo-conv .bal").count();
+  await expect.poll(async () => page.locator(".vivo-conv .bal:not(.digit)").count(), { timeout: 15_000 }).not.toBe(antes);
+  // se meter: abre o Rubens, assume, responde e agenda
+  await page.locator(".vcol .card.lc", { hasText: "Rubens Alves" }).click();
+  await expect(page.locator(".vivo-conv .dh .tt b")).toHaveText("Rubens Alves");
+  await page.getByRole("button", { name: "Assumir conversa" }).click();
+  await expect(page.locator(".vivo-conv [role=status]")).toContainText("Você assumiu");
+  await expect(page.locator(".vivo-conv .quem")).toContainText("a IA não responde este lead");
+  await page.getByLabel("Mensagem para o lead").fill("Oi Rubens, aqui é da equipe");
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await expect(page.locator(".vivo-conv .bal.humano").last()).toContainText("Oi Rubens, aqui é da equipe");
+  await page.getByLabel("Mover para a etapa").selectOption({ label: "Agendado" });
+  await page.getByLabel("Quando é a call").fill("sexta 10h");
+  await page.getByRole("button", { name: "Mover", exact: true }).click();
+  await expect(page.locator(".vcol", { hasText: "Agendado" }).locator(".card.lc", { hasText: "Rubens Alves" })).toHaveCount(1);
+  await page.getByRole("button", { name: "Devolver para a IA" }).click();
+  await expect(page.locator(".vivo-conv .quem")).toContainText("Agente SDR cuidando");
 });
