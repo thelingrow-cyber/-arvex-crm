@@ -46,6 +46,7 @@ As salas são cadastro (emenda-03): criar, renomear ou arquivar uma sala leva mi
 | **Revisor** | Marketing (auditor) | confere o roteiro antes de chegar ao Vitor (até 2 voltas) | junto do roteiro da manhã · desligada | — (devolve ao Maestro) | `docs/conteudo/maquina/_paginas/revisor.md` | existente |
 | **Rui** (editor de vídeo) | Entrega | recebe o bruto do cliente, corta, monta no molde e entrega pronto | sob demanda · ligada | Drive Carros/Crus → Prontos | `tools/video-recut`, `docs/clientes/` | existente |
 | **Disparo** | Marketing | envia texto aprovado nos grupos, 4–9 s entre grupos, pula o OFICIAL | por campanha, **só com o texto exato aprovado** | grupos de WhatsApp (Evolution) | logs de disparo | existente · hoje trabalha para a **Cindy** (cliente) |
+| **Gestor de tráfego** | Marketing | acompanha as campanhas pagas, alerta e propõe pausar, escalar ou testar; pede criativos | a preencher · desligada | a preencher | a preencher | **desenho** · ficha em `gestor-trafego/ficha.md` (base: media-buyer) |
 | **Ester** (suporte ao cliente) | Entrega | responde o cliente como assistente do Vitor e passa para um diretor o que não resolve | quando o cliente escreve | WhatsApp do Vitor | a preencher | **desenho** (hoje feito numa sessão) |
 
 Campos que faltam (pedidos prontos, nunca faz sozinho, modelo e custo) entram em cada ficha seguindo `_moldes/ficha.md`, a partir das fontes. A ficha do Gerente já está completa.
@@ -60,7 +61,7 @@ Ficam na aba **Estrutura**, por sala. Na Órbita, aparecem só enquanto uma sess
 |---|---|
 | Oferta | offer-strategist (Grand), pricing-analyst (Costa) |
 | Comercial | sales-director (Blake), proposal-writer (Quill), closer-coach (Wolf), sdr-playbook-manager (Cady), cso |
-| Marketing | marketing-director, cmo, copy-chief (Halbert), social-content-strategist (Nina), media-buyer, email-crm-marketer, analytics-tracker · conteúdo: roteirista (Téo), pauteiro (Caio), analista-referencias (Bia) · branding: brand-director, identity-keeper, positioning-strategist · **web design (10):** creative-director, web-designer, frontend-developer, copywriter, brand-strategist, ux-researcher, cro-analyst, seo-specialist, motion-designer, storytelling-expert |
+| Marketing | marketing-director, cmo, copy-chief (Halbert), social-content-strategist (Nina), media-buyer (base do Gestor de tráfego), email-crm-marketer, analytics-tracker · conteúdo: roteirista (Téo), pauteiro (Caio), analista-referencias (Bia) · branding: brand-director, identity-keeper, positioning-strategist · **web design (10):** creative-director, web-designer, frontend-developer, copywriter, brand-strategist, ux-researcher, cro-analyst, seo-specialist, motion-designer, storytelling-expert |
 | Entrega | editor-video (base do Rui) |
 | Financeiro | cfo, controller (Ledger) |
 | Organização | coo-orchestrator · research: deep-researcher, competitive-intel, evidence-auditor (auditor) |
