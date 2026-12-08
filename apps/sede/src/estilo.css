@@ -246,3 +246,18 @@ a.botao { text-decoration: none; display: inline-flex; align-items: center; }
 .fechamento { padding: 12px 14px; border: 1px solid var(--linha); border-radius: 12px; display: grid; gap: 8px; }
 .fechamento h3 { margin: 0; font: 500 14px var(--ui); }
 @media (max-width: 900px) { .menu-item { min-width: 56px; padding: 4px 4px; } .tarefa.escolha { grid-template-columns: 22px minmax(0,1fr); } .tarefa.escolha .dono-sel { grid-column: 2; } }
+
+/* ---- SA-12: sala Clientes ---- */
+.clientes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.cartao-cli { display: grid; gap: 6px; padding: 16px; border-radius: 14px; border: 1px solid var(--linha); background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)); text-decoration: none; min-height: 44px; }
+.cartao-cli:hover, .cartao-cli:focus-visible { border-color: rgba(143,211,193,.4); outline: none; }
+.cartao-cli.parado { border-color: rgba(229,154,114,.35); } .cartao-cli.atencao { border-color: rgba(212,182,124,.35); }
+.cartao-cli p { margin: 0; font-size: 13px; }
+.cli-topo, .cli-pe { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cli-topo b { font: 400 22px var(--serif); }
+.cli-linha .mono { margin-right: 4px; } .cli-linha.trv { color: var(--brass); }
+.saude { font: 11px var(--mono); padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--tx2); }
+.saude.andando { color: var(--live); background: rgba(143,211,193,.1); } .saude.atencao { color: var(--brass); background: rgba(212,182,124,.1); }
+.saude.parado { color: var(--warn); background: rgba(229,154,114,.1); }
+.ficha-cli { max-width: 760px; }
+@media (max-width: 900px) { .menu { overflow-x: auto; justify-content: flex-start; } .menu-item { flex: 0 0 auto; } }

@@ -9,16 +9,18 @@ import Mesa, { dono } from "../mesa/Mesa";
 import Estrutura, { Atividade } from "../estrutura/Estrutura";
 import Balcao from "../fila/Balcao";
 import Semana from "../semana/Semana";
+import SalaClientes from "../clientes/SalaClientes";
 
 // A sede de uma conta (SA-3 + SA-4): casca com menu lateral, Agora (recepção + Órbita), Mesa e fichas.
 // Rotas: #/conta/<c> · #/conta/<c>/sala/<sala> · #/conta/<c>/mesa · #/conta/<c>/ficha/<funcionário>
 export const CONTEUDO_URL = "https://radar-vs.vercel.app/";
-type Vista = { v: "agora"; sala: string } | { v: "mesa" } | { v: "semana" } | { v: "estrutura" } | { v: "ficha"; slug: string };
+type Vista = { v: "agora"; sala: string } | { v: "mesa" } | { v: "semana" } | { v: "estrutura" } | { v: "clientes"; slug: string } | { v: "ficha"; slug: string };
 export function lerRota(resto: string): Vista {
   const [a, b] = resto.split("/");
   if (a === "mesa") return { v: "mesa" };
   if (a === "estrutura") return { v: "estrutura" };
   if (a === "semana") return { v: "semana" };
+  if (a === "clientes") return { v: "clientes", slug: b ?? "" };
   if (a === "ficha" && b) return { v: "ficha", slug: b };
   return { v: "agora", sala: a === "sala" && b ? b : "" };
 }
@@ -44,6 +46,7 @@ export default function Sede({ conta, d, resto, varias, onMudou }: { conta: Cont
         {item("mesa", `${base}/mesa`, "Mesa", "▦")}
         {item("semana", `${base}/semana`, "Semana", "▤")}
         {item("estrutura", `${base}/estrutura`, "Estrutura", "⌗")}
+        {conta.tipo === "arvex" && item("clientes", `${base}/clientes`, "Clientes", "◇")}
         <a href={CONTEUDO_URL} target="_blank" rel="noopener" className="menu-item"><span aria-hidden="true" className="ic">✦</span>Conteúdo <span className="fraco" aria-hidden="true">↗</span><span className="so-leitor"> (abre em outra aba)</span></a>
         {modelo.salas.length > 0 && (
           <div className="menu-salas" aria-label="Salas">
@@ -60,6 +63,7 @@ export default function Sede({ conta, d, resto, varias, onMudou }: { conta: Cont
       <div className="conteudo-sede">
         {rota.v === "mesa" && <><Cabeca nome={nome} modelo={modelo} titulo="Mesa" /><Mesa d={d} modelo={modelo} base={base} /></>}
         {rota.v === "semana" && <><Cabeca nome={nome} modelo={modelo} titulo="Semana" /><Semana conta={conta} d={d} modelo={modelo} onMudou={onMudou} /></>}
+        {rota.v === "clientes" && <><Cabeca nome={nome} modelo={modelo} titulo="Clientes" /><SalaClientes base={base} slug={rota.slug} /></>}
         {rota.v === "estrutura" && <><Cabeca nome={nome} modelo={modelo} titulo="Estrutura" /><Estrutura d={d} base={base} /></>}
         {rota.v === "ficha" && <PaginaFicha d={d} slug={rota.slug} base={base} />}
         {rota.v === "agora" && <Agora conta={conta} d={d} modelo={modelo} salaSlug={rota.sala} base={base} nome={nome} onMudou={onMudou} />}

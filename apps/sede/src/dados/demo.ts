@@ -85,6 +85,17 @@ let semanas: Semana[] = [{ id: "sem1", inicio: segundaDe(new Date()), status: "a
 let semanaItens: ItemSemana[] = [["OF-01", "p-v", true], ["OF-14", "p-g", true], ["OF-15", "p-g", true], ["OF-06", null, false], ["MP-02", "p-v", true], ["MP-03", "p-v", true], ["OF-09", null, false]]
   .map(([tarefa_id, dono, humano]) => ({ semana_id: "sem1", tarefa_id: tarefa_id as string, dono: dono as string | null, humano: humano as boolean, status_fim: null }));
 
+// sala Clientes fictícia (SA-12): nomes inventados
+export const resumoClientes = [
+  { conta_id: "c-a", slug: "cliente-a", nome: "Cliente A", status: "ativa" as const, abertas: 5, fazendo: 2, travadas: 1, atualizado_em: minAtras(60 * 20),
+    quem: ["Vitor", "IA"], em_andamento: [{ codigo: "CA-04", titulo: "Campanha de dezembro" }, { codigo: "CA-07", titulo: "Vídeos da semana" }],
+    travas: [{ codigo: "CA-09", titulo: "Disparo nos grupos", espera: "CA-04" }] },
+  { conta_id: "c-b", slug: "cliente-b", nome: "Cliente B", status: "ativa" as const, abertas: 3, fazendo: 0, travadas: 0, atualizado_em: minAtras(60 * 24 * 9),
+    quem: ["Gabriel"], em_andamento: [], travas: [] },
+  { conta_id: "c-c", slug: "cliente-c", nome: "Cliente C", status: "ativa" as const, abertas: 2, fazendo: 1, travadas: 0, atualizado_em: minAtras(30),
+    quem: ["IA"], em_andamento: [{ codigo: "CC-02", titulo: "Página de captura" }], travas: [] },
+];
+
 export function decidir(ids: string[], decisao: ItemOk["status"]): number {
   const n = fila.filter(i => ids.includes(i.id) && (i.status === "esperando" || i.status === "adiado")).length;
   fila = fila.map(i => ids.includes(i.id) ? { ...i, status: decisao } : i).filter(i => i.status === "esperando" || i.status === "adiado");

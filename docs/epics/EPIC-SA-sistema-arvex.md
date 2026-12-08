@@ -48,7 +48,7 @@ As tarefas vivem no módulo Projetos do CRM, mas não existe um lugar que mostre
 | SA-9 | Migração Cindy, passo 1: conta em tudo e a ARVEX invisível para a equipe da Cindy | 2 | @data-engineer + @dev + @devops | SA-8, OQ-6/7 | — |
 | SA-10 | Migração Cindy, passos 2 e 3: regras por conta e gravação explícita | 2 | @data-engineer + @dev + @devops | SA-9 (+7 dias) | — |
 | SA-11 | Migração Cindy, passo 4 e seletor completo | 2 | @data-engineer + @dev + @devops | SA-10 | — |
-| SA-12 | Sala Clientes (a Cindy entra como cliente; ficha no modelo do CS) | 3 | @data-engineer + @dev | SA-7 (emenda-02) | — |
+| SA-12 | Sala Clientes (a Cindy entra como cliente; ficha no modelo do CS) | 3 | @data-engineer + @dev | SA-7 (emenda-02) | **InReview** · cartão por cliente, saúde, só diretores da ARVEX |
 | SA-13 | Portão de segurança e chaves dos diretores (modelo de contas da Viziom) | 4 | @data-engineer + @dev | SA-11 (emenda-02) | — |
 | SA-14 | Login de cliente (tela nova no padrão v4) | 4 | @dev + @devops | SA-13 | — |
 | SA-15 | Funcionários instalados no cliente (resumo no cartão) | 5 | @data-engineer + @dev | SA-12 e SA-6 (emenda-02) | — |

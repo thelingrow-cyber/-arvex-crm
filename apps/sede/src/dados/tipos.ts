@@ -34,6 +34,12 @@ export interface Semana { id: string; inicio: string; status: "aberta" | "fechad
 export interface ItemSemana { semana_id: string; tarefa_id: string; dono: string | null; humano: boolean; status_fim: string | null }
 export interface Membro { id: string; nome: string; papel: "diretor" | "equipe" | "cliente" }
 
+/** Sala Clientes (SA-12): resumo de uma conta de cliente, só para diretores da ARVEX. */
+export interface ResumoCliente {
+  conta_id: string; slug: string; nome: string; status: "ativa" | "bloqueada"; abertas: number; fazendo: number; travadas: number;
+  atualizado_em: string | null; quem: string[]; em_andamento: { codigo: string; titulo: string }[]; travas: { codigo: string; titulo: string; espera: string }[];
+}
+
 /** Tudo o que a sede de uma conta lê. `semCadastro` = a fatia 1 (funcionários) ainda não está no banco. */
 export interface DadosSede {
   frentes: Frente[]; tarefas: Tarefa[]; salas: Sala[];

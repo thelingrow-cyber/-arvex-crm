@@ -163,5 +163,16 @@ export function segundaDe(d: Date): string {
   return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
 }
 
+/** Saúde do cliente na sala Clientes (SA-12, modelo do CS): parado = ninguém mexe há 7+ dias ou nunca mexeu;
+ *  atenção = tem trava ou está há 3+ dias sem mexer; andando = o resto. Sem nada aberto, "em dia". */
+export type Saude = "andando" | "atencao" | "parado" | "em_dia";
+export function saudeCliente(c: { abertas: number; travadas: number; atualizado_em: string | null }, agora: number): Saude {
+  const N = diasDesde(c.atualizado_em, agora);
+  if (!c.abertas) return "em_dia";
+  if (N === null || N >= 7) return "parado";
+  if (c.travadas > 0 || N >= 3) return "atencao";
+  return "andando";
+}
+
 /** Até 9 salas cabem na órbita; acima disso, a lista é a vista principal (emenda-03). */
 export const MAX_ORBITA = 9;

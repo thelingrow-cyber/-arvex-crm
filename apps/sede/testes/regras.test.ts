@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   saturacao, diasDesde, ultimaNaSala, passagens, contagem, travada, porCodigo,
-  fraseEstado, statusFuncionario, juntar, angulos, saudacao, DIA, haQuanto, ultimoEvento, acimaDoTeto, segundaDe,
+  fraseEstado, statusFuncionario, juntar, angulos, saudacao, DIA, haQuanto, ultimoEvento, acimaDoTeto, segundaDe, saudeCliente,
 } from "../src/regras/sede.ts";
 
 const AGORA = Date.parse("2026-12-08T12:00:00Z");
@@ -153,4 +153,13 @@ test("segundaDe: a segunda da semana, também no domingo", () => {
   assert.equal(segundaDe(new Date(2026, 11, 8)), "2026-12-07");   // terça
   assert.equal(segundaDe(new Date(2026, 11, 13)), "2026-12-07");  // domingo
   assert.equal(segundaDe(new Date(2026, 11, 7)), "2026-12-07");   // segunda
+});
+test("saúde do cliente (SA-12): parado, atenção, andando e em dia", () => {
+  const c = (abertas: number, travadas: number, dias: number | null) => ({ abertas, travadas, atualizado_em: dias === null ? null : ha(dias) });
+  assert.equal(saudeCliente(c(3, 0, 1), AGORA), "andando");
+  assert.equal(saudeCliente(c(3, 1, 1), AGORA), "atencao");
+  assert.equal(saudeCliente(c(3, 0, 4), AGORA), "atencao");
+  assert.equal(saudeCliente(c(3, 0, 9), AGORA), "parado");
+  assert.equal(saudeCliente(c(3, 0, null), AGORA), "parado");
+  assert.equal(saudeCliente(c(0, 0, 30), AGORA), "em_dia");
 });

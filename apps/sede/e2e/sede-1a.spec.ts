@@ -133,3 +133,17 @@ test("Mesa: 'Com você' mostra a fila do OK", async ({ page }) => {
   if ((page.viewportSize()?.width ?? 0) <= 900) await page.locator(".abas-mesa button", { hasText: "Com você" }).click();
   await expect(page.locator(".coluna", { hasText: "Com você" }).locator(".cartao-t.voce")).toHaveCount(3);
 });
+test("sala Clientes (AC-12): um cartão por cliente, parado primeiro, ficha com andamento e travas", async ({ page }) => {
+  await page.goto(SEDE + "/clientes");
+  const cartoes = page.locator(".cartao-cli");
+  await expect(cartoes).toHaveCount(3);
+  await expect(cartoes.first()).toContainText("Cliente B");
+  await expect(cartoes.first().locator(".saude")).toHaveText("parado");
+  const a = page.locator(".cartao-cli", { hasText: "Cliente A" });
+  await expect(a.locator(".saude")).toHaveText("atenção");
+  await expect(a).toContainText("CA-09 espera CA-04");
+  await a.click();
+  await expect(page).toHaveURL(/\/clientes\/cliente-a$/);
+  await expect(page.locator(".ficha-cli h2")).toHaveText("Cliente A");
+  await expect(page.locator(".ficha-cli .st.trava")).toHaveText("espera CA-04");
+});

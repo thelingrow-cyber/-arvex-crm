@@ -59,6 +59,14 @@ async function nomesDe(ids: string[]): Promise<Map<string, string>> {
   return new Map(((data ?? []) as { id: string; display_name: string | null }[]).map(p => [p.id, (p.display_name || "").split(" ")[0] || "sem nome"]));
 }
 
+/** Sala Clientes (SA-12): null = quem está logado não é diretor da ARVEX (ou a fatia 3 ainda não está no banco). */
+export async function resumoClientes(): Promise<import("./tipos").ResumoCliente[] | null> {
+  if (emDemo) return demo.resumoClientes;
+  const { data, error } = await sb.rpc("resumo_clientes");
+  if (error) return null;
+  return (data ?? []) as import("./tipos").ResumoCliente[];
+}
+
 // ---- ações da fatia 1c (a RLS e as funções do banco decidem quem pode) ----
 /** Decide itens da fila do OK, em lote. Devolve quantos mudaram (itens de outra pessoa são ignorados pelo banco). */
 export async function decidir(ids: string[], decisao: "aprovado" | "recusado" | "adiado"): Promise<number> {
