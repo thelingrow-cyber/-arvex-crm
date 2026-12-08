@@ -44,7 +44,7 @@ As tarefas vivem no módulo Projetos do CRM, mas não existe um lugar que mostre
 | SA-5 | Eventos dos funcionários de IA: tokens e registrar-evento | 1b | @data-engineer + @dev | SA-4 | **InReview** · 87 pgTAP verdes no ensaio; falta gravar (gravar-fatia1.ps1) e publicar a função |
 | SA-6 | Fontes de eventos, sede ao vivo, sessões na Mesa e aba Estrutura | 1b | @dev | SA-5 | **InReview** · scripts ligados, Realtime, Estrutura; ponta a ponta depois de gravar e publicar |
 | SA-7 | Semana e fila do OK na sede | 1c | @data-engineer + @dev | SA-6 | **InReview** · semana, fila por pessoa em lote, Gerente grava a fila; primeira semana real depois de gravar |
-| SA-8 | Preparação da migração: ensaio, acesso cruzado no CI, grafias do expert e saída das Edge Functions | prep | @devops + @data-engineer | SA-15 (emenda-02) | — |
+| SA-8 | Preparação da migração: ensaio, acesso cruzado no CI, grafias do expert e saída das Edge Functions | prep | @devops + @data-engineer | SA-15 (emenda-02) | **InProgress** · acesso cruzado no CI, grafias e inventário prontos; falta OK do Vitor (mapa, cópia no ensaio) |
 | SA-9 | Migração Cindy, passo 1: conta em tudo e a ARVEX invisível para a equipe da Cindy | 2 | @data-engineer + @dev + @devops | SA-8, OQ-6/7 | — |
 | SA-10 | Migração Cindy, passos 2 e 3: regras por conta e gravação explícita | 2 | @data-engineer + @dev + @devops | SA-9 (+7 dias) | — |
 | SA-11 | Migração Cindy, passo 4 e seletor completo | 2 | @data-engineer + @dev + @devops | SA-10 | — |

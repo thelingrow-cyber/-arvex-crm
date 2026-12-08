@@ -10,7 +10,7 @@ const aqui = dirname(fileURLToPath(import.meta.url));
 const raiz = join(aqui, "..", "..");
 const ler = p => readFileSync(p, "utf8");
 const migs = readdirSync(join(raiz, "migrations")).filter(f => f.endsWith(".sql")).sort();
-const testes = readdirSync(join(raiz, "tests")).filter(d => d.startsWith("fatia")).sort().flatMap(d => readdirSync(join(raiz, "tests", d)).filter(f => f.endsWith(".sql")).sort().map(f => d + "/" + f));
+const testes = readdirSync(join(raiz, "tests")).filter(d => d.startsWith("fatia") || d === "acesso-cruzado").sort().flatMap(d => readdirSync(join(raiz, "tests", d)).filter(f => f.endsWith(".sql")).sort().map(f => d + "/" + f));
 
 const retrato = async db => (await db.query(`
   select string_agg(x, E'\n' order by x) r from (

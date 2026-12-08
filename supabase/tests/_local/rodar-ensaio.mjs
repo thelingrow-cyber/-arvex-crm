@@ -17,7 +17,7 @@ if (!v) { console.error("defina SUPABASE_ENSAIO_DB_URL"); process.exit(2); }
 if (url.includes(PRODUCAO)) { console.error("RECUSADO: isso é a produção"); process.exit(2); }
 
 const migs = readdirSync(join(raiz, "migrations")).filter(f => f.endsWith(".sql")).sort();
-const testes = readdirSync(join(raiz, "tests")).filter(d => d.startsWith("fatia")).sort().flatMap(d => readdirSync(join(raiz, "tests", d)).filter(f => f.endsWith(".sql")).sort().map(f => d + "/" + f));
+const testes = readdirSync(join(raiz, "tests")).filter(d => d.startsWith("fatia") || d === "acesso-cruzado").sort().flatMap(d => readdirSync(join(raiz, "tests", d)).filter(f => f.endsWith(".sql")).sort().map(f => d + "/" + f));
 const db = new pg.Client({ connectionString: url, ssl: { rejectUnauthorized: false } });
 await db.connect();
 let falhas = 0;

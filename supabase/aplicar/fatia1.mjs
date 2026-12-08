@@ -13,7 +13,7 @@ const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
 const GRAVAR = process.argv.includes("--gravar");
 const url = process.env.SUPABASE_DB_URL;
 if (!url) { console.error("falta SUPABASE_DB_URL"); process.exit(2); }
-const migs = readdirSync(join(raiz, "migrations")).filter(f => ["2026121000", "2026121400", "2026121700", "2027010800", "2027011800"].some(p => f.startsWith(p)) && f.endsWith(".sql")).sort();
+const migs = readdirSync(join(raiz, "migrations")).filter(f => ["2026121000", "2026121400", "2026121700", "2027010800", "2027011800", "2027012600"].some(p => f.startsWith(p)) && f.endsWith(".sql")).sort();
 const db = new pg.Client({ connectionString: url, ssl: { rejectUnauthorized: false } });
 await db.connect();
 const um = async (sql, p) => (await db.query(sql, p)).rows[0];
@@ -22,7 +22,7 @@ let falhas = 0; const ok = (b, m) => { console.log((b ? "ok     " : "FALHOU ") +
 // 0. pré-condições e backup (só leitura), fora do repositório
 ok(!!(await um("select to_regclass('public.salas') is not null e")).e, "a fatia 0 está na produção");
 ok(!(await um("select to_regclass('public.funcionarios_ia') is not null e")).e, "a fatia 1 ainda não está na produção");
-ok(migs.length === 6, `migrations novas: ${migs.join(", ")}`);
+ok(migs.length === 7, `migrations novas: ${migs.join(", ")}`);
 const pasta = join(process.env.LOCALAPPDATA || ".", "ARVEX", "backups");
 mkdirSync(pasta, { recursive: true });
 const salas = (await db.query("select * from public.salas")).rows;
@@ -76,6 +76,7 @@ try {
   await db.query("rollback to savepoint cli");
   ok(inst.some(f => f.nome === "Disparo" && f.origem === "atende"), `cartão da Cindy com funcionários: ${inst.map(f => f.nome + " (" + f.origem + ")").join(", ")}`);
   ok(cli.some(c => c.slug === "cindy"), `sala Clientes: ${cli.map(c => `${c.slug} (${c.abertas} abertas, ${c.travadas} travadas)`).join(", ") || "vazia"}`);
+  ok((await um("select count(*)::int n from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.proname in ('conta_e_sala_da_tarefa', 'projetos_tarefas_excluir', 'pode_frente') and has_function_privilege('anon', p.oid, 'execute')")).n === 0, "funções da fatia 0 e pode_frente fechadas para quem não fez login");
   const fora = await como("00000000-0000-0000-0000-0000000000ff");
   ok(fora.f === 0 && fora.r === 0 && fora.l === 0, "quem não é membro não vê nenhum funcionário");
 } catch (e) { ok(false, "erro: " + e.message); }
