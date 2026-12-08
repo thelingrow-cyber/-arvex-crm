@@ -17,13 +17,13 @@ insert into public.membros (conta_id, user_id, papel)
 select c.id, u.id::uuid, 'diretor' from public.contas c,
   (values ('00000000-0000-0000-0000-00000000000a'), ('00000000-0000-0000-0000-00000000000b')) as u (id)
 where c.slug in ('arvex', 'outros-projetos');
-select is((select count(*)::int from public.funcionarios_ia f join public.contas c on c.id = f.conta_id where c.slug = 'arvex' and f.tipo = 'bot'), 8, 'cadastro: 8 bots na ARVEX');
+select is((select count(*)::int from public.funcionarios_ia f join public.contas c on c.id = f.conta_id where c.slug = 'arvex' and f.tipo = 'bot'), 13, 'cadastro: 13 bots na ARVEX (8 de 08/12 cedo + 5 do Comercial e do Financeiro)');
 select is((select slug from public.funcionarios_ia where centro), 'gerente', 'cadastro: o Gerente é o único no centro');
 select is((select count(*)::int from public.funcionarios_ia where tipo = 'especialista'), 49, 'cadastro: 49 especialistas no banco');
 select is((select c.slug from public.funcionarios_ia f join public.contas c on c.id = f.cliente_id where f.slug = 'disparo'), 'cindy', 'o Disparo trabalha para a Cindy');
 select is((select count(*)::int from public.rotinas where ligada), 2, 'rotinas: só Maestro e Rui ligados hoje');
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true); set local role authenticated;
-select is((select count(*)::int from public.funcionarios_ia), 57, 'Vitor vê os 57 funcionários da ARVEX');
+select is((select count(*)::int from public.funcionarios_ia), 62, 'Vitor vê os 62 funcionários da ARVEX');
 update public.rotinas set ligada = true where funcionario_id = (select id from public.funcionarios_ia where slug = 'gerente');
 select lives_ok('insert into public.rotinas (funcionario_id, conta_id, descricao, ligada) select id, conta_id, ''teste'', true from public.funcionarios_ia where slug = ''radar''', 'diretor cria rotina');
 reset role;

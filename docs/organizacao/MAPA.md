@@ -48,6 +48,11 @@ As salas são cadastro (emenda-03): criar, renomear ou arquivar uma sala leva mi
 | **Disparo** | Marketing | envia texto aprovado nos grupos, 4–9 s entre grupos, pula o OFICIAL | por campanha, **só com o texto exato aprovado** | grupos de WhatsApp (Evolution) | logs de disparo | existente · hoje trabalha para a **Cindy** (cliente) |
 | **Gestor de tráfego** | Marketing | acompanha as campanhas pagas, alerta e propõe pausar, escalar ou testar; pede criativos | a preencher · desligada | a preencher | a preencher | **desenho** · ficha em `gestor-trafego/ficha.md` (base: media-buyer) |
 | **Ester** (suporte ao cliente) | Entrega | responde o cliente como assistente do Vitor e passa para um diretor o que não resolve | quando o cliente escreve | WhatsApp do Vitor | a preencher | **desenho** (hoje feito numa sessão) |
+| **Follow-up** | Comercial (atende Cindy) | reativa lead parado: rascunho de retomada por lead, na fila do OK | 9h todo dia · **desligada** | fila do OK na sede | histórico do lead no CRM | **desenho** · ficha `docs/organizacao/follow-up/ficha.md` |
+| **Coach de call** | Comercial | depois de cada call, resumo de onde a venda foi ganha ou perdida e um ponto para treinar | quando chega call nova · **desligada** | WhatsApp do closer e do Gabriel | calls analisadas, `sales_knowledge` | **desenho** (a análise já existe; falta a rotina) · ficha `docs/organizacao/coach-call/ficha.md` |
+| **Cobrança** | Financeiro (atende Cindy) | parcelas vencidas e a vencer, lembrete em rascunho; aponta "pendente" que já venceu | 9h todo dia · **desligada** | fila do OK na sede | vendas e parcelas do CRM | **desenho** · ficha `docs/organizacao/cobranca/ficha.md` |
+| **Caixa** | Financeiro (auditor) | fechamento da semana, a receber em 30 dias, o que não bate no cadastro; parecer sobre a Cobrança | sexta 17h · **desligada** | fila do OK na sede | fechamentos semanais | **desenho** · ficha `docs/organizacao/caixa/ficha.md` |
+| **Contas fixas** | Financeiro | assinaturas e contas a pagar, aviso antes de vencer, proposta de corte | 8h todo dia · **desligada** | fila do OK na sede | lista de contas (a criar) | **desenho** · falta a fonte (extrato ou planilha) · ficha `docs/organizacao/contas-fixas/ficha.md` |
 
 Campos que faltam (pedidos prontos, nunca faz sozinho, modelo e custo) entram em cada ficha seguindo `_moldes/ficha.md`, a partir das fontes. A ficha do Gerente já está completa.
 
@@ -75,7 +80,7 @@ Ficam **fora da sede**: Karen (vida pessoal) e os clones de pensadores (são con
 |---|---|---|
 | **Coordenação** | linha fina do dono da sala para cada membro | Vitor → Maestro, Rui |
 | **Passagem de trabalho** | linha com partículas; tracejada em latão quando trava | Oferta → Comercial (OF-14 espera OF-01); Maestro → Rui |
-| **Parecer independente** | pontilhado fino, fora da linha | Revisor → roteiros da máquina |
+| **Parecer independente** | pontilhado fino, fora da linha | Revisor → roteiros da máquina; Caixa → Cobrança |
 
 ## 6. Próximos passos, na ordem dele
 
@@ -90,3 +95,5 @@ Ficam **fora da sede**: Karen (vida pessoal) e os clones de pensadores (são con
 
 - Criar a sala **Tecnologia**? (hoje os agentes de desenvolvimento e segurança ficam sem sala)
 - Ester (suporte) na Entrega ou numa sala própria de Suporte.
+
+> 08/12/2026: Comercial e Financeiro ganharam funcionários (Follow-up, Coach de call, Cobrança, Caixa, Contas fixas), todos em desenho com rotina desligada e IA pelo plano do Claude do Vitor no começo. Fonte única: `supabase/seed/gera-funcionarios-novos.cjs`.
