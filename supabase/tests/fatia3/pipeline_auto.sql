@@ -1,6 +1,6 @@
 -- Pipeline automática: fatos sem IA, leitura e decisão com o crachá do Follow-up, travas e OK do perdido
 begin;
-select plan(18);
+select plan(19);
 insert into auth.users (id, last_sign_in_at) values ('00000000-0000-0000-0000-00000000000a', now()) on conflict (id) do update set last_sign_in_at = now();
 insert into public.profiles (id, role, projetos, display_name) values ('00000000-0000-0000-0000-00000000000a', 'admin', true, 'Vitor') on conflict (id) do update set display_name = 'Vitor';
 insert into public.membros (conta_id, user_id, papel) select id, '00000000-0000-0000-0000-00000000000a', 'diretor' from public.contas where slug = 'arvex' on conflict do nothing;
@@ -44,6 +44,13 @@ select is(public.pipeline_decidir('arvx_followup_teste', (select id from _l wher
 select is(public.pipeline_decidir('arvx_followup_teste', (select id from _l where k = 'Conversa'), 'fup2', 'mandar o case da ótica', null, 'segundo follow-up depois da call', 0.9, true), 'movido: fup1 → fup2', 'aplica: move e escreve o próximo passo');
 select ok(not exists (select 1 from jsonb_array_elements(public.pipeline_para_ler('arvx_followup_teste')) x where x->>'nome' = 'Lead Conversa'), 'lido e sem mensagem nova: sai da fila de leitura');
 select is(public.pipeline_decidir('arvx_followup_teste', (select id from _l where k = 'Seis'), 'quente', '', null, 'fez a call', 0.9, true), 'pulado: falta o próximo passo', 'Call feita exige próximo passo');
+reset role;
+update public.leads set proximo_passo = 'escrito pela Thalita' where id = (select id from _l where k = 'Seis');
+set local role anon;
+select public.pipeline_decidir('arvx_followup_teste', (select id from _l where k = 'Seis'), 'contato', 'sugestão da IA', null, 'segue conversando', 0.9, true);
+reset role;
+select is((select proximo_passo from public.leads where id = (select id from _l where k = 'Seis')), 'escrito pela Thalita', 'mantendo a etapa, a IA nunca troca o próximo passo que uma pessoa escreveu');
+set local role anon;
 select is(public.pipeline_decidir('arvx_followup_teste', (select id from _l where k = 'Seis'), 'volta_depois', null, null, 'pediu para janeiro', 0.9, true), 'pulado: falta a data de abordar de novo', 'Abordar no futuro exige a data');
 select is(public.pipeline_decidir('arvx_followup_teste', (select id from _l where k = 'Seis'), 'fup1', 'x', null, 'talvez', 0.5, true), 'pulado: dúvida (confiança 0.5)', 'na dúvida, não mexe');
 select is(public.pipeline_decidir('arvx_followup_teste', (select id from _l where k = 'Mexido'), 'perdido', null, null, 'x', 0.9, true), 'pulado: uma pessoa mexeu nas últimas 24 h', 'a mão humana manda');
