@@ -2,6 +2,18 @@
 
 Decisão do Vitor (08/12/2026): **o CRM deixa de existir; tudo acontece e é registrado na Sede.**
 
+## Primeiro: a sala Comercial AO VIVO (esclarecimento do Vitor, 08/12)
+
+A sala Comercial não é o CRM redesenhado. É a **versão visual** para a Thalita (e o Vitor) **acompanhar** a operação e **se meter quando quiser**:
+
+- **Pipeline ao vivo:** os cards se movem na frente dela quando um agente (ou alguém) muda a etapa; cada card mostra quem moveu (IA ou pessoa) e há quanto tempo.
+- **Conversas ao vivo:** o agente respondendo o lead aparece no chat em tempo real; ela lê sem interromper.
+- **Atividade dos agentes:** o que cada funcionário de IA está fazendo agora (Agente SDR, Follow-up, pipeline automática).
+- **Se meter:** assumir a conversa (a IA para naquele lead — takeover que já existe no banco), responder, mover o card na mão, devolver para a IA.
+
+Acompanhar é o padrão; intervir é exceção, sempre registrada (quem, quando, o quê).
+Realidade hoje: quem move cards sozinho é a pipeline automática (fatos de hora em hora + IA do Follow-up); o Agente SDR está parado. A sala mostra o que de fato acontece — sem simulação na produção (só no `?demo=1`).
+
 ## O que sai e o que fica
 
 - **Sai:** a tela `docs/crm/index.html` (6.322 linhas, 11 telas, publicada na raiz do arvex-crm).
