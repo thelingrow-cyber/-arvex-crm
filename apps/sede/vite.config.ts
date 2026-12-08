@@ -29,7 +29,8 @@ export default defineConfig({
           { src: "icone-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
-      workbox: { navigateFallback: "/sede/index.html", navigateFallbackAllowlist: [/^\/sede\//] },
+      // versão nova entra na hora (sem esperar fechar todas as abas); o main.tsx recarrega a página quando ela assume
+      workbox: { navigateFallback: "/sede/index.html", navigateFallbackAllowlist: [/^\/sede\//], skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true },
     }),
   ],
 });
