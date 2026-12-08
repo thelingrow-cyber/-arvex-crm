@@ -13,6 +13,7 @@ insert into _excecoes values
   ('funcao_anon', 'auth.uid', 'do Supabase'),
   ('funcao_anon', 'public.finish', 'só no teste local (pgTAP mínimo)'),
   ('funcao_anon', 'public.log_status_change', 'gatilho do CRM antigo (não é chamável direto); fechar na SA-10'),
+  ('funcao_anon', 'public.cobranca_do_dia', 'exige o crachá (token) da Cobrança; sem ele, recusa (AX401)'),
   ('funcao_anon', 'public.pipeline_para_ler', 'exige o crachá (token) do Follow-up; sem ele, recusa (AX401)'),
   ('funcao_anon', 'public.pipeline_decidir', 'exige o crachá (token) do Follow-up; sem ele, recusa (AX401)'),
   ('funcao_anon', 'tap.registra', 'só no teste local (pgTAP mínimo)');

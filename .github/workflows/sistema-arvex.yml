@@ -4,7 +4,7 @@ name: sistema-arvex
 on:
   push:
     branches: [master, main]
-    paths: ["apps/sede/**", "supabase/**", "tools/sede/**", "tools/maquina/pipeline.py", ".github/workflows/sistema-arvex.yml"]
+    paths: ["apps/sede/**", "supabase/**", "tools/sede/**", "tools/maquina/pipeline.py", "tools/maquina/cobranca.py", ".github/workflows/sistema-arvex.yml"]
   pull_request:
     paths: ["apps/sede/**", "supabase/**"]
   workflow_dispatch:
@@ -40,3 +40,5 @@ jobs:
         run: python3 -m unittest tools/sede/test_hook_commit.py tools/sede/test_fila_gerente.py
       - name: pipeline automática (sem rede e sem IA)
         run: python3 tools/maquina/pipeline.py --teste
+      - name: cobrança (sem rede)
+        run: python3 tools/maquina/cobranca.py --teste
