@@ -39,7 +39,7 @@ As tarefas vivem no módulo Projetos do CRM, mas não existe um lugar que mostre
 | SA-0 | Spike: /sede ao lado do CRM, login único e instalação no iPhone | spike | @devops + @dev | disco liberado (1.1) | **Ready** · 1.1 em andamento |
 | SA-1 | Fundação de contas: contas, membros, salas como cadastro e conta/área nas tarefas | 0 | @data-engineer | SA-0 | **InReview** · 38 testes verdes no ensaio (pgTAP real); QA CONCERNS, liberada para aplicar na SA-2 |
 | SA-2 | App /sede no ar com seletor mínimo e CI | 0 | @dev + @devops | SA-1, OQ-9 | **InProgress** · app e CI feitos; fatia 0 com ensaio verde na produção, gravação com o Vitor |
-| SA-3 | Sede 1a: casca, Órbita de entrada, passagens e esfriamento | 1a | @dev (+ @data-engineer) | SA-2 | — |
+| SA-3 | Sede 1a: casca, Órbita de entrada, passagens e esfriamento | 1a | @dev (+ @data-engineer) | SA-2 | **InProgress** · cadastro de funcionários (3.1) verde no ensaio; falta a Órbita |
 | SA-4 | Sede 1a: zoom por sala, Mesa, fichas e acesso ao Conteúdo | 1a | @dev + @devops | SA-3 | — |
 | SA-5 | Eventos dos funcionários de IA: tokens e registrar-evento | 1b | @data-engineer + @dev | SA-4 | — |
 | SA-6 | Fontes de eventos, sede ao vivo, sessões na Mesa e aba Estrutura | 1b | @dev | SA-5 | — |

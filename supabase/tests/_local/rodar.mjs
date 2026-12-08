@@ -10,7 +10,7 @@ const aqui = dirname(fileURLToPath(import.meta.url));
 const raiz = join(aqui, "..", "..");
 const ler = p => readFileSync(p, "utf8");
 const migs = readdirSync(join(raiz, "migrations")).filter(f => f.endsWith(".sql")).sort();
-const testes = readdirSync(join(raiz, "tests", "fatia0")).filter(f => f.endsWith(".sql")).sort();
+const testes = readdirSync(join(raiz, "tests")).filter(d => d.startsWith("fatia")).sort().flatMap(d => readdirSync(join(raiz, "tests", d)).filter(f => f.endsWith(".sql")).sort().map(f => d + "/" + f));
 
 const retrato = async db => (await db.query(`
   select string_agg(x, E'\n' order by x) r from (
@@ -36,7 +36,7 @@ for (const m of migs) {
   catch (e) { ok(false, "migration " + m + ": " + e.message); }
 }
 for (const t of testes) {
-  try { const r = await db.exec(ler(join(raiz, "tests", "fatia0", t))); const fim = r.map(x => x.rows).flat().map(x => x.finish).filter(Boolean); ok(true, "teste " + t + " · " + fim.join(" ")); }
+  try { const r = await db.exec(ler(join(raiz, "tests", t))); const fim = r.map(x => x.rows).flat().map(x => x.finish).filter(Boolean); ok(true, "teste " + t + " · " + fim.join(" ")); }
   catch (e) { ok(false, "teste " + t + ": " + e.message); try { await db.exec("rollback"); } catch {} }
 }
 // AC-9: as voltas, em ordem inversa, devolvem o banco ao estado anterior

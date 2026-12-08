@@ -17,7 +17,7 @@ if (!v) { console.error("defina SUPABASE_ENSAIO_DB_URL"); process.exit(2); }
 if (url.includes(PRODUCAO)) { console.error("RECUSADO: isso é a produção"); process.exit(2); }
 
 const migs = readdirSync(join(raiz, "migrations")).filter(f => f.endsWith(".sql")).sort();
-const testes = readdirSync(join(raiz, "tests", "fatia0")).filter(f => f.endsWith(".sql")).sort();
+const testes = readdirSync(join(raiz, "tests")).filter(d => d.startsWith("fatia")).sort().flatMap(d => readdirSync(join(raiz, "tests", d)).filter(f => f.endsWith(".sql")).sort().map(f => d + "/" + f));
 const db = new pg.Client({ connectionString: url, ssl: { rejectUnauthorized: false } });
 await db.connect();
 let falhas = 0;
@@ -34,7 +34,7 @@ const retrato = async () => (await db.query(`
 const rodarTestes = async rotulo => {
   for (const t of testes) {
     try {
-      const res = [].concat(await db.query(ler(join(raiz, "tests", "fatia0", t))));
+      const res = [].concat(await db.query(ler(join(raiz, "tests", t))));
       const linhas = res.flatMap(r => (r.rows || []).flatMap(o => Object.values(o))).filter(x => typeof x === "string");
       const ruins = linhas.filter(l => /^not ok/.test(l) || /Looks like you (failed|planned)/.test(l));
       const bons = linhas.filter(l => /^ok \d/.test(l)).length;
