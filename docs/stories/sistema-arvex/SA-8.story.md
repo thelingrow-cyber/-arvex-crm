@@ -22,3 +22,4 @@
 |---|---|---|
 | 08/12/2026 | @sm (River) · @po (Pax) | desenhada e validada |
 | 08/12/2026 | @devops (Gage) · @data-engineer (Dara) | 6.2, 6.4, 6.5 feitas; 6.1 escrita; 6.3 com roteiro |
+| 08/12/2026 | @data-engineer (Dara) | **gravado na produção** pelo Vitor (gravar-fatia1.ps1, 14h48): 57 funcionários, 2 rotinas ligadas, 5 ligações, eventos/fila/semanas vazios e no Realtime, 95 tarefas intactas |

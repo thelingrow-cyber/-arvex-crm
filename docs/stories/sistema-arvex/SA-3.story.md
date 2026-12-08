@@ -1,6 +1,6 @@
 # SA-3: Sede 1a — casca, Órbita de entrada (Gerente no centro), passagens e esfriamento
 
-**Status:** InReview · QA: CONCERNS (falta só gravar a fatia 1 na produção)
+**Status:** InReview · QA: CONCERNS resolvido (fatia 1 gravada na produção em 08/12)
 **Épico:** [EPIC-SA](../../epics/EPIC-SA-sistema-arvex.md) · **Fatia:** 1a · **Tamanho:** L (~2–3 dias com o código da v4, emenda-02)
 **Executor:** @data-engineer (Dara) em 3.1 · @dev (Dex) no app
 **Fonte:** `spec/implementation.yaml → phase-3` · emendas 01 a 04 · referência visual `prototipo-v4/` (v4.1)
@@ -44,3 +44,4 @@ Capturas em modo demonstração: `telas/sa3-orbita-1440.png`, `sa3-sala-marketin
 | 08/12/2026 | @data-engineer (Dara) | 3.1 feita: 13 testes novos verdes no local e no ensaio |
 | 08/12/2026 | @dev (Dex) | 3.2–3.9 feitas: Órbita da v4.1 portada, regras com 14 testes, lista acessível, 134,5 KB; InReview |
 | 08/12/2026 | @qa (Quinn) | gate CONCERNS (qa/SA-3-gate.yaml): 1 achado corrigido (cor inválida), +6 testes do modelo; pendente gravar a fatia 1 (ensaio na produção verde, supabase/aplicar/gravar-fatia1.ps1) |
+| 08/12/2026 | @data-engineer (Dara) | **gravado na produção** pelo Vitor (gravar-fatia1.ps1, 14h48): 57 funcionários, 2 rotinas ligadas, 5 ligações, eventos/fila/semanas vazios e no Realtime, 95 tarefas intactas |

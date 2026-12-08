@@ -30,3 +30,4 @@
 |---|---|---|
 | 08/12/2026 | @sm (River) · @po (Pax) | desenhada e validada (9/10) |
 | 08/12/2026 | @data-engineer (Dara) · @dev (Dex) | 5.1–5.6 feitas; InReview |
+| 08/12/2026 | @data-engineer (Dara) | **gravado na produção** pelo Vitor (gravar-fatia1.ps1, 14h48): 57 funcionários, 2 rotinas ligadas, 5 ligações, eventos/fila/semanas vazios e no Realtime, 95 tarefas intactas |
