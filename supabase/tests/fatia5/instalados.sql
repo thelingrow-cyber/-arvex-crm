@@ -11,7 +11,7 @@ create temp table _c as select id from public.contas where slug = 'cindy';
 grant select on _c to authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true); set local role authenticated;
 select is((select string_agg(r.nome || ':' || r.origem, ',' order by r.nome) from public.resumo_instalados() r where r.conta_id = (select id from _c)),
-          'Atendente do WhatsApp:instalado,Cobrança:atende,Disparo:atende,Follow-up:atende', 'cartão da Cindy: o instalado e os funcionários da ARVEX que atendem ela');
+          'Agente SDR:instalado,Atendente do WhatsApp:instalado,Clone dos grupos:atende,Cobrança:atende,Disparo:atende,Follow-up:atende', 'cartão da Cindy: o instalado e os funcionários da ARVEX que atendem ela');
 select is((select eventos_7d || '/' || ultimo_tipo from public.resumo_instalados() where nome = 'Atendente do WhatsApp'), '1/terminou', 'resumo traz atividade dos últimos 7 dias');
 select ok((select not (proargnames && array['modelo', 'custo', 'fonte', 'memoria', 'canal', 'faz']) from pg_proc where proname = 'resumo_instalados'), 'resumo não expõe construção (modelo, custo, fonte, memória, canal)');
 reset role;

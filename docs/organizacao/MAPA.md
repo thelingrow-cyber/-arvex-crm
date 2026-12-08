@@ -97,3 +97,11 @@ Ficam **fora da sede**: Karen (vida pessoal) e os clones de pensadores (são con
 - Ester (suporte) na Entrega ou numa sala própria de Suporte.
 
 > 08/12/2026: Comercial e Financeiro ganharam funcionários (Follow-up, Coach de call, Cobrança, Caixa, Contas fixas), todos em desenho com rotina desligada e IA pelo plano do Claude do Vitor no começo. Fonte única: `supabase/seed/gera-funcionarios-novos.cjs`.
+
+> **08/12/2026 — fechamento do cadastro** (referências: aulas do Alan e agencymachine, com o Orquestrador no centro = nosso Gerente).
+> Fonte única: `supabase/seed/gera-funcionarios-fechamento.cjs` (fichas em `docs/organizacao/<slug>/ficha.md`).
+> - **Status honesto:** Disparo, Ester e Follow-up passam a **existe** (já rodam).
+> - **Já rodavam fora da sede:** Clone dos grupos (Organização, atende Cindy, rotina 7h50 ligada), Agente SDR (instalado na Cindy, parado), Karen (conta pessoal, radar ligado).
+> - **Novos funcionários (desenho, rotina desligada):** Social media (Marketing), Clipador (Marketing → Rui), Auditor de promessas (Marketing, parecer sobre Gestor de tráfego e Disparo, **outro fornecedor**: revisão cruzada), **Oráculo** (sala **Oferta**, espionagem de mercado: anúncios, ofertas, preços e lançamentos dos concorrentes → Gestor de tráfego).
+> - **Novos especialistas:** Imagem (**Codex**, como o time do Alan), Mestre de Skills (o Vitor confirmou: temos que ter; vira o RH com 3+ times).
+> - **Fora do cadastro:** Cindy de Bolso (sistema das alunas, não é funcionário da ARVEX).
