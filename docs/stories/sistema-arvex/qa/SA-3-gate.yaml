@@ -1,0 +1,32 @@
+storyId: SA-3
+titulo: "Sede 1a: casca, Órbita de entrada (Gerente no centro), passagens e esfriamento"
+revisor: "@qa (Quinn)"
+data: 2026-12-08
+verdict: CONCERNS
+checks:
+  code_review: PASS      # motor da v4.1 portado sem mudar o desenho; texto do banco escapado antes de ir ao HTML; motor isolado do React
+  unit_tests: PASS       # 20 testes (regras 14 + modelo 6), npm test, no CI; 51 pgTAP da fatia 0+1 no ensaio
+  acceptance: PASS       # AC-1..AC-5; AC-17 e AC-18 com o texto exato nos testes
+  regressions: PASS      # conta sem salas segue na tela simples; CRM intocado; CI verde (run 48076581893)
+  performance: PASS      # 134,5 KB gzip (orçamento 200 KB); animação para com prefers-reduced-motion
+  security: PASS         # só leitura pela RLS da conta; nenhum segredo no app; conferido no ensaio: quem não é membro não vê funcionários
+  documentation: PASS    # story, File List nas tarefas, CURRENT.md, capturas
+issues:
+  - severity: medium
+    category: requirements
+    description: "Os funcionários (fatia 1) ainda não estão na produção: a Órbita real mostra salas, passagens e esfriamento, mas sem luas e com aviso."
+    recommendation: "Vitor roda supabase/aplicar/gravar-fatia1.ps1 (ensaio dentro da produção verde em 08/12: 57 funcionários, RLS conferida por diretor e por não-membro)."
+  - severity: low
+    category: requirements
+    description: "Sem eventos de trabalho (fatia 1b) nem fila do OK (1c): ninguém aparece 'trabalhando' e as decisões ficam 0. É o comportamento honesto pedido na spec, não um defeito."
+    recommendation: "SA-5 (eventos) e a fila do OK ligam os estados trab/voce já desenhados no motor."
+  - severity: low
+    category: tests
+    description: "O canvas é conferido por captura (1440 e 390 px), sem teste automático de tela."
+    recommendation: "Aceito na 1a; se o motor mudar muito, adicionar captura automática no CI."
+  - severity: low
+    category: code
+    description: "O nome do coordenador vem de profiles; se a RLS de profiles não deixar ler o outro diretor, a sala mostra 'coordenador'."
+    recommendation: "Conferir logado na prévia (junto do AC-2 da SA-0)."
+corrigido_na_revisao:
+  - "cor de sala fora do formato #RRGGBB quebrava o desenho da esfera: agora cai na paleta (teste no modelo)"

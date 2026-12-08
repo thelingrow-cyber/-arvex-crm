@@ -1,6 +1,6 @@
 # SA-3: Sede 1a — casca, Órbita de entrada (Gerente no centro), passagens e esfriamento
 
-**Status:** InReview (QA pendente)
+**Status:** InReview · QA: CONCERNS (falta só gravar a fatia 1 na produção)
 **Épico:** [EPIC-SA](../../epics/EPIC-SA-sistema-arvex.md) · **Fatia:** 1a · **Tamanho:** L (~2–3 dias com o código da v4, emenda-02)
 **Executor:** @data-engineer (Dara) em 3.1 · @dev (Dex) no app
 **Fonte:** `spec/implementation.yaml → phase-3` · emendas 01 a 04 · referência visual `prototipo-v4/` (v4.1)
@@ -29,11 +29,11 @@
 
 ## Testes
 51 testes pgTAP verdes no Postgres local e no ensaio (fatia 0 + fatia 1), com volta e reaplicação.
-14 testes das regras da sede verdes (`npm --prefix apps/sede test`). Typecheck e build verdes; peso 134,5 KB gzip (orçamento 200 KB).
+20 testes da sede verdes (`npm --prefix apps/sede test`: 14 das regras, 6 do modelo da Órbita). Typecheck e build verdes; peso 134,5 KB gzip (orçamento 200 KB).
 Capturas em modo demonstração: `telas/sa3-orbita-1440.png`, `sa3-sala-marketing-1440.png`, `sa3-orbita-390.png`, `sa3-sala-390.png`.
 
 ## Notas
-- Na produção já existem as salas e as tarefas com sala (fatia 0 gravada em 08/12). A fatia 1 (funcionários) ainda **não** está na produção: até ela ser aplicada (com OK do Vitor), a Órbita mostra salas, passagens e esfriamento reais, sem luas, e um aviso.
+- Na produção já existem as salas e as tarefas com sala (fatia 0 gravada em 08/12). A fatia 1 (funcionários) ainda **não** está na produção: ensaio dentro da produção verde em 08/12 (`supabase/aplicar/fatia1.mjs`); a gravação pelo agente foi bloqueada pelo modo automático → o Vitor roda `! powershell -ExecutionPolicy Bypass -File supabase/aplicar/gravar-fatia1.ps1`. Até lá a Órbita mostra salas, passagens e esfriamento reais, sem luas, e um aviso.
 - Dado real de 08/12 (leitura da produção): a OF-01 (Oferta) segura Comercial (OF-14, OF-15) e Marketing (OF-02 a OF-05); nenhuma sala parada há 3+ dias; Financeiro sem histórico → a frase de estado fica "Oferta segura Comercial e Marketing."
 - Decisões ainda não existem como dado (fila do OK é da fatia 1c): o número de decisões fica 0 e o Gerente mostra "nada esperando você".
 
@@ -43,3 +43,4 @@ Capturas em modo demonstração: `telas/sa3-orbita-1440.png`, `sa3-sala-marketin
 | 08/12/2026 | @sm (River) · @po (Pax) | desenhada e validada (9/10) |
 | 08/12/2026 | @data-engineer (Dara) | 3.1 feita: 13 testes novos verdes no local e no ensaio |
 | 08/12/2026 | @dev (Dex) | 3.2–3.9 feitas: Órbita da v4.1 portada, regras com 14 testes, lista acessível, 134,5 KB; InReview |
+| 08/12/2026 | @qa (Quinn) | gate CONCERNS (qa/SA-3-gate.yaml): 1 achado corrigido (cor inválida), +6 testes do modelo; pendente gravar a fatia 1 (ensaio na produção verde, supabase/aplicar/gravar-fatia1.ps1) |

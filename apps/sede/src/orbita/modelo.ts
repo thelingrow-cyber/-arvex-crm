@@ -3,7 +3,7 @@ import type { DadosSede, Funcionario } from "../dados/tipos";
 import {
   angulos, contagem, diasDesde, fraseEstado, passagens, porCodigo, saturacao, statusFuncionario, ultimaNaSala,
   type Contagem, type Passagem, type St,
-} from "../regras/sede";
+} from "../regras/sede.ts";
 
 export interface Membro {
   id: string; nome: string; cargo: string; humano: boolean; esp: boolean; bot: boolean;
@@ -43,7 +43,8 @@ export function montarModelo(d: DadosSede, agora = Date.now()): ModeloSede {
     const humanos: Membro[] = s.coordenador ? [{ id: s.coordenador, nome: coord ?? "coordenador", cargo: "coordenador da sala", humano: true, esp: false, bot: false, st: "sem", on: true, rotulo: "humano" }] : [];
     const travadaPor = [...new Set(ps.filter(p => p.para === s.id).flatMap(p => p.itens.map(x => x.bloqueia)))];
     return {
-      id: s.id, nome: s.nome, cor: s.cor || PALETA[i % PALETA.length], ang: angs[i], humano: s.humano,
+      // cor fora do formato #RRGGBB não quebra o canvas: cai na paleta
+      id: s.id, nome: s.nome, cor: s.cor && /^#[0-9a-f]{6}$/i.test(s.cor) ? s.cor : PALETA[i % PALETA.length], ang: angs[i], humano: s.humano,
       coordenador: coord, N, sat: saturacao(N), c: contagem(d.tarefas, s.id, idx),
       luas, membros: [...humanos, ...luas], vc: 0, travadaPor,
     };
