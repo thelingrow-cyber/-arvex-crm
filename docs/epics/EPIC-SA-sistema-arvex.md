@@ -2,7 +2,7 @@
 
 **Status:** Em andamento · **Prioridade:** Alta · **Owner:** Vitor e Gabriel (diretores)
 **Criado:** 07/12/2026 por @pm (Morgan)
-**Fonte:** `docs/stories/sistema-arvex/spec/spec.md` v4 (aprovada, nota 4,0) · plano `spec/implementation.yaml` (aprovado em 07/12) · [emenda-01](../stories/sistema-arvex/spec/emenda-01-visual-v4.md) (visual v4) · [emenda-02](../stories/sistema-arvex/spec/emenda-02-reaproveitamento.md) (reaproveitamento e ordem)
+**Fonte:** `docs/stories/sistema-arvex/spec/spec.md` v4 (aprovada, nota 4,0) · plano `spec/implementation.yaml` (aprovado em 07/12) · [emenda-01](../stories/sistema-arvex/spec/emenda-01-visual-v4.md) (visual v4) · [emenda-02](../stories/sistema-arvex/spec/emenda-02-reaproveitamento.md) (reaproveitamento e ordem) · [emenda-03](../stories/sistema-arvex/spec/emenda-03-salas-como-dado.md) (salas e funcionários como cadastro)
 **Referência visual:** `docs/stories/sistema-arvex/prototipo-v4/`
 
 ---
@@ -37,7 +37,7 @@ As tarefas vivem no módulo Projetos do CRM, mas não existe um lugar que mostre
 | ID | Story | Fatia | Executor | Depende de | Status |
 |---|---|---|---|---|---|
 | SA-0 | Spike: /sede ao lado do CRM, login único e instalação no iPhone | spike | @devops + @dev | disco liberado (1.1) | **Ready** · 1.1 em andamento |
-| SA-1 | Fundação de contas: contas, membros e conta/área nas tarefas | 0 | @data-engineer | SA-0 | — |
+| SA-1 | Fundação de contas: contas, membros, salas como cadastro e conta/área nas tarefas | 0 | @data-engineer | SA-0 | — |
 | SA-2 | App /sede no ar com seletor mínimo e CI | 0 | @dev + @devops | SA-1, OQ-9 | — |
 | SA-3 | Sede 1a: casca, Órbita de entrada, passagens e esfriamento | 1a | @dev (+ @data-engineer) | SA-2 | — |
 | SA-4 | Sede 1a: zoom por sala, Mesa, fichas e acesso ao Conteúdo | 1a | @dev + @devops | SA-3 | — |

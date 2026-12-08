@@ -396,7 +396,7 @@ phases:
           instructions: "6 salas com nome, estado, quem está, contagem por status e item travado (AC-2); uma passagem Oferta → Comercial enquanto OF-14 espera OF-01 (AC-18)."
         status: pending
         dependencies: ["3.4", "3.7"]
-        notes: "FR-2; FR-18; risco da órbita no celular: 6 salas fixas [C; CRIT-12]."
+        notes: "FR-2; FR-18; risco da órbita no celular: salas lidas do banco, até 9 na órbita e lista acima disso [C; CRIT-12; emenda-03]."
       - id: "3.9"
         description: "Garantir a órbita acessível no celular: alvo ≥ 44 px, animação desligada com prefers-reduced-motion e lista equivalente para leitor de tela"
         service: frontend
@@ -1172,7 +1172,7 @@ riscos:
   - risco: "Status virar digitação manual"
     mitigacao: "fatia 1b logo depois da 1a; 'sem notícia' explícito; hook de commit"
   - risco: "Órbita pesada ou ilegível no celular"
-    mitigacao: "6 salas fixas, lista acessível, orçamento de peso no CI, medição em 4G (3.14)"
+    mitigacao: "até 9 salas na órbita, lista equivalente acima disso (emenda-03), lista acessível, orçamento de peso no CI, medição em 4G (3.14)"
   - risco: "Sede bonita e desatualizada"
     mitigacao: "primeira semana real na 1c (5.7); sala que esfria"
   - risco: "Mudança de fluxo de deploy do CRM (main enxuto)"
