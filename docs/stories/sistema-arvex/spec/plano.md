@@ -1,7 +1,7 @@
 # Plano do Sistema ARVEX, em uma página
 
 > Resumo do `implementation.yaml` (fase 6, @architect). A spec v4 foi aprovada na quarta crítica (nota 4,0).
-> Status: **aprovado em 07/12/2026**, com a [emenda-01](emenda-01-visual-v4.md) (visual v4). Toda escrita no banco de produção e toda publicação continuam passando pelo seu OK na hora.
+> Status: **aprovado em 07/12/2026**, com a [emenda-01](emenda-01-visual-v4.md) (visual v4) e a [emenda-02](emenda-02-reaproveitamento.md) (reaproveitar o que funciona; sala Clientes antes da migração). Toda escrita no banco de produção e toda publicação continuam passando pelo seu OK na hora.
 
 ## A ordem
 
@@ -9,14 +9,14 @@
 |---|---|---|---|
 | — | **Spike (1 dia)** | uma prévia de `/sede` ao lado do CRM, com o mesmo login, instalada no seu iPhone. Prova que dá certo antes de construir | 1 dia |
 | 0 | **Fundação** | nada novo na tela ainda; o Projetos continua igual, o Gabriel passa a ver as frentes combinadas e tarefa excluída não volta | 2–3 dias |
-| 1a | **A sede** | a Órbita de entrada com a frase do dia, as 6 salas como esferas com os funcionários como luas, as passagens travadas, as salas que esfriam, o zoom para dentro de cada sala, a Mesa com o fluxo da semana, as fichas e o atalho para o Conteúdo, no celular e no computador | 4–6 dias |
+| 1a | **A sede** (código da v4 reaproveitado) | a Órbita de entrada com a frase do dia, as 6 salas como esferas com os funcionários como luas, as passagens travadas, as salas que esfriam, o zoom para dentro de cada sala, a Mesa com o fluxo da semana, as fichas e o atalho para o Conteúdo, no celular e no computador | ~2–3 dias |
 | 1b | **Funcionários de IA ao vivo** | "trabalhando", "esperando OK" e "sem notícia" mudando sozinhos, sem ninguém digitar; as sessões na Mesa e a aba Estrutura com o trabalho passando | 3 dias |
 | 1c | **Semana e fila do OK** | você e o Gabriel abrindo a semana na segunda e fechando na sexta dentro da sede; a fila do OK de cada um no balcão | 3 dias |
+| 3 | **Sala Clientes** | da sede, um cartão por cliente com o que está sendo feito e o que travou; **a Cindy entra aqui como cliente** | 1–2 dias |
+| 5 | **Funcionários instalados** | os funcionários de IA de cada cliente resumidos no cartão dele | 1–2 dias |
 | — | **Preparação da migração** | nada na tela; o ensaio da migração, o teste de segurança no CI e a lista das grafias do expert | 2–3 dias |
 | 2 | **Conta Cindy** | a operação da Cindy vira a conta dela, em 4 passos com volta, sem parar; a equipe dela deixa de ver a ARVEX; o seletor de contas completo | 2–3 semanas (inclui 7 dias de observação) |
-| 3 | **Sala Clientes** | da sede, um cartão por cliente com o que está sendo feito e o que travou | 1–2 dias |
-| 4 | **Chaves e login de cliente** | você e o Gabriel criando contas e convidando pessoas; o cliente entrando e vendo só a conta dele. Só abre depois de o teste de segurança passar | 4–5 dias |
-| 5 | **Funcionários instalados** | os funcionários de IA de cada cliente resumidos no cartão dele | 1–2 dias |
+| 4 | **Chaves e login de cliente** | você e o Gabriel criando contas e convidando pessoas; o cliente entrando por uma **tela nova**, vendo só a conta dele. Só abre depois de o teste de segurança passar | 4–5 dias |
 
 Cada fatia vai ao ar antes da próxima começar. Quem executa: @data-engineer no banco, @dev no app, @devops no deploy e no CI.
 

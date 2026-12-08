@@ -2,7 +2,7 @@
 
 **Status:** Em andamento · **Prioridade:** Alta · **Owner:** Vitor e Gabriel (diretores)
 **Criado:** 07/12/2026 por @pm (Morgan)
-**Fonte:** `docs/stories/sistema-arvex/spec/spec.md` v4 (aprovada, nota 4,0) · plano `spec/implementation.yaml` (aprovado em 07/12) · [emenda-01](../stories/sistema-arvex/spec/emenda-01-visual-v4.md) (visual v4)
+**Fonte:** `docs/stories/sistema-arvex/spec/spec.md` v4 (aprovada, nota 4,0) · plano `spec/implementation.yaml` (aprovado em 07/12) · [emenda-01](../stories/sistema-arvex/spec/emenda-01-visual-v4.md) (visual v4) · [emenda-02](../stories/sistema-arvex/spec/emenda-02-reaproveitamento.md) (reaproveitamento e ordem)
 **Referência visual:** `docs/stories/sistema-arvex/prototipo-v4/`
 
 ---
@@ -44,14 +44,16 @@ As tarefas vivem no módulo Projetos do CRM, mas não existe um lugar que mostre
 | SA-5 | Eventos dos funcionários de IA: tokens e registrar-evento | 1b | @data-engineer + @dev | SA-4 | — |
 | SA-6 | Fontes de eventos, sede ao vivo, sessões na Mesa e aba Estrutura | 1b | @dev | SA-5 | — |
 | SA-7 | Semana e fila do OK na sede | 1c | @data-engineer + @dev | SA-6 | — |
-| SA-8 | Preparação da migração: ensaio, acesso cruzado no CI, grafias do expert e saída das Edge Functions | prep | @devops + @data-engineer | SA-7 | — |
+| SA-8 | Preparação da migração: ensaio, acesso cruzado no CI, grafias do expert e saída das Edge Functions | prep | @devops + @data-engineer | SA-15 (emenda-02) | — |
 | SA-9 | Migração Cindy, passo 1: conta em tudo e a ARVEX invisível para a equipe da Cindy | 2 | @data-engineer + @dev + @devops | SA-8, OQ-6/7 | — |
 | SA-10 | Migração Cindy, passos 2 e 3: regras por conta e gravação explícita | 2 | @data-engineer + @dev + @devops | SA-9 (+7 dias) | — |
 | SA-11 | Migração Cindy, passo 4 e seletor completo | 2 | @data-engineer + @dev + @devops | SA-10 | — |
-| SA-12 | Sala Clientes | 3 | @data-engineer + @dev | SA-11 | — |
-| SA-13 | Portão de segurança e chaves dos diretores | 4 | @data-engineer + @dev | SA-12 | — |
-| SA-14 | Login de cliente | 4 | @dev + @devops | SA-13 | — |
-| SA-15 | Funcionários instalados no cliente | 5 | @data-engineer + @dev | SA-14 | — |
+| SA-12 | Sala Clientes (a Cindy entra como cliente; ficha no modelo do CS) | 3 | @data-engineer + @dev | SA-7 (emenda-02) | — |
+| SA-13 | Portão de segurança e chaves dos diretores (modelo de contas da Viziom) | 4 | @data-engineer + @dev | SA-11 (emenda-02) | — |
+| SA-14 | Login de cliente (tela nova no padrão v4) | 4 | @dev + @devops | SA-13 | — |
+| SA-15 | Funcionários instalados no cliente (resumo no cartão) | 5 | @data-engineer + @dev | SA-12 e SA-6 (emenda-02) | — |
+
+**Ordem de execução (emenda-02):** SA-0 → SA-7 → SA-12 → SA-15 → SA-8 → SA-11 → SA-13 → SA-14. Reaproveitamento: código da v4 na SA-3/SA-4; modelo de contas da Viziom na SA-1/SA-13/SA-14; modelo do CS na SA-12.
 
 O detalhe de cada story (subtasks, arquivos, verificação) está em `spec/implementation.yaml → storiesProposta`. O @sm desenha cada uma quando a anterior estiver perto do fim.
 
