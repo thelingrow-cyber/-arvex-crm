@@ -303,7 +303,7 @@ phases:
       - "Vitor aprova a sede publicada [NFR-3]"
     subtasks:
       - id: "3.1"
-        description: "Criar a tabela funcionarios_ia com os campos da ficha e a RLS por conta, e semear os funcionários reais da ARVEX"
+        description: "Criar as tabelas funcionarios_ia (campos do molde do Alan: tipo bot/especialista, etiqueta, faz, entrega, pedidos, nunca_sozinho, canal, memória, modelo, custo, status, sala, coordenador), rotinas (nascem desligadas) e ligacoes (coordenação, passagem, parecer independente) com RLS por conta, e semear a partir de docs/organizacao/MAPA.md [emenda-04]"
         service: database
         files:
           - supabase/migrations/20261210000100_funcionarios_ia.sql

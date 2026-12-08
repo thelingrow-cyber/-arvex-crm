@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sede ARVEX — Órbita, Mesa e Estrutura (v4)</title>
+<title>Sede ARVEX — Órbita, Mesa e Estrutura (v4.1, modelo do Alan)</title>
 <meta name="claude:search" content="Protótipo navegável da sede de uma empresa operada por pessoas e funcionários de IA. A tela de entrada é uma órbita em profundidade: a sede no centro, seis salas como esferas de partículas e os funcionários de IA como luas de cada sala; clicar numa sala faz a câmera entrar nela, com o dono humano, os funcionários e o que trava a sala. A Mesa é onde se trabalha (fila de decisões, fluxo da semana, sessões) e a Estrutura mostra a empresa em cascata. Atalhos de teclado, busca rápida e simulação ao vivo. Visual escuro com acento latão, como um centro de controle.">
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -35,20 +35,25 @@ const PESSOAS = {
   GA: { nome: "Gabriel", cargo: "Diretor de Receita (proposto, a combinar)" },
 };
 const IA = {
-  GR: { nome: "Grand", cargo: "Offer Strategist", sala: "oferta", fonte: "squads/comercial/agents/offer-strategist.md", faz: "Desenha e audita ofertas: value equation, garantias, bônus, naming e preço." },
-  CO: { nome: "Costa", cargo: "Pricing Analyst", sala: "oferta", fonte: "squads/financas/agents/pricing-analyst.md", faz: "Precifica ofertas por custo de entrega e margem e simula cenários de ticket e mix." },
-  BL: { nome: "Blake", cargo: "Sales Director", sala: "comercial", fonte: "squads/comercial/agents/sales-director.md", faz: "Orquestra o comercial: diagnostica o funil, define metas e mantém os rituais do time." },
-  QU: { nome: "Quill", cargo: "Proposal Writer", sala: "comercial", fonte: "squads/comercial/agents/proposal-writer.md", faz: "Redige propostas, minutas de contrato e sequências de follow-up." },
-  WO: { nome: "Wolf", cargo: "Closer Coach", sala: "comercial", fonte: "squads/comercial/agents/closer-coach.md", faz: "Treina closers a partir de calls reais: transcrições, roleplays e talk track." },
-  CY: { nome: "Cady", cargo: "SDR Playbook Manager", sala: "comercial", fonte: "squads/comercial/agents/sdr-playbook-manager.md", faz: "Dona do playbook de pré-vendas: cadências, qualificação e o prompt do atendimento." },
-  NI: { nome: "Nina", cargo: "Social Content Strategist", sala: "marketing", fonte: "squads/marketing/agents/social-content-strategist.md", faz: "Conteúdo orgânico: calendário, roteiros curtos e repurpose alinhados à marca." },
-  HA: { nome: "Halbert", cargo: "Copy Chief", sala: "marketing", fonte: "squads/marketing/agents/copy-chief.md", faz: "Copy de resposta direta e revisão final de todo o copy da casa." },
-  TE: { nome: "Téo", ini: "TÉ", cargo: "Roteirista de Reels", sala: "marketing", fonte: "squads/conteudo/agents/roteirista.md", faz: "Transforma pauta em roteiro gravável, no formato do dia e na voz do Vitor." },
-  CA: { nome: "Caio", cargo: "Pauteiro", sala: "marketing", fonte: "squads/conteudo/agents/pauteiro.md", faz: "Colhe o fato do dia e entrega a pauta com a fonte primária conferida." },
-  BI: { nome: "Bia", cargo: "Analista de referências", sala: "marketing", fonte: "squads/conteudo/agents/analista-referencias.md", faz: "Disseca criadores, mede desempenho e nomeia a mecânica reaproveitável." },
-  RU: { nome: "Rui", cargo: "Editor de vídeo", sala: "entrega", fonte: "squads/conteudo/agents/editor-video.md", faz: "Recebe o take e o roteiro, monta a edição no molde e entrega o vídeo renderizado.", estado: "existente" },
-  LE: { nome: "Ledger", cargo: "Controller", sala: "financeiro", fonte: "squads/financas/agents/controller.md", faz: "Integra vendas e parcelas do CRM, concilia o caixa e fecha o relatório do mês." },
-  GE: { nome: "Gerente", cargo: "Fila do seu OK", sala: "organizacao", fonte: "docs/organizacao/gerente/ficha.md", completo: true },
+  GR: { tipo: "esp", nome: "Grand", cargo: "Offer Strategist", sala: "oferta", fonte: "squads/comercial/agents/offer-strategist.md", faz: "Desenha e audita ofertas: value equation, garantias, bônus, naming e preço." },
+  CO: { tipo: "esp", nome: "Costa", cargo: "Pricing Analyst", sala: "oferta", fonte: "squads/financas/agents/pricing-analyst.md", faz: "Precifica ofertas por custo de entrega e margem e simula cenários de ticket e mix." },
+  BL: { tipo: "esp", nome: "Blake", cargo: "Sales Director", sala: "comercial", fonte: "squads/comercial/agents/sales-director.md", faz: "Orquestra o comercial: diagnostica o funil, define metas e mantém os rituais do time." },
+  QU: { tipo: "esp", nome: "Quill", cargo: "Proposal Writer", sala: "comercial", fonte: "squads/comercial/agents/proposal-writer.md", faz: "Redige propostas, minutas de contrato e sequências de follow-up." },
+  WO: { tipo: "esp", nome: "Wolf", cargo: "Closer Coach", sala: "comercial", fonte: "squads/comercial/agents/closer-coach.md", faz: "Treina closers a partir de calls reais: transcrições, roleplays e talk track." },
+  CY: { tipo: "esp", nome: "Cady", cargo: "SDR Playbook Manager", sala: "comercial", fonte: "squads/comercial/agents/sdr-playbook-manager.md", faz: "Dona do playbook de pré-vendas: cadências, qualificação e o prompt do atendimento." },
+  NI: { tipo: "esp", nome: "Nina", cargo: "Social Content Strategist", sala: "marketing", fonte: "squads/marketing/agents/social-content-strategist.md", faz: "Conteúdo orgânico: calendário, roteiros curtos e repurpose alinhados à marca." },
+  HA: { tipo: "esp", nome: "Halbert", cargo: "Copy Chief", sala: "marketing", fonte: "squads/marketing/agents/copy-chief.md", faz: "Copy de resposta direta e revisão final de todo o copy da casa." },
+  TE: { tipo: "esp", nome: "Téo", ini: "TÉ", cargo: "Roteirista de Reels", sala: "marketing", fonte: "squads/conteudo/agents/roteirista.md", faz: "Transforma pauta em roteiro gravável, no formato do dia e na voz do Vitor." },
+  CA: { tipo: "esp", nome: "Caio", cargo: "Pauteiro", sala: "marketing", fonte: "squads/conteudo/agents/pauteiro.md", faz: "Colhe o fato do dia e entrega a pauta com a fonte primária conferida." },
+  BI: { tipo: "esp", nome: "Bia", cargo: "Analista de referências", sala: "marketing", fonte: "squads/conteudo/agents/analista-referencias.md", faz: "Disseca criadores, mede desempenho e nomeia a mecânica reaproveitável." },
+  RU: { tipo: "bot", nome: "Rui", cargo: "Editor de vídeo", sala: "entrega", fonte: "squads/conteudo/agents/editor-video.md · tools/video-recut", faz: "Recebe o bruto do cliente, corta, monta no molde e entrega o vídeo renderizado.", rotina: "sob demanda: bruto novo em Carros/Crus", on: true, canal: "Drive Carros/Crus → Prontos; aviso ao cliente pela Ester", memoria: "tools/video-recut · docs/clientes/", estado: "existente" },
+  MA: { tipo: "bot", nome: "Maestro", cargo: "Ponte da máquina de conteúdo", sala: "marketing", fonte: "tools/maquina/maestro.py", faz: "Faz a ponte da máquina de conteúdo com o Vitor: “ok” aprova o roteiro, “pode” sobe o vídeo e agenda no Instagram; puxa vídeo novo do Drive, corta, monta e manda a prévia.", nunca: ["Agendar ou postar sem o “pode” do Vitor."], rotina: "lê o WhatsApp a cada 30 s e o Drive a cada 2 min", on: true, canal: "WhatsApp “Você” + Drive", memoria: "maestro.log · docs/conteudo/maquina/", modelo: "Claude via claude -p (assinatura)", estado: "existente" },
+  RA: { tipo: "bot", nome: "Radar", cargo: "Referências do dia", sala: "marketing", fonte: "tools/maquina/coletar.py · tools/radar", faz: "Coleta os reels dos concorrentes, atualiza o banco de ganchos e separa os virais e as notícias do dia.", rotina: "todo dia (tarefa “ARVEX Radar - diario”)", on: false, canal: "painel radar-vs.vercel.app", memoria: "docs/conteudo/maquina/05-Concorrentes · 07-Radar", estado: "existente · desligado desde 01/12" },
+  RV: { tipo: "bot", nome: "Revisor", cargo: "Auditor dos roteiros", sala: "marketing", fonte: "docs/conteudo/maquina/_paginas/revisor.md", faz: "Confere cada roteiro antes de chegar ao Vitor e devolve com ajuste, até 2 voltas. Parecer independente: não escreve o roteiro.", rotina: "junto do roteiro da manhã", on: false, canal: "devolve ao Maestro", memoria: "docs/conteudo/maquina/_regras/", audita: "MA", estado: "existente" },
+  DS: { tipo: "bot", nome: "Disparo", cargo: "Mensagens nos grupos", sala: "marketing", fonte: "tools/maquina/disparo_aovivo.py", faz: "Envia uma copy aprovada nos grupos de WhatsApp, com 4 a 9 s entre grupos, pulando o grupo OFICIAL.", nunca: ["Enviar ou agendar texto que o Vitor não aprovou palavra por palavra."], rotina: "por campanha, só com o texto exato aprovado", on: false, canal: "grupos de WhatsApp (Evolution)", memoria: "logs de disparo", cliente: "Cindy", estado: "existente · hoje trabalha para a Cindy (cliente)" },
+  ES: { tipo: "bot", nome: "Ester", cargo: "Suporte ao cliente", sala: "entrega", fonte: "docs/organizacao/MAPA.md", faz: "Responde o cliente como assistente do Vitor e passa para um diretor o que não resolve.", nunca: ["Escrever como se fosse o Vitor."], rotina: "quando o cliente escreve", on: false, canal: "WhatsApp do Vitor", estado: "desenho, não testado" },
+  LE: { tipo: "esp", nome: "Ledger", cargo: "Controller", sala: "financeiro", fonte: "squads/financas/agents/controller.md", faz: "Integra vendas e parcelas do CRM, concilia o caixa e fecha o relatório do mês." },
+  GE: { tipo: "bot", centro: true, on: false, nome: "Gerente", cargo: "Fila do seu OK", sala: "organizacao", fonte: "docs/organizacao/gerente/ficha.md", completo: true },
 };
 const FICHA_GE = {
   faz: "Lê tudo o que as frentes deixaram esperando pelo Vitor e devolve uma mensagem só, curta, que se lê no celular em 1 minuto: o que só ele decide, o que o gerente resolve se ele deixar, e onde a lista pode estar errada.",
@@ -59,6 +64,17 @@ const FICHA_GE = {
   modelo: "Sonnet, via claude -p (tools/maquina/gerente.py)",
   estado: "existente · em prévia (nada enviado ainda)",
 };
+/* Banco de especialistas: agentes do AIOX chamados numa sessão (docs/organizacao/MAPA.md, seção 4) */
+const BANCO = [
+  ["Oferta", ["offer-strategist (Grand)", "pricing-analyst (Costa)"]],
+  ["Comercial", ["sales-director (Blake)", "proposal-writer (Quill)", "closer-coach (Wolf)", "sdr-playbook-manager (Cady)", "cso"]],
+  ["Marketing", ["marketing-director", "cmo", "copy-chief (Halbert)", "social-content-strategist (Nina)", "media-buyer", "email-crm-marketer", "analytics-tracker", "roteirista (Téo)", "pauteiro (Caio)", "analista-referencias (Bia)", "brand-director", "identity-keeper", "positioning-strategist"]],
+  ["Marketing · web design", ["creative-director", "web-designer", "frontend-developer", "copywriter", "brand-strategist", "ux-researcher", "cro-analyst", "seo-specialist", "motion-designer", "storytelling-expert"]],
+  ["Entrega", ["editor-video (base do Rui)"]],
+  ["Financeiro", ["cfo", "controller (Ledger)"]],
+  ["Organização", ["coo-orchestrator", "deep-researcher", "competitive-intel", "evidence-auditor"]],
+  ["sem sala · candidata Tecnologia", ["dev", "qa", "architect", "pm", "po", "sm", "analyst", "data-engineer", "ux-design-expert", "devops", "appsec-auditor", "opsec-guardian"]],
+];
 const SALAS = [
   { id: "oferta", nome: "Oferta", cor: "#A99BE0", N: 54, desde: "sem decisão desde 14/10", dono: "VS", membros: ["VS", "GR", "CO"], ang: -90 },
   { id: "comercial", nome: "Comercial", cor: "#79A8E0", N: 0, desde: "tarefas abertas hoje", dono: "GA", membros: ["GA", "BL", "QU", "WO", "CY", "VS"], ang: -30, humano: "Conduzir a call, negociar fora da faixa combinada e prometer o que não estiver na ficha da oferta." },
@@ -114,11 +130,16 @@ const DEPOSITOS = [
   { id: "d-repo", t: "Repositório", s: "docs, squads, ferramentas", lado: "d" },
 ];
 const ROTINAS = [
-  { id: "r-avisa", v: "Avisa", quem: "GE", s: "fila do OK às 8h", on: false, est: "desligada · em prévia", sala: "organizacao", para: ["o-fila"] },
-  { id: "r-registra", v: "Registra", quem: null, nome: "Maestro", s: "WhatsApp: links de reel e pedidos", on: true, est: "ligado", sala: "marketing", para: ["o-videos"] },
-  { id: "r-pesquisa", v: "Pesquisa", quem: null, nome: "Radar", s: "virais e notícias do dia", on: false, est: "desligado desde 01/12", sala: "marketing", para: ["o-videos", "o-carrosseis"] },
-  { id: "r-roda", v: "Roda", quem: "RU", s: "edição sob demanda", on: true, est: "ligado · sob demanda", sala: "entrega", para: ["o-videos"] },
+  { id: "r-avisa", v: "Avisa", quem: "GE", s: "fila do OK às 8h", sala: "organizacao", para: ["o-fila"] },
+  { id: "r-registra", v: "Registra", quem: "MA", s: "WhatsApp e Drive: aprova, sobe e agenda", sala: "marketing", para: ["o-videos"] },
+  { id: "r-pesquisa", v: "Pesquisa", quem: "RA", s: "virais e notícias do dia", sala: "marketing", para: ["o-videos", "o-carrosseis"] },
+  { id: "r-revisa", v: "Revisa", quem: "RV", s: "parecer sobre cada roteiro", sala: "marketing", para: ["o-videos"] },
+  { id: "r-roda", v: "Edita", quem: "RU", s: "edição sob demanda", sala: "entrega", para: ["o-videos"] },
+  { id: "r-dispara", v: "Dispara", quem: "DS", s: "grupos, só com texto aprovado", sala: "marketing", para: [] },
+  { id: "r-atende", v: "Atende", quem: "ES", s: "suporte ao cliente", sala: "entrega", para: [] },
 ];
+/* a rotina mora no funcionário: ligar ou desligar muda os dois lugares */
+ROTINAS.forEach(x => Object.defineProperties(x, { on: { get: () => !!IA[x.quem].on }, est: { get: () => IA[x.quem].on ? "ligada" : "desligada" } }));
 const SAIDAS = [
   { id: "o-carrosseis", t: "Carrosséis", ids: ["OF-06", "OF-16"], sala: "marketing" },
   { id: "o-videos", t: "Vídeos", ids: ["MP-02", "MP-03", "OF-18"], sala: "marketing" },
@@ -146,6 +167,8 @@ const SIM = [
   { quem: "NI", k: "OF-06-NI", tipo: "ferramenta", txt: "gerou as legendas do BIS v7 e do Riemann v2", prog: 0.6 },
   { quem: "RU", k: "OF-18-RU", tipo: "ferramenta", txt: "baixou um bruto novo de Carros/Crus e começou a limpeza", prog: 0.2 },
   { quem: "CA", sala: "marketing", tipo: "pensou", txt: "separou 3 pautas para a Notícia comentada de amanhã" },
+  { quem: "MA", sala: "marketing", tipo: "ferramenta", txt: "registrou 2 links de reel na fila do Radar" },
+  { quem: "RV", sala: "marketing", tipo: "pensou", txt: "conferiu o roteiro 4 e devolveu 1 ajuste de voz" },
   { quem: "BL", k: "OF-13-BL", mover: "andamento", tipo: "pensou", txt: "esboçou a sequência da demonstração da operação", prog: 0.25 },
   { quem: "BI", sala: "marketing", tipo: "pensou", txt: "anotou a mecânica de 4 referências da semana" },
   { quem: "RU", k: "OF-18-RU", tipo: "erro", txt: "a cota do Drive recusou o envio; tenta de novo em 5 min" },
@@ -165,6 +188,11 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const RM = matchMedia("(prefers-reduced-motion: reduce)");
 const MOB = matchMedia("(max-width: 760px)");
 const sala = id => SALAS.find(s => s.id === id);
+const ehBot = c => !!(IA[c] && IA[c].tipo === "bot");
+const ativo = c => ["trab", "voce", "erro"].includes(statusDe(c).s);
+/* quem aparece na sala: os humanos, os bots dela e os especialistas só enquanto trabalham */
+const membrosDe = s => [...s.membros.filter(c => PESSOAS[c]), ...Object.keys(IA).filter(c => IA[c].sala === s.id && !IA[c].centro && (ehBot(c) || ativo(c)))];
+const tipoNome = c => IA[c].centro ? "gerente geral" : ehBot(c) ? "bot" : "especialista";
 const nomeDe = c => c ? (PESSOAS[c] ? PESSOAS[c].nome : IA[c] ? IA[c].nome : c) : "Sistema";
 const ini = c => c ? ((IA[c] && IA[c].ini) || c) : "·";
 const agoraMs = () => Date.now();
@@ -217,7 +245,8 @@ function statusDe(c) {
   if (an) return { s: "sem", l: u && u.ts ? `sem notícia há ${ha(u.ts)}` : "sem notícia", t: an };
   const tr = ts.find(t => t.trava); if (tr) return { s: "sem", l: "parado · espera " + tr.trava, t: tr };
   if (ts.length) return { s: "sem", l: "na fila da semana", t: ts[0] };
-  return { s: "sem", l: "sem notícia" };
+  if (ehBot(c)) return u && idade < 30 ? { s: "trab", l: "trabalhando" } : { s: "sem", l: IA[c].on ? "ligado · esperando trabalho" : "rotina desligada" };
+  return { s: "sem", l: IA[c] ? "no banco · chamado numa sessão" : "sem notícia" };
 }
 const av = (c, cls = "") => {
   if (!c) return `<span class="av ${cls}" aria-hidden="true">·</span>`;
@@ -405,7 +434,7 @@ function timeline() {
    O palco é um elemento persistente: o render() troca o resto da tela, mas o
    canvas e a animação continuam. */
 const ST = { el: null, cv: null, ctx: null, ov: null, cr: null, rt: null, W: 0, H: 0, dpr: 1, nivel: "sede", trans: null, raf: null, t0: performance.now(), movers: [], Ls: null, Lz: {} };
-const COR = { core: "#9ED8CA", live: "#8FD3C1", brass: "#D4B67C", warn: "#E59A72", sem: "#5D6A65", humano: "#E3D3AE" };
+const COR = { parecer: "#B9AEE6", core: "#9ED8CA", live: "#8FD3C1", brass: "#D4B67C", warn: "#E59A72", sem: "#5D6A65", humano: "#E3D3AE" };
 const rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
 const rgba = (h, a) => { const [r, g, b] = rgb(h); return `rgba(${r},${g},${b},${Math.max(0, Math.min(1, a)).toFixed(3)})`; };
 const claro = (h, k = .55) => { const [r, g, b] = rgb(h); const m = (x, y) => Math.round(x * (1 - k) + y * k); return "#" + [m(r, 238), m(g, 243), m(b, 240)].map(v => v.toString(16).padStart(2, "0")).join(""); };
@@ -471,7 +500,7 @@ function layoutSede() {
   const f = fila();
   const salas = SALAS.map(s => {
     const a = s.ang * Math.PI / 180, d = (Math.sin(a) + 1) / 2, sc = .8 + .32 * d;
-    const luas = Object.keys(IA).filter(c => IA[c].sala === s.id).map(c => ({ c, st: statusDe(c).s }));
+    const luas = Object.keys(IA).filter(c => IA[c].sala === s.id && !IA[c].centro && (ehBot(c) || ativo(c))).map(c => ({ c, st: statusDe(c).s, esp: !ehBot(c), on: !!IA[c].on }));
     return { s, x: C.x + rx * Math.cos(a), y: C.y + ry * Math.sin(a), r: m * (W < 520 ? .056 : .06) * sc, d, br: (.7 + .3 * d) * (.5 + .5 * calor(s)), luas,
       vc: f.filter(x => x.sala === s.id).length, trab: luas.some(l => l.st === "trab"), erro: luas.some(l => l.st === "erro") };
   });
@@ -481,10 +510,10 @@ function posLua(o, i, n, t) { const a = t * .11 + i * 2 * Math.PI / n + o.d * 3.
 function layoutSala(id) {
   const s = sala(id), { W, H } = ST, m = Math.min(W, H), C = { x: W / 2, y: H * .5 };
   const rx = Math.min(W * (W < 520 ? .36 : .35), H * .6), ry = Math.min(rx * (W < 520 ? 1 : .8), H * .34), rc = m * .088;
-  const n = s.membros.length;
-  const mem = s.membros.map((c, i) => {
+  const ms = membrosDe(s), n = ms.length;
+  const mem = ms.map((c, i) => {
     const a = (90 + (i + .5) * 360 / n) * Math.PI / 180, d = (Math.sin(a) + 1) / 2, sc = .84 + .26 * d, st = statusDe(c);
-    return { c, st: st.s, l: st.l, t: st.t, h: !!PESSOAS[c], x: C.x + rx * Math.cos(a), y: C.y + ry * Math.sin(a), r: m * .052 * sc, d };
+    return { c, st: st.s, l: st.l, t: st.t, h: !!PESSOAS[c], esp: !PESSOAS[c] && !ehBot(c), x: C.x + rx * Math.cos(a), y: C.y + ry * Math.sin(a), r: m * .052 * sc, d };
   });
   const port = [];
   const inc = {}; T.filter(t => t.sala === id && t.trava).forEach(t => { const b = T.find(x => x.id === t.trava); if (!b || b.sala === id) return; const g = (inc[b.sala] ||= { ids: new Set(), alvos: new Set() }); g.ids.add(t.trava); g.alvos.add(t.quem || ""); });
@@ -511,14 +540,14 @@ function cenaSede(c, L, t) {
   const por = id => L.salas.find(o => o.s.id === id);
   L.travas.forEach(([a, b]) => { const A = por(a), B = por(b); if (A && B) linha(c, A, A.r, B, B.r, COR.brass, { al: .85, dash: [7, 8], dv: 20, k: .2, C, t, lw: 1.6 }); });
   S.par.filter(p => p.ate > ag).forEach(p => { const A = por(p.de), B = por(p.para); if (A && B) linha(c, A, A.r, B, B.r, COR.live, { al: .95, part: true, pv: .9, np: 2, k: .2, C, t }); });
-  const itens = [{ y: C.y, f: () => { esfera(c, C.x, C.y, rc, COR.core, { t, vel: .1, glow: 3.8, dot: "#F1F6F3", ga: .55 }); anel(c, C.x, C.y, rc * 1.22, COR.core, .2, 1); } }];
+  const itens = [{ y: C.y, f: () => { esfera(c, C.x, C.y, rc, COR.core, { t, vel: .1, glow: 3.8, dot: "#F1F6F3", ga: .55 }); anel(c, C.x, C.y, rc * 1.22, COR.core, .2, 1); if (fila().length) halo(c, C.x, C.y, rc * 1.05, COR.brass, t, .3); } }];
   L.salas.forEach(o => itens.push({ y: o.y, f: () => grupoSala(c, o, t) }));
   itens.sort((a, b) => a.y - b.y).forEach(i => i.f());
 }
 function grupoSala(c, o, t) {
   const n = o.luas.length, ms = o.luas.map((l, i) => ({ l, ...posLua(o, i, n, t) }));
   if (n) orbitaEl(c, o.x, o.y, o.r * 2.2, o.r * .82, .09, 5);
-  const lua = q => { const r = Math.max(5, o.r * .27) * q.k, cor = corStatus(q.l.st); esfera(c, q.x, q.y, r, cor, { t, seed: q.k * 7, br: q.l.st === "sem" ? .5 : 1, glow: q.l.st === "sem" ? 1.8 : 3, dot: claro(cor, .5) }); if (q.l.st === "voce") anel(c, q.x, q.y, r * 1.6, COR.brass, .9, 1.3); };
+  const lua = q => { const r = Math.max(5, o.r * .27) * q.k * (q.l.esp ? .8 : 1), cor = corStatus(q.l.st); esfera(c, q.x, q.y, r, cor, { t, seed: q.k * 7, br: q.l.st === "sem" ? (q.l.on ? .7 : .4) : 1, glow: q.l.st === "sem" ? 1.8 : 3, dot: claro(cor, .5) }); if (q.l.esp) anel(c, q.x, q.y, r * 1.4, cor, .6, 1, [2, 3]); if (q.l.st === "voce") anel(c, q.x, q.y, r * 1.6, COR.brass, .9, 1.3); };
   ms.filter(q => !q.frente).forEach(lua);
   esfera(c, o.x, o.y, o.r, o.s.cor, { t, seed: o.d * 9, br: o.br, dot: claro(o.s.cor, .4), ga: .6 });
   if (o.vc) halo(c, o.x, o.y, o.r, COR.brass, t, o.d); else if (o.trab) pulso(c, o.x, o.y, o.r, COR.live, t, o.d); else if (o.erro) pulso(c, o.x, o.y, o.r, COR.warn, t, o.d);
@@ -534,6 +563,7 @@ function cenaSala(c, L, t) {
     else if (m.st === "erro") linha(c, C, rc, m, m.r, COR.warn, { al: .55, dash: [4, 6], t, k: .08 });
     else linha(c, C, rc, m, m.r, s.cor, { al: .1, k: .08 });
   });
+  mem.forEach(m => { const a = IA[m.c] && IA[m.c].audita, alvo = a && mem.find(x => x.c === a); if (alvo) linha(c, m, m.r, alvo, alvo.r, COR.parecer, { al: .8, dash: [1, 6], dv: 6, t, k: .3, C, lw: 1.8 }); });
   port.forEach(p => {
     if (p.dir === "in") { const alvos = p.alvos.map(a => mem.find(m => m.c === a)).filter(Boolean); (alvos.length ? alvos : [{ x: C.x, y: C.y, r: rc }]).forEach(a => linha(c, p, p.r, a, a.r, COR.brass, { al: .85, dash: [7, 8], dv: 20, t, k: .16, C })); }
     else linha(c, C, rc, p, p.r, COR.brass, { al: .7, dash: [7, 8], dv: 20, t, k: .16, C });
@@ -544,6 +574,7 @@ function cenaSala(c, L, t) {
     esfera(c, m.x, m.y, m.r, cor, { t, seed: m.d * 5, br: m.st === "sem" ? .55 : 1, dot: claro(cor, .5), glow: m.st === "sem" ? 2 : 2.8 });
     if (m.st === "voce") halo(c, m.x, m.y, m.r, COR.brass, t, m.d, true); else if (m.st === "trab") pulso(c, m.x, m.y, m.r, COR.live, t, m.d); else if (m.st === "erro") pulso(c, m.x, m.y, m.r, COR.warn, t, m.d);
     if (m.h) anel(c, m.x, m.y, m.r * 1.18, COR.humano, .35, 1, [2, 3]);
+    if (m.esp) anel(c, m.x, m.y, m.r * 1.25, cor, .5, 1, [2, 4]);
   } }));
   port.forEach(p => itens.push({ y: p.y, f: () => { esfera(c, p.x, p.y, p.r, p.s.cor, { t, seed: 2, br: .6, glow: 2.2, dot: claro(p.s.cor) }); anel(c, p.x, p.y, p.r * 1.5, COR.brass, .5, 1, [3, 4]); } }));
   itens.sort((a, b) => a.y - b.y).forEach(i => i.f());
@@ -594,8 +625,8 @@ function montarOverlay() {
   let h = "";
   if (ST.nivel === "sede") {
     const L = LS(), me = fila().length;
-    h += `<button class="hit" style="${em(L.C.x, L.C.y)};width:${hitD(L.rc)}px;height:${hitD(L.rc)}px" data-sel="m:sede" aria-label="Sede ARVEX: ${me} decisões com você"></button>
-      <div class="olab core-l" style="${ab(L.C.x, L.C.y + L.rc + 12)}"><b>SEDE ARVEX</b>${me ? `<em>${me} decisões com você</em>` : `<span>nada esperando você</span>`}</div>`;
+    h += `<button class="hit ${S.sel === "p:GE" ? "sel" : ""}" style="${em(L.C.x, L.C.y)};width:${hitD(L.rc)}px;height:${hitD(L.rc)}px" data-sel="p:GE" aria-label="Gerente, fila do seu OK: ${me} decisões com você"></button>
+      <div class="olab core-l" style="${ab(L.C.x, L.C.y + L.rc + 12)}"><b>GERENTE</b>${me ? `<em>${me} decisões com você</em>` : `<span>nada esperando você</span>`}</div>`;
     L.salas.forEach(o => {
       const s = o.s, abs = T.filter(t => t.sala === s.id && t.col !== "feito").length, tr = T.filter(t => t.sala === s.id && t.trava).length, dp = diasParada(s);
       h += `<button class="hit sala" style="${em(o.x, o.y)};width:${hitD(o.r)}px;height:${hitD(o.r)}px" data-zoom="${s.id}" aria-label="Entrar na sala ${esc(s.nome)}: dono ${esc(nomeDe(s.dono))}, ${abs} abertas, ${o.vc} com você, ${tr} travadas"></button>
@@ -605,10 +636,10 @@ function montarOverlay() {
   } else {
     const L = LZ(ST.nivel), s = L.s, abs = T.filter(t => t.sala === s.id && t.col !== "feito").length;
     h += `<button class="hit" style="${em(L.C.x, L.C.y)};width:${hitD(L.rc)}px;height:${hitD(L.rc)}px" data-sel="s:${s.id}" aria-label="Sala ${esc(s.nome)}"></button>
-      <div class="olab core-l" style="${ab(L.C.x, L.C.y + L.rc + 12)}"><b>${esc(s.nome.toUpperCase())}</b><span>dono: ${esc(nomeDe(s.dono))} · ${abs} abertas</span>${L.vc ? `<em>${L.vc} com você</em>` : ""}</div>`;
+      <div class="olab core-l" style="${ab(L.C.x, L.C.y + L.rc + 12)}"><b>${esc(s.nome.toUpperCase())}</b><span>coordenador: ${esc(nomeDe(s.dono))} · ${abs} abertas</span>${L.vc ? `<em>${L.vc} com você</em>` : ""}</div>`;
     L.mem.forEach(m => {
-      const cargo = m.h ? (m.c === s.dono ? "dono da sala" : "diretor") : IA[m.c].cargo;
-      h += `<button class="hit ${S.sel === "p:" + m.c ? "sel" : ""}" style="${em(m.x, m.y)};width:${hitD(m.r)}px;height:${hitD(m.r)}px" data-sel="p:${m.c}" aria-label="${esc(nomeDe(m.c))}, ${esc(cargo)}: ${esc(m.l)}"></button>
+      const cargo = m.h ? (m.c === s.dono ? "coordenador da sala" : "diretor") : tipoNome(m.c);
+      h += `<button class="hit ${S.sel === "p:" + m.c ? "sel" : ""}" style="${em(m.x, m.y)};width:${hitD(m.r)}px;height:${hitD(m.r)}px" data-sel="p:${m.c}" aria-label="${esc(nomeDe(m.c))}, ${esc(cargo)}${m.h ? "" : ", " + esc(IA[m.c].cargo)}: ${esc(m.l)}"></button>
         <div class="olab" style="${ab(m.x, m.y + m.r + 8)}"><b>${esc(nomeDe(m.c))}</b><span>${esc(cargo)}</span><span class="st ${m.st}">${m.t ? esc(m.t.id) + " · " : ""}${esc(m.l)}</span></div>`;
     });
     L.port.forEach(p => {
@@ -622,8 +653,8 @@ function montarOverlay() {
     const box = ST.ov.querySelector(".luas"), L = LS();
     L.salas.forEach(o => o.luas.forEach((l, i) => {
       const b = document.createElement("button"), st = statusDe(l.c);
-      b.className = `hit lua ${l.st} ${S.sel === "p:" + l.c ? "sel" : ""}`; b.dataset.sel = "p:" + l.c; b.dataset.nome = `${IA[l.c].nome} · ${st.l}`;
-      b.setAttribute("aria-label", `${IA[l.c].nome}, ${IA[l.c].cargo}, sala ${o.s.nome}: ${st.l}`);
+      b.className = `hit lua ${l.st} ${S.sel === "p:" + l.c ? "sel" : ""}`; b.dataset.sel = "p:" + l.c; b.dataset.nome = `${IA[l.c].nome} · ${l.esp ? "especialista · " : ""}${st.l}`;
+      b.setAttribute("aria-label", `${IA[l.c].nome}, ${tipoNome(l.c)}, ${IA[l.c].cargo}, sala ${o.s.nome}: ${st.l}`);
       box.appendChild(b); ST.movers.push([b, o, i, o.luas.length]);
     }));
   }
@@ -640,7 +671,7 @@ function montarPalco() {
   if (ST.el) return;
   const el = document.createElement("div"); el.className = "stage";
   el.innerHTML = `<canvas aria-hidden="true"></canvas><div class="ov"></div><div class="crumbs"></div><span class="rtag"></span>
-    <div class="legend" aria-hidden="true"><span><i class="lg-vc"></i>halo latão = com você</span><span><i style="border-color:var(--live)"></i>trabalho passando</span><span><i style="border-color:var(--brass);border-top-style:dashed"></i>travado</span><span>brilho = calor da sala</span></div>`;
+    <div class="legend" aria-hidden="true"><span><i class="lg-vc"></i>halo latão = com você</span><span><i style="border-color:var(--live)"></i>passagem de trabalho</span><span><i style="border-color:var(--brass);border-top-style:dashed"></i>travado</span><span><i style="border-color:#B9AEE6;border-top-style:dotted"></i>parecer independente</span><span>lua tracejada = especialista chamado agora</span></div>`;
   ST.el = el; ST.cv = el.querySelector("canvas"); ST.ctx = ST.cv.getContext("2d"); ST.ov = el.querySelector(".ov"); ST.cr = el.querySelector(".crumbs"); ST.rt = el.querySelector(".rtag");
   new ResizeObserver(() => { if (medir()) { montarOverlay(); desenhar(); } }).observe(el);
 }
@@ -685,14 +716,16 @@ function viewMapa() {
     <div class="mrow mem-row"><div class="dep">${dep("e")}</div>
       <button class="mn mem ${algum ? "vivo" : ""} ${S.sel === "m:mem" ? "sel" : ""}" data-node="mem" data-sel="m:mem"><span class="k">company brain</span><b>Memória da ARVEX</b><span class="chips">${MEMORIA.map(m => `<span class="chip" data-sel="m:${m.id}">${esc(m.t)}</span>`).join("")}</span></button>
       <div class="dep">${dep("d")}</div></div>
-    <div class="mrow sede-row"><span class="spacer"></span><button class="mn sede ${algum ? "vivo" : ""}" data-node="sede" data-sel="m:sede"><span class="k">app</span><b>Sede ARVEX</b><span class="sub">a sede roda tudo isso · 6 salas · ${Object.keys(IA).length} funcionários · <span style="color:var(--brass)">${fila().length} com você</span></span></button><span class="spacer"></span></div>
+    <div class="mrow sede-row"><span class="spacer"></span><button class="mn sede ${algum ? "vivo" : ""}" data-node="sede" data-sel="m:sede"><span class="k">app</span><b>Sede ARVEX</b><span class="sub">no centro, o Gerente junta a fila · ${SALAS.length} salas · ${Object.keys(IA).filter(ehBot).length} bots · ${BANCO.reduce((a, b) => a + b[1].length, 0)} especialistas no banco · <span style="color:var(--brass)">${fila().length} com você</span></span></button><span class="spacer"></span></div>
     <p class="mlabel">SALAS · tarefas da semana</p>
     <div class="mrow salas-row">${SALAS.map(s => { const vc = fila().some(f => f.sala === s.id); return `<button class="mn sala ${vivo(s.id) ? "vivo" : vc ? "voce" : ""} ${S.sel === "s:" + s.id ? "sel" : ""}" data-node="s-${s.id}" data-sel="s:${s.id}"><span class="k"><i class="dot" style="--c:${s.cor}"></i>${esc(s.nome)}</span>
       <span class="ts">${nTask(s).map(t => `<span class="${t.trava ? "trv" : t.col === "ok" ? "vc" : ""}">${idTag(t.id, s.id)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.trava ? "espera " + t.trava : esc(t.t)}</span></span>`).join("") || '<span class="t3">ninguém aqui ainda</span>'}</span></button>`; }).join("")}</div>
-    <p class="mlabel">FUNCIONÁRIOS PROATIVOS · rotinas reais</p>
+    <p class="mlabel">BOTS · rotina + memória + canal · toda rotina nasce desligada</p>
     <div class="mrow func-row">${ROTINAS.map(r => { const st = r.quem ? statusDe(r.quem) : null; return `<button class="mn ${r.quem && st.s === "trab" ? "vivo" : ""} ${S.sel === "m:" + r.id ? "sel" : ""}" data-node="${r.id}" data-sel="${r.quem ? "p:" + r.quem : "m:" + r.id}"><span class="k">${r.quem ? av(r.quem) : ""}${esc(r.v)}</span><b>${esc(r.quem ? nomeDe(r.quem) : r.nome)}</b><span class="sub">${esc(r.s)}</span><span class="chip ${r.on ? "" : "off"}">${r.on ? '<span class="pulse" style="animation:none"></span>' : ""}${esc(r.est)}</span></button>`; }).join("")}</div>
     <p class="mlabel">SAÍDAS</p>
     <div class="mrow said-row">${SAIDAS.map(o => { const n = o.id === "o-fila" ? fila().length : o.ids.length; return `<button class="mn ${o.id === "o-fila" && n ? "voce" : ""} ${S.sel === "m:" + o.id ? "sel" : ""}" data-node="${o.id}" data-sel="m:${o.id}"><span class="k">${o.id === "o-fila" ? "decisões" : "entrega"}</span><b>${esc(o.t)}</b><span class="sub mono">${o.id === "o-fila" ? n + " esperando você" : o.ids.join(" · ")}</span></button>`; }).join("")}</div>
+    <p class="mlabel" style="margin-top:28px">BANCO DE ESPECIALISTAS · agentes do AIOX, chamados numa sessão · aparecem na Órbita só enquanto trabalham</p>
+    <div class="banco">${BANCO.map(([n, xs]) => `<div class="tile"><b style="font-weight:500">${esc(n)}</b><span class="chips">${xs.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</span></div>`).join("")}</div>
   </div>`;
 }
 function ligarMapa() {
@@ -718,11 +751,11 @@ function ligarMapa() {
 
 /* ============ OUTRAS TELAS ============ */
 function viewFuncionarios() {
-  return `<div class="page"><div class="hd"><h1>Funcionários</h1><span class="mono">sessões · ${Object.keys(IA).length} de IA + 2 diretores</span></div>
-    <table class="tbl"><thead><tr><th>Funcionário</th><th>Sala</th><th>Agora</th><th>Última atividade</th><th>Ficha</th></tr></thead><tbody>
-    ${[...Object.keys(IA), "VS", "GA"].map(c => { const st = statusDe(c), u = ultimo(c);
-      return `<tr class="lkr" data-sel="p:${c}"><td><span style="display:flex;gap:10px;align-items:center">${av(c)}<span><b style="font-weight:500">${esc(nomeDe(c))}</b><br><span class="t3" style="font-size:12px">${esc(PESSOAS[c] ? PESSOAS[c].cargo : IA[c].cargo)}</span></span></span></td><td>${esc(PESSOAS[c] ? "todas" : sala(IA[c].sala).nome)}</td><td><span class="pill ${st.s}">${esc(st.l)}</span></td>
-      <td><span class="la" style="display:flex;gap:6px;color:var(--tx2);font-size:12px">${u ? act(u.tipo) + esc(u.txt) + ` <span class="mono t3">${quando(u)}</span>` : '<span class="t3">—</span>'}</span></td><td>${IA[c] ? (IA[c].completo ? "completa" : '<span class="tag af">a preencher</span>') : "—"}</td></tr>`; }).join("")}</tbody></table></div>`;
+  return `<div class="page"><div class="hd"><h1>Funcionários</h1><span class="mono">${Object.keys(IA).filter(ehBot).length} bots · ${Object.keys(IA).filter(c => !ehBot(c)).length} especialistas · 2 diretores</span></div>
+    <table class="tbl"><thead><tr><th>Funcionário</th><th>Tipo</th><th>Sala</th><th>Agora</th><th>Última atividade</th><th>Rotina</th></tr></thead><tbody>
+    ${[...Object.keys(IA).sort((a, b) => ehBot(b) - ehBot(a)), "VS", "GA"].map(c => { const st = statusDe(c), u = ultimo(c);
+      return `<tr class="lkr" data-sel="p:${c}"><td><span style="display:flex;gap:10px;align-items:center">${av(c)}<span><b style="font-weight:500">${esc(nomeDe(c))}</b><br><span class="t3" style="font-size:12px">${esc(PESSOAS[c] ? PESSOAS[c].cargo : IA[c].cargo)}</span></span></span></td><td>${PESSOAS[c] ? "diretor" : esc(tipoNome(c))}</td><td>${esc(PESSOAS[c] ? "todas" : IA[c].centro ? "centro" : sala(IA[c].sala).nome)}</td><td><span class="pill ${st.s}">${esc(st.l)}</span></td>
+      <td><span class="la" style="display:flex;gap:6px;color:var(--tx2);font-size:12px">${u ? act(u.tipo) + esc(u.txt) + ` <span class="mono t3">${quando(u)}</span>` : '<span class="t3">—</span>'}</span></td><td>${IA[c] ? (ehBot(c) ? `<span class="pill ${IA[c].on ? "trab" : "sem"}">${IA[c].on ? "ligada" : "desligada"}</span>` : '<span class="t3">sem rotina</span>') : "—"}</td></tr>`; }).join("")}</tbody></table></div>`;
 }
 function viewSemana() {
   const feito = id => T.filter(t => t.id === id).every(t => t.col === "feito");
@@ -761,8 +794,8 @@ function detalhe(sel, insp, voltar) {
   if (tp === "s") {
     const s = sala(id); if (!s) return ""; const dp = diasParada(s);
     return cab(`<i class="dot" style="--c:${s.cor};width:10px;height:10px"></i>`, "sala", esc(s.nome)) + `<div class="det">
-      <dl class="kv"><dt>Dono</dt><dd>${esc(nomeDe(s.dono))}</dd><dt>Progresso</dt><dd class="mono">${Math.round(progSala(s) * 100)}%</dd><dt>Calor</dt><dd>${dp === null ? "sem histórico" : dp ? dp + " dias parada" : "ativa agora"}</dd></dl>
-      <div><h4>Quem está aqui</h4>${s.membros.map(m => { const st = statusDe(m); return `<button class="srow" style="padding:8px 0" data-sel="p:${m}">${av(m)}<span><span class="nm"><b>${esc(nomeDe(m))}</b><span class="mono">${st.t ? esc(st.t.id) : ""}</span></span></span><span class="pill ${st.s}">${esc(st.l)}</span></button>`; }).join("")}</div>
+      <dl class="kv"><dt>Coordenador</dt><dd>${esc(nomeDe(s.dono))}</dd><dt>Progresso</dt><dd class="mono">${Math.round(progSala(s) * 100)}%</dd><dt>Calor</dt><dd>${dp === null ? "sem histórico" : dp ? dp + " dias parada" : "ativa agora"}</dd></dl>
+      <div><h4>Quem está aqui</h4>${membrosDe(s).map(m => { const st = statusDe(m); return `<button class="srow" style="padding:8px 0" data-sel="p:${m}">${av(m)}<span><span class="nm"><b>${esc(nomeDe(m))}</b><span class="mono">${st.t ? esc(st.t.id) : ""}</span></span></span><span class="pill ${st.s}">${esc(st.l)}</span></button>`; }).join("")}</div>
       <div><h4>Tarefas</h4>${T.filter(t => t.sala === id).map(t => `<button class="srow" style="padding:8px 0;grid-template-columns:auto minmax(0,1fr) auto" data-sel="t:${t.k}">${idTag(t.id, t.sala)}<span>${esc(t.t)}</span><span class="mono t3">${t.trava ? "trav." : { afazer: "a fazer", andamento: Math.round((t.prog || .3) * 100) + "%", ok: "você", feito: "feito" }[t.col]}</span></button>`).join("")}</div>
       ${s.humano ? `<div><h4>O que continua 100% humano</h4><p>${esc(s.humano)}</p></div>` : ""}
       ${nivel() !== s.id || pag() !== "agora" ? `<a class="bt" href="#sala-${s.id}">Entrar na sala</a>` : ""}</div>`;
@@ -772,17 +805,22 @@ function detalhe(sel, insp, voltar) {
     if (h) return cab(av(c, "lg"), "diretor", esc(PESSOAS[c].nome)) + `<div class="det"><p>${esc(PESSOAS[c].cargo)}</p><span class="pill ${st.s}">${esc(st.l)}</span>
       ${c === "VS" ? `<div><h4>Esperando você</h4>${fila().map(x => `<button class="srow" style="padding:8px 0;grid-template-columns:auto minmax(0,1fr)" data-sel="${x.task ? "t:" : "q:"}${x.k}">${idTag(x.id, x.sala)}<span>${esc(x.t)}</span></button>`).join("")}</div>` : `<p class="t3">Cargos e áreas a combinar na conversa entre os sócios (docs/organizacao/socios-cargos-rascunho.md).</p>`}
       <div><h4>Atividade</h4>${tl(evs().filter(e => e.quem === c).slice(0, 8))}</div></div>`;
-    const f = IA[c], ga = c === "GE", rot = ROTINAS.find(r => r.quem === c);
+    const f = IA[c], ga = c === "GE", rot = ROTINAS.find(r => r.quem === c), F = ga ? { ...f, ...FICHA_GE } : f, bot = ehBot(c);
+    const lst = (tit, xs) => `<div><h4>${tit}</h4>${xs && xs.length ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : '<span class="tag af">a preencher</span>'}</div>`, cp = v => v ? esc(v) : '<span class="tag af">a preencher</span>';
     const sess = `<div class="det">
       ${st.t ? `<button class="card ${st.t.col === "ok" ? "voce" : ""}" data-sel="t:${st.t.k}" style="cursor:pointer">${idTag(st.t.id, st.t.sala)}<span class="tl">${esc(st.t.t)}</span>${st.t.col === "andamento" ? `<span class="bar" style="width:${Math.round((st.t.prog || .3) * 100)}%"></span>` : ""}</button>` : `<p class="t3">Sem tarefa aberta nesta semana.</p>`}
       <div class="btns"><button class="bt" data-act="pausar" data-c="${c}">${S.pausados.has(c) ? I.play + "Retomar funcionário" : I.pausa + "Pausar funcionário"}</button>${st.t && st.t.col === "andamento" ? `<button class="bt" data-act="assumir" data-k="${st.t.k}">Assumir a tarefa</button>` : ""}</div>
       <div><h4>Linha do tempo da sessão</h4>${tl(evs().filter(e => e.quem === c).slice(0, 12))}</div>
       <div><h4>Entregas ligadas</h4>${(() => { const ent = FEED.filter(e => e.quem === c && e.tipo === "entregou"); return ent.length ? ent.map(e => `<p style="margin:0 0 4px">${act("entregou")} ${esc(e.txt)} <span class="mono t3">${quando(e)}</span></p>`).join("") : '<p class="t3">Nenhuma entrega registrada ainda.</p>'; })()}</div></div>`;
-    const ficha = `<div class="det"><p>${esc(ga ? FICHA_GE.faz : f.faz)}</p><p class="mono t3" style="font-size:12px">fonte: ${esc(f.fonte)}</p>
-      ${ga ? `<div><h4>No dia a dia, entrega</h4><ul>${FICHA_GE.entrega.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>Pedidos prontos</h4><ul>${FICHA_GE.pedidos.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>O que nunca faz sozinho</h4><ul>${FICHA_GE.nunca.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
-      <dl class="kv">${ga ? "" : `<dt>Entrega</dt><dd><span class="tag af">a preencher</span></dd><dt>Pedidos</dt><dd><span class="tag af">a preencher</span></dd><dt>Nunca sozinho</dt><dd><span class="tag af">a preencher</span></dd>`}
-        <dt>Rotina</dt><dd>${ga ? esc(FICHA_GE.rotina) : rot ? esc(rot.s + " · " + rot.est) : '<span class="tag af">a preencher</span>'}</dd><dt>Modelo</dt><dd>${ga ? esc(FICHA_GE.modelo) : '<span class="tag af">a preencher</span>'}</dd><dt>Custo</dt><dd><span class="tag af">a preencher</span></dd><dt>Status</dt><dd>${ga ? esc(FICHA_GE.estado) : f.estado || "desenho, não testado"}</dd></dl></div>`;
-    return cab(av(c, "lg"), `funcionário de IA · ${esc(sala(f.sala).nome)}`, `${esc(f.nome)} · ${esc(f.cargo)}`) + `<span class="pill ${st.s}" style="margin-bottom:4px">${esc(st.l)}</span>
+    const ficha = bot ? `<div class="det"><p>${esc(F.faz)}</p><p class="mono t3" style="font-size:12px">fonte: ${esc(f.fonte)}</p>
+      ${lst("No dia a dia, entrega", F.entrega)}${lst("Pedidos prontos", F.pedidos)}${lst("O que nunca faz sozinho", F.nunca)}
+      <dl class="kv"><dt>Rotina</dt><dd>${cp(F.rotina)}<br><span class="pill ${f.on ? "trab" : "sem"}" style="margin-top:6px">${f.on ? "ligada" : "desligada"}</span> <button class="bt" data-act="rotina" data-c="${c}" style="margin-top:6px">${f.on ? "Desligar rotina" : "Ligar rotina"}</button></dd>
+        <dt>Canal</dt><dd>${cp(F.canal)}</dd><dt>Memória</dt><dd>${cp(F.memoria)}</dd><dt>Modelo</dt><dd>${cp(F.modelo)}</dd><dt>Custo</dt><dd>${cp(F.custo)}</dd>${f.cliente ? `<dt>Cliente</dt><dd>${esc(f.cliente)}</dd>` : ""}<dt>Status</dt><dd>${esc(F.estado || "desenho, não testado")}</dd></dl>
+      <p class="t3" style="font-size:12px;margin:0">Funcionário = rotina + memória + canal. Toda rotina nasce desligada; só um diretor liga.</p></div>`
+      : `<div class="det"><p>${esc(f.faz)}</p><p class="mono t3" style="font-size:12px">fonte: ${esc(f.fonte)}</p>
+      <dl class="kv"><dt>Tipo</dt><dd>especialista do AIOX · chamado numa sessão</dd><dt>Na Órbita</dt><dd>só enquanto trabalha (lua tracejada)</dd><dt>Rotina</dt><dd>não tem: sem rotina, é ferramenta</dd></dl>
+      <p class="t3" style="font-size:12px;margin:0">Vira bot quando ganhar rotina, memória e canal, no molde docs/organizacao/_moldes/ficha.md.</p></div>`;
+    return cab(av(c, "lg"), `${tipoNome(c)} · ${ga ? "centro da sede" : esc(sala(f.sala).nome)}`, `${esc(f.nome)} · ${esc(f.cargo)}`) + `<span class="pill ${st.s}" style="margin-bottom:4px">${esc(st.l)}</span>
       <div class="tabs" role="tablist"><button role="tab" data-aba="sessao" aria-selected="${S.aba === "sessao"}">Sessão</button><button role="tab" data-aba="ficha" aria-selected="${S.aba === "ficha"}">Ficha</button></div>${S.aba === "ficha" ? ficha : sess}`;
   }
   if (tp === "m") {
@@ -791,7 +829,7 @@ function detalhe(sel, insp, voltar) {
     if (id === "sede") return cab("", "app", "Sede ARVEX") + `<div class="det"><p>O lugar onde a empresa trabalha: 6 salas, ${Object.keys(IA).length} funcionários de IA e 2 diretores. Este modelo é a referência da fatia 1a da spec.</p></div>`;
     if (mem) return cab("", "memória · fonte real", esc(mem.t)) + `<div class="det"><p>${esc(mem.d)}</p><p class="mono t3">${esc(mem.f)}</p></div>`;
     if (dep) return cab("", "depósito de dados", esc(dep.t)) + `<div class="det"><p>${esc(dep.s)}</p></div>`;
-    if (rot) return cab("", "funcionário proativo · " + esc(rot.v), esc(rot.nome || nomeDe(rot.quem))) + `<div class="det"><p>${esc(rot.s)}</p><span class="pill ${rot.on ? "trab" : "sem"}">${esc(rot.est)}</span></div>`;
+    if (rot) return cab("", "bot · " + esc(rot.v), esc(rot.nome || nomeDe(rot.quem))) + `<div class="det"><p>${esc(rot.s)}</p><span class="pill ${rot.on ? "trab" : "sem"}">${esc(rot.est)}</span></div>`;
     if (sai) return cab("", "saída", esc(sai.t)) + `<div class="det">${sai.id === "o-fila" ? fila().map(x => `<button class="srow" style="padding:8px 0;grid-template-columns:auto minmax(0,1fr)" data-sel="${x.task ? "t:" : "q:"}${x.k}">${idTag(x.id, x.sala)}<span>${esc(x.t)}</span></button>`).join("") : sai.ids.map(i => { const t = T.find(x => x.id === i); return `<button class="srow" style="padding:8px 0;grid-template-columns:auto minmax(0,1fr) auto" data-sel="t:${t.k}">${idTag(i, t.sala)}<span>${esc(t.t)}</span><span class="t3">→</span></button>`; }).join("")}</div>`;
     if (id === "e-pub") return cab("", "entrada", "Clientes e público") + `<div class="det"><p>Leads, alunos e seguidores entram pelo CRM e pelo Instagram. Sem dados pessoais neste modelo.</p></div>`;
   }
@@ -871,6 +909,7 @@ document.addEventListener("click", e => {
     else if (act === "pmenu") S.pmenu = !S.pmenu;
     else if (act === "pausar") { const c = a.dataset.c; S.pausados.has(c) ? S.pausados.delete(c) : S.pausados.add(c); evento({ quem: "VS", sala: IA[c].sala, txt: `${S.pausados.has(c) ? "pausou" : "retomou"} ${IA[c].nome}`, tipo: "pensou", voce: true }); }
     else if (act === "assumir") { const t = T.find(x => x.k === k); S.assumidos.add(k); evento({ quem: "VS", sala: t.sala, k, txt: `assumiu ${t.id}: o funcionário fica aguardando`, tipo: "pensou", voce: true }); if (IA[t.quem]) S.pausados.add(t.quem); toast("Você assumiu a tarefa"); }
+    else if (act === "rotina") { const c = a.dataset.c; IA[c].on = !IA[c].on; evento({ quem: "VS", sala: IA[c].sala, txt: `${IA[c].on ? "ligou" : "desligou"} a rotina de ${IA[c].nome}`, tipo: "pensou", voce: true }); toast(IA[c].on ? "Rotina ligada (no sistema real: só diretor, com registro)" : "Rotina desligada"); }
     else if (act === "ao-vivo") S.replay = null;
     else if (act === "olista") S.lista = a.dataset.v === "1";
     else if (act === "replay") return;

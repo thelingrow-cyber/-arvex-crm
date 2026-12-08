@@ -1,0 +1,92 @@
+# Mapa da organização ARVEX (modelo do Alan)
+
+> Criado em 08/12/2026 a partir do pedido do Vitor: "pode implementar da forma que ele recomenda".
+> Base: `docs/aprendizados-ia/engenharia-reversa-organizacao-alan.md`. Este mapa é o **cadastro inicial da sede** (emenda-04).
+> Moldes: `_moldes/ficha.md` (funcionário) e `_moldes/time.md` (sala). Status honesto em tudo: **existente** ou **desenho, não testado**.
+
+## 1. Os quatro níveis
+
+```
+DIRETORES: Vitor e Gabriel. Nada é enviado, publicado, pago ou apagado sem o sim de um deles.
+ │
+ ├── GERENTE (centro da Órbita): junta o que todas as salas esperam de vocês numa fila só, com aprovação em lote
+ │
+ ├── COORDENADOR de cada sala = o dono humano dela
+ │     └── BOTS da sala: rotina + memória + canal, cada um com ficha
+ │     └── ESPECIALISTAS (agentes do AIOX): chamados numa sessão; aparecem na Órbita só enquanto trabalham
+ │     └── AUDITORES: dão parecer independente, fora da linha de produção
+ │
+ └── RH (fora da árvore): só depois de 3 times rodando
+```
+
+**Funcionário de IA = rotina + memória + canal.** Quem não tem rotina é especialista e fica no banco.
+
+## 2. Salas
+
+As salas são cadastro (emenda-03): criar, renomear ou arquivar uma sala leva minutos.
+
+| Sala | Coordenador | O que continua 100% humano | Status do time |
+|---|---|---|---|
+| Oferta | Vitor | decidir porta de entrada, preço e garantia (OF-01) | desenho |
+| Comercial | Gabriel (proposto) | conduzir a call, negociar fora da faixa e prometer o que não está na ficha da oferta | desenho · **próximo time** |
+| Marketing | Vitor | gravar; aprovar roteiro, texto de disparo e post | **existente** (máquina de conteúdo) |
+| Entrega | Vitor | combinar escopo e contrapartida com o cliente | existente em parte (edição) |
+| Financeiro | Gabriel (proposto) | pagar e cobrar | desenho |
+| Organização | Vitor | abrir e fechar a semana; cargos dos sócios | existente em parte |
+
+O papel do Gabriel nas salas depende da conversa entre os sócios (`socios-cargos-rascunho.md`).
+
+## 3. Bots (rotina + memória + canal)
+
+| Bot | Sala | Faz | Rotina | Canal | Memória | Status |
+|---|---|---|---|---|---|---|
+| **Gerente** | centro | junta a fila do seu OK de todas as salas | 8h todo dia · **desligada** | WhatsApp "Você" | `docs/organizacao/gerente/filas/` | existente · em prévia |
+| **Maestro** | Marketing | ponte da máquina de conteúdo: aprova roteiro ("ok"), sobe vídeo ("pode"), agenda no Instagram, puxa vídeo novo do Drive e monta | a cada 30 s (WhatsApp) e 2 min (Drive) · **ligada** | WhatsApp "Você" + Drive | `maestro.log`, `docs/conteudo/maquina/` | existente |
+| **Radar** | Marketing | coleta reels dos concorrentes, ganchos e virais do dia | diária · **desligada desde 01/12** | painel radar-vs.vercel.app | `docs/conteudo/maquina/05-Concorrentes`, `07-Radar` | existente |
+| **Revisor** | Marketing (auditor) | confere o roteiro antes de chegar ao Vitor (até 2 voltas) | junto do roteiro da manhã · desligada | — (devolve ao Maestro) | `docs/conteudo/maquina/_paginas/revisor.md` | existente |
+| **Rui** (editor de vídeo) | Entrega | recebe o bruto do cliente, corta, monta no molde e entrega pronto | sob demanda · ligada | Drive Carros/Crus → Prontos | `tools/video-recut`, `docs/clientes/` | existente |
+| **Disparo** | Marketing | envia texto aprovado nos grupos, 4–9 s entre grupos, pula o OFICIAL | por campanha, **só com o texto exato aprovado** | grupos de WhatsApp (Evolution) | logs de disparo | existente · hoje trabalha para a **Cindy** (cliente) |
+| **Ester** (suporte ao cliente) | Entrega | responde o cliente como assistente do Vitor e passa para um diretor o que não resolve | quando o cliente escreve | WhatsApp do Vitor | a preencher | **desenho** (hoje feito numa sessão) |
+
+Campos que faltam (pedidos prontos, nunca faz sozinho, modelo e custo) entram em cada ficha seguindo `_moldes/ficha.md`, a partir das fontes. A ficha do Gerente já está completa.
+
+**Instalados em clientes** (aparecem no cartão do cliente, SA-15): Disparo (Cindy); Carol, a SDR da Cindy no n8n (status a verificar).
+
+## 4. Banco de especialistas (AIOX, chamados numa sessão)
+
+Ficam na aba **Estrutura**, por sala. Na Órbita, aparecem só enquanto uma sessão os usa.
+
+| Sala | Especialistas |
+|---|---|
+| Oferta | offer-strategist (Grand), pricing-analyst (Costa) |
+| Comercial | sales-director (Blake), proposal-writer (Quill), closer-coach (Wolf), sdr-playbook-manager (Cady), cso |
+| Marketing | marketing-director, cmo, copy-chief (Halbert), social-content-strategist (Nina), media-buyer, email-crm-marketer, analytics-tracker · conteúdo: roteirista (Téo), pauteiro (Caio), analista-referencias (Bia) · branding: brand-director, identity-keeper, positioning-strategist · **web design (10):** creative-director, web-designer, frontend-developer, copywriter, brand-strategist, ux-researcher, cro-analyst, seo-specialist, motion-designer, storytelling-expert |
+| Entrega | editor-video (base do Rui) |
+| Financeiro | cfo, controller (Ledger) |
+| Organização | coo-orchestrator · research: deep-researcher, competitive-intel, evidence-auditor (auditor) |
+| sem sala (candidata: **Tecnologia**) | AIOX: dev, qa, architect, pm, po, sm, analyst, data-engineer, ux-design-expert, devops · security: appsec-auditor, opsec-guardian |
+
+Ficam **fora da sede**: Karen (vida pessoal) e os clones de pensadores (são consulta, não trabalho).
+
+## 5. Ligações (três tipos, como no organograma dele)
+
+| Tipo | Na Órbita | Exemplos |
+|---|---|---|
+| **Coordenação** | linha fina do dono da sala para cada membro | Vitor → Maestro, Rui |
+| **Passagem de trabalho** | linha com partículas; tracejada em latão quando trava | Oferta → Comercial (OF-14 espera OF-01); Maestro → Rui |
+| **Parecer independente** | pontilhado fino, fora da linha | Revisor → roteiros da máquina |
+
+## 6. Próximos passos, na ordem dele
+
+1. **Feito:** moldes, mapa, Gerente no centro (protótipo), fila única (Gerente em prévia).
+2. **Próximo time: Comercial da implementação** (proposta, follow-up, demonstração da operação). Começa depois da **OF-01** (oferta decidida). Cada função ganha ficha e capítulo no molde `time.md`; nasce como desenho e só vira bot com rotina, memória e canal.
+3. **Heurísticas com trava:** o Gerente decide pequenas coisas lendo `docs/aprendizados-ia/heuristicas-vitor.md`. Enviar, publicar e gastar continuam no "pode".
+4. **RH:** só com 3 times rodando. Avalia a cada 2 semanas e desliga sem apagar.
+
+**Não copiar agora:** voz e palavra de ativação, centenas de funcionários, troca de plataforma de bots, clones de copywriters, benchmark contra bots de fora.
+
+## 7. O que depende do Vitor
+
+- Gabriel como coordenador de Comercial e Financeiro (conversa dos sócios).
+- Criar a sala **Tecnologia**? (hoje os agentes de desenvolvimento e segurança ficam sem sala)
+- Ester (suporte) na Entrega ou numa sala própria de Suporte.

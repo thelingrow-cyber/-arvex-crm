@@ -2,7 +2,7 @@
 
 **Status:** Em andamento · **Prioridade:** Alta · **Owner:** Vitor e Gabriel (diretores)
 **Criado:** 07/12/2026 por @pm (Morgan)
-**Fonte:** `docs/stories/sistema-arvex/spec/spec.md` v4 (aprovada, nota 4,0) · plano `spec/implementation.yaml` (aprovado em 07/12) · [emenda-01](../stories/sistema-arvex/spec/emenda-01-visual-v4.md) (visual v4) · [emenda-02](../stories/sistema-arvex/spec/emenda-02-reaproveitamento.md) (reaproveitamento e ordem) · [emenda-03](../stories/sistema-arvex/spec/emenda-03-salas-como-dado.md) (salas e funcionários como cadastro)
+**Fonte:** `docs/stories/sistema-arvex/spec/spec.md` v4 (aprovada, nota 4,0) · plano `spec/implementation.yaml` (aprovado em 07/12) · [emenda-01](../stories/sistema-arvex/spec/emenda-01-visual-v4.md) (visual v4) · [emenda-02](../stories/sistema-arvex/spec/emenda-02-reaproveitamento.md) (reaproveitamento e ordem) · [emenda-03](../stories/sistema-arvex/spec/emenda-03-salas-como-dado.md) (salas e funcionários como cadastro) · [emenda-04](../stories/sistema-arvex/spec/emenda-04-modelo-alan.md) (modelo do Alan: bots, especialistas, Gerente no centro)
 **Referência visual:** `docs/stories/sistema-arvex/prototipo-v4/`
 
 ---
