@@ -36,6 +36,9 @@ URL = os.environ.get("SEDE_SUPABASE_URL", "https://sgeoikzyahhdrncesbpn.supabase
 CHAVE_PUBLICAVEL = "sb_publishable_awL7tcTl7HMzkvHqYihHKA_JZwO_CKI"   # a mesma do app e do CRM (pública por natureza)
 MAX_ITENS = 7                                                        # regra da ficha do Gerente: no máximo 7 por fila
 JANELA = 60                                                          # lembrete só até 60 dias de atraso; mais velho vai para revisão
+# RECOMEÇO (decisão do Vitor, 08/12/2026): o que venceu até o marco fica arquivado e sai da cobrança; daqui em diante.
+# Nada muda no financeiro do CRM: para voltar atrás, troque a data (ou SEDE_COBRANCA_MARCO=AAAA-MM-DD).
+MARCO = os.environ.get("SEDE_COBRANCA_MARCO", "2026-12-08")
 ROTULOS = {"loja", "otica", "ótica", "oticas", "óticas", "financeiro", "comercial", "studio", "cliente", "empresa", "dr", "dra"}
 
 
@@ -55,6 +58,12 @@ def primeiro_nome(cliente: str) -> str:
         return ""
     w = re.sub(r"[^A-Za-zÀ-ÿ]", "", p[0])
     return w.capitalize() if len(w) >= 2 and w.lower() not in ROTULOS else ""
+
+
+def depois_do_marco(parcelas: list[dict], marco: str | None = None) -> list[dict]:
+    """Recomeço: só entra o que vence DEPOIS do marco; o que venceu até ele está arquivado."""
+    m = marco or MARCO
+    return [p for p in parcelas if str(p["vencimento"])[:10] > m]
 
 
 def agrupar(parcelas: list[dict]) -> list[dict]:
@@ -127,7 +136,11 @@ def ler() -> list[dict]:
 
 
 def rodar(aplicar: bool) -> None:
-    parcelas = ler()
+    todas = ler()
+    parcelas = depois_do_marco(todas)
+    arquivadas = len(todas) - len(parcelas)
+    if arquivadas:
+        print(f"recomeço: {arquivadas} parcelas vencidas até {data_br(MARCO)}/{MARCO[:4]} estão arquivadas (fora da cobrança; nada mudou no CRM)")
     vendas = agrupar(parcelas)
     r = resumo(parcelas)
     print(f"{r['vencidas']} parcelas vencidas ({reais(r['valor_vencido'])}) · {r['a_vencer']} vencem em até 3 dias · "
@@ -192,6 +205,7 @@ def _teste() -> int:
     ok([x["venda_id"] for x in velhas] == ["e"], "atraso acima de 60 dias vai para revisão, não para lembrete")
     ok([x["venda_id"] for x in dup] == ["d"], "venda repetida (mesmo cliente sem acento/caixa, valor e datas) vira possível duplicada")
     ok({x["venda_id"] for x in c} == {"a", "b", "c"}, "o resto vai para cobrança")
+    ok([p["venda_id"] for p in depois_do_marco(P, "2026-12-08")] == ["b"], "recomeço: o que venceu até o marco fica arquivado; só entra o que vence depois")
     print("\ntudo verde" if not falhas else f"\n{falhas} FALHA(S)")
     return 1 if falhas else 0
 
