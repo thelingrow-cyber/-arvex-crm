@@ -14,6 +14,10 @@
 
 3 contas · 4 vínculos de diretor · toda tarefa com conta · nenhuma tarefa sumida · `atualizado_em` intacto · Gabriel vê CD, LG, MP, OF, PS e VZ · quantas tarefas da ARVEX ficam sem sala.
 
+## Como gravar
+
+No terminal desta sessão do Claude Code: `! powershell -ExecutionPolicy Bypass -File supabase/aplicar/gravar-fatia0.ps1`. Sem variáveis `SEDE_*`, o script acha Vitor e Gabriel pelo nome de exibição no CRM.
+
 ## Diretores
 
 Entram por id do login (`SEDE_VITOR`, `SEDE_GABRIEL`), nunca por e-mail no repositório. Coordenadores: Gabriel em Comercial e Financeiro; Vitor nas demais.
