@@ -186,7 +186,7 @@ test("empresas: troca no menu e vê a sede de cada uma, na mesma tela", async ({
   await expect(page.locator(".frase")).toContainText("Produto segura Comercial");
 });test("Comercial ao vivo (demo): o agente conversa sozinho; a equipe assume, responde e move o card", async ({ page }) => {
   await page.goto("/sede/?demo=1#/conta/cindy/sala/comercial/ao-vivo");
-  await expect(page.locator(".vivo .vcol")).toHaveCount(9);
+  await expect(page.locator(".salavivo .vcol")).toHaveCount(9);
   await expect(page.locator(".top .crumb")).toContainText("Comercial / Ao vivo");
   // a operação anda sozinha: chega mensagem nova sem ninguém clicar
   const antes = await page.locator(".vivo-conv .bal").count();

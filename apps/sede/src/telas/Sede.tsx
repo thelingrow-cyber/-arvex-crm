@@ -364,10 +364,14 @@ function Mapa({ ctx }: { ctx: Ctx }) {
   const banco = grupos.map(g => ({ ...g, xs: esp.filter(f => (f.sala_id ?? "") === g.id) })).filter(g => g.xs.length);
   const idx = useMemo(() => porCodigo(d.tarefas), [d.tarefas]);
   const nTask = (s: SalaM) => d.tarefas.filter(t => t.sala_id === s.id && aberta(t)).slice(0, 4);
-  const feitosSemana = d.tarefas.filter(t => t.status === "feito" && Date.now() - Date.parse(t.atualizado_em) < 7 * 86_400_000);
   const vivo = (s: SalaM) => s.c.fazendo > 0;
   const stF = (f: Funcionario) => stDe(f, d.rotinas, d.eventos).st;
   const nomeSala = (id: string) => modelo.salas.find(s => s.id === id)?.nome ?? "?";
+  const diretores = d.membros.filter(m => m.papel === "diretor");
+  const mem = conta.tipo === "arvex" ? MEMORIA_ARVEX : null;   // a memória da ARVEX é a do protótipo; as outras empresas ainda não têm a sua mapeada
+  // saídas = o que cada sala está entregando nesta semana (feito ou em andamento), como no protótipo; + a fila do OK
+  const saidas = modelo.salas.map(s => ({ s, ts: d.tarefas.filter(t => t.sala_id === s.id && (t.status === "fazendo" || (t.status === "feito" && Date.now() - Date.parse(t.atualizado_em) < 7 * 86_400_000))) }))
+    .filter(x => x.ts.length).sort((a, b) => b.ts.length - a.ts.length).slice(0, 3);
   useLayoutEffect(() => {   // as linhas do organograma (como ligarMapa no protótipo)
     const m = ref.current, sv = svg.current; if (!m || !sv) return;
     const desenhar = () => {
@@ -376,8 +380,15 @@ function Mapa({ ctx }: { ctx: Ctx }) {
       const box = (id: string) => { const el = m.querySelector<HTMLElement>(`[data-node="${id}"]`); if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left - R.left, y: r.top - R.top, w: r.width, h: r.height }; };
       const V = (a: string, b: string, cls = "") => { const A = box(a), B = box(b); if (!A || !B) return ""; const x1 = A.x + A.w / 2, y1 = A.y + A.h, x2 = B.x + B.w / 2, y2 = B.y, dy = (y2 - y1) / 2; return `<path class="lk ${cls}" d="M${x1},${y1} C${x1},${y1 + dy} ${x2},${y2 - dy} ${x2},${y2}"/>`; };
       const Arc = (a: string, b: string, cls: string) => { const A = box(a), B = box(b); if (!A || !B) return ""; const x1 = A.x + A.w / 2, x2 = B.x + B.w / 2, y = Math.max(A.y + A.h, B.y + B.h); return `<path class="lk ${cls}" d="M${x1},${A.y + A.h} C${x1},${y + 26} ${x2},${y + 26} ${x2},${B.y + B.h}"/>`; };
+      const Hz = (a: string, b: string) => { const A = box(a), B = box(b); if (!A || !B) return ""; const esq = A.x < B.x; const x1 = esq ? A.x + A.w : A.x, y1 = A.y + A.h / 2, x2 = esq ? B.x : B.x + B.w, y2 = B.y + B.h / 2, dx = (x2 - x1) / 2; return `<path class="lk" d="M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}"/>`; };
+      const algum = modelo.salas.some(vivo);
       let h = "";
+      const entradas = [...diretores.map(p => "e-" + p.id), "e-pub"];
+      entradas.forEach(e => h += V(e, mem ? "mem" : "sede", algum && e === "e-" + d.eu ? "on" : ""));
+      if (mem) { DEPOSITOS_ARVEX.forEach(x => h += Hz(x.id, "mem")); h += V("mem", "sede", algum ? "flui" : "on"); }
       modelo.salas.forEach(s => h += V("sede", "s-" + s.id, vivo(s) ? "flui" : ""));
+      // como no protótipo: a entrega sai do bot da sala (o que tem rotina ligada ou está trabalhando), não da sala
+      saidas.forEach(x => { const f = bots.find(b => b.sala_id === x.s.id && !b.centro && (stF(b) !== "sem" || d.rotinas.some(r => r.funcionario_id === b.id && r.ligada))); if (f) h += V("f-" + f.id, "o-" + x.s.id, stF(f) === "trab" ? "flui" : ""); });
       modelo.passagens.forEach(p => h += Arc("s-" + p.de, "s-" + p.para, "trava"));
       // só quem está ligado ou trabalhando ganha linha até a sala (o resto fica limpo, sem teia)
       bots.forEach(f => { const st = stF(f), on = d.rotinas.some(r => r.funcionario_id === f.id && r.ligada); if (f.sala_id && !f.centro && (on || st !== "sem")) h += V("s-" + f.sala_id, "f-" + f.id, st === "trab" ? "flui" : "on"); });
@@ -391,9 +402,24 @@ function Mapa({ ctx }: { ctx: Ctx }) {
   return (
     <div className="mapa" id="mapa" ref={ref}><svg className="links" ref={svg} aria-hidden="true" />
       <div className="hd" style={{ position: "relative", zIndex: 1, marginBottom: 22 }}><h1>Estrutura</h1><span className="mono">como {conta.nome} funciona · de cima para baixo · as linhas mostram o trabalho passando</span></div>
+      <p className="mlabel">ENTRADAS</p>
+      <div className="mrow ent" style={{ gridTemplateColumns: `1fr repeat(${diretores.length + 1}, minmax(0,200px)) 1fr` }}><span className="spacer" />
+        {diretores.map(p => (
+          <div key={p.id} className={`mn ${p.id === d.eu && ctx.fila.length ? "voce" : ""}`} data-node={"e-" + p.id}>
+            <span className="k"><Av nome={p.nome} humano st={p.id === d.eu ? (ctx.fila.length ? "voce" : "trab") : "sem"} />{p.id === d.eu ? "Você" : "Sócio"}</span><span className="sub">{p.nome} · diretor</span>
+          </div>))}
+        <div className="mn" data-node="e-pub"><span className="k">Clientes e público</span><span className="sub">{conta.tipo === "arvex" ? "leads, clientes, seguidores" : "leads e alunos"}</span></div>
+        <span className="spacer" /></div>
+      {mem && <>
+        <p className="mlabel">MEMÓRIA · tudo consulta antes de agir</p>
+        <div className="mrow mem-row">
+          <div className="dep">{DEPOSITOS_ARVEX.filter(x => x.lado === "e").map(x => <div key={x.id} className="mn" data-node={x.id}><span className="k">depósito</span><b>{x.t}</b><span className="sub">{x.s}</span></div>)}</div>
+          <div className={`mn mem ${modelo.salas.some(vivo) ? "vivo" : ""}`} data-node="mem"><span className="k">company brain</span><b>Memória da ARVEX</b><span className="chips">{mem.map(m => <span key={m.t} className="chip" title={m.f}>{m.t}</span>)}</span></div>
+          <div className="dep">{DEPOSITOS_ARVEX.filter(x => x.lado === "d").map(x => <div key={x.id} className="mn" data-node={x.id}><span className="k">depósito</span><b>{x.t}</b><span className="sub">{x.s}</span></div>)}</div>
+        </div></>}
       <div className="mrow sede-row"><span className="spacer" />
         <button className={`mn sede ${modelo.salas.some(vivo) ? "vivo" : ""}`} data-node="sede" onClick={() => modelo.centro && ctx.setSel("f:" + modelo.centro.id)}>
-          <span className="k">empresa</span><b>{conta.nome}</b>
+          <span className="k">app</span><b>{conta.nome}</b>
           <span className="sub">{modelo.centro ? `no centro, o ${modelo.centro.nome} junta a fila · ` : ""}{modelo.salas.length} salas · {bots.length} funcionários · {esp.length} especialistas no banco · <span style={{ color: "var(--brass)" }}>{modelo.decisoes} com você</span></span>
         </button><span className="spacer" /></div>
       <p className="mlabel">SALAS · tarefas da semana</p>
@@ -406,7 +432,7 @@ function Mapa({ ctx }: { ctx: Ctx }) {
               : <span className="t3">nada aberto</span>}</span>
           </button>))}
       </div>
-      <p className="mlabel">FUNCIONÁRIOS · rotina + memória + canal · toda rotina nasce desligada</p>
+      <p className="mlabel">BOTS · rotina + memória + canal · toda rotina nasce desligada</p>
       <div className="mrow func-row">
         {bots.map(f => { const st = stF(f); const ligada = d.rotinas.some(r => r.funcionario_id === f.id && r.ligada); return (
           <button key={f.id} className={`mn ${st === "trab" ? "vivo" : st === "voce" ? "voce" : ""} ${ctx.sel === "f:" + f.id ? "sel" : ""}`} data-node={"f-" + f.id} onClick={() => ctx.setSel("f:" + f.id)}>
@@ -417,10 +443,9 @@ function Mapa({ ctx }: { ctx: Ctx }) {
       </div>
       <p className="mlabel">SAÍDAS</p>
       <div className="mrow said-row">
-        <a className={`mn ${ctx.fila.length ? "voce" : ""}`} data-node="o-fila" href={`${ctx.base}/mesa`}><span className="k">decisões</span><b>Fila do OK</b><span className="sub mono">{ctx.fila.length} esperando você</span></a>
-        <a className="mn" data-node="o-feito" href={`${ctx.base}/mesa`}><span className="k">entrega</span><b>Feito na semana</b><span className="sub mono">{feitosSemana.slice(0, 4).map(t => t.codigo).join(" · ") || "nada ainda"}</span></a>
-        <div className="mn" data-node="o-trava"><span className="k">travas</span><b>Passagens travadas</b><span className="sub mono">{modelo.passagens.map(p => `${nomeSala(p.de)} → ${nomeSala(p.para)}`).join(" · ") || "nenhuma"}</span></div>
-        <a className="mn" data-node="o-semana" href={`${ctx.base}/semana`}><span className="k">ritual</span><b>Semana</b><span className="sub mono">{d.semanas[0] ? `${d.semanas[0].status} · ${d.semanas[0].inicio.split("-").reverse().slice(0, 2).join("/")}` : "não aberta"}</span></a>
+        {saidas.map(x => (
+          <button key={x.s.id} className="mn" data-node={"o-" + x.s.id} onClick={() => ctx.setSel("s:" + x.s.id)}><span className="k">entrega</span><b>{x.s.nome}</b><span className="sub mono">{x.ts.slice(0, 4).map(t => t.codigo).join(" · ")}</span></button>))}
+        <a className={`mn ${ctx.fila.length ? "voce" : ""}`} data-node="o-fila" href={`${ctx.base}/mesa`} style={{ gridColumn: 4 }}><span className="k">decisões</span><b>Fila do OK</b><span className="sub mono">{ctx.fila.length} esperando você</span></a>
       </div>
       {banco.length > 0 && <>
         <p className="mlabel" style={{ marginTop: 28 }}>BANCO DE ESPECIALISTAS · chamados numa sessão · aparecem na Órbita só enquanto trabalham</p>
@@ -431,6 +456,21 @@ function Mapa({ ctx }: { ctx: Ctx }) {
     </div>
   );
 }
+
+const MEMORIA_ARVEX = [
+  { t: "Brand book v2", f: "docs/ecossistema/brand-book-marca-pessoal.md" },
+  { t: "Oferta", f: "docs/ecossistema/oferta-v1-catalogo-instalacao.md" },
+  { t: "Leads, vendas e Projetos", f: "Supabase (a própria sede)" },
+  { t: "Fichas dos funcionários", f: "docs/organizacao/*/ficha.md" },
+  { t: "Banco de pautas", f: "docs/conteudo/banco-pautas/" },
+  { t: "Voz do Vitor", f: "squads/conteudo/voz.md" },
+];
+const DEPOSITOS_ARVEX = [
+  { id: "d-supa", t: "Supabase", s: "sede, leads, vendas, CS", lado: "e" },
+  { id: "d-drive", t: "Google Drive", s: "Carros/Crus e Prontos", lado: "e" },
+  { id: "d-zernio", t: "Zernio", s: "Instagram: posts e placar", lado: "d" },
+  { id: "d-repo", t: "Repositório", s: "docs, squads, ferramentas", lado: "d" },
+];
 
 /* ============ FUNCIONÁRIOS (tabela) ============ */
 function Funcionarios({ ctx }: { ctx: Ctx }) {

@@ -71,7 +71,7 @@ export default function AoVivo({ conta }: { conta: Conta }) {
   ].sort((a, b) => b.em.localeCompare(a.em)).slice(0, 14);
 
   return (
-    <div className="vivo">
+    <div className="salavivo">
       <div className="vivo-top">
         <div className="hd"><h1>Comercial ao vivo</h1><span className="mono">{emDemo ? "demonstração · " : ""}os agentes trabalham, você acompanha · se quiser, se mete</span></div>
         <span className="sp" />
