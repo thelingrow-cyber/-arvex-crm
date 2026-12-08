@@ -4,11 +4,11 @@ import { test, expect, type Page } from "@playwright/test";
 const SEDE = "/sede/?demo=1#/conta/arvex";
 const largo = (p: Page) => (p.viewportSize()?.width ?? 0) > 900;
 
-test("recepção: saudação e frase de estado do modelo fixo (AC-17), com o Maestro esperando seu OK", async ({ page }) => {
+test("recepção: saudação e frase de estado do modelo fixo (AC-17), com o número da fila do OK", async ({ page }) => {
   await page.goto(SEDE);
   await expect(page.locator(".saud")).toContainText("Vitor.");
-  await expect(page.locator(".frase")).toHaveText("A casa está esperando 1 decisão sua. A sala Oferta está parada há 54 dias.");
-  await expect(page.locator(".stage .olab.core-l em")).toHaveText("1 decisão com você");
+  await expect(page.locator(".frase")).toHaveText("A casa está esperando 3 decisões suas. A sala Oferta está parada há 54 dias.");
+  await expect(page.locator(".stage .olab.core-l em")).toHaveText("3 decisões com você");
 });
 
 test("Órbita: 6 salas clicáveis, alvo ≥ 44 px, Gerente no centro (AC-19)", async ({ page }) => {
@@ -97,4 +97,39 @@ test("Estrutura (SA-6): bots por sala, banco de especialistas e link para a fich
   await expect(mkt.locator("details.banco .linha-f", { hasText: "Téo" })).toContainText("trabalhando");
   await mkt.locator(".linha-f", { hasText: "Revisor" }).click();
   await expect(page).toHaveURL(/\/ficha\/revisor$/);
+});
+test("fila do OK (AC-6): aprova em lote e a frase acompanha", async ({ page }) => {
+  await page.goto(SEDE);
+  const balcao = page.locator(".balcao");
+  await expect(balcao.locator(".item-ok")).toHaveCount(3);
+  await balcao.getByLabel("Selecionar: Prévia do MP-02").check();
+  await balcao.getByLabel("Selecionar: arquivar os 6 roteiros sem resposta de 26/11").check();
+  await balcao.getByRole("button", { name: /^Aprovar 2$/ }).click();
+  await expect(balcao.getByRole("status")).toHaveText("2 itens aprovados.");
+  await expect(balcao.locator(".item-ok")).toHaveCount(1);
+  await expect(page.locator(".frase")).toHaveText("A casa está esperando 1 decisão sua. A sala Oferta está parada há 54 dias.");
+});
+
+test("semana (AC-5): aberta por sala e dono; fechar dá os números; abrir avisa acima de 5 humanos", async ({ page }) => {
+  await page.goto(SEDE + "/semana");
+  await expect(page.locator(".semana-topo h2")).toContainText("Semana de");
+  await expect(page.locator(".donos .chip", { hasText: "Vitor" })).toHaveText("Vitor: 3/5");
+  await page.getByRole("button", { name: "Fechar a semana" }).click();
+  await expect(page.locator(".fechamento")).toContainText("fechada");
+  await expect(page.locator(".fechamento .chip", { hasText: "Organização" })).toHaveCount(0); // OF-21 não estava na semana
+  await expect(page.getByText("A semana desta segunda já foi fechada.")).toBeVisible();
+  const linhas = page.locator(".tarefa.escolha");
+  for (let i = 0; i < 6; i++) {
+    const l = linhas.nth(i);
+    await l.locator("input[type=checkbox]").first().check();
+    await l.locator("select").selectOption({ label: "Vitor" });
+    await l.locator(".dono-sel input[type=checkbox]").check();
+  }
+  await expect(page.getByRole("alert")).toContainText("Vitor com 6");
+});
+
+test("Mesa: 'Com você' mostra a fila do OK", async ({ page }) => {
+  await page.goto(SEDE + "/mesa");
+  if ((page.viewportSize()?.width ?? 0) <= 900) await page.locator(".abas-mesa button", { hasText: "Com você" }).click();
+  await expect(page.locator(".coluna", { hasText: "Com você" }).locator(".cartao-t.voce")).toHaveCount(3);
 });

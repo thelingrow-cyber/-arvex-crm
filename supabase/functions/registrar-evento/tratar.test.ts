@@ -2,7 +2,7 @@
 // O isolamento entre contas no banco está em supabase/tests/fatia1/eventos_tokens.sql (pgTAP, local e ensaio).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { tratar, tokenDe, type Pedido } from "./tratar.ts";
+import { tratar, tokenDe, type Pedido, type PedidoOk } from "./tratar.ts";
 
 const URL = "https://x.supabase.co/functions/v1/registrar-evento";
 const pedido = (corpo: unknown, headers: Record<string, string> = { "x-arvex-token": "arvx_abc" }, method = "POST") =>
@@ -66,4 +66,17 @@ test("500 genérico sem vazar a mensagem do banco", async () => {
   const r = await tratar(pedido({ tipo: "nota" }), espiao({ erro: { code: "XX000", message: "detalhe interno" } }).rpc);
   assert.equal(r.status, 500);
   assert.doesNotMatch(await r.text(), /detalhe interno/);
+});
+test("pedido_ok (SA-7): vai para registrar_item_ok com para, título e quem decide", async () => {
+  const ok: PedidoOk[] = [];
+  const r = await tratar(pedido({ tipo: "pedido_ok", para: "gabriel", titulo: " Proposta do cliente ", decide: "ia_resolve", conta: "cindy" }), espiao().rpc, async p => { ok.push(p); return { id: "ok-1" }; });
+  assert.equal(r.status, 201);
+  assert.deepEqual(ok, [{ p_token: "arvx_abc", p_para: "gabriel", p_titulo: "Proposta do cliente", p_detalhe: null, p_tarefa: null, p_tipo: "ia_resolve" }]);
+});
+
+test("pedido_ok: sem para ou título → 400; pessoa fora da conta → 422", async () => {
+  const nada = async () => ({ id: "x" });
+  assert.equal((await tratar(pedido({ tipo: "pedido_ok", titulo: "x" }), espiao().rpc, nada)).status, 400);
+  assert.equal((await tratar(pedido({ tipo: "pedido_ok", para: "vitor" }), espiao().rpc, nada)).status, 400);
+  assert.equal((await tratar(pedido({ tipo: "pedido_ok", para: "ninguem", titulo: "x" }), espiao().rpc, async () => ({ erro: { code: "AX404" } }))).status, 422);
 });

@@ -7,20 +7,23 @@ import { aberta, MAX_ORBITA, saudacao } from "../regras/sede";
 import Ficha from "../ficha/Ficha";
 import Mesa, { dono } from "../mesa/Mesa";
 import Estrutura, { Atividade } from "../estrutura/Estrutura";
+import Balcao from "../fila/Balcao";
+import Semana from "../semana/Semana";
 
 // A sede de uma conta (SA-3 + SA-4): casca com menu lateral, Agora (recepção + Órbita), Mesa e fichas.
 // Rotas: #/conta/<c> · #/conta/<c>/sala/<sala> · #/conta/<c>/mesa · #/conta/<c>/ficha/<funcionário>
 export const CONTEUDO_URL = "https://radar-vs.vercel.app/";
-type Vista = { v: "agora"; sala: string } | { v: "mesa" } | { v: "estrutura" } | { v: "ficha"; slug: string };
+type Vista = { v: "agora"; sala: string } | { v: "mesa" } | { v: "semana" } | { v: "estrutura" } | { v: "ficha"; slug: string };
 export function lerRota(resto: string): Vista {
   const [a, b] = resto.split("/");
   if (a === "mesa") return { v: "mesa" };
   if (a === "estrutura") return { v: "estrutura" };
+  if (a === "semana") return { v: "semana" };
   if (a === "ficha" && b) return { v: "ficha", slug: b };
   return { v: "agora", sala: a === "sala" && b ? b : "" };
 }
 
-export default function Sede({ conta, d, resto, varias }: { conta: Conta; d: DadosSede; resto: string; varias: boolean }) {
+export default function Sede({ conta, d, resto, varias, onMudou }: { conta: Conta; d: DadosSede; resto: string; varias: boolean; onMudou: () => void }) {
   const modelo = useMemo(() => montarModelo(d), [d]);
   const rota = lerRota(resto);
   const base = `#/conta/${conta.slug}`;
@@ -39,6 +42,7 @@ export default function Sede({ conta, d, resto, varias }: { conta: Conta; d: Dad
         </div>
         {item("agora", base, "Agora", "◎")}
         {item("mesa", `${base}/mesa`, "Mesa", "▦")}
+        {item("semana", `${base}/semana`, "Semana", "▤")}
         {item("estrutura", `${base}/estrutura`, "Estrutura", "⌗")}
         <a href={CONTEUDO_URL} target="_blank" rel="noopener" className="menu-item"><span aria-hidden="true" className="ic">✦</span>Conteúdo <span className="fraco" aria-hidden="true">↗</span><span className="so-leitor"> (abre em outra aba)</span></a>
         {modelo.salas.length > 0 && (
@@ -55,9 +59,10 @@ export default function Sede({ conta, d, resto, varias }: { conta: Conta; d: Dad
       </nav>
       <div className="conteudo-sede">
         {rota.v === "mesa" && <><Cabeca nome={nome} modelo={modelo} titulo="Mesa" /><Mesa d={d} modelo={modelo} base={base} /></>}
+        {rota.v === "semana" && <><Cabeca nome={nome} modelo={modelo} titulo="Semana" /><Semana conta={conta} d={d} modelo={modelo} onMudou={onMudou} /></>}
         {rota.v === "estrutura" && <><Cabeca nome={nome} modelo={modelo} titulo="Estrutura" /><Estrutura d={d} base={base} /></>}
         {rota.v === "ficha" && <PaginaFicha d={d} slug={rota.slug} base={base} />}
-        {rota.v === "agora" && <Agora conta={conta} d={d} modelo={modelo} salaSlug={rota.sala} base={base} nome={nome} />}
+        {rota.v === "agora" && <Agora conta={conta} d={d} modelo={modelo} salaSlug={rota.sala} base={base} nome={nome} onMudou={onMudou} />}
       </div>
     </div>
   );
@@ -85,7 +90,7 @@ function PaginaFicha({ d, slug, base }: { d: DadosSede; slug: string; base: stri
   );
 }
 
-function Agora({ conta, d, modelo, salaSlug, base, nome }: { conta: Conta; d: DadosSede; modelo: ModeloSede; salaSlug: string; base: string; nome: string }) {
+function Agora({ conta, d, modelo, salaSlug, base, nome, onMudou }: { conta: Conta; d: DadosSede; modelo: ModeloSede; salaSlug: string; base: string; nome: string; onMudou: () => void }) {
   const [sel, setSel] = useState<string | null>(null);
   const muitas = modelo.salas.length > MAX_ORBITA;
   const [vista, setVista] = useState<"orbita" | "lista">(muitas ? "lista" : "orbita");
@@ -108,7 +113,7 @@ function Agora({ conta, d, modelo, salaSlug, base, nome }: { conta: Conta; d: Da
         {vista === "orbita" && <Palco modelo={modelo} nivel={nivel} sel={sel} nomeConta={conta.nome} onEntrar={entrar} onSel={setSel} />}
         <Lista modelo={modelo} visivel={vista === "lista"} nivel={nivel} onEntrar={entrar} onSel={setSel} />
         <aside className="insp" aria-label="Detalhe">
-          <Detalhe modelo={modelo} d={d} sel={sel} nivel={nivel} base={base} onSel={setSel} onEntrar={entrar} />
+          <Detalhe modelo={modelo} d={d} sel={sel} nivel={nivel} base={base} onSel={setSel} onEntrar={entrar} onMudou={onMudou} />
         </aside>
       </div>
     </div>
@@ -155,7 +160,7 @@ function Lista({ modelo, visivel, nivel, onEntrar, onSel }: { modelo: ModeloSede
   );
 }
 
-function Detalhe({ modelo, d, sel, nivel, base, onSel, onEntrar }: { modelo: ModeloSede; d: DadosSede; sel: string | null; nivel: string; base: string; onSel: (s: string | null) => void; onEntrar: (id: string) => void }) {
+function Detalhe({ modelo, d, sel, nivel, base, onSel, onEntrar, onMudou }: { modelo: ModeloSede; d: DadosSede; sel: string | null; nivel: string; base: string; onSel: (s: string | null) => void; onEntrar: (id: string) => void; onMudou: () => void }) {
   if (sel?.startsWith("f:")) {
     const f = d.funcionarios.find(x => x.id === sel.slice(2));
     if (f) return <Ficha f={f} d={d} base={base} onFechar={() => onSel(null)} />;
@@ -167,6 +172,7 @@ function Detalhe({ modelo, d, sel, nivel, base, onSel, onEntrar }: { modelo: Mod
   const semSala = d.tarefas.filter(t => !t.sala_id && aberta(t));
   return (
     <div className="painel">
+      <Balcao d={d} onMudou={onMudou} />
       <h2>Passagens travadas</h2>
       {!modelo.passagens.length && <p className="fraco">Nenhuma sala segurando outra agora.</p>}
       <ul className="passagens">

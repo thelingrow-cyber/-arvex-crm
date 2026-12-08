@@ -1,5 +1,6 @@
 // Dados fictícios do modo demonstração (?demo=1). Nada aqui é de cliente real; as datas são relativas a hoje.
-import type { Conta, DadosSede, Evento, Frente, Funcionario, Ligacao, Rotina, Sala, Tarefa } from "./tipos";
+import { segundaDe } from "../regras/sede";
+import type { Conta, DadosSede, Evento, Frente, Funcionario, ItemOk, ItemSemana, Ligacao, Membro, Rotina, Sala, Semana, Tarefa } from "./tipos";
 
 export const contas: Conta[] = [
   { id: "c-arvex", slug: "arvex", nome: "Sede ARVEX", tipo: "arvex", status: "ativa" },
@@ -72,12 +73,46 @@ const eventos: Evento[] = [
   { id: "e5", funcionario_id: "f-maestro", tipo: "comecou", tarefa_codigo: "MP-02", resumo: "bruto do MP-02 chegou", criado_em: minAtras(40) },
 ];
 
+// fatia 1c fictícia: a fila do OK de quem está logado (Vitor) e a semana desta segunda, que muda na memória
+
+const membros: Membro[] = [{ id: "p-v", nome: "Vitor", papel: "diretor" }, { id: "p-g", nome: "Gabriel", papel: "diretor" }];
+let fila: ItemOk[] = [
+  { id: "ok1", funcionario_id: "f-maestro", tipo: "so_voce", titulo: "Prévia do MP-02", detalhe: "no WhatsApp: pode = agenda no Instagram", tarefa_codigo: "MP-02", status: "esperando", criado_em: minAtras(18) },
+  { id: "ok2", funcionario_id: "f-gerente", tipo: "so_voce", titulo: "Oferta OF-01", detalhe: "falta decidir preço e garantia; segura Comercial e Marketing", tarefa_codigo: "OF-01", status: "esperando", criado_em: minAtras(95) },
+  { id: "ok3", funcionario_id: "f-gerente", tipo: "ia_resolve", titulo: "arquivar os 6 roteiros sem resposta de 26/11", detalhe: null, tarefa_codigo: null, status: "esperando", criado_em: minAtras(95) },
+];
+let semanas: Semana[] = [{ id: "sem1", inicio: segundaDe(new Date()), status: "aberta", resumo: null, fechada_em: null }];
+let semanaItens: ItemSemana[] = [["OF-01", "p-v", true], ["OF-14", "p-g", true], ["OF-15", "p-g", true], ["OF-06", null, false], ["MP-02", "p-v", true], ["MP-03", "p-v", true], ["OF-09", null, false]]
+  .map(([tarefa_id, dono, humano]) => ({ semana_id: "sem1", tarefa_id: tarefa_id as string, dono: dono as string | null, humano: humano as boolean, status_fim: null }));
+
+export function decidir(ids: string[], decisao: ItemOk["status"]): number {
+  const n = fila.filter(i => ids.includes(i.id) && (i.status === "esperando" || i.status === "adiado")).length;
+  fila = fila.map(i => ids.includes(i.id) ? { ...i, status: decisao } : i).filter(i => i.status === "esperando" || i.status === "adiado");
+  return n;
+}
+export function abrirSemana(inicio: string, itens: { tarefa_id: string; dono: string | null; humano: boolean }[]) {
+  const id = "sem" + (semanas.length + 1);
+  semanas = [{ id, inicio, status: "aberta", resumo: null, fechada_em: null }, ...semanas];
+  semanaItens = itens.map(i => ({ ...i, semana_id: id, status_fim: null }));
+}
+export function fecharSemana(id: string) {
+  const resumo: Record<string, { total: number; feitas: number }> = {};
+  semanaItens = semanaItens.map(i => {
+    const t = tarefas.find(x => x.id === i.tarefa_id), sala = salas.find(s => s.id === t?.sala_id)?.nome ?? "sem sala";
+    const r = (resumo[sala] ||= { total: 0, feitas: 0 }); r.total++; if (t?.status === "feito") r.feitas++;
+    return i.semana_id === id ? { ...i, status_fim: t?.status ?? null } : i;
+  });
+  semanas = semanas.map(s => s.id === id ? { ...s, status: "fechada", resumo, fechada_em: new Date().toISOString() } : s);
+  return resumo;
+}
+
 export function daConta(contaId: string): DadosSede {
   const arvex = contaId === "c-arvex";
   return {
     frentes: frentes.filter(f => f.conta_id === contaId), tarefas: tarefas.filter(x => x.conta_id === contaId),
     salas: salas.filter(s => s.conta_id === contaId),
     funcionarios: arvex ? funcionarios : [], rotinas: arvex ? rotinas : [], ligacoes: arvex ? ligacoes : [], eventos: arvex ? eventos : [],
+    fila: arvex ? fila : [], semanas: arvex ? semanas : [], semanaItens: arvex ? semanaItens.filter(i => i.semana_id === semanas[0]?.id) : [], membros, eu: "p-v",
     pessoas: [{ id: "p-v", nome: "Vitor" }, { id: "p-g", nome: "Gabriel" }], semCadastro: false,
   };
 }

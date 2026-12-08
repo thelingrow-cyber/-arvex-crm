@@ -29,10 +29,37 @@ ESPERANDO = {"enviado", "previa"}           # status do maestro que ainda depend
 # eventos na sede (SA-6 · 4.5): nunca derruba nem atrasa este script; sem token na máquina, só anota no log local
 try:
     sys.path.insert(0, os.path.join(RAIZ, "tools", "sede"))
-    from registrar import registrar_em_fundo as sede_evento  # noqa: E402
+    from registrar import registrar_em_fundo as sede_evento, pedir_ok  # noqa: E402
 except Exception:  # noqa: BLE001
     def sede_evento(*_a, **_k):
         return None
+
+    def pedir_ok(*_a, **_k):
+        return False
+
+
+def itens_da_fila(msg):
+    """Separa a mensagem do gerente (formato fixo da ficha) em itens da fila do OK, sem IA (SA-7 · 5.3).
+    "Só você decide": linhas "1. *Nome:* resto" → so_voce. "Eu resolvo, com o seu ok": linhas "A. ação" → ia_resolve."""
+    itens, bloco = [], None
+    for linha in msg.splitlines():
+        s = linha.strip()
+        low = s.lower().replace("*", "")
+        if low.startswith("só você decide") or low.startswith("so voce decide"):
+            bloco = "so_voce"; continue
+        if low.startswith("eu resolvo"):
+            bloco = "ia_resolve"; continue
+        if low.startswith("ressalvas") or low.startswith("responda"):
+            bloco = None; continue
+        m = re.match(r"^(\d{1,2}|[A-Z])[.)]\s+(.+)$", s)
+        if not bloco or not m:
+            continue
+        corpo = m.group(2).strip()
+        n = re.match(r"^\*([^*]{1,80}?):?\*:?\s*(.*)$", corpo)       # "*Nome curto:* o que falta"
+        titulo, detalhe = (n.group(1).strip(" :"), n.group(2).strip()) if n else (corpo.replace("*", ""), "")
+        c = re.search(r"\b([A-Z]{2,4}-\d{1,4})\b", corpo)
+        itens.append({"decide": bloco, "titulo": titulo[:200], "detalhe": detalhe[:1000] or None, "tarefa": c.group(1) if c else None})
+    return itens[:12]
 
 
 def _maestro():
@@ -111,7 +138,9 @@ def fila():
     os.makedirs(FILAS, exist_ok=True)
     destino = os.path.join(FILAS, f"{datetime.date.today():%Y-%m-%d}.md")
     open(destino, "w", encoding="utf-8").write(saida + "\n")
-    sede_evento("gerente", "terminou", "fila do OK escrita (prévia, não enviada)")
+    itens = itens_da_fila(saida)
+    gravados = sum(bool(pedir_ok("gerente", "vitor", i["titulo"], i["detalhe"], i["tarefa"], i["decide"])) for i in itens)
+    sede_evento("gerente", "terminou", f"fila do OK escrita: {len(itens)} itens, {gravados} na sede (WhatsApp segue desligado)")
     return saida, destino
 
 

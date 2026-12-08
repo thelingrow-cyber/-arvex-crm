@@ -149,5 +149,19 @@ export function angulos(n: number): number[] {
   return Array.from({ length: n }, (_, i) => -90 + (i * 360) / n);
 }
 
+/** FR-5 / AC-5: teto de itens humanos por pessoa na semana. Devolve quem passou do teto e com quantos. A IA (dono null) não conta. */
+export const TETO_HUMANO = 5;
+export function acimaDoTeto(itens: { dono: string | null; humano: boolean }[], teto = TETO_HUMANO): Map<string, number> {
+  const n = new Map<string, number>();
+  for (const i of itens) if (i.humano && i.dono) n.set(i.dono, (n.get(i.dono) ?? 0) + 1);
+  return new Map([...n].filter(([, c]) => c > teto));
+}
+
+/** Segunda-feira (AAAA-MM-DD) da semana de uma data, no horário local. */
+export function segundaDe(d: Date): string {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7), 12);
+  return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+}
+
 /** Até 9 salas cabem na órbita; acima disso, a lista é a vista principal (emenda-03). */
 export const MAX_ORBITA = 9;

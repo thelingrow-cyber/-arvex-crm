@@ -67,6 +67,32 @@ def montar(slug: str, tipo: str, resumo: str | None = None, tarefa: str | None =
     )
 
 
+def pedir_ok(slug: str, para: str, titulo: str, detalhe: str | None = None, tarefa: str | None = None,
+             decide: str = "so_voce", timeout: float = 5) -> bool:
+    """Põe um item na fila do OK de uma pessoa da conta (ex.: para="vitor"). Pedido repetido não duplica. Nunca levanta exceção."""
+    token = token_de(slug)
+    if not token or not titulo.strip() or not para.strip():
+        _anotar(f"{slug} pedido_ok NÃO ENVIADO (sem token, para ou título)")
+        return False
+    corpo = {"tipo": "pedido_ok", "para": para.strip(), "titulo": titulo.strip()[:200],
+             "decide": "ia_resolve" if decide == "ia_resolve" else "so_voce"}
+    if detalhe:
+        corpo["detalhe"] = detalhe.strip()[:1000]
+    if tarefa:
+        corpo["tarefa"] = tarefa.strip()[:40]
+    req = urllib.request.Request(URL, data=json.dumps(corpo).encode("utf-8"), method="POST",
+                                 headers={"Content-Type": "application/json", "x-arvex-token": token})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            _anotar(f"{slug} pedido_ok para {para} {r.status}")
+            return r.status == 201
+    except urllib.error.HTTPError as e:
+        _anotar(f"{slug} pedido_ok RECUSADO {e.code}")
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        _anotar(f"{slug} pedido_ok SEM REDE ({type(e).__name__})")
+    return False
+
+
 def registrar(slug: str, tipo: str, resumo: str | None = None, tarefa: str | None = None, timeout: float = 5) -> bool:
     """Registra um evento. Devolve True se a sede aceitou. Nunca levanta exceção."""
     req = montar(slug, tipo, resumo, tarefa)
@@ -135,6 +161,7 @@ def _teste() -> int:
     ok(montar("x", "hackeou", token="arvx_" + "b" * 64) is None, "tipo fora da lista não é enviado")
     ok(registrar("funcionario-sem-token-de-teste", "nota") is False, "sem token: devolve False e não derruba o script")
     ok(registrar_em_fundo("funcionario-sem-token-de-teste", "nota") is None, "em fundo: volta na hora, sem esperar a rede")
+    ok(pedir_ok("funcionario-sem-token-de-teste", "vitor", "x") is False, "pedido de OK sem token: False, sem quebrar")
     print("\ntudo verde" if not falhas else f"\n{falhas} FALHA(S)")
     return 1 if falhas else 0
 

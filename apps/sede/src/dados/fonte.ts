@@ -1,7 +1,7 @@
 // De onde vêm os dados: o Supabase (RLS por conta) ou o modo demonstração (?demo=1, dados fictícios).
 // A conta nunca é escolhida pela tela: o banco só devolve as contas de quem está logado (minhas_contas()).
 import { sb } from "../lib/supabase";
-import type { Conta, DadosSede, Evento, Frente, Funcionario, Ligacao, Pessoa, Rotina, Sala, Tarefa } from "./tipos";
+import type { Conta, DadosSede, Evento, Frente, Funcionario, ItemOk, ItemSemana, Ligacao, Membro, Pessoa, Rotina, Sala, Semana, Tarefa } from "./tipos";
 import * as demo from "./demo";
 
 export const emDemo = new URLSearchParams(location.search).has("demo");
@@ -31,7 +31,8 @@ const COL_F = "id, slug, nome, cargo, etiqueta, tipo, centro, sala_id, faz, entr
 export async function dadosDaSede(contaId: string): Promise<DadosSede> {
   if (emDemo) return demo.daConta(contaId);
   const desde = new Date(Date.now() - 7 * 86_400_000).toISOString();
-  const [frentes, tarefas, salas, funcionarios, rotinas, ligacoes, eventos] = await Promise.all([
+  const eu = (await sb.auth.getUser()).data.user?.id ?? null;
+  const [frentes, tarefas, salas, funcionarios, rotinas, ligacoes, eventos, fila, semanas, membrosR] = await Promise.all([
     ler<Frente>(sb.from("projetos_frentes").select("key, nome, cor, ordem, ativo, conta_id").eq("conta_id", contaId).eq("ativo", true).order("ordem").limit(200)),
     ler<Tarefa>(sb.from("projetos_tarefas").select(COL_TAREFA).eq("conta_id", contaId).order("frente").order("ordem").limit(2000)),
     ler<Sala>(sb.from("salas").select("id, conta_id, slug, nome, cor, ordem, coordenador, humano").eq("conta_id", contaId).is("arquivada_em", null).order("ordem").limit(50)),
@@ -39,8 +40,48 @@ export async function dadosDaSede(contaId: string): Promise<DadosSede> {
     lerSeExistir<Rotina>(sb.from("rotinas").select("id, funcionario_id, descricao, quando, ligada, ligada_em").eq("conta_id", contaId).limit(1000)),
     lerSeExistir<Ligacao>(sb.from("ligacoes").select("id, de_id, para_id, tipo, nota").eq("conta_id", contaId).limit(1000)),
     lerSeExistir<Evento>(sb.from("eventos_trabalho").select("id, funcionario_id, tipo, tarefa_codigo, resumo, criado_em").eq("conta_id", contaId).gte("criado_em", desde).order("criado_em", { ascending: false }).limit(500)),
+    lerSeExistir<ItemOk>(sb.from("fila_ok").select("id, funcionario_id, tipo, titulo, detalhe, tarefa_codigo, status, criado_em").eq("conta_id", contaId).in("status", ["esperando", "adiado"]).order("criado_em").limit(200)),
+    lerSeExistir<Semana>(sb.from("semanas").select("id, inicio, status, resumo, fechada_em").eq("conta_id", contaId).order("inicio", { ascending: false }).limit(8)),
+    ler<{ user_id: string; papel: Membro["papel"] }>(sb.from("membros").select("user_id, papel").eq("conta_id", contaId).is("arquivado_em", null).limit(200)),
   ]);
-  return { frentes, tarefas, salas, funcionarios: funcionarios ?? [], rotinas: rotinas ?? [], ligacoes: ligacoes ?? [], eventos: eventos ?? [], pessoas: await nomes(salas), semCadastro: funcionarios === null };
+  const aberta = semanas?.find(s => s.status === "aberta") ?? semanas?.[0];
+  const semanaItens = aberta ? await ler<ItemSemana>(sb.from("semana_itens").select("semana_id, tarefa_id, dono, humano, status_fim").eq("semana_id", aberta.id).limit(500)) : [];
+  const nomesM = await nomesDe(membrosR.map(m => m.user_id));
+  const membros: Membro[] = membrosR.map(m => ({ id: m.user_id, papel: m.papel, nome: nomesM.get(m.user_id) ?? "sem nome" }));
+  return { frentes, tarefas, salas, funcionarios: funcionarios ?? [], rotinas: rotinas ?? [], ligacoes: ligacoes ?? [], eventos: eventos ?? [], pessoas: await nomes(salas), semCadastro: funcionarios === null,
+    fila, semanas: semanas ?? [], semanaItens, membros, eu };
+}
+
+/** Primeiro nome de cada pessoa, pelo perfil. */
+async function nomesDe(ids: string[]): Promise<Map<string, string>> {
+  if (!ids.length) return new Map();
+  const { data } = await sb.from("profiles").select("id, display_name").in("id", ids);
+  return new Map(((data ?? []) as { id: string; display_name: string | null }[]).map(p => [p.id, (p.display_name || "").split(" ")[0] || "sem nome"]));
+}
+
+// ---- ações da fatia 1c (a RLS e as funções do banco decidem quem pode) ----
+/** Decide itens da fila do OK, em lote. Devolve quantos mudaram (itens de outra pessoa são ignorados pelo banco). */
+export async function decidir(ids: string[], decisao: "aprovado" | "recusado" | "adiado"): Promise<number> {
+  if (emDemo) return demo.decidir(ids, decisao);
+  const { data, error } = await sb.rpc("decidir_ok", { p_ids: ids, p_decisao: decisao });
+  if (error) throw new Error(error.message);
+  return data as number;
+}
+/** Abre a semana (diretor): cria a semana da segunda indicada e os itens escolhidos. */
+export async function abrirSemana(contaId: string, inicio: string, itens: { tarefa_id: string; dono: string | null; humano: boolean }[]): Promise<void> {
+  if (emDemo) return demo.abrirSemana(inicio, itens);
+  const { data, error } = await sb.from("semanas").insert({ conta_id: contaId, inicio }).select("id").single();
+  if (error) throw new Error(error.message);
+  if (!itens.length) return;
+  const r = await sb.from("semana_itens").insert(itens.map(i => ({ ...i, semana_id: (data as { id: string }).id, conta_id: contaId })));
+  if (r.error) throw new Error(r.error.message);
+}
+/** Fecha a semana (diretor): o banco tira a foto do status e devolve os números por sala. */
+export async function fecharSemana(id: string): Promise<Record<string, { total: number; feitas: number }>> {
+  if (emDemo) return demo.fecharSemana(id);
+  const { data, error } = await sb.rpc("fechar_semana", { p_semana: id });
+  if (error) throw new Error(error.message);
+  return data as Record<string, { total: number; feitas: number }>;
 }
 
 /** Nome de quem coordena cada sala. Se o perfil não puder ser lido, a sala mostra só "coordenador". */

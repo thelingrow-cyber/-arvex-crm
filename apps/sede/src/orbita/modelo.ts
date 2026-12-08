@@ -36,7 +36,8 @@ export function montarModelo(d: DadosSede, agora = Date.now()): ModeloSede {
   // fatia 1b: decisões = funcionários esperando seu OK (pelo último evento); a fila do OK por pessoa chega na 1c (SA-7).
   // Especialista só aparece na Órbita enquanto trabalha (evento "começou" recente).
   const todos = d.funcionarios.map(membroF);
-  const decisoes = todos.filter(m => m.st === "voce").length;
+  // fatia 1c: com a fila do OK no banco, o número vem dela (itens de quem está logado); antes, dos funcionários esperando OK
+  const decisoes = d.fila ? d.fila.filter(i => i.status === "esperando").length : todos.filter(m => m.st === "voce").length;
   const salas: SalaM[] = d.salas.map((s, i) => {
     const N = diasDesde(ultimaNaSala(d.tarefas, s.id), agora);
     const fs = todos.filter(m => m.f!.sala_id === s.id && !m.f!.centro);

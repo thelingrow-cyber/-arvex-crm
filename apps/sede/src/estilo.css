@@ -216,3 +216,33 @@ a.botao { text-decoration: none; display: inline-flex; align-items: center; }
 .cartao-t .sessao { font-size: 12px; color: var(--tx2); padding: 4px 8px; border-radius: 8px; background: rgba(143,211,193,.07); }
 .cartao-t .sessao.esperando_ok { background: rgba(212,182,124,.1); } .cartao-t .sessao.erro { background: rgba(229,154,114,.1); }
 @media (max-width: 900px) { .menu-item { min-width: 64px; } }
+
+/* ---- SA-7: balcão (fila do OK) e semana ---- */
+.balcao { display: grid; gap: 8px; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--linha); }
+.balcao-topo { display: flex; justify-content: space-between; align-items: center; }
+.balcao h3 { margin: 0; font: 400 22px/1.2 var(--serif); color: var(--tx); }
+.brass { color: var(--brass); }
+.grupo-ok { display: grid; gap: 4px; }
+.grupo-ok h4 { margin: 4px 0 0; font: 11px var(--mono); color: var(--tx3); letter-spacing: .04em; text-transform: lowercase; }
+.item-ok { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 8px; align-items: start; padding: 8px; border-radius: 10px; cursor: pointer; font-size: 13px; min-height: 44px; }
+.item-ok:hover, .item-ok.marcado { background: rgba(212,182,124,.08); }
+.item-ok input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brass); }
+.quem-ok { display: block; font-size: 11px; margin-top: 2px; }
+.acoes-ok { display: flex; gap: 8px; flex-wrap: wrap; }
+.acoes-ok .botao { min-height: 40px; padding: 8px 14px; }
+.acoes-ok .botao:disabled { opacity: .45; cursor: not-allowed; }
+.cartao-t.voce { border-color: rgba(212,182,124,.35); box-shadow: inset 2px 0 0 var(--brass); }
+.semana { display: grid; gap: 14px; max-width: 980px; }
+.semana-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.semana-topo h2 { margin: 0; font: 400 24px var(--serif); }
+.semana .frente h3 { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font: 500 14px var(--ui); }
+.donos { display: flex; gap: 6px; flex-wrap: wrap; }
+.tarefa.escolha { grid-template-columns: 22px minmax(0,1fr) auto; }
+.tarefa.escolha input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--live); }
+.tarefa.escolha.marcada { background: rgba(143,211,193,.06); }
+.dono-sel { display: flex; gap: 8px; align-items: center; }
+.dono-sel select { min-height: 36px; background: var(--bg2); color: var(--tx); border: 1px solid var(--linha2); border-radius: 8px; padding: 0 8px; }
+.dono-sel .chave { min-height: 36px; font-size: 12px; }
+.fechamento { padding: 12px 14px; border: 1px solid var(--linha); border-radius: 12px; display: grid; gap: 8px; }
+.fechamento h3 { margin: 0; font: 500 14px var(--ui); }
+@media (max-width: 900px) { .menu-item { min-width: 56px; padding: 4px 4px; } .tarefa.escolha { grid-template-columns: 22px minmax(0,1fr); } .tarefa.escolha .dono-sel { grid-column: 2; } }

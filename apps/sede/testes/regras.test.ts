@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   saturacao, diasDesde, ultimaNaSala, passagens, contagem, travada, porCodigo,
-  fraseEstado, statusFuncionario, juntar, angulos, saudacao, DIA, haQuanto, ultimoEvento,
+  fraseEstado, statusFuncionario, juntar, angulos, saudacao, DIA, haQuanto, ultimoEvento, acimaDoTeto, segundaDe,
 } from "../src/regras/sede.ts";
 
 const AGORA = Date.parse("2026-12-08T12:00:00Z");
@@ -141,4 +141,16 @@ test("ultimoEvento e haQuanto", () => {
   assert.equal(haQuanto(new Date(AGORA - 30_000).toISOString(), AGORA), "agora");
   assert.equal(haQuanto(new Date(AGORA - 3 * 3_600_000).toISOString(), AGORA), "há 3 h");
   assert.equal(haQuanto(new Date(AGORA - 2 * DIA).toISOString(), AGORA), "há 2 d");
+});
+test("FR-5 / AC-5: o sexto item humano de uma pessoa gera aviso; IA e item não humano não contam", () => {
+  const it = (dono: string | null, humano = true) => ({ dono, humano });
+  const cinco = [it("v"), it("v"), it("v"), it("v"), it("v"), it(null), it("v", false), it("g")];
+  assert.equal(acimaDoTeto(cinco).size, 0);
+  assert.deepEqual([...acimaDoTeto([...cinco, it("v")])], [["v", 6]]);
+});
+
+test("segundaDe: a segunda da semana, também no domingo", () => {
+  assert.equal(segundaDe(new Date(2026, 11, 8)), "2026-12-07");   // terça
+  assert.equal(segundaDe(new Date(2026, 11, 13)), "2026-12-07");  // domingo
+  assert.equal(segundaDe(new Date(2026, 11, 7)), "2026-12-07");   // segunda
 });

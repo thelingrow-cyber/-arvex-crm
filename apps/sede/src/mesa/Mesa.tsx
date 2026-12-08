@@ -10,7 +10,7 @@ type Col = "afazer" | "andamento" | "voce" | "feito";
 const COLS: { id: Col; nome: string; vazio: string }[] = [
   { id: "afazer", nome: "A fazer", vazio: "Nada esperando começar." },
   { id: "andamento", nome: "Em andamento", vazio: "Ninguém com a mão na massa agora." },
-  { id: "voce", nome: "Com você", vazio: "A fila do OK chega na próxima etapa (fatia 1c): aqui vão aparecer as decisões que só você toma." },
+  { id: "voce", nome: "Com você", vazio: "Nada esperando você." },
   { id: "feito", nome: "Feito", vazio: "Nada concluído nos últimos 7 dias." },
 ];
 export const DONO: Record<string, string> = { eu: "IA", vitor: "Vitor", ambos: "Vitor + IA", equipe: "equipe" };
@@ -58,13 +58,22 @@ export default function Mesa({ d, modelo, base }: { d: DadosSede; modelo: Modelo
         <label className="chave"><input type="checkbox" checked={minhas} onChange={e => setMinhas(e.target.checked)} /> só as que dependem de mim</label>
       </div>
       <div className="seg abas-mesa" role="tablist" aria-label="Coluna">
-        {COLS.map(c => <button key={c.id} role="tab" aria-selected={aba === c.id} aria-pressed={aba === c.id} onClick={() => setAba(c.id)}>{c.nome} <span className="mono">{por[c.id].length}</span></button>)}
+        {COLS.map(c => <button key={c.id} role="tab" aria-selected={aba === c.id} aria-pressed={aba === c.id} onClick={() => setAba(c.id)}>{c.nome} <span className="mono">{c.id === "voce" ? (d.fila?.filter(i => i.status === "esperando").length ?? 0) : por[c.id].length}</span></button>)}
       </div>
       <div className="colunas">
         {COLS.map(c => (
           <div key={c.id} className={`coluna ${aba === c.id ? "ativa" : ""}`} aria-label={c.nome}>
-            <h2>{c.nome}<span className="mono fraco">{por[c.id].length}</span></h2>
-            {!por[c.id].length && <p className="fraco vazio">{c.vazio}</p>}
+            <h2>{c.nome}<span className="mono fraco">{c.id === "voce" ? (d.fila?.filter(i => i.status === "esperando").length ?? 0) : por[c.id].length}</span></h2>
+            {c.id === "voce" && d.fila === null && <p className="fraco vazio">A fila do OK chega quando a fatia 1c estiver no banco.</p>}
+            {c.id === "voce" && d.fila?.filter(i => i.status === "esperando").map(i => (
+              <article key={i.id} className="cartao-t voce">
+                <div className="cartao-l1"><span className="mono">{i.tarefa_codigo ?? "OK"}</span><span className="sala-tag" style={{ ["--c" as string]: "#D4B67C" }}>{i.tipo === "so_voce" ? "só você" : "a IA resolve"}</span></div>
+                <p>{i.titulo}</p>
+                {i.detalhe && <p className="fraco">{i.detalhe}</p>}
+                <div className="cartao-l3"><span className="fraco">pedido por {nomeF(i.funcionario_id ?? "")}</span><span className="mono fraco">{haQuanto(i.criado_em, agora)}</span></div>
+              </article>
+            ))}
+            {!por[c.id].length && !(c.id === "voce" && (d.fila === null || d.fila.some(i => i.status === "esperando"))) && <p className="fraco vazio">{c.vazio}</p>}
             {por[c.id].map(t => {
               const s = sala(t.sala_id), trav = travada(t, idx), b = t.bloqueado_por ? idx.get(t.bloqueado_por) : undefined;
               return (

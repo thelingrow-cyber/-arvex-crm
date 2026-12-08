@@ -4,6 +4,7 @@
 create table public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   role text not null default 'sdr',
+  display_name text,
   projetos boolean not null default false,
   projetos_escopo text[]
 );

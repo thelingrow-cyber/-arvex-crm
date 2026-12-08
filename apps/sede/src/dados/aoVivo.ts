@@ -8,6 +8,7 @@ export function assinarEventos(contaId: string, aoMudar: () => void): () => void
   const avisar = () => { clearTimeout(espera); espera = setTimeout(aoMudar, 400); }; // junta rajadas num reler só
   const canal = sb.channel(`eventos-${contaId}`)
     .on("postgres_changes", { event: "*", schema: "public", table: "eventos_trabalho", filter: `conta_id=eq.${contaId}` }, avisar)
+    .on("postgres_changes", { event: "*", schema: "public", table: "fila_ok", filter: `conta_id=eq.${contaId}` }, avisar)   // SA-7: a fila do OK
     .subscribe();
   return () => { clearTimeout(espera); sb.removeChannel(canal); };
 }

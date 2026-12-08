@@ -21,5 +21,5 @@ export default function Conta({ conta, resto, varias }: { conta: TConta; resto: 
   }, [ler, conta.id]);
   if (erro && !d) return <p className="erro" role="alert">Não carregou: {erro}</p>;
   if (!d) return <p className="fraco">Carregando…</p>;
-  return d.salas.length ? <Sede conta={conta} d={d} resto={resto} varias={varias} /> : <ContaSimples conta={conta} d={d} varias={varias} />;
+  return d.salas.length ? <Sede conta={conta} d={d} resto={resto} varias={varias} onMudou={ler} /> : <ContaSimples conta={conta} d={d} varias={varias} />;
 }

@@ -25,9 +25,20 @@ export interface Pessoa { id: string; nome: string }
 export type TipoEvento = "comecou" | "terminou" | "esperando_ok" | "erro" | "nota";
 export interface Evento { id: string; funcionario_id: string; tipo: TipoEvento; tarefa_codigo: string | null; resumo: string | null; criado_em: string }
 
+/** Fila do OK (SA-7): o que só uma pessoa decide. A RLS devolve só os itens de quem está logado. */
+export interface ItemOk {
+  id: string; funcionario_id: string | null; tipo: "so_voce" | "ia_resolve"; titulo: string; detalhe: string | null;
+  tarefa_codigo: string | null; status: "esperando" | "aprovado" | "recusado" | "adiado"; criado_em: string;
+}
+export interface Semana { id: string; inicio: string; status: "aberta" | "fechada"; resumo: Record<string, { total: number; feitas: number }> | null; fechada_em: string | null }
+export interface ItemSemana { semana_id: string; tarefa_id: string; dono: string | null; humano: boolean; status_fim: string | null }
+export interface Membro { id: string; nome: string; papel: "diretor" | "equipe" | "cliente" }
+
 /** Tudo o que a sede de uma conta lê. `semCadastro` = a fatia 1 (funcionários) ainda não está no banco. */
 export interface DadosSede {
   frentes: Frente[]; tarefas: Tarefa[]; salas: Sala[];
   funcionarios: Funcionario[]; rotinas: Rotina[]; ligacoes: Ligacao[]; pessoas: Pessoa[]; eventos: Evento[];
   semCadastro: boolean;
+  /** fatia 1c: fila do OK de quem está logado, semanas da conta e quem é da conta (null = ainda não está no banco) */
+  fila: ItemOk[] | null; semanas: Semana[]; semanaItens: ItemSemana[]; membros: Membro[]; eu: string | null;
 }
