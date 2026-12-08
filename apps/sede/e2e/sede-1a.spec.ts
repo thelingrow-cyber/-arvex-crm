@@ -207,3 +207,20 @@ test("empresas: troca no menu e vê a sede de cada uma, na mesma tela", async ({
   await page.getByRole("button", { name: "Devolver para a IA" }).click();
   await expect(page.locator(".vivo-conv .quem")).toContainText("Agente SDR cuidando");
 });
+test("sala Comercial por dentro (demo): abas Conversas, Leads com ficha e Relatório", async ({ page }) => {
+  await page.goto("/sede/?demo=1#/conta/cindy/sala/comercial/conversas");
+  await expect(page.locator(".top .crumb")).toContainText("Comercial / Conversas");
+  await expect(page.getByRole("group", { name: "Grupo de conversas" }).getByRole("button", { pressed: true })).toContainText("Com o Agente SDR");
+  await expect(page.locator(".mod-lista .srow").first()).toBeVisible();
+  await page.getByRole("link", { name: "Leads", exact: true }).click();
+  await expect(page).toHaveURL(/sala\/comercial\/leads$/);
+  await page.getByLabel("Filtrar por etapa").selectOption("fup1");
+  await expect(page.locator(".tbl tbody tr")).toHaveCount(2);
+  await page.locator(".tbl tbody tr", { hasText: "Disley" }).click();
+  await expect(page.getByLabel("Ficha do lead").locator(".dh .tt b")).toHaveText("Disley Nascimento");
+  await page.getByRole("link", { name: "Relatório", exact: true }).click();
+  await expect(page.locator(".kpi", { hasText: "Leads captados" }).locator("b")).not.toHaveText("");
+  await expect(page.locator(".kpi", { hasText: "Movidos pela IA" })).toBeVisible();
+  await page.getByRole("button", { name: "Tudo", exact: true }).click();
+  await expect(page.locator(".kpi", { hasText: "Leads captados" }).locator("b")).toHaveText("14");
+});

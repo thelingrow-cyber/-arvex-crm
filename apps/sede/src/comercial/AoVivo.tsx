@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import type { Conta } from "../dados/tipos";
-import { emDemo, meuNome } from "../dados/fonte";
+import { emDemo } from "../dados/fonte";
 import { Act, Ic, quando } from "../casca/ui";
 import {
-  assinarComercial, assumirLead, devolverLead, ETAPAS, lerComercial, mesmoTel, moverLead, NOME_ETAPA, quemMoveu, responder, telCurto,
+  assumirLead, devolverLead, ETAPAS, mesmoTel, moverLead, NOME_ETAPA, quemMoveu, responder, telCurto,
   type DadosComercial, type LeadV, type Mov, type Msg,
 } from "./dados";
 import { salaDemo } from "./simulacao";
@@ -13,55 +12,32 @@ import { salaDemo } from "./simulacao";
 // Acompanhar é o padrão; intervir (assumir, responder, mover, devolver) é exceção e fica registrado no banco com quem fez.
 const VISIVEIS = ETAPAS.filter(e => e.id !== "perdido");
 const LIM_COL = 25;
-const RM = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const RM = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Troca de dados com os cards deslizando de uma coluna para outra (View Transitions, quando o navegador tem). */
-function comTransicao(f: () => void) {
+export function comTransicao(f: () => void) {
   const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
   if (doc.startViewTransition && !RM && document.visibilityState === "visible") doc.startViewTransition(() => flushSync(f));
   else f();
 }
 
-function useComercial(conta: Conta) {
-  const [d, setD] = useState<DadosComercial | null>(null);
-  const [digitando, setDigitando] = useState<Set<string>>(new Set());
-  const [erro, setErro] = useState("");
-  const ler = useCallback(async () => {
-    if (emDemo) { const s = salaDemo(); const nd = s.dados(), dg = new Set(s.digitando); comTransicao(() => { setD(nd); setDigitando(dg); }); return; }
-    try { const nd = await lerComercial(conta.slug); comTransicao(() => setD(nd)); setErro(""); } catch (e) { setErro(String((e as Error).message || e)); }
-  }, [conta.slug]);
-  useEffect(() => {
-    setD(null); ler();
-    if (emDemo) return salaDemo().ouvir(ler);
-    const parar = assinarComercial(ler);
-    const id = setInterval(() => { if (document.visibilityState === "visible") ler(); }, 60_000);
-    return () => { parar(); clearInterval(id); };
-  }, [ler]);
-  return { d, digitando, erro, ler };
-}
+/** O que as abas da sala Comercial dividem: os dados (uma leitura só), o lead aberto e quem está logado. */
+export interface ComercialCtx { d: DadosComercial; digitando: Set<string>; ler: () => void; sel: string | null; setSel: (id: string | null) => void; eu: string }
 
-export default function AoVivo({ conta }: { conta: Conta }) {
-  const { d, digitando, erro, ler } = useComercial(conta);
-  const [sel, setSel] = useState<string | null>(null);     // lead aberto; null = seguindo a operação
-  const [eu, setEu] = useState("Você");
-  useEffect(() => { if (!emDemo) meuNome().then(n => n && setEu(n)).catch(() => {}); }, []);
+export default function AoVivo({ c }: { c: ComercialCtx }) {
+  const { d, digitando, ler, sel, setSel, eu } = c;
 
-  const ultMov = useMemo(() => { const m = new Map<string, Mov>(); d?.movs.forEach(x => { const a = m.get(x.lead_id); if (!a || x.at > a.at) m.set(x.lead_id, x); }); return m; }, [d]);
-  const msgsDe = useCallback((l: LeadV | undefined) => (l && d ? d.msgs.filter(m => mesmoTel(m.tel, l.tel)) : []), [d]);
+  const ultMov = useMemo(() => { const m = new Map<string, Mov>(); d.movs.forEach(x => { const a = m.get(x.lead_id); if (!a || x.at > a.at) m.set(x.lead_id, x); }); return m; }, [d]);
+  const msgsDe = useCallback((l: LeadV | undefined) => (l ? d.msgs.filter(m => mesmoTel(m.tel, l.tel)) : []), [d]);
   // seguindo: abre a conversa que mexeu por último (mensagem nova ou agente digitando)
   const seguido = useMemo(() => {
-    if (!d) return undefined;
     const dg = d.leads.find(l => digitando.has(l.id));
     if (dg) return dg;
     const ult = d.msgs[d.msgs.length - 1];
     return ult ? d.leads.find(l => mesmoTel(l.tel, ult.tel)) : undefined;
   }, [d, digitando]);
-  const aberto = sel ? d?.leads.find(l => l.id === sel) : seguido;
+  const aberto = sel ? d.leads.find(l => l.id === sel) : seguido;
   const recente = (lid: string) => { const m = ultMov.get(lid); return !!m && Date.now() - Date.parse(m.at) < 90_000; };
-
-  if (erro && !d) return <div className="page"><p className="aviso">Não carregou a sala Comercial: {erro}</p></div>;
-  if (!d) return <div className="page"><p className="t3">Abrindo a sala…</p></div>;
-  if (!d.leads.length) return <div className="page"><div className="empty-p">Nenhum lead desta empresa no banco ainda.<br />Quando os leads chegarem, eles aparecem aqui andando pelas etapas.</div></div>;
 
   const atend = d.leads.filter(l => l.agente_pausado).length;
   const iaHoje = d.movs.filter(m => quemMoveu(m.por).ia && Date.now() - Date.parse(m.at) < 86_400_000).length;
@@ -121,7 +97,7 @@ export default function AoVivo({ conta }: { conta: Conta }) {
   );
 }
 
-function Conversa({ lead, msgs, digitando, seguindo, eu, onSeguir, onFixar, onMudou }: {
+export function Conversa({ lead, msgs, digitando, seguindo, eu, onSeguir, onFixar, onMudou }: {
   lead: LeadV; msgs: Msg[]; digitando: boolean; seguindo: boolean; eu: string; onSeguir: () => void; onFixar: () => void; onMudou: () => void;
 }) {
   const [txt, setTxt] = useState(""), [para, setPara] = useState(""), [extra, setExtra] = useState(""), [msg, setMsg] = useState(""), [ocupado, setOcupado] = useState(false);

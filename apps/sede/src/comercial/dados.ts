@@ -24,12 +24,13 @@ export interface LeadV {
   id: string; nome: string; tel: string | null; expert: string | null; status: string; posicao: number | null;
   created_at: string; agente_pausado: boolean; atendente: string | null; ticket: number | null;
   proximo_passo: string | null; reabordar_em: string | null; data_call: string | null;
+  origem?: string | null; resp?: string | null; closer?: string | null; motivo_perda?: string | null;
 }
 export interface Mov { id: string; lead_id: string; de: string | null; para: string; at: string; por: string | null }
 export interface Msg { id: string; tel: string; autor: "lead" | "agente" | "humano"; por: string | null; texto: string; em: string | null }
 export interface DadosComercial { leads: LeadV[]; movs: Mov[]; msgs: Msg[] }
 
-const COL_LEAD = "id, nome, tel, expert, status, posicao, created_at, agente_pausado, atendente, ticket, proximo_passo, reabordar_em, data_call";
+const COL_LEAD = "id, nome, tel, expert, status, posicao, created_at, agente_pausado, atendente, ticket, proximo_passo, reabordar_em, data_call, origem, resp, closer, motivo_perda";
 
 /** Mensagem no formato LangChain do agente (session_id = telefone; "||" separa balões), como o CRM lê. */
 function msgsDaLinha(row: { id: number; session_id: string; message: unknown }): Msg[] {
@@ -44,10 +45,10 @@ function msgsDaLinha(row: { id: number; session_id: string; message: unknown }):
 }
 
 export async function lerComercial(contaSlug: string): Promise<DadosComercial> {
-  const desde = new Date(Date.now() - 3 * 86_400_000).toISOString();
+  const desde = new Date(Date.now() - 90 * 86_400_000).toISOString();   // o Relatório vai até 90 dias
   const [l, h, c] = await Promise.all([
     sb.from("leads").select(COL_LEAD).order("created_at", { ascending: false }).limit(3000),
-    sb.from("status_history").select("id, lead_id, de, para, at, por").gte("at", desde).order("at", { ascending: false }).limit(1000),
+    sb.from("status_history").select("id, lead_id, de, para, at, por").gte("at", desde).order("at", { ascending: false }).limit(8000),
     sb.from("agente_sdr_historico").select("id, session_id, message").order("id", { ascending: false }).limit(1500),
   ]);
   if (l.error) throw new Error(l.error.message);
