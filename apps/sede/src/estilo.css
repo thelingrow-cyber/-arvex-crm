@@ -266,3 +266,6 @@ a.botao { text-decoration: none; display: inline-flex; align-items: center; }
 .cli-funcs { display: grid; gap: 4px; margin-top: 4px; }
 .func-cli { display: flex; align-items: center; gap: 6px; font-size: 12px; flex-wrap: wrap; }
 .func-cli.ativo .bolinha { background: var(--live); box-shadow: 0 0 8px var(--live); }
+
+.esqueci { justify-self: start; min-height: 40px; font-size: 13px; }
+

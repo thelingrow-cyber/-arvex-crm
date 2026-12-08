@@ -3,7 +3,7 @@ import type { Session } from "@supabase/supabase-js";
 import { sb } from "./lib/supabase";
 import { emDemo, minhasContas } from "./dados/fonte";
 import type { Conta } from "./dados/tipos";
-import Entrar from "./telas/Entrar";
+import Entrar, { NovaSenha } from "./telas/Entrar";
 import SemConta from "./telas/SemConta";
 import SeletorContas from "./telas/SeletorContas";
 import TelaConta from "./telas/Conta";
@@ -18,12 +18,13 @@ export default function App() {
   const [contas, setContas] = useState<Conta[] | null>(null);
   const [erro, setErro] = useState("");
   const [r, setR] = useState(rota());
+  const [recuperando, setRecuperando] = useState(false);   // chegou pelo link de "esqueci a senha"
 
   useEffect(() => {
     const aoMudar = () => setR(rota()); addEventListener("hashchange", aoMudar);
     if (emDemo) { setPronto(true); return () => removeEventListener("hashchange", aoMudar); }
     sb.auth.getSession().then(({ data }) => { setSessao(data.session); setPronto(true); });
-    const { data } = sb.auth.onAuthStateChange((_e, s) => setSessao(s));
+    const { data } = sb.auth.onAuthStateChange((evento, s) => { setSessao(s); if (evento === "PASSWORD_RECOVERY") setRecuperando(true); });
     return () => { data.subscription.unsubscribe(); removeEventListener("hashchange", aoMudar); };
   }, []);
 
@@ -37,6 +38,7 @@ export default function App() {
   const aberta = m ? contas?.find(c => c.slug === decodeURIComponent(m[1])) : undefined;
   let corpo;
   if (!pronto) corpo = <p className="fraco">Lendo a sessão…</p>;
+  else if (recuperando) corpo = <NovaSenha aoTerminar={() => setRecuperando(false)} />;
   else if (!logado) corpo = <Entrar />;
   else if (erro) corpo = <p className="erro" role="alert">Não carregou as contas: {erro}</p>;
   else if (!contas) corpo = <p className="fraco">Carregando suas contas…</p>;
