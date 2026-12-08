@@ -35,6 +35,7 @@ except Exception:  # noqa: BLE001
 URL = os.environ.get("SEDE_SUPABASE_URL", "https://sgeoikzyahhdrncesbpn.supabase.co")
 CHAVE_PUBLICAVEL = "sb_publishable_awL7tcTl7HMzkvHqYihHKA_JZwO_CKI"   # a mesma do app e do CRM (pública por natureza)
 MAX_ITENS = 7                                                        # regra da ficha do Gerente: no máximo 7 por fila
+JANELA = 60                                                          # lembrete só até 60 dias de atraso; mais velho vai para revisão
 ROTULOS = {"loja", "otica", "ótica", "oticas", "óticas", "financeiro", "comercial", "studio", "cliente", "empresa", "dr", "dra"}
 
 
@@ -69,6 +70,25 @@ def agrupar(parcelas: list[dict]) -> list[dict]:
         v["parcelas"].sort(key=lambda p: p["vencimento"])
     # mais urgente primeiro: mais dias de atraso, depois maior valor
     return sorted(vendas.values(), key=lambda v: (-v["atraso"], -v["total"]))
+
+
+def _norm(t: str) -> str:
+    import unicodedata
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()).strip()
+
+
+def separar(vendas: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
+    """Divide em: cobrar (atraso até JANELA ou a vencer), velhas (mais de JANELA dias: revisar no financeiro) e duplicadas
+    (mesmo cliente, mesmo valor e mesmos vencimentos de outra venda: fica uma, as outras vão para revisão)."""
+    vistas, cobrar, velhas, dup = set(), [], [], []
+    for v in vendas:
+        chave = (_norm(v["cliente"]), round(v["total"], 2), tuple(p["vencimento"] for p in v["parcelas"]))
+        if chave in vistas:
+            dup.append(v)
+            continue
+        vistas.add(chave)
+        (velhas if v["atraso"] > JANELA else cobrar).append(v)
+    return cobrar, velhas, dup
 
 
 def lembrete(v: dict) -> str:
@@ -112,10 +132,13 @@ def rodar(aplicar: bool) -> None:
     r = resumo(parcelas)
     print(f"{r['vencidas']} parcelas vencidas ({reais(r['valor_vencido'])}) · {r['a_vencer']} vencem em até 3 dias · "
           f"{r['pendente_vencida']} vencidas ainda marcadas como \"pendente\" · {len(vendas)} vendas para cobrar\n")
+    cobrar, velhas, dup = separar(vendas)
+    print(f"para cobrar (até {JANELA} dias): {len(cobrar)} · para revisar no financeiro: {len(velhas)} com mais de {JANELA} dias"
+          f" ({reais(sum(v["total"] for v in velhas))}) e {len(dup)} possíveis duplicadas\n")
     if aplicar:
-        sede_evento("cobranca", "comecou", f"cobrança do dia: {len(vendas)} vendas")
+        sede_evento("cobranca", "comecou", f"cobrança do dia: {len(cobrar)} para cobrar, {len(velhas) + len(dup)} para revisar")
     enviados = 0
-    for v in vendas[:MAX_ITENS]:
+    for v in cobrar[:MAX_ITENS]:
         msg = lembrete(v)
         titulo = f"Cobrar {v['cliente'][:60]}: {reais(v['total'])}" + (f", {v['atraso']} dias de atraso" if v["atraso"] > 0 else ", vence em breve")
         print(f"- {titulo}\n  {msg}\n")
@@ -123,6 +146,13 @@ def rodar(aplicar: bool) -> None:
             quem = (v.get("responsavel") or "").split(" ")[0]
             ok = (quem and pedir_ok("cobranca", quem, titulo, msg)) or pedir_ok("cobranca", "vitor", titulo, msg)
             enviados += bool(ok)
+    if velhas or dup:
+        detalhe = "; ".join(f"{v["cliente"][:30]} {reais(v["total"])} ({v["atraso"]}d)" for v in velhas[:12])
+        detalhe += (" · possíveis duplicadas: " + "; ".join(f"{v["cliente"][:30]} {reais(v["total"])}" for v in dup[:8])) if dup else ""
+        titulo_rev = f"Revisar no financeiro: {len(velhas)} vendas com mais de {JANELA} dias de atraso e {len(dup)} possíveis duplicadas"
+        print(f"- {titulo_rev}\n  {detalhe[:600]}\n")
+        if aplicar:
+            enviados += bool(pedir_ok("cobranca", "vitor", titulo_rev, ("Provavelmente pagas sem baixa, perdidas ou repetidas no cadastro. " + detalhe)[:1000]))
     if r["pendente_vencida"] and aplicar:
         enviados += bool(pedir_ok("cobranca", "vitor", f"Corrigir no CRM: {r['pendente_vencida']} parcelas vencidas ainda marcadas como pendente",
                                   "No financeiro do CRM, essas parcelas venceram e continuam como \"pendente\": marcar como atrasadas (ou pagas, se já entrou).",
@@ -131,7 +161,7 @@ def rodar(aplicar: bool) -> None:
         sede_evento("cobranca", "terminou", f"{enviados} pedidos na fila do OK · {r['vencidas']} vencidas ({reais(r['valor_vencido'])})")
         print(f"{enviados} pedidos na fila do OK.")
     else:
-        print(f"prévia: nada foi mandado (use --aplicar). Iriam até {min(len(vendas), MAX_ITENS)} cobranças + 1 resumo.")
+        print(f"prévia: nada foi mandado (use --aplicar). Iriam até {min(len(cobrar), MAX_ITENS)} cobranças, a revisão e o resumo.")
 
 
 def _teste() -> int:
@@ -155,6 +185,13 @@ def _teste() -> int:
     r = resumo(P)
     ok(r == {"vencidas": 3, "valor_vencido": 4447.5, "a_vencer": 1, "pendente_vencida": 2}, "resumo conta vencidas, a vencer e 'pendente' que já venceu")
     ok(primeiro_nome("  ") == "" and primeiro_nome("🩵") == "" and primeiro_nome("Dr. Alex") == "", "nome estranho não vira saudação")
+    V = agrupar(P + [{"venda_id": "d", "cliente": "marcela  souza", "responsavel": None, "numero": 2, "total": 3, "valor": 1000, "vencimento": "2026-11-28", "status": "pendente", "dias_atraso": 10},
+                     {"venda_id": "d", "cliente": "marcela  souza", "responsavel": None, "numero": 3, "total": 3, "valor": 1000, "vencimento": "2026-12-05", "status": "pendente", "dias_atraso": 3},
+                     {"venda_id": "e", "cliente": "Antiga", "responsavel": None, "numero": 1, "total": 1, "valor": 900, "vencimento": "2026-04-01", "status": "pendente", "dias_atraso": 251}])
+    c, velhas, dup = separar(V)
+    ok([x["venda_id"] for x in velhas] == ["e"], "atraso acima de 60 dias vai para revisão, não para lembrete")
+    ok([x["venda_id"] for x in dup] == ["d"], "venda repetida (mesmo cliente sem acento/caixa, valor e datas) vira possível duplicada")
+    ok({x["venda_id"] for x in c} == {"a", "b", "c"}, "o resto vai para cobrança")
     print("\ntudo verde" if not falhas else f"\n{falhas} FALHA(S)")
     return 1 if falhas else 0
 
