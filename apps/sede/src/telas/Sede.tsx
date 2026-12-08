@@ -76,7 +76,6 @@ export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { con
         <span>{c.nome}</span><span className="t3 mono" style={{ fontSize: 11 }}>{SUB[c.tipo]}</span>
       </button>))}</div>
   );
-  const comercial = d.salas.some(s => s.slug === "comercial");
   const pessoas = d.membros.filter(m => m.papel === "diretor").sort((a, b) => Number(b.id === d.eu) - Number(a.id === d.eu));
   return (
     <div className="app">
@@ -97,14 +96,19 @@ export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { con
           {lnk("/funcionarios", "func", "Funcionários", "funcionarios", d.funcionarios.length)}
           {lnk("/semana", "semana", "Semana", "semana")}
           {conta.tipo === "arvex" && lnk("/clientes", "clientes", "Clientes", "clientes")}
-          {comercial && <a href={`${base}/sala/comercial/ao-vivo`} aria-current={vivo ? "page" : undefined}><span className="pulse" style={{ margin: "0 5px" }} /><span>Comercial ao vivo</span></a>}
           <a href={CONTEUDO_URL} target="_blank" rel="noopener"><Ic n="conteudo" /><span>Conteúdo</span><span className="ct" aria-hidden="true">↗</span><span className="vh"> (abre em outra aba)</span></a>
           {modelo.salas.length > 0 && <div className="h">Salas · entrar</div>}
-          {modelo.salas.map(s => (
+          {modelo.salas.flatMap(s => [
             <a key={s.id} href={`${base}/sala/${salaSlug(s.id)}`} aria-current={nivel === s.id ? "page" : undefined}>
               <span className="heat" style={{ opacity: Math.max(.25, s.sat), background: s.c.travadas ? "var(--brass)" : s.sat > .6 ? "var(--live)" : "var(--tx3)" }} />
               <span>{s.nome}</span><span className="ct">{s.c.abertas}</span>
-            </a>))}
+            </a>,
+            // dentro da sala Comercial, as partes dela aparecem logo abaixo, recuadas
+            salaSlug(s.id) === "comercial" && rota.v === "agora" && rota.sala === "comercial" ? ABAS_COMERCIAL.map(x => (
+              <a key={s.id + x.id} className="sub" href={`${base}/sala/comercial/${x.id}`} aria-current={aba === x.id ? "page" : undefined}>
+                {x.id === "ao-vivo" ? <span className="pulse" /> : <span className="dot" />}<span>{x.nome}</span>
+              </a>)) : null,
+          ])}
         </nav>
         <div className="side-foot">
           {pessoas.map(p => (

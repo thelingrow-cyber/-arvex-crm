@@ -170,3 +170,7 @@ body[data-modo="pagina"] { overflow: auto; font-size: 15px; }
 .linha-acoes { display: flex; align-items: center; gap: 8px; }
 @media (max-width: 1100px) { .salamod.caixa { grid-template-columns: 300px minmax(0,1fr); } .salamod.caixa .mod-ficha { display: none; } }
 .mod-lista .seg { display: flex; flex-wrap: wrap; } .mod-lista .seg button { white-space: nowrap; padding: 5px 8px; }
+/* partes da sala, recuadas embaixo dela no menu */
+.nav a.sub { padding-left: 30px; min-height: 28px; font-size: var(--f12); }
+.nav a.sub .dot { width: 4px; height: 4px; }
+.nav a.sub .pulse { width: 5px; height: 5px; }
