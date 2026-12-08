@@ -31,3 +31,17 @@ Já eram cadastro. Integrar um funcionário novo = (1) a ficha dele em `funciona
 
 - CRIT-12 (Órbita legível no celular): a mitigação "6 salas fixas" vira "até 9 na órbita, lista equivalente acima disso" + orçamento de peso + medição em 4G (3.14). Mesma proteção, sem travar o número.
 - AC-21, DEC-1 e FR-2: continuam; só a fonte das salas passa a ser o banco.
+
+## Adendo (08/12): funcionários que trabalham por mensagem
+
+O Vitor citou três funções cujo trabalho sempre termina numa mensagem de WhatsApp: o editor de vídeo (avisa o cliente que o vídeo está pronto), o disparo nos grupos e o suporte ao cliente.
+
+| Funcionário | Sala (proposta) | Situação | O que vira evento |
+|---|---|---|---|
+| Rui, editor de vídeo | Entrega | já está na v4 | vídeo renderizado; vídeo em Prontos; aviso ao cliente enviado |
+| Disparo nos grupos | Marketing | novo | texto escrito → **esperando o OK do Vitor** (regra: texto exato aprovado antes de enviar) → enviado em N grupos |
+| Suporte ao cliente (Ester, assistente do Vitor) | Entrega | novo | mensagem do cliente recebida → respondida → escalada para um diretor |
+
+**Consequência para a fatia 1b (SA-5/SA-6):** em vez de ligar cada funcionário de mensagem separadamente, a camada que envia e recebe pela Evolution registra o evento uma vez, marcando qual funcionário mandou. Funcionário novo de mensagem = ficha + marcação na instância, sem ligação nova. Os outros (Claude Code, n8n, scripts) seguem pela chamada `registrar-evento`.
+
+**Cuidado:** o evento guarda quem, quando, para qual cliente/grupo e o estado, **nunca o texto das conversas** (conversas de clientes e grupos não vão para a sede nem para o repo).
