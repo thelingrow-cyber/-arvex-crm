@@ -21,7 +21,7 @@ Pôr a casca do `/sede` no ar, já lendo as contas reais, e a rede de segurança
 ## Tarefas
 - [x] **2.7** casca do app: `src/App.tsx` (rotas por hash), `telas/Entrar`, `SeletorContas`, `ContaSimples`, `SemConta`, `dados/fonte.ts` (Supabase ou demo), `estilo.css`
 - [x] **2.8** `.github/workflows/sistema-arvex.yml` (sem segredo; banco em memória)
-- [ ] **2.9** aplicar: ensaio dentro da produção **verde** em 08/12 (95 tarefas, todas com conta, `atualizado_em` intacto, Gabriel vê as 6 frentes); gravar = `supabase/aplicar/gravar-fatia0.ps1`, rodado pelo Vitor (a gravação pelo agente foi bloqueada pelo modo automático)
+- [ ] **2.9** aplicar: ensaio dentro da produção **verde** em 08/12 (95 tarefas, todas com conta, `atualizado_em` intacto, Gabriel vê as 6 frentes); gravar = `supabase/aplicar/gravar-fatia0.ps1`. **GRAVADO em 08/12 10h46** a pedido do Vitor, backup antes; conferido por fora: 3 contas, 6 vínculos de diretor, 95/95 tarefas com conta, 35 com sala, 6 salas. Falta só a regressão do board com Vitor e Gabriel para fechar o AC-7
 
 ## Fica fora
 A Órbita, a Mesa e as fichas (SA-3 e SA-4); publicar `/sede` no `main` (depende da reconciliação `main` × `docs/crm`, ver `plan/spike-resultado.md`).
@@ -37,3 +37,4 @@ A Órbita, a Mesa e as fichas (SA-3 e SA-4); publicar `/sede` no `main` (depende
 | 08/12/2026 | @sm (River) · @po (Pax) | desenhada e validada (9/10, GO) |
 | 08/12/2026 | @dev (Dex) | 2.7 feita; typecheck, build e peso verdes; telas conferidas no modo demonstração |
 | 08/12/2026 | @devops (Gage) | 2.8 escrita e verde no GitHub Actions (run 47998421545: app e banco ok); ensaio da 2.9 verde na produção, gravação aguardando o Vitor |
+| 08/12/2026 | @data-engineer (Dara) | 2.9 gravada na produção a pedido do Vitor (backup antes, verificação independente ok); falta a regressão do board |
