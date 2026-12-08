@@ -25,8 +25,9 @@ export default function Ficha({ f, d, base, onFechar, pagina }: { f: Funcionario
         {onFechar && <button className="botao leve" onClick={onFechar} aria-label="Fechar ficha">✕</button>}
       </div>
       <p className="etiquetas">
-        <span className={`etiqueta ${f.status === "existente" ? "brass" : ""}`}>{f.tipo === "bot" ? "funcionário" : "especialista"} · {f.status === "existente" ? "existe hoje" : "em desenho"}</span>
+        <span className={`etiqueta ${f.status === "existente" ? "brass" : ""}`}>{f.tipo === "bot" ? "funcionário" : f.tipo === "instalado" ? "instalado no cliente" : "especialista"} · {f.status === "existente" ? "existe hoje" : "em desenho"}</span>
         <span className={`etiqueta ${st.on ? "viva" : ""}`}>{st.rotulo}</span>
+        {f.de_fora && <span className="etiqueta">da {f.de_fora}</span>}
       </p>
       {f.status_nota && <p className="fraco">{f.status_nota}</p>}
       <dl className="kv">

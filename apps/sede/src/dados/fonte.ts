@@ -46,10 +46,30 @@ export async function dadosDaSede(contaId: string): Promise<DadosSede> {
   ]);
   const aberta = semanas?.find(s => s.status === "aberta") ?? semanas?.[0];
   const semanaItens = aberta ? await ler<ItemSemana>(sb.from("semana_itens").select("semana_id, tarefa_id, dono, humano, status_fim").eq("semana_id", aberta.id).limit(500)) : [];
+  const fora = funcionarios ? await visitantes(contaId, salas, desde) : { funcionarios: [], rotinas: [], eventos: [] };
   const nomesM = await nomesDe(membrosR.map(m => m.user_id));
   const membros: Membro[] = membrosR.map(m => ({ id: m.user_id, papel: m.papel, nome: nomesM.get(m.user_id) ?? "sem nome" }));
-  return { frentes, tarefas, salas, funcionarios: funcionarios ?? [], rotinas: rotinas ?? [], ligacoes: ligacoes ?? [], eventos: eventos ?? [], pessoas: await nomes(salas), semCadastro: funcionarios === null,
+  return { frentes, tarefas, salas, funcionarios: [...(funcionarios ?? []), ...fora.funcionarios], rotinas: [...(rotinas ?? []), ...fora.rotinas],
+    ligacoes: ligacoes ?? [], eventos: [...(eventos ?? []), ...fora.eventos], pessoas: await nomes(salas), semCadastro: funcionarios === null,
     fila, semanas: semanas ?? [], semanaItens, membros, eu };
+}
+
+/** Funcionários de outra conta que trabalham para esta (cliente_id): entram na sala de mesmo nome, marcados "da <conta>". */
+async function visitantes(contaId: string, salas: Sala[], desde: string): Promise<{ funcionarios: Funcionario[]; rotinas: Rotina[]; eventos: Evento[] }> {
+  const fs = await lerSeExistir<Funcionario & { conta_id: string }>(sb.from("funcionarios_ia").select(COL_F + ", conta_id").eq("cliente_id", contaId).neq("conta_id", contaId).is("arquivado_em", null).limit(100) as unknown as Resp<Funcionario & { conta_id: string }>);
+  if (!fs?.length) return { funcionarios: [], rotinas: [], eventos: [] };
+  const ids = fs.map(f => f.id);
+  const [salasOrig, contas, rotinas, eventos] = await Promise.all([
+    ler<{ id: string; slug: string }>(sb.from("salas").select("id, slug").in("id", fs.map(f => f.sala_id).filter((x): x is string => !!x))),
+    ler<{ id: string; nome: string }>(sb.from("contas").select("id, nome").in("id", [...new Set(fs.map(f => f.conta_id))])),
+    lerSeExistir<Rotina>(sb.from("rotinas").select("id, funcionario_id, descricao, quando, ligada, ligada_em").in("funcionario_id", ids)),
+    lerSeExistir<Evento>(sb.from("eventos_trabalho").select("id, funcionario_id, tipo, tarefa_codigo, resumo, criado_em").in("funcionario_id", ids).gte("criado_em", desde).limit(200)),
+  ]);
+  const funcionarios = fs.map(({ conta_id, ...f }) => {
+    const slug = salasOrig.find(s => s.id === f.sala_id)?.slug;
+    return { ...f, sala_id: salas.find(s => s.slug === slug)?.id ?? null, centro: false, de_fora: contas.find(c => c.id === conta_id)?.nome ?? "outra conta" };
+  });
+  return { funcionarios, rotinas: rotinas ?? [], eventos: eventos ?? [] };
 }
 
 /** Primeiro nome de cada pessoa, pelo perfil. */

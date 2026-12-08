@@ -28,7 +28,7 @@ export default function Estrutura({ d, base }: { d: DadosSede; base: string }) {
     <section className="estrutura" aria-label="Estrutura: quem trabalha em cada sala">
       {centro && <div className="grupo-e centro"><h2>No centro</h2><Linha f={centro} d={d} base={base} agora={agora} /></div>}
       {grupos.map(g => {
-        const bots = g.fs.filter(f => f.tipo === "bot" && !f.centro), esp = g.fs.filter(f => f.tipo === "especialista");
+        const bots = g.fs.filter(f => f.tipo !== "especialista" && !f.centro), esp = g.fs.filter(f => f.tipo === "especialista");
         return (
           <div key={g.id || "sem"} className="grupo-e">
             <h2><i className="ponto" style={{ ["--c" as string]: g.cor ?? "#5D6A65" }} />{g.nome}<span className="fraco mono">{bots.length} funcionário{bots.length === 1 ? "" : "s"} · {esp.length} especialista{esp.length === 1 ? "" : "s"}</span></h2>

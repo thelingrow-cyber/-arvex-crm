@@ -4,19 +4,29 @@ import type { Conta, DadosSede, Evento, Frente, Funcionario, ItemOk, ItemSemana,
 
 export const contas: Conta[] = [
   { id: "c-arvex", slug: "arvex", nome: "Sede ARVEX", tipo: "arvex", status: "ativa" },
+  { id: "c-viziom", slug: "viziom", nome: "Viziom", tipo: "produto", status: "ativa" },
+  { id: "c-cindy", slug: "cindy", nome: "Cindy", tipo: "cliente", status: "ativa" },
   { id: "c-outros", slug: "outros-projetos", nome: "Vitor · outros projetos", tipo: "pessoal", status: "ativa" },
 ];
 const frentes: Frente[] = [
   { key: "OF", nome: "ARVEX", cor: "#F85149", ordem: 5, ativo: true, conta_id: "c-arvex" },
   { key: "MP", nome: "Marca pessoal", cor: "#C8A96E", ordem: 4, ativo: true, conta_id: "c-arvex" },
   { key: "LG", nome: "Lingrow", cor: "#3E7CB1", ordem: 1, ativo: true, conta_id: "c-outros" },
-  { key: "VZ", nome: "Viziom", cor: "#8B5CF6", ordem: 2, ativo: true, conta_id: "c-outros" },
+  { key: "VZ", nome: "Viziom", cor: "#8B5CF6", ordem: 2, ativo: true, conta_id: "c-viziom" },
+  { key: "CD", nome: "Cindy", cor: "#E07BA9", ordem: 3, ativo: true, conta_id: "c-cindy" },
 ];
 const SALAS: [string, string, string, string | null][] = [
   ["oferta", "Oferta", "#A99BE0", "p-v"], ["comercial", "Comercial", "#79A8E0", "p-g"], ["marketing", "Marketing", "#D9A3C4", "p-v"],
   ["entrega", "Entrega", "#9CC97F", "p-v"], ["financeiro", "Financeiro", "#C9C27F", "p-g"], ["organizacao", "Organização", "#8FB5B5", "p-v"],
 ];
-const salas: Sala[] = SALAS.map(([slug, nome, cor, coord], i) => ({ id: "s-" + slug, conta_id: "c-arvex", slug, nome, cor, ordem: i + 1, coordenador: coord, humano: null }));
+const salas: Sala[] = [
+  ...SALAS.map(([slug, nome, cor, coord], i) => ({ id: "s-" + slug, conta_id: "c-arvex", slug, nome, cor, ordem: i + 1, coordenador: coord, humano: null })),
+  // Cindy e Viziom com as salas delas (como na migration 20270201000100)
+  ...([["comercial", "Comercial", "#79A8E0"], ["marketing", "Marketing e lançamentos", "#D9A3C4"], ["mentoria", "Mentoria", "#9CC97F"], ["financeiro", "Financeiro", "#C9C27F"]] as const)
+    .map(([slug, nome, cor], i) => ({ id: "s-cindy-" + slug, conta_id: "c-cindy", slug, nome, cor, ordem: i + 1, coordenador: null, humano: null })),
+  ...([["produto", "Produto", "#A99BE0"], ["comercial", "Comercial", "#79A8E0"], ["marketing", "Marketing", "#D9A3C4"], ["suporte", "Suporte", "#8FB5B5"], ["financeiro", "Financeiro", "#C9C27F"]] as const)
+    .map(([slug, nome, cor], i) => ({ id: "s-viziom-" + slug, conta_id: "c-viziom", slug, nome, cor, ordem: i + 1, coordenador: "p-v", humano: null })),
+];
 const ha = (dias: number) => new Date(Date.now() - dias * 86_400_000).toISOString();
 const t = (frente: string, codigo: string, titulo: string, trilha: string | null, status: Tarefa["status"], conta: string, sala: string | null, dias: number, bloq: string | null = null): Tarefa =>
   ({ id: codigo, frente, codigo, titulo, trilha, status, bloqueado_por: bloq, executor: codigo === "OF-01" || codigo === "MP-03" ? "vitor" : "eu", responsavel: null, conta_id: conta, sala_id: sala && "s-" + sala, ordem: 0, atualizado_em: ha(dias) });
@@ -32,7 +42,13 @@ const tarefas: Tarefa[] = [
   t("OF", "OF-21", "Fechar a semana", "Organização", "feito", "c-arvex", "organizacao", 1),
   t("OF", "OF-22", "Cargos dos sócios", "Organização", "aberto", "c-arvex", "organizacao", 1),
   t("LG", "LG-10", "Contrato de apps pagos", "Lançamento na loja", "aberto", "c-outros", null, 3),
-  t("VZ", "VZ-06", "Estressar a plataforma", "Produto", "fazendo", "c-outros", null, 2),
+  t("VZ", "VZ-06", "Estressar a plataforma", "Produto", "fazendo", "c-viziom", "viziom-produto", 2),
+  t("VZ", "VZ-08", "Agente de IA no WhatsApp da ótica", "Agente de IA", "aberto", "c-viziom", "viziom-produto", 3, "VZ-06"),
+  t("VZ", "VZ-11", "Demonstração para 5 óticas", "Comercial", "aberto", "c-viziom", "viziom-comercial", 6, "VZ-06"),
+  t("VZ", "VZ-12", "Nova identidade da marca", "Marca", "fazendo", "c-viziom", "viziom-marketing", 1),
+  t("CD", "CD-02", "Organizar os leads do CRM", "CRM", "fazendo", "c-cindy", "cindy-comercial", 0),
+  t("CD", "CD-05", "Campanha do próximo lançamento", "Lançamento", "aberto", "c-cindy", "cindy-marketing", 2),
+  t("CD", "CD-07", "Conferir o caixa do mês", "Caixa", "aberto", "c-cindy", "cindy-financeiro", 9),
 ];
 const F = (slug: string, nome: string, cargo: string, sala: string, o: Partial<Funcionario> = {}): Funcionario => ({
   id: "f-" + slug, slug, nome, cargo, etiqueta: null, tipo: "bot", centro: false, sala_id: "s-" + sala,
@@ -44,10 +60,12 @@ const funcionarios: Funcionario[] = [
   F("maestro", "Maestro", "Ponte da máquina de conteúdo", "marketing", { faz: "Faz a ponte da máquina de conteúdo com o Vitor.", canal: "WhatsApp", memoria: "banco de pautas e ganchos" }),
   F("radar", "Radar", "Referências do dia", "marketing"),
   F("revisor", "Revisor", "Auditor dos roteiros", "marketing", { faz: "Confere cada roteiro antes de chegar ao Vitor." }),
-  F("disparo", "Disparo", "Mensagens nos grupos", "marketing"),
+  F("disparo", "Disparo", "Mensagens nos grupos", "marketing", { cliente_id: "c-cindy" }),
   F("gestor-trafego", "Gestor de tráfego", "Tráfego pago", "marketing", { status: "desenho", nunca_sozinho: ["Gastar, subir orçamento, ligar ou pausar campanha."] }),
   F("rui", "Rui", "Editor de vídeo", "entrega"),
   F("ester", "Ester", "Suporte ao cliente", "entrega", { status: "desenho" }),
+  F("follow-up", "Follow-up", "Reativa lead parado", "comercial", { cliente_id: "c-cindy" }),
+  F("cobranca", "Cobrança", "Parcelas vencidas e a vencer", "financeiro", { cliente_id: "c-cindy", status: "desenho" }),
   F("teo", "Téo", "Roteirista de Reels", "marketing", { tipo: "especialista" }),
 ];
 const rotinas: Rotina[] = [
@@ -123,8 +141,27 @@ export function fecharSemana(id: string) {
   return resumo;
 }
 
+// da ARVEX trabalhando para outra conta: entram na sala de mesmo nome, marcados "da Sede ARVEX" (como em fonte.ts)
+function visitantes(contaId: string): Funcionario[] {
+  const minhas = salas.filter(s => s.conta_id === contaId);
+  return funcionarios.filter(f => f.cliente_id === contaId).map(f => {
+    const slug = salas.find(s => s.id === f.sala_id)?.slug;
+    return { ...f, sala_id: minhas.find(s => s.slug === slug)?.id ?? null, de_fora: "Sede ARVEX" };
+  });
+}
+const agenteSdr: Funcionario = { ...F("agente-sdr", "Agente SDR", "Responde lead no WhatsApp", "comercial"), tipo: "instalado", sala_id: "s-cindy-comercial", status_nota: "parado" };
+
 export function daConta(contaId: string): DadosSede {
   const arvex = contaId === "c-arvex";
+  if (contaId === "c-cindy" || contaId === "c-viziom") {
+    const fora = visitantes(contaId);
+    return {
+      frentes: frentes.filter(f => f.conta_id === contaId), tarefas: tarefas.filter(x => x.conta_id === contaId), salas: salas.filter(s => s.conta_id === contaId),
+      funcionarios: [...(contaId === "c-cindy" ? [agenteSdr] : []), ...fora], rotinas: rotinas.filter(r => fora.some(f => f.id === r.funcionario_id)),
+      ligacoes: [], eventos: eventos.filter(e => fora.some(f => f.id === e.funcionario_id)), pessoas: [{ id: "p-v", nome: "Vitor" }], semCadastro: false,
+      fila: [], semanas: [], semanaItens: [], membros, eu: "p-v",
+    };
+  }
   return {
     frentes: frentes.filter(f => f.conta_id === contaId), tarefas: tarefas.filter(x => x.conta_id === contaId),
     salas: salas.filter(s => s.conta_id === contaId),

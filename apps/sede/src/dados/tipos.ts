@@ -1,5 +1,5 @@
 // Tipos como o banco devolve. Fatia 0 (SA-1): contas, frentes, tarefas, salas. Fatia 1 (SA-3): funcionários, rotinas, ligações.
-export type TipoConta = "arvex" | "cliente" | "pessoal";
+export type TipoConta = "arvex" | "cliente" | "pessoal" | "produto";
 export interface Conta { id: string; slug: string; nome: string; tipo: TipoConta; status: "ativa" | "bloqueada" }
 export interface Frente { key: string; nome: string; cor: string; ordem: number; ativo: boolean; conta_id: string }
 export type StatusTarefa = "aberto" | "fazendo" | "feito" | "congelado";
@@ -14,10 +14,12 @@ export interface Sala {
 }
 export interface Funcionario {
   id: string; slug: string; nome: string; cargo: string | null; etiqueta: string | null;
-  tipo: "bot" | "especialista"; centro: boolean; sala_id: string | null;
+  tipo: "bot" | "especialista" | "instalado"; centro: boolean; sala_id: string | null;
   faz: string | null; entrega: string[] | null; pedidos: string[] | null; nunca_sozinho: string[] | null;
   canal: string | null; memoria: string | null; modelo: string | null; custo: string | null; fonte: string | null;
   status: "existente" | "desenho"; status_nota: string | null; cliente_id: string | null;
+  /** funcionário de outra conta que trabalha para esta (ex.: "Sede ARVEX" atendendo a Cindy) */
+  de_fora?: string | null;
 }
 export interface Rotina { id: string; funcionario_id: string; descricao: string; quando: string | null; ligada: boolean; ligada_em: string | null }
 export interface Ligacao { id: string; de_id: string; para_id: string; tipo: "coordenacao" | "passagem" | "parecer"; nota: string | null }

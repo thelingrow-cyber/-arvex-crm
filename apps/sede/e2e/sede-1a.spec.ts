@@ -156,3 +156,22 @@ test("SA-15: funcionários no cartão do cliente, sem construção", async ({ pa
   await expect(page.locator(".cartao-cli", { hasText: "Cliente B" }).locator(".func-cli")).toContainText("em desenho");
   await expect(page.locator("main")).not.toContainText(/modelo|prompt|custo/i);
 });
+test("empresas: troca no topo e vê a sede de cada uma, na mesma tela", async ({ page }) => {
+  await page.goto(SEDE + "/mesa");
+  const seletor = page.getByLabel("Trocar de empresa");
+  await expect(seletor).toHaveValue("arvex");
+  await expect(seletor.locator("option")).toHaveText(["Sede ARVEX", "Viziom", "Cindy", "Vitor · outros projetos"]);
+  await seletor.selectOption("cindy");
+  await expect(page).toHaveURL(/#\/conta\/cindy\/mesa$/);
+  await expect(page.locator(".cartao-t", { hasText: "CD-02" })).toHaveCount(1);   // no celular a coluna fica numa aba
+  await page.getByRole("link", { name: "Agora" }).click();
+  await expect(page.locator(".stage .hit.sala")).toHaveCount(4);
+  await expect(page.getByRole("button", { name: /^Entrar na sala Mentoria/ })).toBeVisible();
+  await page.getByRole("button", { name: /^Entrar na sala Comercial/ }).click();
+  await expect(page.locator(".stage").getByRole("button", { name: /^Follow-up, .*da Sede ARVEX/ })).toBeVisible();
+  await expect(page.locator(".stage").getByRole("button", { name: /^Agente SDR/ })).toBeVisible();
+  await seletor.selectOption("viziom");
+  await expect(page).toHaveURL(/#\/conta\/viziom$/);
+  await expect(page.locator(".stage .hit.sala")).toHaveCount(5);
+  await expect(page.locator(".frase")).toContainText("Produto segura Comercial");
+});

@@ -269,3 +269,9 @@ a.botao { text-decoration: none; display: inline-flex; align-items: center; }
 
 .esqueci { justify-self: start; min-height: 40px; font-size: 13px; }
 
+
+/* seletor de empresa no topo */
+.topo .seletor-conta { margin-right: auto; margin-left: 14px; min-height: 40px; padding: 0 36px 0 14px; border-radius: 10px; border: 1px solid rgba(212,182,124,.35);
+  background: rgba(212,182,124,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23D4B67C' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color: var(--tx); font: 500 15px var(--ui); appearance: none; cursor: pointer; }
+.topo .seletor-conta option { background: #0B100E; color: var(--tx); }

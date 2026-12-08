@@ -4,7 +4,7 @@ select plan(13);
 select is((select count(*)::int from public.projetos_tarefas where conta_id is null), 0, 'todas as tarefas que já existiam ganharam conta');
 select is((select count(*)::int from public.projetos_tarefas where codigo like 'B-%' and atualizado_em > '2026-12-02'), 0, 'o preenchimento não mexeu em atualizado_em');
 select is((select string_agg(f.key || ':' || c.slug, ',' order by f.key) from public.projetos_frentes f join public.contas c on c.id = f.conta_id where f.key in ('CD','LG','MP','OF','PS','VZ')),
-  'CD:cindy,LG:outros-projetos,MP:arvex,OF:arvex,PS:outros-projetos,VZ:outros-projetos', 'AC-5 conta de cada frente');
+  'CD:cindy,LG:outros-projetos,MP:arvex,OF:arvex,PS:outros-projetos,VZ:viziom', 'AC-5 conta de cada frente');
 insert into public.projetos_tarefas (frente, codigo, titulo, trilha) values
   ('OF', 'TESTE-1', 't', 'Social media'), ('OF', 'TESTE-2', 't', 'Entrega e clientes'), ('OF', 'TESTE-3', 't', 'Trilha que não existe'),
   ('MP', 'TESTE-4', 't', 'Qualquer trilha'), ('CD', 'TESTE-5', 't', 'Caixa');

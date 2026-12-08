@@ -29,7 +29,9 @@ export default function App() {
   }, []);
 
   const logado = emDemo || !!sessao;
-  useEffect(() => { if (!logado) { setContas(null); return; } minhasContas().then(setContas).catch(e => setErro(String(e.message || e))); }, [logado, sessao?.user.id]);
+  // ordem do seletor: a sede (ARVEX), as empresas próprias, os clientes, os projetos pessoais
+  const ORDEM = { arvex: 0, produto: 1, cliente: 2, pessoal: 3 } as const;
+  useEffect(() => { if (!logado) { setContas(null); return; } minhasContas().then(cs => setContas([...cs].sort((a, b) => ORDEM[a.tipo] - ORDEM[b.tipo] || a.nome.localeCompare(b.nome)))).catch(e => setErro(String(e.message || e))); }, [logado, sessao?.user.id]);
 
   // uma conta só: entra direto nela
   useEffect(() => { if (contas?.length === 1 && !r.startsWith("conta/")) location.hash = `#/conta/${contas[0].slug}`; }, [contas, r]);
@@ -50,6 +52,15 @@ export default function App() {
     <main className="pagina">
       <header className="topo">
         <span className="marca">ARVEX <small>sede{emDemo ? " · demonstração" : ""}</small></span>
+        {contas && contas.length > 1 && aberta && (
+          <select className="seletor-conta" value={aberta.slug} aria-label="Trocar de empresa" onChange={e => {
+            // troca de empresa e fica na mesma tela (Agora, Mesa, Semana, Estrutura); sala e ficha são de cada empresa
+            const vista = (m?.[2] ?? "").split("/")[0];
+            location.hash = `#/conta/${e.target.value}${["mesa", "semana", "estrutura"].includes(vista) ? "/" + vista : ""}`;
+          }}>
+            {contas.map(c => <option key={c.id} value={c.slug}>{c.nome}</option>)}
+          </select>
+        )}
         {sessao && <button className="botao leve" onClick={() => sb.auth.signOut()}>Sair</button>}
       </header>
       {corpo}

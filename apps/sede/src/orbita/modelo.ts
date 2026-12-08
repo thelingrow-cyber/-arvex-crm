@@ -29,7 +29,7 @@ export function montarModelo(d: DadosSede, agora = Date.now()): ModeloSede {
   const nome = (id: string | null) => (id && d.pessoas.find(p => p.id === id)?.nome) || null;
   const membroF = (f: Funcionario): Membro => {
     const s = statusFuncionario(f, d.rotinas, d.eventos ?? [], agora);
-    return { id: f.id, nome: f.nome, cargo: f.cargo ?? TIPO[f.tipo], humano: false, esp: f.tipo === "especialista", bot: f.tipo === "bot", ...s, f };
+    return { id: f.id, nome: f.nome, cargo: (f.cargo ?? TIPO[f.tipo as "bot" | "especialista"] ?? "funcionário") + (f.de_fora ? ` · da ${f.de_fora}` : ""), humano: false, esp: f.tipo === "especialista", bot: f.tipo !== "especialista", ...s, f };
   };
   const ps = passagens(d.tarefas, idx);
   const angs = angulos(d.salas.length);

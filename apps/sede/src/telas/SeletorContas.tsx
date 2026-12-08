@@ -1,6 +1,6 @@
 import type { Conta } from "../dados/tipos";
 
-const TIPO = { arvex: "sede", cliente: "cliente", pessoal: "projetos" } as const;
+const TIPO = { arvex: "sede", cliente: "cliente", pessoal: "projetos", produto: "empresa" } as const;
 
 // Seletor mínimo (FR-1): só aparecem as contas que o banco devolve para quem está logado.
 export default function SeletorContas({ contas }: { contas: Conta[] }) {
