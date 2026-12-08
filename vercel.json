@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm --prefix apps/sede ci --no-audit --no-fund",
+  "buildCommand": "npm --prefix apps/sede run build && node apps/sede/scripts/montar-saida.mjs",
+  "outputDirectory": "saida-vercel",
+  "rewrites": [{ "source": "/sede/:caminho*", "destination": "/sede/index.html" }],
+  "headers": [
+    { "source": "/sede/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }] },
+    { "source": "/sede/manifest.webmanifest", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Content-Type", "value": "application/manifest+json" }] }
+  ]
+}

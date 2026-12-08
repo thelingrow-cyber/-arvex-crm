@@ -96,3 +96,6 @@ tools/cindy-de-bolso/testes/
 
 # fila diária do gerente (saída gerada, local)
 docs/organizacao/gerente/filas/
+
+# prévia Vercel da sede (SA-0)
+saida-vercel/
