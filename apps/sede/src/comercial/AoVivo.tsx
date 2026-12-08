@@ -36,7 +36,16 @@ export default function AoVivo({ c }: { c: ComercialCtx }) {
     const ult = d.msgs[d.msgs.length - 1];
     return ult ? d.leads.find(l => mesmoTel(l.tel, ult.tel)) : undefined;
   }, [d, digitando]);
-  const aberto = sel ? d.leads.find(l => l.id === sel) : seguido;
+  const [segId, setSegId] = useState<string | undefined>(undefined);
+  const trocouEm = useRef(0);
+  useEffect(() => {
+    if (sel || !seguido || seguido.id === segId) return;
+    const atual = d.leads.find(l => l.id === segId);
+    const ultAtual = atual ? d.msgs.filter(m => mesmoTel(m.tel, atual.tel)).pop() : undefined;
+    const quieta = !atual || !digitando.has(atual.id) && (!ultAtual?.em || Date.now() - Date.parse(ultAtual.em) > 12_000);
+    if (quieta || Date.now() - trocouEm.current > 30_000) { setSegId(seguido.id); trocouEm.current = Date.now(); }
+  }, [seguido, segId, sel, d, digitando]);
+  const aberto = sel ? d.leads.find(l => l.id === sel) : d.leads.find(l => l.id === segId) ?? seguido;
   const recente = (lid: string) => { const m = ultMov.get(lid); return !!m && Date.now() - Date.parse(m.at) < 90_000; };
 
   const atend = d.leads.filter(l => l.agente_pausado).length;
@@ -97,10 +106,10 @@ export default function AoVivo({ c }: { c: ComercialCtx }) {
   );
 }
 
-export function Conversa({ lead, msgs, digitando, seguindo, eu, onSeguir, onFixar, onMudou }: {
-  lead: LeadV; msgs: Msg[]; digitando: boolean; seguindo: boolean; eu: string; onSeguir: () => void; onFixar: () => void; onMudou: () => void;
+export function Conversa({ lead, msgs, digitando, seguindo, eu, onSeguir, onFixar, onMudou, modo = "vivo" }: {
+  lead: LeadV; msgs: Msg[]; digitando: boolean; seguindo: boolean; eu: string; onSeguir: () => void; onFixar: () => void; onMudou: () => void; modo?: "vivo" | "caixa";
 }) {
-  const [txt, setTxt] = useState(""), [para, setPara] = useState(""), [extra, setExtra] = useState(""), [msg, setMsg] = useState(""), [ocupado, setOcupado] = useState(false);
+  const [txt, setTxt] = useState(""), [para, setPara] = useState(""), [extra, setExtra] = useState(""), [msg, setMsg] = useState(""), [ocupado, setOcupado] = useState(false), [moverAberto, setMoverAberto] = useState(false);
   const fim = useRef<HTMLDivElement>(null);
   useEffect(() => { fim.current?.scrollIntoView({ block: "end", behavior: RM ? "auto" : "smooth" }); }, [msgs.length, digitando]);
   const pede = para === "perdido" ? "Motivo da perda" : para === "volta_depois" ? "Retomar em (AAAA-MM-DD)" : para === "call" ? "Quando é a call" : "";
@@ -111,43 +120,67 @@ export function Conversa({ lead, msgs, digitando, seguindo, eu, onSeguir, onFixa
   const demo = emDemo ? salaDemo() : null;
   const assumir = () => agir(() => demo ? demo.assumir(lead.id, eu) : assumirLead(lead.id, eu), "Você assumiu. A IA parou de responder este lead.");
   const devolver = () => agir(() => demo ? demo.devolver(lead.id) : devolverLead(lead.id), "Devolvido. A IA volta a cuidar deste lead.");
-  const enviar = () => { const t = txt.trim(); if (!t || !lead.tel) return; agir(async () => { if (demo) demo.falar(lead.id, "humano", t, eu); else await responder(lead.tel!, t); setTxt(""); }, "Enviado pelo WhatsApp."); };
+  // mandar mensagem a qualquer hora: se a IA estava cuidando, ela para neste lead antes (para não responderem os dois)
+  const enviar = () => {
+    const t = txt.trim(); if (!t || !lead.tel) return;
+    const assumia = !lead.agente_pausado;
+    agir(async () => {
+      if (assumia) { if (demo) demo.assumir(lead.id, eu); else await assumirLead(lead.id, eu); }
+      if (demo) demo.falar(lead.id, "humano", t, eu); else await responder(lead.tel!, t);
+      setTxt("");
+    }, assumia ? "Enviado. A IA parou de responder este lead; devolva quando quiser." : "Enviado pelo WhatsApp.");
+  };
   const mover = () => {
     if (!para || (pede && !extra.trim())) return;
     const ex = para === "perdido" ? { motivo_perda: extra } : para === "volta_depois" ? { reabordar_em: extra } : para === "call" ? { data_call: extra } : {};
-    agir(() => demo ? demo.mover(lead.id, para, eu) : moverLead(lead.id, para, ex), `Movido para ${NOME_ETAPA[para]}.`).then(() => { setPara(""); setExtra(""); });
+    agir(() => demo ? demo.mover(lead.id, para, eu) : moverLead(lead.id, para, ex), `Movido para ${NOME_ETAPA[para]}.`).then(() => { setPara(""); setExtra(""); setMoverAberto(false); });
   };
+  let diaAnt = "";
   return (
     <>
-      <div className="dh" style={{ padding: "0 0 10px", border: 0 }}>
+      <div className="dh conv-h">
         <span className={`av ${lead.agente_pausado ? "h" : "ia"}`} aria-hidden="true">{lead.nome.slice(0, 2).toUpperCase()}</span>
         <span className="tt"><small>{NOME_ETAPA[lead.status] ?? lead.status} · {telCurto(lead.tel)}</small><b>{lead.nome}</b></span>
-        {seguindo ? <button className="bt" onClick={onFixar} title="Parar de pular para a conversa mais recente">Fixar</button> : <button className="bt" onClick={onSeguir}>Seguir a operação</button>}
+        {modo === "vivo" && (seguindo ? <button className="bt" onClick={onFixar} title="Parar de pular para a conversa mais recente">Fixar</button> : <button className="bt" onClick={onSeguir}>Seguir a operação</button>)}
       </div>
-      <div className="quem">{lead.agente_pausado
-        ? <><span className="pill voce">com {lead.atendente ?? "a equipe"}</span><span className="t3">a IA não responde este lead</span></>
-        : <><span className="pill trab">Agente SDR cuidando</span><span className="t3">{seguindo ? "seguindo a conversa mais recente" : "você está só olhando"}</span></>}</div>
+      <div className="quem">
+        {lead.agente_pausado
+          ? <><span className="pill voce">com {lead.atendente ?? "a equipe"}</span><span className="t3">a IA não responde</span><span className="sp" /><button className="bt" onClick={devolver} disabled={ocupado}>Devolver para a IA</button></>
+          : <><span className="pill trab">Agente SDR cuidando</span>{digitando && <span className="t3">digitando…</span>}<span className="sp" /><button className="bt" onClick={assumir} disabled={ocupado}><Ic n="pediu" />Assumir</button></>}
+      </div>
       <div className="msgs" aria-live="polite">
-        {msgs.length ? msgs.map(m => (
-          <div key={m.id} className={`bal ${m.autor}`}><span>{m.texto}</span><small>{m.autor === "lead" ? lead.nome.split(" ")[0] : m.autor === "agente" ? "Agente SDR" : (m.por ?? "equipe")}{m.em ? " · " + quando(m.em) : ""}</small></div>))
-          : <p className="t3" style={{ fontSize: 12 }}>Sem conversa registrada com este lead.</p>}
+        {msgs.length ? msgs.map(m => {
+          const dia = m.em ? new Date(m.em).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }) : "";
+          const sep = dia && dia !== diaAnt ? (diaAnt = dia) : null;
+          return (<div key={m.id} style={{ display: "contents" }}>
+            {sep && <div className="dia-sep"><span>{sep}</span></div>}
+            <div className={`bal ${m.autor}`}><span>{m.texto}</span><small>{m.autor === "lead" ? lead.nome.split(" ")[0] : m.autor === "agente" ? "Agente SDR" : (m.por ?? "equipe")}{m.em ? " · " + new Date(m.em).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : ""}</small></div>
+          </div>);
+        }) : <p className="t3" style={{ fontSize: 12 }}>Sem conversa registrada com este lead.</p>}
         {digitando && <div className="bal agente digit"><span><i /><i /><i /></span><small>Agente SDR digitando</small></div>}
         <div ref={fim} />
       </div>
       <div className="acoes-v">
-        {lead.agente_pausado ? <>
-          <div className="resp"><input value={txt} onChange={e => setTxt(e.target.value)} onKeyDown={e => { if (e.key === "Enter") enviar(); }} placeholder="Responder pelo WhatsApp…" aria-label="Mensagem para o lead" disabled={ocupado || !lead.tel} /><button className="bt br" onClick={enviar} disabled={ocupado || !txt.trim()}>Enviar</button></div>
-          <button className="bt" onClick={devolver} disabled={ocupado}>Devolver para a IA</button>
-        </> : <button className="bt br" onClick={assumir} disabled={ocupado}><Ic n="pediu" />Assumir conversa</button>}
-        <div className="resp">
+        <div className="composer">
+          <textarea rows={1} value={txt} onFocus={onFixar} onChange={e => setTxt(e.target.value)}
+            onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); enviar(); } }}
+            placeholder={lead.tel ? "Escrever para o lead… (Enter envia)" : "Lead sem telefone"} aria-label="Mensagem para o lead" disabled={ocupado || !lead.tel} />
+          <button className="bt br" onClick={enviar} disabled={ocupado || !txt.trim()}>Enviar</button>
+        </div>
+        {!lead.agente_pausado && txt.trim() && <p className="t3" style={{ margin: 0, fontSize: 11 }}>Ao enviar, o Agente SDR para de responder este lead. Você devolve quando quiser.</p>}
+        <div className="linha-acoes">
+          <span className="t3" style={{ fontSize: 12 }}>Etapa: <b style={{ fontWeight: 500, color: "var(--tx)" }}>{NOME_ETAPA[lead.status] ?? lead.status}</b></span>
+          <span className="sp" />
+          <button className="bt" onClick={() => setMoverAberto(!moverAberto)} aria-expanded={moverAberto}>Mover card</button>
+        </div>
+        {moverAberto && <div className="resp">
           <select value={para} onChange={e => { setPara(e.target.value); setExtra(""); }} aria-label="Mover para a etapa" disabled={ocupado}>
-            <option value="">Mover card para…</option>{ETAPAS.filter(e => e.id !== lead.status && e.id !== "fechado").map(e => <option key={e.id} value={e.id}>{e.nome}</option>)}
+            <option value="">Para qual etapa…</option>{ETAPAS.filter(e => e.id !== lead.status && e.id !== "fechado").map(e => <option key={e.id} value={e.id}>{e.nome}</option>)}
           </select>
           {pede && <input value={extra} onChange={e => setExtra(e.target.value)} placeholder={pede} aria-label={pede} />}
           <button className="bt" onClick={mover} disabled={ocupado || !para || (!!pede && !extra.trim())}>Mover</button>
-        </div>
+        </div>}
         {msg && <p className="t3" role="status" style={{ margin: 0, fontSize: 12 }}>{msg}</p>}
-        <p className="t3" style={{ margin: 0, fontSize: 11 }}>Fechar venda continua no CRM até o módulo Financeiro chegar aqui.</p>
       </div>
     </>
   );

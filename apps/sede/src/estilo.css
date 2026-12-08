@@ -86,7 +86,7 @@ body[data-modo="pagina"] { overflow: auto; font-size: 15px; }
 
 /* ---- Sala Comercial ao vivo: pipeline andando + conversa + o que acabou de acontecer ---- */
 .view.vivo-view { padding: 0; overflow: hidden; }
-.salavivo { display: grid; grid-template-columns: minmax(0,1fr) 380px; grid-template-rows: auto minmax(0,1fr) 44px; height: 100%; }
+.salavivo { display: grid; grid-template-columns: minmax(0,1fr) 440px; grid-template-rows: auto minmax(0,1fr) 44px; height: 100%; }
 .vivo-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 14px 20px 10px; flex-wrap: wrap; }
 .vivo-board { grid-column: 1; grid-row: 2; display: flex; gap: 10px; overflow: auto; padding: 4px 20px 16px; align-items: flex-start; }
 .vcol { flex: 0 0 214px; display: grid; gap: 2px; align-content: start; max-height: 100%; }
@@ -153,3 +153,20 @@ body[data-modo="pagina"] { overflow: auto; font-size: 15px; }
 }
 .view.vivo-view > .page { height: 100%; overflow-y: auto; padding: 20px; max-width: none; }
 .top.com-abas .busca { min-width: 0; } .top.com-abas .busca > span:not(.kbd), .top.com-abas .busca .kbd, .top.com-abas .live .lt { display: none; }
+/* chat: lê como WhatsApp, escreve a qualquer hora */
+.salamod.caixa { grid-template-columns: 320px minmax(0,1fr) 300px; }
+.mod-ficha { padding: 16px; overflow-y: auto; min-height: 0; }
+.conv-h { padding: 0 0 10px !important; border: 0 !important; }
+.vivo-conv .quem .sp, .linha-acoes .sp { flex: 1; }
+.vivo-conv .quem { padding: 6px 8px; border-radius: 8px; background: rgba(255,255,255,.025); }
+.msgs { padding: 4px 4px 8px 0; }
+.bal span { white-space: pre-wrap; overflow-wrap: anywhere; }
+.dia-sep { display: grid; place-items: center; margin: 6px 0; }
+.dia-sep span { font: 400 10px var(--mono); color: var(--tx3); padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.04); }
+.composer { display: flex; gap: 8px; align-items: flex-end; }
+.composer textarea { flex: 1; resize: none; min-height: 40px; max-height: 140px; padding: 10px 12px; border-radius: 10px; border: 0; background: rgba(255,255,255,.05); color: var(--tx); font: inherit; font-size: var(--f13); line-height: 1.4; box-shadow: inset 0 0 0 1px var(--line2); field-sizing: content; }
+.composer textarea:focus { outline: none; box-shadow: inset 0 0 0 1px rgba(127,200,176,.5); }
+.composer .bt { min-height: 40px; padding: 0 14px; }
+.linha-acoes { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 1100px) { .salamod.caixa { grid-template-columns: 300px minmax(0,1fr); } .salamod.caixa .mod-ficha { display: none; } }
+.mod-lista .seg { display: flex; flex-wrap: wrap; } .mod-lista .seg button { white-space: nowrap; padding: 5px 8px; }

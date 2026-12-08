@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Conta } from "../dados/tipos";
 import { emDemo, meuNome } from "../dados/fonte";
 import { quando } from "../casca/ui";
@@ -18,10 +18,19 @@ function useComercial(conta: Conta) {
   const [d, setD] = useState<DadosComercial | null>(null);
   const [digitando, setDigitando] = useState<Set<string>>(new Set());
   const [erro, setErro] = useState("");
+  // a animação (cards deslizando) só roda quando algum lead muda de etapa: durante ela o navegador ignora cliques,
+  // então rodar a cada mensagem nova fazia clique "falhar" (bug de 08/12)
+  const etapas = useRef("");
+  const aplicar = useCallback((f: () => void, nd: DadosComercial) => {
+    const sig = nd.leads.map(l => l.id + ":" + l.status).join("|");
+    const moveu = !!etapas.current && sig !== etapas.current;
+    etapas.current = sig;
+    if (moveu) comTransicao(f); else f();
+  }, []);
   const ler = useCallback(async () => {
-    if (emDemo) { const s = salaDemo(); const nd = s.dados(), dg = new Set(s.digitando); comTransicao(() => { setD(nd); setDigitando(dg); }); return; }
-    try { const nd = await lerComercial(conta.slug); comTransicao(() => setD(nd)); setErro(""); } catch (e) { setErro(String((e as Error).message || e)); }
-  }, [conta.slug]);
+    if (emDemo) { const s = salaDemo(); const nd = s.dados(), dg = new Set(s.digitando); aplicar(() => { setD(nd); setDigitando(dg); }, nd); return; }
+    try { const nd = await lerComercial(conta.slug); aplicar(() => setD(nd), nd); setErro(""); } catch (e) { setErro(String((e as Error).message || e)); }
+  }, [conta.slug, aplicar]);
   useEffect(() => {
     setD(null); ler();
     if (emDemo) return salaDemo().ouvir(ler);
@@ -50,7 +59,8 @@ export default function SalaComercial({ conta, aba, diretor }: { conta: Conta; a
 const msgsDoLead = (c: ComercialCtx, l: LeadV) => c.d.msgs.filter(m => mesmoTel(m.tel, l.tel));
 
 /* ============ CONVERSAS: a caixa do atendimento ============ */
-const GRUPOS: { id: Grupo; nome: string; vazio: string }[] = [
+const GRUPOS: { id: Grupo | "todas"; nome: string; vazio: string }[] = [
+  { id: "todas", nome: "Todas", vazio: "Nenhuma conversa." },
   { id: "esperando", nome: "Esperando resposta", vazio: "Ninguém esperando a equipe." },
   { id: "ia", nome: "Com o Agente SDR", vazio: "Nenhuma conversa com a IA agora." },
   { id: "aguardando", nome: "Aguardando o lead", vazio: "Nada aguardando o lead." },
@@ -60,32 +70,33 @@ function Conversas({ c }: { c: ComercialCtx }) {
   const convs = useMemo(() => c.d.leads.map(l => { const ms = msgsDoLead(c, l); return { l, ms, ult: ms[ms.length - 1] }; })
     .filter(x => x.ms.length).map(x => ({ ...x, g: grupoConversa(x.l.agente_pausado, x.ult?.autor) }))
     .sort((a, b) => (b.ult?.em ?? "").localeCompare(a.ult?.em ?? "")), [c]);
-  const n = (id: Grupo) => convs.filter(x => x.g === id).length;
+  const n = (id: Grupo | "todas") => id === "todas" ? convs.length : convs.filter(x => x.g === id).length;
   // abre no primeiro grupo que tem conversa (esperando resposta vem primeiro: é o que precisa da equipe)
-  const [g, setG] = useState<Grupo>(() => GRUPOS.find(x => convs.some(y => y.g === x.id))?.id ?? "esperando");
-  const lista = convs.filter(x => x.g === g && (!q || x.l.nome.toLowerCase().includes(q.toLowerCase())));
+  const [g, setG] = useState<Grupo | "todas">(() => convs.some(y => y.g === "esperando") ? "esperando" : "todas");
+  const lista = convs.filter(x => (g === "todas" || x.g === g) && (!q || x.l.nome.toLowerCase().includes(q.toLowerCase())));
   const aberto = c.sel ? c.d.leads.find(l => l.id === c.sel) : lista[0]?.l;
   return (
-    <div className="salamod">
+    <div className="salamod caixa">
       <div className="mod-lista">
         <div className="hd" style={{ marginBottom: 10 }}><h1>Conversas</h1><span className="mono">{convs.length} com mensagem</span></div>
         <span className="seg" role="group" aria-label="Grupo de conversas" style={{ marginBottom: 10 }}>{GRUPOS.map(x => <button key={x.id} aria-pressed={g === x.id} onClick={() => { setG(x.id); c.setSel(null); }}>{x.nome} <span className="mono">{n(x.id)}</span></button>)}</span>
         <input className="busca-mod" placeholder="Buscar pelo nome…" value={q} onChange={e => setQ(e.target.value)} aria-label="Buscar conversa" />
         <div className="sess" style={{ marginTop: 10 }}>
-          {lista.length ? lista.map(({ l, ult }) => (
+          {lista.length ? lista.map(({ l, ult, g: gr }) => (
             <button key={l.id} className={`srow ${aberto?.id === l.id ? "sel-row" : ""}`} onClick={() => c.setSel(l.id)}>
               <span className={`av ${l.agente_pausado ? "h" : "ia"}`} aria-hidden="true">{l.nome.slice(0, 2).toUpperCase()}</span>
               <span><span className="nm"><b>{l.nome}</b><span className="mono">{NOME_ETAPA[l.status] ?? l.status}</span></span>
                 <span className="la"><span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{ult?.autor === "lead" ? "" : ult?.autor === "agente" ? "IA: " : "Equipe: "}{ult?.texto}</span></span></span>
-              <span className="tm">{c.digitando.has(l.id) ? <span className="pill trab">digitando</span> : ult?.em ? quando(ult.em) : ""}</span>
+              <span className="tm" style={{ display: "grid", justifyItems: "end", gap: 2 }}>{ult?.em ? quando(ult.em) : ""}{c.digitando.has(l.id) ? <span className="pill trab">digitando</span> : gr === "esperando" ? <span className="pill voce">responder</span> : null}</span>
             </button>)) : <div className="vazio">{GRUPOS.find(x => x.id === g)!.vazio}</div>}
         </div>
       </div>
       <aside className="vivo-conv glass mod-painel" aria-label="Conversa">
-        {aberto ? <Conversa key={aberto.id} lead={aberto} msgs={msgsDoLead(c, aberto)} digitando={c.digitando.has(aberto.id)} seguindo={false} eu={c.eu}
+        {aberto ? <Conversa key={aberto.id} lead={aberto} msgs={msgsDoLead(c, aberto)} digitando={c.digitando.has(aberto.id)} seguindo={false} eu={c.eu} modo="caixa"
           onSeguir={() => c.setSel(null)} onFixar={() => c.setSel(aberto.id)} onMudou={c.ler} />
           : <div className="vazio">Escolha uma conversa.</div>}
       </aside>
+      {aberto && <aside className="glass mod-ficha" aria-label="Ficha do lead"><Ficha c={c} l={aberto} naCaixa /></aside>}
     </div>
   );
 }
@@ -125,7 +136,7 @@ function Leads({ c }: { c: ComercialCtx }) {
   );
 }
 
-function Ficha({ c, l }: { c: ComercialCtx; l: LeadV }) {
+function Ficha({ c, l, naCaixa }: { c: ComercialCtx; l: LeadV; naCaixa?: boolean }) {
   const hist = c.d.movs.filter(m => m.lead_id === l.id).sort((a, b) => b.at.localeCompare(a.at));
   const ms = msgsDoLead(c, l);
   const base = location.hash.replace(/\/sala\/comercial\/.*$/, "");
@@ -134,7 +145,7 @@ function Ficha({ c, l }: { c: ComercialCtx; l: LeadV }) {
       <div className="dh" style={{ padding: "0 0 12px", border: 0 }}>
         <span className={`av lg ${l.agente_pausado ? "h" : "ia"}`} aria-hidden="true">{l.nome.slice(0, 2).toUpperCase()}</span>
         <span className="tt"><small>lead · {telCurto(l.tel)}</small><b>{l.nome}</b></span>
-        <button className="ib" aria-label="Fechar" onClick={() => c.setSel(null)}>✕</button>
+        {!naCaixa && <button className="ib" aria-label="Fechar" onClick={() => c.setSel(null)}>✕</button>}
       </div>
       <div className="det">
         <dl className="kv">
@@ -153,8 +164,8 @@ function Ficha({ c, l }: { c: ComercialCtx; l: LeadV }) {
         <div><h4>Caminho no funil</h4>{hist.length ? <div className="tline">{hist.map(m => { const q = quemMoveu(m.por); return (
           <div key={m.id} className="it"><span className={`act ${q.ia ? "entregou" : "pediu"}`} aria-hidden="true">•</span><p><b style={{ fontWeight: 500, color: "var(--tx)" }}>{q.nome}</b> moveu de {NOME_ETAPA[m.de ?? ""] ?? m.de ?? "—"} para {NOME_ETAPA[m.para] ?? m.para}<small>{q.ia ? "IA" : "pessoa"}</small></p><span className="mono">{quando(m.at)}</span></div>); })}</div>
           : <p className="t3">Sem mudança de etapa nos últimos 90 dias.</p>}</div>
-        <div><h4>Conversa</h4><p className="t3" style={{ margin: "0 0 8px" }}>{ms.length ? `${ms.length} mensagens · última ${ms[ms.length - 1].em ? quando(ms[ms.length - 1].em!) : ""}` : "Sem conversa registrada."}</p>
-          {ms.length > 0 && <a className="bt" href={`${base}/sala/comercial/conversas`} onClick={() => c.setSel(l.id)}>Abrir a conversa</a>}</div>
+        {!naCaixa && <div><h4>Conversa</h4><p className="t3" style={{ margin: "0 0 8px" }}>{ms.length ? `${ms.length} mensagens · última ${ms[ms.length - 1].em ? quando(ms[ms.length - 1].em!) : ""}` : "Sem conversa registrada."}</p>
+          {ms.length > 0 && <a className="bt" href={`${base}/sala/comercial/conversas`} onClick={() => c.setSel(l.id)}>Abrir a conversa</a>}</div>}
       </div>
     </>
   );

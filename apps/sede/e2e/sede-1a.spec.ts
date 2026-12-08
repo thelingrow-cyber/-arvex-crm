@@ -194,12 +194,14 @@ test("empresas: troca no menu e vê a sede de cada uma, na mesma tela", async ({
   // se meter: abre o Rubens, assume, responde e agenda
   await page.locator(".vcol .card.lc", { hasText: "Rubens Alves" }).click();
   await expect(page.locator(".vivo-conv .dh .tt b")).toHaveText("Rubens Alves");
-  await page.getByRole("button", { name: "Assumir conversa" }).click();
-  await expect(page.locator(".vivo-conv [role=status]")).toContainText("Você assumiu");
-  await expect(page.locator(".vivo-conv .quem")).toContainText("a IA não responde este lead");
+  // escrever a qualquer hora: ao enviar, a IA para neste lead
   await page.getByLabel("Mensagem para o lead").fill("Oi Rubens, aqui é da equipe");
-  await page.getByRole("button", { name: "Enviar" }).click();
+  await expect(page.locator(".vivo-conv")).toContainText("Ao enviar, o Agente SDR para de responder");
+  await page.getByLabel("Mensagem para o lead").press("Enter");
+  await expect(page.locator(".vivo-conv [role=status]")).toContainText("A IA parou de responder");
   await expect(page.locator(".vivo-conv .bal.humano").last()).toContainText("Oi Rubens, aqui é da equipe");
+  await expect(page.locator(".vivo-conv .quem")).toContainText("a IA não responde");
+  await page.getByRole("button", { name: "Mover card" }).click();
   await page.getByLabel("Mover para a etapa").selectOption({ label: "Agendado" });
   await page.getByLabel("Quando é a call").fill("sexta 10h");
   await page.getByRole("button", { name: "Mover", exact: true }).click();
@@ -210,7 +212,8 @@ test("empresas: troca no menu e vê a sede de cada uma, na mesma tela", async ({
 test("sala Comercial por dentro (demo): abas Conversas, Leads com ficha e Relatório", async ({ page }) => {
   await page.goto("/sede/?demo=1#/conta/cindy/sala/comercial/conversas");
   await expect(page.locator(".top .crumb")).toContainText("Comercial / Conversas");
-  await expect(page.getByRole("group", { name: "Grupo de conversas" }).getByRole("button", { pressed: true })).toContainText("Com o Agente SDR");
+  await expect(page.getByRole("group", { name: "Grupo de conversas" }).getByRole("button", { pressed: true })).toContainText("Todas");
+  if (largo(page)) await expect(page.getByLabel("Ficha do lead")).toBeVisible();   // em tela estreita o chat ocupa tudo
   await expect(page.locator(".mod-lista .srow").first()).toBeVisible();
   await page.getByRole("link", { name: "Leads", exact: true }).click();
   await expect(page).toHaveURL(/sala\/comercial\/leads$/);
