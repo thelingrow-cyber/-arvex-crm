@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   saturacao, diasDesde, ultimaNaSala, passagens, contagem, travada, porCodigo,
-  fraseEstado, statusFuncionario, juntar, angulos, saudacao, DIA,
+  fraseEstado, statusFuncionario, juntar, angulos, saudacao, DIA, haQuanto, ultimoEvento,
 } from "../src/regras/sede.ts";
 
 const AGORA = Date.parse("2026-12-08T12:00:00Z");
@@ -117,4 +117,28 @@ test("utilitários", () => {
   assert.equal(saudacao(14), "Boa tarde");
   assert.equal(saudacao(21), "Boa noite");
   assert.equal(saudacao(2), "Boa noite");
+});
+
+const ev = (funcionario_id: string, tipo: string, minAtras: number) => ({ id: funcionario_id + tipo + minAtras, funcionario_id, tipo, tarefa_codigo: null, resumo: null, criado_em: new Date(AGORA - minAtras * 60_000).toISOString() }) as any;
+const F = { id: "m", status: "existente", tipo: "bot" } as const;
+
+test("FR-3 (1b): o último evento manda no status", () => {
+  assert.equal(statusFuncionario(F, [], [ev("m", "comecou", 10)], AGORA).st, "trab");
+  assert.equal(statusFuncionario(F, [], [ev("m", "esperando_ok", 30)], AGORA).st, "voce");
+  assert.equal(statusFuncionario(F, [], [ev("m", "erro", 60)], AGORA).st, "erro");
+  const t = statusFuncionario(F, [], [ev("m", "comecou", 50), ev("m", "terminou", 5)], AGORA);
+  assert.deepEqual([t.st, t.rotulo], ["sem", "terminou há 5 min"]);
+});
+
+test("FR-3 (1b): evento velho não vale; começou há mais de 2 h não é 'trabalhando'", () => {
+  assert.equal(statusFuncionario(F, [], [ev("m", "comecou", 180)], AGORA).rotulo, "sem rotina");
+  assert.equal(statusFuncionario(F, [], [ev("m", "erro", 60 * 30)], AGORA).st, "sem");
+  assert.equal(statusFuncionario({ ...F, status: "desenho" }, [], [ev("m", "comecou", 1)], AGORA).st, "trab", "evento real vence o 'em desenho'");
+});
+
+test("ultimoEvento e haQuanto", () => {
+  assert.equal(ultimoEvento([ev("m", "comecou", 50), ev("m", "terminou", 5), ev("x", "erro", 1)], "m")!.tipo, "terminou");
+  assert.equal(haQuanto(new Date(AGORA - 30_000).toISOString(), AGORA), "agora");
+  assert.equal(haQuanto(new Date(AGORA - 3 * 3_600_000).toISOString(), AGORA), "há 3 h");
+  assert.equal(haQuanto(new Date(AGORA - 2 * DIA).toISOString(), AGORA), "há 2 d");
 });

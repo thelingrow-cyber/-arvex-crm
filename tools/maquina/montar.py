@@ -52,6 +52,14 @@ DIV_A, DIV_FX = 860, 280                 # 05/11: tela dividida (altura da cena 
 Y_LEG = 1300                             # 16/10: o Vitor pediu a legenda menor e mais perto do meio (era 1440, fonte 54)
 
 
+# eventos na sede (SA-6 · 4.6): nunca derruba nem atrasa este script; sem token na máquina, só anota no log local
+try:
+    sys.path.insert(0, os.path.join(RAIZ, "tools", "sede"))
+    from registrar import registrar_em_fundo as sede_evento  # noqa: E402
+except Exception:  # noqa: BLE001
+    def sede_evento(*_a, **_k):
+        return None
+
 def run(args):
     subprocess.run(["ffmpeg", "-v", "error", "-y"] + args, check=True)
 
@@ -444,4 +452,11 @@ def montar(pasta):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    print("final:", montar(sys.argv[1]))
+    _nome = os.path.basename(sys.argv[1].rstrip("/\\"))
+    sede_evento("rui", "comecou", f"montando {_nome}")
+    try:
+        print("final:", montar(sys.argv[1]))
+    except Exception as _e:
+        sede_evento("rui", "erro", f"{_nome}: {str(_e)[:200]}")
+        raise
+    sede_evento("rui", "terminou", f"{_nome} montado")

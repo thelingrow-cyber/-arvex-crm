@@ -192,3 +192,27 @@ a.botao { text-decoration: none; display: inline-flex; align-items: center; }
   .coluna.ativa { display: grid; }
   .coluna h2 { display: none; }
 }
+
+/* ---- SA-6: estrutura, atividade e sessão na Mesa ---- */
+.estrutura { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; }
+.grupo-e { display: grid; gap: 4px; padding: 14px; border-radius: 14px; border: 1px solid var(--linha); background: rgba(255,255,255,.015); }
+.grupo-e h2 { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font: 500 15px var(--ui); }
+.grupo-e h2 .mono { margin-left: auto; }
+.grupo-e.centro { border-color: rgba(158,216,202,.3); }
+.linha-f { display: grid; grid-template-columns: 12px auto minmax(0,1fr); gap: 2px 10px; align-items: center; padding: 8px 10px; border-radius: 10px; text-decoration: none; min-height: 44px; }
+.linha-f:hover { background: rgba(255,255,255,.04); }
+.linha-f .fraco { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.linha-f .st-f { grid-column: 2 / 4; font-size: 11px; color: var(--tx3); }
+.st-f.trab { color: var(--live); } .st-f.voce { color: var(--brass); } .st-f.erro { color: var(--warn); }
+.bolinha { width: 9px; height: 9px; border-radius: 50%; background: #3A4542; }
+.bolinha.on { background: #5D6A65; } .bolinha.trab { background: var(--live); box-shadow: 0 0 8px var(--live); } .bolinha.voce { background: var(--brass); } .bolinha.erro { background: var(--warn); }
+.banco summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; color: var(--tx2); font-size: 13px; padding: 0 10px; }
+.atividade { display: grid; gap: 6px; margin-top: 8px; }
+.atividade h3 { margin: 0; }
+.atividade ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13px; }
+.atividade li { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 8px; }
+.atividade a { color: var(--tx); }
+.tipo-ev { font-weight: 500; } .tipo-ev.comecou { color: var(--live); } .tipo-ev.esperando_ok { color: var(--brass); } .tipo-ev.erro { color: var(--warn); } .tipo-ev.terminou { color: var(--tx2); }
+.cartao-t .sessao { font-size: 12px; color: var(--tx2); padding: 4px 8px; border-radius: 8px; background: rgba(143,211,193,.07); }
+.cartao-t .sessao.esperando_ok { background: rgba(212,182,124,.1); } .cartao-t .sessao.erro { background: rgba(229,154,114,.1); }
+@media (max-width: 900px) { .menu-item { min-width: 64px; } }

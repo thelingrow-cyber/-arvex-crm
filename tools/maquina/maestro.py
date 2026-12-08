@@ -37,6 +37,14 @@ POSTEI = {"postei", "postado", "ja postei", "subi", "publiquei"}
 CANCELA = {"cancela", "cancelar", "cancele", "desagenda", "tira da fila", "segura"}
 trava = threading.Lock()
 
+# eventos na sede (SA-6 · 4.5): nunca derruba nem atrasa o maestro; sem token na máquina, só anota no log local
+try:
+    sys.path.insert(0, os.path.join(RAIZ, "tools", "sede"))
+    from registrar import registrar_em_fundo as sede_evento  # noqa: E402
+except Exception:  # noqa: BLE001
+    def sede_evento(*_a, **_k):
+        return None
+
 
 def log(txt):
     linha = f"{datetime.datetime.now():%d/%m %H:%M:%S} · {txt}"
@@ -92,6 +100,7 @@ def mandar_roteiro(item, pasta, cabeca):
     r = zap.texto(f"🎬 *{item['codigo']} · {maquina.ICONE.get(item['molde'], '')} {item['molde']}* · {cabeca}\n\n"
                   + maquina.resumo_zap(os.path.join(RAIZ, pasta)))
     zap.registrar(r["key"]["id"], {**item, "pasta": pasta, "status": "enviado"})
+    sede_evento("maestro", "esperando_ok", f"roteiro {item['codigo']} no WhatsApp, esperando seu OK")
 
 
 def reescrever(mid, item, nota):
@@ -143,6 +152,7 @@ def subir_pronto(mid, item):
     zap.registrar(aviso["key"]["id"], {**item, "tipo": "video", "status": "agendado", "post_id": r["id"],
                                        "agendado_para": r["quando"].isoformat(), "dia": str(datetime.date.today())})
     log(f"{item['codigo']} agendado: {r['id']} · {quando}")
+    sede_evento("maestro", "terminou", f"{item['codigo']} aprovado e agendado no Instagram ({quando})")
 
 
 def _mesmo_post(post_id, **campos):
@@ -331,6 +341,7 @@ def processar_video(nome):
     shutil.copy(local, os.path.join(pasta, "bruto", nome))
     zap.atualizar(mid, status="gravado")
     zap.texto(f"🎥 Recebi o *{item['codigo']}* ({nome}). Editando, a prévia chega em uns minutos.", citando=mid)
+    sede_evento("maestro", "comecou", f"bruto do {item['codigo']} chegou: cortando e mandando para a edição")
     maquina.corte(item["pasta"])
     maquina.par_voz(item["pasta"])                                      # a máquina aprende com o que ele mudou ao falar
     maquina.edicao(item["pasta"])
@@ -340,6 +351,7 @@ def processar_video(nome):
                                                      "ou responde em cima com o que ajustar.")
     zap.registrar(r["key"]["id"], {**item, "tipo": "video", "status": "previa", "dia": str(datetime.date.today())})
     log(f"{item['codigo']}: prévia enviada ({nome})")
+    sede_evento("maestro", "esperando_ok", f"prévia do {item['codigo']} no WhatsApp: pode = agenda")
 
 
 def ler_drive():
@@ -391,6 +403,7 @@ def main():
                 conferir_agendados()
         except Exception as e:                                          # rede caiu: tenta de novo na próxima volta
             log(f"falha na volta: {e}")
+            sede_evento("maestro", "erro", f"falha na volta: {str(e)[:200]}")
         if uma:
             break
         n += 1

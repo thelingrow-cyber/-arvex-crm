@@ -6,14 +6,16 @@ import { estadoSala, montarModelo, type ModeloSede, type SalaM } from "../orbita
 import { aberta, MAX_ORBITA, saudacao } from "../regras/sede";
 import Ficha from "../ficha/Ficha";
 import Mesa, { dono } from "../mesa/Mesa";
+import Estrutura, { Atividade } from "../estrutura/Estrutura";
 
 // A sede de uma conta (SA-3 + SA-4): casca com menu lateral, Agora (recepção + Órbita), Mesa e fichas.
 // Rotas: #/conta/<c> · #/conta/<c>/sala/<sala> · #/conta/<c>/mesa · #/conta/<c>/ficha/<funcionário>
 export const CONTEUDO_URL = "https://radar-vs.vercel.app/";
-type Vista = { v: "agora"; sala: string } | { v: "mesa" } | { v: "ficha"; slug: string };
+type Vista = { v: "agora"; sala: string } | { v: "mesa" } | { v: "estrutura" } | { v: "ficha"; slug: string };
 export function lerRota(resto: string): Vista {
   const [a, b] = resto.split("/");
   if (a === "mesa") return { v: "mesa" };
+  if (a === "estrutura") return { v: "estrutura" };
   if (a === "ficha" && b) return { v: "ficha", slug: b };
   return { v: "agora", sala: a === "sala" && b ? b : "" };
 }
@@ -37,6 +39,7 @@ export default function Sede({ conta, d, resto, varias }: { conta: Conta; d: Dad
         </div>
         {item("agora", base, "Agora", "◎")}
         {item("mesa", `${base}/mesa`, "Mesa", "▦")}
+        {item("estrutura", `${base}/estrutura`, "Estrutura", "⌗")}
         <a href={CONTEUDO_URL} target="_blank" rel="noopener" className="menu-item"><span aria-hidden="true" className="ic">✦</span>Conteúdo <span className="fraco" aria-hidden="true">↗</span><span className="so-leitor"> (abre em outra aba)</span></a>
         {modelo.salas.length > 0 && (
           <div className="menu-salas" aria-label="Salas">
@@ -52,6 +55,7 @@ export default function Sede({ conta, d, resto, varias }: { conta: Conta; d: Dad
       </nav>
       <div className="conteudo-sede">
         {rota.v === "mesa" && <><Cabeca nome={nome} modelo={modelo} titulo="Mesa" /><Mesa d={d} modelo={modelo} base={base} /></>}
+        {rota.v === "estrutura" && <><Cabeca nome={nome} modelo={modelo} titulo="Estrutura" /><Estrutura d={d} base={base} /></>}
         {rota.v === "ficha" && <PaginaFicha d={d} slug={rota.slug} base={base} />}
         {rota.v === "agora" && <Agora conta={conta} d={d} modelo={modelo} salaSlug={rota.sala} base={base} nome={nome} />}
       </div>
@@ -134,7 +138,7 @@ function Lista({ modelo, visivel, nivel, onEntrar, onSel }: { modelo: ModeloSede
       {ce && (
         <button className="linha-sala centro" onClick={() => onSel("f:" + ce.id)}>
           <i className="ponto" style={{ ["--c" as string]: "#9ED8CA" }} />
-          <span><b>{ce.nome}</b> <span className="fraco">gerente geral · {modelo.decisoes ? `${modelo.decisoes} decisões com você` : "nada esperando você"}</span></span>
+          <span><b>{ce.nome}</b> <span className="fraco">gerente geral · {modelo.decisoes ? (modelo.decisoes === 1 ? "1 decisão com você" : `${modelo.decisoes} decisões com você`) : "nada esperando você"}</span></span>
         </button>
       )}
       {modelo.salas.map(s => (
@@ -180,6 +184,7 @@ function Detalhe({ modelo, d, sel, nivel, base, onSel, onEntrar }: { modelo: Mod
           <div className="tarefas">{semSala.map(t => <div key={t.id} className="tarefa"><span className="mono">{t.codigo}</span><span>{t.titulo}{t.trilha && <span className="fraco"> · {t.trilha}</span>}</span><span /></div>)}</div>
         </section>
       )}
+      <Atividade d={d} base={base} />
       <p className="fraco legenda-txt">Toque numa sala para entrar. Toque num funcionário para ver a ficha.</p>
     </div>
   );

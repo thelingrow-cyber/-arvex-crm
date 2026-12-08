@@ -36,3 +36,5 @@ jobs:
         run: node --test supabase/functions/registrar-evento/tratar.test.ts
       - name: cliente registrar (sem rede)
         run: python3 tools/sede/registrar.py --teste
+      - name: hook de commit
+        run: python3 -m unittest tools/sede/test_hook_commit.py

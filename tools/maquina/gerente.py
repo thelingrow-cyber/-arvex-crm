@@ -26,6 +26,14 @@ FILAS = os.path.join(RAIZ, "docs", "organizacao", "gerente", "filas")
 PENDENCIAS = os.path.join(RAIZ, "docs", "organizacao", "pendencias")
 ESPERANDO = {"enviado", "previa"}           # status do maestro que ainda dependem de resposta do Vitor
 
+# eventos na sede (SA-6 · 4.5): nunca derruba nem atrasa este script; sem token na máquina, só anota no log local
+try:
+    sys.path.insert(0, os.path.join(RAIZ, "tools", "sede"))
+    from registrar import registrar_em_fundo as sede_evento  # noqa: E402
+except Exception:  # noqa: BLE001
+    def sede_evento(*_a, **_k):
+        return None
+
 
 def _maestro():
     try:
@@ -93,14 +101,17 @@ def dossie():
 def fila():
     prompt = (open(FICHA, encoding="utf-8").read() + "\n\n---\n\n" + dossie() +
               "\n\n---\n\nEscreva agora a mensagem de hoje, exatamente no formato da ficha. Responda só com a mensagem.")
+    sede_evento("gerente", "comecou", "montando a fila do OK de hoje")
     r = subprocess.run(["claude.cmd", "-p", "--no-session-persistence", "--model", "sonnet", "--allowedTools", "Read"],
                        input=prompt, capture_output=True, text=True, encoding="utf-8", cwd=RAIZ, timeout=900)
     saida = r.stdout.strip()
     if r.returncode or not saida:
+        sede_evento("gerente", "erro", "o Claude não devolveu a fila")
         raise RuntimeError(f"claude falhou no gerente: {r.stderr[-400:]}")
     os.makedirs(FILAS, exist_ok=True)
     destino = os.path.join(FILAS, f"{datetime.date.today():%Y-%m-%d}.md")
     open(destino, "w", encoding="utf-8").write(saida + "\n")
+    sede_evento("gerente", "terminou", "fila do OK escrita (prévia, não enviada)")
     return saida, destino
 
 

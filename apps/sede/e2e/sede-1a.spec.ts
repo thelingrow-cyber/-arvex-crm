@@ -4,10 +4,11 @@ import { test, expect, type Page } from "@playwright/test";
 const SEDE = "/sede/?demo=1#/conta/arvex";
 const largo = (p: Page) => (p.viewportSize()?.width ?? 0) > 900;
 
-test("recepção: saudação e frase de estado do modelo fixo (AC-17)", async ({ page }) => {
+test("recepção: saudação e frase de estado do modelo fixo (AC-17), com o Maestro esperando seu OK", async ({ page }) => {
   await page.goto(SEDE);
   await expect(page.locator(".saud")).toContainText("Vitor.");
-  await expect(page.locator(".frase")).toHaveText("A sala Oferta está parada há 54 dias. Oferta segura Comercial e Marketing.");
+  await expect(page.locator(".frase")).toHaveText("A casa está esperando 1 decisão sua. A sala Oferta está parada há 54 dias.");
+  await expect(page.locator(".stage .olab.core-l em")).toHaveText("1 decisão com você");
 });
 
 test("Órbita: 6 salas clicáveis, alvo ≥ 44 px, Gerente no centro (AC-19)", async ({ page }) => {
@@ -75,4 +76,25 @@ test("sem animação com prefers-reduced-motion (AC-19)", async ({ page }) => {
   await expect(page.locator(".stage .hit.sala")).toHaveCount(6);
   await page.getByRole("button", { name: /^Entrar na sala Marketing/ }).click();
   await expect(page.locator(".stage").getByRole("button", { name: /^Revisor, Auditor/ })).toBeVisible(); // entra sem transição
+});
+test("ao vivo (SA-6): especialista trabalhando vira lua; Maestro esperando OK; feed e sessão na Mesa", async ({ page }) => {
+  await page.goto(SEDE);
+  await expect(page.locator(".stage .hit.lua.trab[data-nome^='Téo']")).toHaveCount(1);
+  await expect(page.locator(".stage .hit.lua.voce[data-nome^='Maestro']")).toHaveCount(1);
+  const feed = page.locator(".atividade li");
+  await expect(feed.first()).toContainText("Téo");
+  await expect(feed.first()).toContainText("começou");
+  await page.goto(SEDE + "/mesa");
+  if ((page.viewportSize()?.width ?? 0) <= 900) await page.locator(".abas-mesa button", { hasText: "Em andamento" }).click();
+  await expect(page.locator(".cartao-t", { hasText: "MP-02" }).locator(".sessao")).toContainText("Téo");
+});
+
+test("Estrutura (SA-6): bots por sala, banco de especialistas e link para a ficha", async ({ page }) => {
+  await page.goto(SEDE + "/estrutura");
+  const mkt = page.locator(".grupo-e", { hasText: "Marketing" });
+  await expect(mkt.locator(".linha-f", { hasText: "Maestro" })).toContainText("esperando seu OK");
+  await mkt.locator("details.banco summary").click();
+  await expect(mkt.locator("details.banco .linha-f", { hasText: "Téo" })).toContainText("trabalhando");
+  await mkt.locator(".linha-f", { hasText: "Revisor" }).click();
+  await expect(page).toHaveURL(/\/ficha\/revisor$/);
 });

@@ -85,6 +85,34 @@ def registrar(slug: str, tipo: str, resumo: str | None = None, tarefa: str | Non
     return False
 
 
+_pendentes: list = []
+_espera_ligada = False
+
+
+def _esperar_pendentes(limite: float = 6) -> None:
+    """Na saída do programa, dá até `limite` segundos para os envios em fundo terminarem (scripts curtos, como o montar)."""
+    import time
+    fim = time.monotonic() + limite
+    for t in list(_pendentes):
+        t.join(max(0, fim - time.monotonic()))
+
+
+def registrar_em_fundo(slug: str, tipo: str, resumo: str | None = None, tarefa: str | None = None) -> None:
+    """Registra numa thread separada: o script que chamou não espera a rede nem quebra por causa da sede."""
+    import atexit
+    import threading
+    global _espera_ligada
+    try:
+        if not _espera_ligada:
+            atexit.register(_esperar_pendentes)
+            _espera_ligada = True
+        t = threading.Thread(target=registrar, args=(slug, tipo, resumo, tarefa), daemon=True)
+        _pendentes[:] = [x for x in _pendentes if x.is_alive()] + [t]
+        t.start()
+    except Exception:  # noqa: BLE001 — nada da sede pode derrubar quem chamou
+        pass
+
+
 def _teste() -> int:
     import tempfile
     falhas = 0
@@ -106,6 +134,7 @@ def _teste() -> int:
     ok(r is not None and json.loads(r.data) == {"tipo": "comecou", "resumo": "roteiro", "tarefa": "MP-02"}, "corpo só com tipo, resumo e tarefa (nada de conta)")
     ok(montar("x", "hackeou", token="arvx_" + "b" * 64) is None, "tipo fora da lista não é enviado")
     ok(registrar("funcionario-sem-token-de-teste", "nota") is False, "sem token: devolve False e não derruba o script")
+    ok(registrar_em_fundo("funcionario-sem-token-de-teste", "nota") is None, "em fundo: volta na hora, sem esperar a rede")
     print("\ntudo verde" if not falhas else f"\n{falhas} FALHA(S)")
     return 1 if falhas else 0
 

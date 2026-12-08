@@ -306,9 +306,9 @@ export class MotorOrbita {
     const sel = (id: string) => (this.sel === id ? "sel" : "");
     let h = "";
     if (this.nivel === "sede") {
-      const L = this.LS(), ce = this.m.centro, me = this.m.decisoes;
-      if (ce) h += `<button class="hit ${sel("f:" + ce.id)}" style="${em(L.C.x, L.C.y)};width:${hit(L.rc)}px;height:${hit(L.rc)}px" data-sel="f:${ce.id}" aria-label="${esc(ce.nome)}, gerente geral: ${me ? me + " decisões com você" : "nada esperando você"}. Abrir ficha."></button>`;
-      h += `<div class="olab core-l" ${ab(L.C.x, L.C.y + L.rc + 12)}><b>${esc((ce?.nome ?? "Sede").toUpperCase())}</b>${me ? `<em>${me} decisões com você</em>` : `<span>nada esperando você</span>`}</div>`;
+      const L = this.LS(), ce = this.m.centro, me = this.m.decisoes, dec = me === 1 ? "1 decisão com você" : `${me} decisões com você`;
+      if (ce) h += `<button class="hit ${sel("f:" + ce.id)}" style="${em(L.C.x, L.C.y)};width:${hit(L.rc)}px;height:${hit(L.rc)}px" data-sel="f:${ce.id}" aria-label="${esc(ce.nome)}, gerente geral: ${me ? dec : "nada esperando você"}. Abrir ficha."></button>`;
+      h += `<div class="olab core-l" ${ab(L.C.x, L.C.y + L.rc + 12)}><b>${esc((ce?.nome ?? "Sede").toUpperCase())}</b>${me ? `<em>${dec}</em>` : `<span>nada esperando você</span>`}</div>`;
       L.salas.forEach(o => {
         const s = o.s, tr = s.c.travadas;
         h += `<button class="hit sala" style="${em(o.x, o.y)};width:${hit(o.r)}px;height:${hit(o.r)}px" data-zoom="${s.id}" aria-label="Entrar na sala ${esc(s.nome)}: ${s.coordenador ? "coordenada por " + esc(s.coordenador) + ", " : ""}${esc(estadoSala(s))}, ${s.c.fazendo} fazendo, ${s.c.aFazer} a fazer, ${tr} travadas${s.travadaPor.length ? " esperando " + esc(s.travadaPor.join(", ")) : ""}"></button>

@@ -22,10 +22,12 @@ export interface Funcionario {
 export interface Rotina { id: string; funcionario_id: string; descricao: string; quando: string | null; ligada: boolean; ligada_em: string | null }
 export interface Ligacao { id: string; de_id: string; para_id: string; tipo: "coordenacao" | "passagem" | "parecer"; nota: string | null }
 export interface Pessoa { id: string; nome: string }
+export type TipoEvento = "comecou" | "terminou" | "esperando_ok" | "erro" | "nota";
+export interface Evento { id: string; funcionario_id: string; tipo: TipoEvento; tarefa_codigo: string | null; resumo: string | null; criado_em: string }
 
 /** Tudo o que a sede de uma conta lê. `semCadastro` = a fatia 1 (funcionários) ainda não está no banco. */
 export interface DadosSede {
   frentes: Frente[]; tarefas: Tarefa[]; salas: Sala[];
-  funcionarios: Funcionario[]; rotinas: Rotina[]; ligacoes: Ligacao[]; pessoas: Pessoa[];
+  funcionarios: Funcionario[]; rotinas: Rotina[]; ligacoes: Ligacao[]; pessoas: Pessoa[]; eventos: Evento[];
   semCadastro: boolean;
 }

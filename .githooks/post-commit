@@ -1,0 +1,3 @@
+#!/bin/sh
+# Sede ARVEX (SA-6 · 4.7): commit com trailer 'Funcionario: <slug>' vira evento. Nunca bloqueia o commit.
+python tools/sede/hook_commit.py >/dev/null 2>&1 || python3 tools/sede/hook_commit.py >/dev/null 2>&1 || true

@@ -44,7 +44,8 @@ create policy eventos_ver on public.eventos_trabalho for select to authenticated
 create policy eventos_sem_excluidos on public.eventos_trabalho as restrictive for select to authenticated using (excluido_em is null);
 
 -- ninguém escreve direto nessas tabelas pela API: só pelas funções abaixo
-revoke insert, update, delete on public.funcionarios_ia_tokens, public.eventos_trabalho from anon, authenticated;
+revoke all on public.funcionarios_ia_tokens, public.eventos_trabalho from anon;                       -- sem login, nada
+revoke insert, update, delete on public.funcionarios_ia_tokens, public.eventos_trabalho from authenticated;
 grant select on public.funcionarios_ia_tokens, public.eventos_trabalho to authenticated;
 
 -- gera um token para um funcionário; devolve o token em claro UMA vez (só o diretor da conta)

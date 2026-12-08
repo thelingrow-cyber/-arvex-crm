@@ -28,16 +28,18 @@ export function montarModelo(d: DadosSede, agora = Date.now()): ModeloSede {
   const idx = porCodigo(d.tarefas);
   const nome = (id: string | null) => (id && d.pessoas.find(p => p.id === id)?.nome) || null;
   const membroF = (f: Funcionario): Membro => {
-    const s = statusFuncionario(f, d.rotinas);
+    const s = statusFuncionario(f, d.rotinas, d.eventos ?? [], agora);
     return { id: f.id, nome: f.nome, cargo: f.cargo ?? TIPO[f.tipo], humano: false, esp: f.tipo === "especialista", bot: f.tipo === "bot", ...s, f };
   };
   const ps = passagens(d.tarefas, idx);
   const angs = angulos(d.salas.length);
-  // na fatia 1a ainda não há fila do OK nem evento de trabalho: decisões = 0 e especialista só aparece quando trabalha (nunca, por ora)
-  const decisoes = 0;
+  // fatia 1b: decisões = funcionários esperando seu OK (pelo último evento); a fila do OK por pessoa chega na 1c (SA-7).
+  // Especialista só aparece na Órbita enquanto trabalha (evento "começou" recente).
+  const todos = d.funcionarios.map(membroF);
+  const decisoes = todos.filter(m => m.st === "voce").length;
   const salas: SalaM[] = d.salas.map((s, i) => {
     const N = diasDesde(ultimaNaSala(d.tarefas, s.id), agora);
-    const fs = d.funcionarios.filter(f => f.sala_id === s.id && !f.centro).map(membroF);
+    const fs = todos.filter(m => m.f!.sala_id === s.id && !m.f!.centro);
     const luas = fs.filter(m => m.bot || m.st === "trab");
     const coord = nome(s.coordenador);
     const humanos: Membro[] = s.coordenador ? [{ id: s.coordenador, nome: coord ?? "coordenador", cargo: "coordenador da sala", humano: true, esp: false, bot: false, st: "sem", on: true, rotulo: "humano" }] : [];
@@ -46,7 +48,7 @@ export function montarModelo(d: DadosSede, agora = Date.now()): ModeloSede {
       // cor fora do formato #RRGGBB não quebra o canvas: cai na paleta
       id: s.id, nome: s.nome, cor: s.cor && /^#[0-9a-f]{6}$/i.test(s.cor) ? s.cor : PALETA[i % PALETA.length], ang: angs[i], humano: s.humano,
       coordenador: coord, N, sat: saturacao(N), c: contagem(d.tarefas, s.id, idx),
-      luas, membros: [...humanos, ...luas], vc: 0, travadaPor,
+      luas, membros: [...humanos, ...luas], vc: luas.filter(l => l.st === "voce").length, travadaPor,
     };
   });
   const centroF = d.funcionarios.find(f => f.centro);
@@ -58,7 +60,7 @@ export function montarModelo(d: DadosSede, agora = Date.now()): ModeloSede {
   });
   const ligacoes = d.ligacoes.filter(l => l.tipo !== "coordenacao").map(l => ({ de: l.de_id, para: l.para_id, tipo: l.tipo as "parecer" | "passagem" }));
   const semSala = d.tarefas.filter(t => !t.sala_id && t.status !== "feito" && t.status !== "congelado").length;
-  return { centro: centroF ? membroF(centroF) : null, decisoes, salas, passagens: ps, ligacoes, frase, semSala: d.salas.length ? semSala : 0, semCadastro: d.semCadastro };
+  return { centro: centroF ? todos.find(m => m.id === centroF.id)! : null, decisoes, salas, passagens: ps, ligacoes, frase, semSala: d.salas.length ? semSala : 0, semCadastro: d.semCadastro };
 }
 
 /** Texto do estado de uma sala, igual na Órbita e na Lista. */

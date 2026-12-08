@@ -1,7 +1,7 @@
 // Regras puras da sede (SA-3 · 3.4 e 3.5). Sem React, sem banco, sem relógio escondido: o "agora" entra por parâmetro.
 // Fontes: spec §3.2-B — FR-3 (status), FR-7 (sala que esfria), FR-17 (frase de estado), FR-18 (passagens travadas).
 // Só `import type` aqui: os testes rodam este arquivo direto no Node (node --test testes/).
-import type { Funcionario, Rotina, Tarefa } from "../dados/tipos";
+import type { Evento, Funcionario, Rotina, Tarefa } from "../dados/tipos";
 
 export const DIA = 86_400_000;
 
@@ -74,11 +74,34 @@ export function passagens(tarefas: Tarefa[], idx = porCodigo(tarefas)): Passagem
 
 export type St = "trab" | "voce" | "erro" | "sem";
 export interface StatusF { st: St; on: boolean; rotulo: string }
+/** "agora", "há 5 min", "há 3 h", "há 2 d". */
+export function haQuanto(iso: string, agora: number): string {
+  const min = Math.max(0, Math.floor((agora - Date.parse(iso)) / 60_000));
+  return min < 1 ? "agora" : min < 60 ? `há ${min} min` : min < 1440 ? `há ${Math.floor(min / 60)} h` : `há ${Math.floor(min / 1440)} d`;
+}
+
+/** Último evento do funcionário (os eventos chegam em qualquer ordem). */
+export function ultimoEvento(eventos: Evento[], funcionarioId: string): Evento | undefined {
+  let u: Evento | undefined;
+  for (const e of eventos) if (e.funcionario_id === funcionarioId && (!u || e.criado_em > u.criado_em)) u = e;
+  return u;
+}
+
+const H = 3_600_000;
 /**
- * FR-3 na fatia 1a: ainda não há eventos de trabalho (chegam na 1b), então ninguém aparece "trabalhando"
- * por suposição. O que se sabe de verdade: se é desenho e se a rotina está ligada.
+ * FR-3: status do funcionário. Com evento recente (fatia 1b), o evento manda:
+ * começou há ≤ 2 h → trabalhando; esperando_ok → esperando seu OK; erro ≤ 24 h → erro; terminou/nota ≤ 24 h → terminou.
+ * Sem evento recente, o que se sabe de verdade: se é desenho e se a rotina está ligada. Ninguém "trabalha" por suposição.
  */
-export function statusFuncionario(f: Pick<Funcionario, "id" | "status" | "tipo">, rotinas: Rotina[]): StatusF {
+export function statusFuncionario(f: Pick<Funcionario, "id" | "status" | "tipo">, rotinas: Rotina[], eventos: Evento[] = [], agora = Date.now()): StatusF {
+  const e = ultimoEvento(eventos, f.id);
+  if (e) {
+    const idade = agora - Date.parse(e.criado_em), quando = haQuanto(e.criado_em, agora);
+    if (e.tipo === "comecou" && idade <= 2 * H) return { st: "trab", on: true, rotulo: `trabalhando · começou ${quando}` };
+    if (e.tipo === "esperando_ok" && idade <= 7 * 24 * H) return { st: "voce", on: true, rotulo: `esperando seu OK · ${quando}` };
+    if (e.tipo === "erro" && idade <= 24 * H) return { st: "erro", on: true, rotulo: `erro ${quando}` };
+    if ((e.tipo === "terminou" || e.tipo === "nota") && idade <= 24 * H) return { st: "sem", on: true, rotulo: `terminou ${quando}` };
+  }
   if (f.status === "desenho") return { st: "sem", on: false, rotulo: "em desenho" };
   const rs = rotinas.filter(r => r.funcionario_id === f.id);
   if (rs.some(r => r.ligada)) return { st: "sem", on: true, rotulo: "rotina ligada · sem notícia" };

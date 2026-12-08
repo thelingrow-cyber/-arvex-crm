@@ -1,7 +1,7 @@
 // De onde vêm os dados: o Supabase (RLS por conta) ou o modo demonstração (?demo=1, dados fictícios).
 // A conta nunca é escolhida pela tela: o banco só devolve as contas de quem está logado (minhas_contas()).
 import { sb } from "../lib/supabase";
-import type { Conta, DadosSede, Frente, Funcionario, Ligacao, Pessoa, Rotina, Sala, Tarefa } from "./tipos";
+import type { Conta, DadosSede, Evento, Frente, Funcionario, Ligacao, Pessoa, Rotina, Sala, Tarefa } from "./tipos";
 import * as demo from "./demo";
 
 export const emDemo = new URLSearchParams(location.search).has("demo");
@@ -30,15 +30,17 @@ const COL_F = "id, slug, nome, cargo, etiqueta, tipo, centro, sala_id, faz, entr
 
 export async function dadosDaSede(contaId: string): Promise<DadosSede> {
   if (emDemo) return demo.daConta(contaId);
-  const [frentes, tarefas, salas, funcionarios, rotinas, ligacoes] = await Promise.all([
+  const desde = new Date(Date.now() - 7 * 86_400_000).toISOString();
+  const [frentes, tarefas, salas, funcionarios, rotinas, ligacoes, eventos] = await Promise.all([
     ler<Frente>(sb.from("projetos_frentes").select("key, nome, cor, ordem, ativo, conta_id").eq("conta_id", contaId).eq("ativo", true).order("ordem").limit(200)),
     ler<Tarefa>(sb.from("projetos_tarefas").select(COL_TAREFA).eq("conta_id", contaId).order("frente").order("ordem").limit(2000)),
     ler<Sala>(sb.from("salas").select("id, conta_id, slug, nome, cor, ordem, coordenador, humano").eq("conta_id", contaId).is("arquivada_em", null).order("ordem").limit(50)),
     lerSeExistir<Funcionario>(sb.from("funcionarios_ia").select(COL_F).eq("conta_id", contaId).is("arquivado_em", null).order("nome").limit(500)),
     lerSeExistir<Rotina>(sb.from("rotinas").select("id, funcionario_id, descricao, quando, ligada, ligada_em").eq("conta_id", contaId).limit(1000)),
     lerSeExistir<Ligacao>(sb.from("ligacoes").select("id, de_id, para_id, tipo, nota").eq("conta_id", contaId).limit(1000)),
+    lerSeExistir<Evento>(sb.from("eventos_trabalho").select("id, funcionario_id, tipo, tarefa_codigo, resumo, criado_em").eq("conta_id", contaId).gte("criado_em", desde).order("criado_em", { ascending: false }).limit(500)),
   ]);
-  return { frentes, tarefas, salas, funcionarios: funcionarios ?? [], rotinas: rotinas ?? [], ligacoes: ligacoes ?? [], pessoas: await nomes(salas), semCadastro: funcionarios === null };
+  return { frentes, tarefas, salas, funcionarios: funcionarios ?? [], rotinas: rotinas ?? [], ligacoes: ligacoes ?? [], eventos: eventos ?? [], pessoas: await nomes(salas), semCadastro: funcionarios === null };
 }
 
 /** Nome de quem coordena cada sala. Se o perfil não puder ser lido, a sala mostra só "coordenador". */

@@ -1,5 +1,5 @@
 // Dados fictícios do modo demonstração (?demo=1). Nada aqui é de cliente real; as datas são relativas a hoje.
-import type { Conta, DadosSede, Frente, Funcionario, Ligacao, Rotina, Sala, Tarefa } from "./tipos";
+import type { Conta, DadosSede, Evento, Frente, Funcionario, Ligacao, Rotina, Sala, Tarefa } from "./tipos";
 
 export const contas: Conta[] = [
   { id: "c-arvex", slug: "arvex", nome: "Sede ARVEX", tipo: "arvex", status: "ativa" },
@@ -62,12 +62,22 @@ const ligacoes: Ligacao[] = [
   { id: "l3", de_id: "f-disparo", para_id: "f-gerente", tipo: "passagem", nota: null },
 ];
 
+// eventos fictícios, relativos a agora: o Maestro espera seu OK, o Rui está editando, o Téo (especialista) foi chamado
+const minAtras = (m: number) => new Date(Date.now() - m * 60_000).toISOString();
+const eventos: Evento[] = [
+  { id: "e1", funcionario_id: "f-maestro", tipo: "esperando_ok", tarefa_codigo: "MP-02", resumo: "prévia do MP-02 no WhatsApp: pode = agenda", criado_em: minAtras(18) },
+  { id: "e2", funcionario_id: "f-rui", tipo: "comecou", tarefa_codigo: "OF-09", resumo: "montando o vídeo do cliente", criado_em: minAtras(7) },
+  { id: "e3", funcionario_id: "f-teo", tipo: "comecou", tarefa_codigo: "MP-02", resumo: "roteiros do lote da semana", criado_em: minAtras(4) },
+  { id: "e4", funcionario_id: "f-gerente", tipo: "terminou", tarefa_codigo: null, resumo: "fila do OK escrita (prévia)", criado_em: minAtras(95) },
+  { id: "e5", funcionario_id: "f-maestro", tipo: "comecou", tarefa_codigo: "MP-02", resumo: "bruto do MP-02 chegou", criado_em: minAtras(40) },
+];
+
 export function daConta(contaId: string): DadosSede {
   const arvex = contaId === "c-arvex";
   return {
     frentes: frentes.filter(f => f.conta_id === contaId), tarefas: tarefas.filter(x => x.conta_id === contaId),
     salas: salas.filter(s => s.conta_id === contaId),
-    funcionarios: arvex ? funcionarios : [], rotinas: arvex ? rotinas : [], ligacoes: arvex ? ligacoes : [],
+    funcionarios: arvex ? funcionarios : [], rotinas: arvex ? rotinas : [], ligacoes: arvex ? ligacoes : [], eventos: arvex ? eventos : [],
     pessoas: [{ id: "p-v", nome: "Vitor" }, { id: "p-g", nome: "Gabriel" }], semCadastro: false,
   };
 }

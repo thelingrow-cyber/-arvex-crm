@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import type { DadosSede, Tarefa } from "../dados/tipos";
 import type { ModeloSede } from "../orbita/modelo";
-import { aberta, diasDesde, porCodigo, travada } from "../regras/sede";
+import { aberta, diasDesde, haQuanto, porCodigo, travada } from "../regras/sede";
+import { rotuloEvento } from "../estrutura/Estrutura";
 
 // Mesa (SA-4 · 3.15): onde se trabalha. O fluxo da semana em 4 colunas, lido de projetos_tarefas.
 // Na 1a a Mesa só lê (mudar status continua no Projetos do CRM); "Com você" ganha a fila do OK na 1c.
@@ -38,6 +39,9 @@ export default function Mesa({ d, modelo, base }: { d: DadosSede; modelo: Modelo
   // travadas descem para o fim de "A fazer": primeiro o que dá para começar
   por.afazer.sort((a, b) => Number(travada(a, idx)) - Number(travada(b, idx)));
   const semSala = d.tarefas.filter(t => !t.sala_id && aberta(t)).length;
+  // sessão na Mesa (SA-6): o último evento de hoje que cita a tarefa
+  const sessao = (codigo: string) => d.eventos.filter(e => e.tarefa_codigo === codigo && agora - Date.parse(e.criado_em) < 86_400_000).sort((a, b) => b.criado_em.localeCompare(a.criado_em))[0];
+  const nomeF = (id: string) => d.funcionarios.find(f => f.id === id)?.nome ?? "?";
 
   return (
     <section className="mesa" aria-label="Mesa: o fluxo da semana">
@@ -67,6 +71,7 @@ export default function Mesa({ d, modelo, base }: { d: DadosSede; modelo: Modelo
                 <article key={t.id} className={`cartao-t ${trav ? "travado" : ""} ${c.id}`}>
                   <div className="cartao-l1"><span className="mono">{t.codigo}</span>{s ? <a className="sala-tag" href={`${base}/sala/${d.salas.find(x => x.id === s.id)?.slug}`} style={{ ["--c" as string]: s.cor }}>{s.nome}</a> : <span className="sala-tag sem">sem sala</span>}</div>
                   <p>{t.titulo}</p>
+                  {(() => { const e = sessao(t.codigo); return e ? <p className={`sessao ${e.tipo}`}><b>{nomeF(e.funcionario_id)}</b> {rotuloEvento(e)} <span className="mono fraco">{haQuanto(e.criado_em, agora)}</span></p> : null; })()}
                   <div className="cartao-l3">
                     <span className="fraco">{dono(t)}</span>
                     {trav && <span className="trv mono" title={b?.titulo}>espera {t.bloqueado_por}{b && sala(b.sala_id) && b.sala_id !== t.sala_id ? ` · ${sala(b.sala_id)!.nome}` : ""}</span>}

@@ -32,6 +32,14 @@ HOJE = datetime.date.today()
 LINHAS = ["identidade", "ia", "negocio", "filosofia", "noticia", "outro"]
 
 
+# eventos na sede (SA-6 · 4.6): nunca derruba nem atrasa este script; sem token na máquina, só anota no log local
+try:
+    sys.path.insert(0, os.path.join(RAIZ, "tools", "sede"))
+    from registrar import registrar_em_fundo as sede_evento  # noqa: E402
+except Exception:  # noqa: BLE001
+    def sede_evento(*_a, **_k):
+        return None
+
 def log(txt):
     linha = f"{datetime.datetime.now():%d/%m %H:%M} {txt}"
     print(linha, flush=True)
@@ -396,4 +404,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sede_evento("radar", "comecou", "rodada do radar")
+    try:
+        main()
+    except Exception as _e:
+        sede_evento("radar", "erro", str(_e)[:200])
+        raise
+    sede_evento("radar", "terminou", "radar atualizado")
