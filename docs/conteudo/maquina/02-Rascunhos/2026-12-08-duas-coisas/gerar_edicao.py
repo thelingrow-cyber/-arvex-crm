@@ -77,7 +77,8 @@ grupos = [
 ]
 spec = {"bruto": "bruto/96DBCBA9-37C4-4F11-BE39-F34388570D2C.mp4", "keep": keep,
         "zoom": [1.10, 1.17, 1.10, 1.17, 1.10, 1.17, 1.10, 1.17, 1.10, 1.17, 1.10, 1.17, 1.10],
-        "ancora": [540, 1000, 908], "titulo": ["As pessoas mais perigosas", "de qualquer mercado"],
+        "ancora": [540, 1000, 908], "titulo": ["AS PESSOAS MAIS PERIGOSAS", "De qualquer mercado"], "titulo_estilo": "estrategista",
+        "musica": {"arquivo": "tools/video-recut/assets/musica/andante-c-minor.mp3", "inicio": 0, "volume": 0.13},
         "legenda": leg, "fotos": fotos, "grupos": grupos}
 json.dump(spec, open("edicao.json", "w", encoding="utf8"), ensure_ascii=False, indent=1)
 print(len(leg), "blocos de legenda"); print(" | ".join(c["texto"] for c in leg))

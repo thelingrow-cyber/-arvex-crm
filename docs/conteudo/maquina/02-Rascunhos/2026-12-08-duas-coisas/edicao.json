@@ -75,9 +75,15 @@
   908
  ],
  "titulo": [
-  "As pessoas mais perigosas",
-  "de qualquer mercado"
+  "AS PESSOAS MAIS PERIGOSAS",
+  "De qualquer mercado"
  ],
+ "titulo_estilo": "estrategista",
+ "musica": {
+  "arquivo": "tools/video-recut/assets/musica/andante-c-minor.mp3",
+  "inicio": 0,
+  "volume": 0.13
+ },
  "legenda": [
   {
    "de": 0,

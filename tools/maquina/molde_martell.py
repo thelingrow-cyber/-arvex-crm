@@ -26,6 +26,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 FONTES = os.path.join(RAIZ, "tools", "video-recut", "assets", "fontes")
 MONT = os.path.join(FONTES, "Montserrat.ttf")
+SERIF_B = "C:/Windows/Fonts/georgiab.ttf"
 W, H, FPS = 1080, 1920, 30
 OURO = (232, 196, 121, 255)
 
@@ -89,6 +90,27 @@ def caixa_titulo(linhas):
     for i, l in enumerate(linhas):
         d.text((20 + w / 2, 20 + ph + i * lh + lh / 2), l, font=f, fill=(12, 12, 12, 255), anchor="mm")
     return im
+
+
+def titulo_estrategista(l1, l2, y=300):
+    """Estilo do vídeo do estrategista (05/12, aprovado): degradê escuro suave no topo, linha fina em caixa alta (Inter)
+    e, embaixo, a frase grande em serifada negrito (Georgia Bold), branca com sombra. Ocupa a tela toda (1080x620)."""
+    alt = 620
+    grad = Image.new("L", (1, alt))
+    for i in range(alt):
+        grad.putpixel((0, i), int(120 * (1 - i / alt) ** 1.4))
+    tela = Image.new("RGBA", (W, alt), (0, 0, 0, 255)); tela.putalpha(grad.resize((W, alt)))
+    f1 = ImageFont.truetype(os.path.join(FONTES, "Inter-400.ttf"), 44)
+    tam = 90
+    while ImageFont.truetype(SERIF_B, tam).getlength(l2) > 990: tam -= 2
+    f2 = ImageFont.truetype(SERIF_B, tam)
+    camada = Image.new("RGBA", (W, alt), (0, 0, 0, 0)); d = ImageDraw.Draw(camada)
+    d.text((W / 2, y), l1, font=f1, fill="white", anchor="ms")
+    d.text((W / 2, y + tam + 14), l2, font=f2, fill="white", anchor="ms")
+    sombra = Image.new("RGBA", (W, alt), (0, 0, 0, 0)); sombra.paste((0, 0, 0, 170), (0, 3), camada)
+    tela.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(5)))
+    tela.alpha_composite(camada)
+    return tela
 
 
 def legenda_img(texto, ouro):
@@ -166,7 +188,11 @@ def suave(p):
 class Overlay:
     def __init__(self, pasta, spec):
         self.spec = spec
-        self.titulo = caixa_titulo(spec["titulo"]) if spec.get("titulo") else None
+        self.titulo_xy = None
+        if spec.get("titulo_estilo") == "estrategista":
+            self.titulo = titulo_estrategista(*spec["titulo"]); self.titulo_xy = (0, 0)
+        else:
+            self.titulo = caixa_titulo(spec["titulo"]) if spec.get("titulo") else None
         self.leg = [(c["de"], c["ate"], legenda_img(c["texto"], c.get("ouro", []))) for c in spec["legenda"]]
         self.mais = sinal_mais()
         cache = {}
@@ -195,7 +221,7 @@ class Overlay:
     def quadro(self, chave):
         tela = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         if self.titulo is not None:
-            tela.alpha_composite(self.titulo, ((W - self.titulo.width) // 2, TITULO_Y - 20))
+            tela.alpha_composite(self.titulo, self.titulo_xy or ((W - self.titulo.width) // 2, TITULO_Y - 20))
         for k in chave:
             if k[0] == "L":
                 im = self.leg[k[1]][2]
@@ -234,9 +260,15 @@ def montar(pasta, so_base=False, previa=False):
         return folha(pasta, arq_base, ov, dur)
     final = os.path.join(pasta, "final.mp4")
     n = int(math.floor(dur * FPS))
+    mus = spec.get("musica")   # {"arquivo": "tools/video-recut/assets/musica/x.mp3", "inicio": 0, "volume": 0.12}
+    ent_mus, aud = [], "[0:a]loudnorm=I=-15:TP=-1.5[a]"
+    if mus:
+        ent_mus = ["-ss", str(mus.get("inicio", 0)), "-i", os.path.join(RAIZ, mus["arquivo"])]
+        aud = (f"[0:a]loudnorm=I=-15:TP=-1.5[voz];[2:a]volume={mus.get('volume', 0.12)},afade=t=in:d=1,"
+               f"afade=t=out:st={max(dur - 2, 0):.2f}:d=2[mus];[voz][mus]amix=inputs=2:duration=first:normalize=0[a]")
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-i", arq_base, "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}",
-                          "-framerate", str(FPS), "-i", "-", "-filter_complex",
-                          "[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[v];[0:a]loudnorm=I=-15:TP=-1.5[a]",
+                          "-framerate", str(FPS), "-i", "-", *ent_mus, "-filter_complex",
+                          "[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[v];" + aud,
                           "-map", "[v]", "-map", "[a]", "-frames:v", str(n), "-c:v", "libx264", "-crf", "19", "-preset", "medium",
                           "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final], stdin=subprocess.PIPE)
     ult, buf = None, None
