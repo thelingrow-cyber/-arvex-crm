@@ -9,7 +9,7 @@ Quem mais dá trabalho pra concorrência, em qualquer mercado, quase sempre junt
 
 Cada uma dessas coisas sozinha tem uma fila de gente melhor que você, e dá pra entender, tem gente que passou a vida inteira fazendo só aquilo. Agora, quando você junta duas, a fila some, porque quase ninguém está competindo com você naquela mistura. É tipo o mecânico que também sabe explicar o problema pro cliente: ele cobra mais e ainda é o que todo mundo indica.
 
-A Sara Blakely passou anos vendendo fax de porta em porta antes de criar a Spanx. Ela não tinha formação nenhuma em moda, mas sabia vender, e quase ninguém que entendia de meia-calça sabia vender daquele jeito.
+O Silvio Santos começou como camelô no centro do Rio, vendendo capinha pra título de eleitor. Ele sabia vender e sabia falar como pouca gente, e foi juntando as duas que ele virou apresentador e dono de emissora.
 
 Tá, beleza, mas eu não tenho tempo de virar especialista em outra coisa agora. Na maioria das vezes nem precisa, ser razoável na segunda já basta, porque quem te compara não acha ninguém com a mesma dupla.
 
@@ -18,14 +18,14 @@ Você não precisa ser o melhor em nada, precisa ser o único com aquela mistura
 ## O que é igual à referência
 
 - Igual: o mecanismo (pessoa que junta duas disciplinas vence) e dois exemplos da lista (vendedor que programa, programador que entende de gente).
-- Novo: a abertura (não é tradução da primeira frase dele), o "é tipo" do mecânico, a prova (Sara Blakely no lugar do Elon), a objeção e o fecho.
+- Novo: a abertura (não é tradução da primeira frase dele), o "é tipo" do mecânico, a prova (Silvio Santos no lugar do Elon; 09/12 trocou a Sara Blakely, que o público não reconhece), a objeção e o fecho.
 - Saiu de propósito: a citação do Naval (proibido.md item 5, ainda em aberto no CONFLITOS §7) e o Elon sozinho (exemplo batido, item 16).
 
 ## Inserções
 
 - 0–5 s: nada, ele direto na câmera.
-- Sara Blakely: foto dela ou da embalagem da Spanx, só com licença (anotar em CREDITOS.txt). Fato de terceiro: vendeu aparelhos de fax de porta em porta antes de fundar a Spanx, sem formação em moda (biografia da própria Spanx e perfil da Forbes, 2012). Conferir antes de gravar.
-- Leitura própria (não é dado): "quase ninguém que entendia de meia-calça sabia vender daquele jeito".
+- Silvio Santos: foto de arquivo dele jovem ou no palco, só com licença (anotar em CREDITOS.txt). Fato de terceiro: começou como camelô no centro do Rio vendendo capas para título de eleitor, depois foi locutor e apresentador e fundou o SBT (biografias publicadas e reportagens de 2024, ano da morte dele). Conferir antes de gravar.
+- Leitura própria (não é dado): "foi juntando as duas que ele virou".
 
 ## Se precisar encurtar
 
