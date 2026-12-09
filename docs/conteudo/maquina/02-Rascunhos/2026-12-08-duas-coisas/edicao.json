@@ -1,0 +1,973 @@
+{
+ "bruto": "bruto/96DBCBA9-37C4-4F11-BE39-F34388570D2C.mp4",
+ "keep": [
+  [
+   0.327007,
+   6.947007
+  ],
+  [
+   8.125126999999999,
+   10.285034
+  ],
+  [
+   10.655374,
+   14.095986
+  ],
+  [
+   14.259615,
+   24.635147
+  ],
+  [
+   24.931088,
+   33.068662
+  ],
+  [
+   33.458277,
+   36.41381
+  ],
+  [
+   36.603719,
+   37.988776
+  ],
+  [
+   38.165442,
+   42.457302
+  ],
+  [
+   43.161746,
+   48.681497
+  ],
+  [
+   48.847415,
+   51.037982
+  ],
+  [
+   51.288549,
+   53.332381
+  ],
+  [
+   53.713855,
+   55.668753
+  ],
+  [
+   56.167596,
+   58.3
+  ]
+ ],
+ "zoom": [
+  1.1,
+  1.17,
+  1.1,
+  1.17,
+  1.1,
+  1.17,
+  1.1,
+  1.17,
+  1.1,
+  1.17,
+  1.1,
+  1.17,
+  1.1
+ ],
+ "ancora": [
+  540,
+  1000,
+  908
+ ],
+ "titulo": [
+  "As pessoas mais perigosas",
+  "de qualquer mercado"
+ ],
+ "legenda": [
+  {
+   "de": 0,
+   "ate": 0.54,
+   "texto": "quem mais dá",
+   "ouro": []
+  },
+  {
+   "de": 0.54,
+   "ate": 0.92,
+   "texto": "trabalho pra",
+   "ouro": []
+  },
+  {
+   "de": 0.92,
+   "ate": 1.5,
+   "texto": "concorrência em",
+   "ouro": []
+  },
+  {
+   "de": 1.5,
+   "ate": 2.3,
+   "texto": "qualquer mercado",
+   "ouro": []
+  },
+  {
+   "de": 2.3,
+   "ate": 3.24,
+   "texto": "quase sempre junta",
+   "ouro": []
+  },
+  {
+   "de": 3.24,
+   "ate": 4.08,
+   "texto": "duas coisas que",
+   "ouro": [
+    "duas",
+    "coisas"
+   ]
+  },
+  {
+   "de": 4.08,
+   "ate": 4.78,
+   "texto": "não costumam andar",
+   "ouro": []
+  },
+  {
+   "de": 4.78,
+   "ate": 5.3,
+   "texto": "juntas",
+   "ouro": []
+  },
+  {
+   "de": 5.3,
+   "ate": 5.78,
+   "texto": "o vendedor que",
+   "ouro": []
+  },
+  {
+   "de": 5.78,
+   "ate": 6.24,
+   "texto": "sabe programar",
+   "ouro": [
+    "programar"
+   ]
+  },
+  {
+   "de": 6.76,
+   "ate": 7.36,
+   "texto": "o programador que",
+   "ouro": [
+    "o programador"
+   ]
+  },
+  {
+   "de": 7.36,
+   "ate": 8.28,
+   "texto": "sabe conversar com",
+   "ouro": []
+  },
+  {
+   "de": 8.28,
+   "ate": 8.84,
+   "texto": "cliente",
+   "ouro": [
+    "cliente"
+   ]
+  },
+  {
+   "de": 8.84,
+   "ate": 9.4,
+   "texto": "e o dono",
+   "ouro": []
+  },
+  {
+   "de": 9.4,
+   "ate": 9.86,
+   "texto": "que não tem",
+   "ouro": []
+  },
+  {
+   "de": 9.86,
+   "ate": 10.74,
+   "texto": "vergonha de colocar",
+   "ouro": []
+  },
+  {
+   "de": 10.74,
+   "ate": 11.28,
+   "texto": "a cara aqui",
+   "ouro": []
+  },
+  {
+   "de": 11.28,
+   "ate": 12.28,
+   "texto": "e gravar vídeo",
+   "ouro": [
+    "gravar",
+    "vídeo"
+   ]
+  },
+  {
+   "de": 12.28,
+   "ate": 12.88,
+   "texto": "cada uma dessas",
+   "ouro": []
+  },
+  {
+   "de": 12.88,
+   "ate": 13.9,
+   "texto": "coisas sozinha tem",
+   "ouro": []
+  },
+  {
+   "de": 13.9,
+   "ate": 14.44,
+   "texto": "uma fila de",
+   "ouro": [
+    "fila"
+   ]
+  },
+  {
+   "de": 14.44,
+   "ate": 15.02,
+   "texto": "gente melhor que",
+   "ouro": []
+  },
+  {
+   "de": 15.02,
+   "ate": 15.36,
+   "texto": "você",
+   "ouro": []
+  },
+  {
+   "de": 15.36,
+   "ate": 15.92,
+   "texto": "melhor que eu",
+   "ouro": []
+  },
+  {
+   "de": 15.92,
+   "ate": 16.26,
+   "texto": "e dá pra",
+   "ouro": []
+  },
+  {
+   "de": 16.26,
+   "ate": 16.66,
+   "texto": "entender",
+   "ouro": []
+  },
+  {
+   "de": 16.66,
+   "ate": 17.06,
+   "texto": "tem gente que",
+   "ouro": []
+  },
+  {
+   "de": 17.06,
+   "ate": 17.6,
+   "texto": "passou a vida",
+   "ouro": []
+  },
+  {
+   "de": 17.6,
+   "ate": 18.36,
+   "texto": "inteira fazendo só",
+   "ouro": []
+  },
+  {
+   "de": 18.36,
+   "ate": 18.8,
+   "texto": "aquilo",
+   "ouro": []
+  },
+  {
+   "de": 18.8,
+   "ate": 19.28,
+   "texto": "que tem uma",
+   "ouro": []
+  },
+  {
+   "de": 19.28,
+   "ate": 19.86,
+   "texto": "aptidão",
+   "ouro": []
+  },
+  {
+   "de": 19.86,
+   "ate": 20.48,
+   "texto": "agora quando você",
+   "ouro": []
+  },
+  {
+   "de": 20.48,
+   "ate": 21.82,
+   "texto": "junta duas coisas",
+   "ouro": []
+  },
+  {
+   "de": 21.82,
+   "ate": 22.64,
+   "texto": "essa fila some",
+   "ouro": [
+    "some"
+   ]
+  },
+  {
+   "de": 22.64,
+   "ate": 23.02,
+   "texto": "porque quase",
+   "ouro": []
+  },
+  {
+   "de": 23.02,
+   "ate": 23.52,
+   "texto": "ninguém está",
+   "ouro": []
+  },
+  {
+   "de": 23.52,
+   "ate": 24.36,
+   "texto": "competindo com você",
+   "ouro": []
+  },
+  {
+   "de": 24.36,
+   "ate": 25.24,
+   "texto": "naquela mistura",
+   "ouro": [
+    "mistura"
+   ]
+  },
+  {
+   "de": 25.24,
+   "ate": 25.72,
+   "texto": "um bom exemplo",
+   "ouro": []
+  },
+  {
+   "de": 25.72,
+   "ate": 26.08,
+   "texto": "disso é o",
+   "ouro": []
+  },
+  {
+   "de": 26.08,
+   "ate": 26.32,
+   "texto": "próprio",
+   "ouro": []
+  },
+  {
+   "de": 26.32,
+   "ate": 26.94,
+   "texto": "Silvio Santos",
+   "ouro": [
+    "Silvio Santos"
+   ]
+  },
+  {
+   "de": 26.94,
+   "ate": 27.28,
+   "texto": "que era",
+   "ouro": []
+  },
+  {
+   "de": 27.28,
+   "ate": 27.96,
+   "texto": "apresentador de",
+   "ouro": []
+  },
+  {
+   "de": 27.96,
+   "ate": 28.34,
+   "texto": "programa",
+   "ouro": []
+  },
+  {
+   "de": 28.34,
+   "ate": 29.36,
+   "texto": "mas também entendia",
+   "ouro": []
+  },
+  {
+   "de": 29.36,
+   "ate": 30.02,
+   "texto": "de carnê",
+   "ouro": [
+    "carnê"
+   ]
+  },
+  {
+   "de": 30.02,
+   "ate": 30.86,
+   "texto": "de crediário",
+   "ouro": [
+    "crediário"
+   ]
+  },
+  {
+   "de": 30.86,
+   "ate": 31.28,
+   "texto": "de usar a",
+   "ouro": []
+  },
+  {
+   "de": 31.28,
+   "ate": 32.28,
+   "texto": "própria marca pra",
+   "ouro": []
+  },
+  {
+   "de": 32.28,
+   "ate": 33.22,
+   "texto": "vender produtos",
+   "ouro": []
+  },
+  {
+   "de": 33.22,
+   "ate": 33.74,
+   "texto": "dele",
+   "ouro": []
+  },
+  {
+   "de": 33.74,
+   "ate": 34.46,
+   "texto": "o apresentador",
+   "ouro": []
+  },
+  {
+   "de": 34.46,
+   "ate": 35.3,
+   "texto": "tinha vários",
+   "ouro": []
+  },
+  {
+   "de": 35.3,
+   "ate": 36.0,
+   "texto": "dono de negócio",
+   "ouro": []
+  },
+  {
+   "de": 36.0,
+   "ate": 36.68,
+   "texto": "também tinha outros",
+   "ouro": []
+  },
+  {
+   "de": 36.68,
+   "ate": 37.34,
+   "texto": "donos de TV",
+   "ouro": []
+  },
+  {
+   "de": 37.34,
+   "ate": 37.84,
+   "texto": "agora os dois",
+   "ouro": []
+  },
+  {
+   "de": 37.84,
+   "ate": 38.72,
+   "texto": "na mesma pessoa",
+   "ouro": []
+  },
+  {
+   "de": 38.72,
+   "ate": 39.52,
+   "texto": "só tinha ele",
+   "ouro": [
+    "só",
+    "tinha",
+    "ele"
+   ]
+  },
+  {
+   "de": 39.52,
+   "ate": 39.78,
+   "texto": "tá",
+   "ouro": []
+  },
+  {
+   "de": 39.78,
+   "ate": 40.0,
+   "texto": "beleza",
+   "ouro": []
+  },
+  {
+   "de": 40.0,
+   "ate": 40.34,
+   "texto": "mas eu não",
+   "ouro": []
+  },
+  {
+   "de": 40.34,
+   "ate": 40.86,
+   "texto": "tenho tempo pra",
+   "ouro": []
+  },
+  {
+   "de": 40.86,
+   "ate": 41.54,
+   "texto": "virar especialista",
+   "ouro": []
+  },
+  {
+   "de": 41.54,
+   "ate": 42.04,
+   "texto": "em uma outra",
+   "ouro": []
+  },
+  {
+   "de": 42.04,
+   "ate": 42.84,
+   "texto": "coisa agora",
+   "ouro": []
+  },
+  {
+   "de": 42.84,
+   "ate": 43.74,
+   "texto": "e só razoável",
+   "ouro": []
+  },
+  {
+   "de": 43.74,
+   "ate": 44.38,
+   "texto": "numa segunda",
+   "ouro": []
+  },
+  {
+   "de": 44.38,
+   "ate": 44.98,
+   "texto": "já basta",
+   "ouro": []
+  },
+  {
+   "de": 44.98,
+   "ate": 45.36,
+   "texto": "porque quem te",
+   "ouro": []
+  },
+  {
+   "de": 45.36,
+   "ate": 46.08,
+   "texto": "compara não acha",
+   "ouro": []
+  },
+  {
+   "de": 46.08,
+   "ate": 46.6,
+   "texto": "ninguém com a",
+   "ouro": []
+  },
+  {
+   "de": 46.6,
+   "ate": 47.28,
+   "texto": "mesma dupla",
+   "ouro": [
+    "dupla"
+   ]
+  },
+  {
+   "de": 47.28,
+   "ate": 47.86,
+   "texto": "você não precisa",
+   "ouro": []
+  },
+  {
+   "de": 47.86,
+   "ate": 48.62,
+   "texto": "ser o melhor",
+   "ouro": []
+  },
+  {
+   "de": 48.62,
+   "ate": 49.18,
+   "texto": "em nada",
+   "ouro": []
+  },
+  {
+   "de": 49.18,
+   "ate": 49.84,
+   "texto": "precisa ser o",
+   "ouro": []
+  },
+  {
+   "de": 49.84,
+   "ate": 50.66,
+   "texto": "único com aquela",
+   "ouro": [
+    "único"
+   ]
+  },
+  {
+   "de": 50.66,
+   "ate": 51.3,
+   "texto": "mistura",
+   "ouro": []
+  },
+  {
+   "de": 51.3,
+   "ate": 51.88,
+   "texto": "comenta aqui qual",
+   "ouro": []
+  },
+  {
+   "de": 51.88,
+   "ate": 52.44,
+   "texto": "que seria a",
+   "ouro": []
+  },
+  {
+   "de": 52.44,
+   "ate": 53.8,
+   "texto": "tua dupla",
+   "ouro": [
+    "dupla"
+   ]
+  }
+ ],
+ "fotos": {
+  "vendedor": {
+   "arquivo": "fotos/vendedor.jpg",
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.08
+  },
+  "codigo": {
+   "arquivo": "fotos/codigo.jpg",
+   "foco": [
+    0.55,
+    0.45
+   ]
+  },
+  "programador": {
+   "arquivo": "fotos/programador.jpg",
+   "foco": [
+    0.5,
+    0.5
+   ]
+  },
+  "cliente": {
+   "arquivo": "fotos/cliente.jpg",
+   "foco": [
+    0.62,
+    0.4
+   ]
+  },
+  "dono": {
+   "arquivo": "fotos/dono.jpg",
+   "foco": [
+    0.62,
+    0.6
+   ],
+   "zoom": 1.3
+  },
+  "camera": {
+   "arquivo": "fotos/camera.jpg",
+   "foco": [
+    0.45,
+    0.55
+   ]
+  },
+  "fila": {
+   "arquivo": "fotos/fila.jpg",
+   "foco": [
+    0.38,
+    0.6
+   ]
+  },
+  "artesao": {
+   "arquivo": "fotos/artesao.jpg",
+   "foco": [
+    0.6,
+    0.5
+   ]
+  },
+  "sozinho": {
+   "arquivo": "fotos/sozinho.jpg",
+   "foco": [
+    0.5,
+    0.42
+   ]
+  },
+  "silvio_pb": {
+   "arquivo": "fotos/silvio_pb.jpg",
+   "foco": [
+    0.8,
+    0.45
+   ],
+   "zoom": 1.25
+  },
+  "silvio_cor": {
+   "arquivo": "fotos/silvio_cor.jpg",
+   "foco": [
+    0.5,
+    0.36
+   ]
+  },
+  "bau": {
+   "arquivo": "fotos/bau.jpg",
+   "conter": "#ffffff"
+  },
+  "palco": {
+   "arquivo": "fotos/palco.jpg",
+   "foco": [
+    0.5,
+    0.45
+   ]
+  },
+  "apresentador": {
+   "arquivo": "fotos/apresentador.jpg",
+   "foco": [
+    0.62,
+    0.55
+   ],
+   "zoom": 1.3
+  },
+  "relogio": {
+   "arquivo": "fotos/relogio.jpg",
+   "foco": [
+    0.45,
+    0.58
+   ]
+  }
+ },
+ "grupos": [
+  {
+   "de": 0.0,
+   "ate": 2.92,
+   "tipo": "grade",
+   "itens": [
+    [
+     "vendedor",
+     0.0
+    ],
+    [
+     "codigo",
+     0.07
+    ],
+    [
+     "programador",
+     0.14
+    ],
+    [
+     "camera",
+     0.21000000000000002
+    ],
+    [
+     "silvio_pb",
+     0.28
+    ],
+    [
+     "bau",
+     0.35000000000000003
+    ]
+   ]
+  },
+  {
+   "de": 5.38,
+   "ate": 6.76,
+   "tipo": "dupla",
+   "itens": [
+    [
+     "vendedor",
+     5.38
+    ],
+    [
+     "codigo",
+     6.02
+    ]
+   ]
+  },
+  {
+   "de": 6.76,
+   "ate": 8.84,
+   "tipo": "dupla",
+   "itens": [
+    [
+     "programador",
+     6.76
+    ],
+    [
+     "cliente",
+     7.58
+    ]
+   ]
+  },
+  {
+   "de": 8.94,
+   "ate": 12.28,
+   "tipo": "dupla",
+   "itens": [
+    [
+     "dono",
+     9.06
+    ],
+    [
+     "camera",
+     11.58
+    ]
+   ]
+  },
+  {
+   "de": 14.08,
+   "ate": 15.92,
+   "tipo": "uma",
+   "itens": [
+    [
+     "fila",
+     14.08
+    ]
+   ]
+  },
+  {
+   "de": 17.4,
+   "ate": 19.86,
+   "tipo": "uma",
+   "itens": [
+    [
+     "artesao",
+     17.4
+    ]
+   ]
+  },
+  {
+   "de": 20.48,
+   "ate": 21.82,
+   "tipo": "dupla",
+   "itens": [
+    [
+     "vendedor",
+     20.48
+    ],
+    [
+     "codigo",
+     20.74
+    ]
+   ]
+  },
+  {
+   "de": 21.96,
+   "ate": 22.55,
+   "tipo": "uma",
+   "itens": [
+    [
+     "fila",
+     21.96
+    ]
+   ],
+   "sai": 22.22
+  },
+  {
+   "de": 22.78,
+   "ate": 25.24,
+   "tipo": "uma",
+   "itens": [
+    [
+     "sozinho",
+     22.78
+    ]
+   ]
+  },
+  {
+   "de": 26.32,
+   "ate": 33.74,
+   "tipo": "dupla",
+   "itens": [
+    [
+     "silvio_pb",
+     26.32
+    ],
+    [
+     "bau",
+     29.5
+    ]
+   ]
+  },
+  {
+   "de": 33.92,
+   "ate": 35.3,
+   "tipo": "uma",
+   "itens": [
+    [
+     "apresentador",
+     33.92
+    ]
+   ]
+  },
+  {
+   "de": 35.3,
+   "ate": 37.52,
+   "tipo": "uma",
+   "itens": [
+    [
+     "dono",
+     35.3
+    ]
+   ]
+  },
+  {
+   "de": 37.64,
+   "ate": 38.72,
+   "tipo": "dupla",
+   "itens": [
+    [
+     "apresentador",
+     37.64
+    ],
+    [
+     "dono",
+     37.64
+    ]
+   ]
+  },
+  {
+   "de": 38.72,
+   "ate": 39.52,
+   "tipo": "uma",
+   "itens": [
+    [
+     "silvio_cor",
+     38.72
+    ]
+   ],
+   "tam": 440
+  },
+  {
+   "de": 40.48,
+   "ate": 42.84,
+   "tipo": "uma",
+   "itens": [
+    [
+     "relogio",
+     40.48
+    ]
+   ]
+  },
+  {
+   "de": 49.84,
+   "ate": 60.0,
+   "tipo": "grade",
+   "itens": [
+    [
+     "silvio_cor",
+     49.84
+    ],
+    [
+     "bau",
+     49.910000000000004
+    ],
+    [
+     "vendedor",
+     49.980000000000004
+    ],
+    [
+     "codigo",
+     50.050000000000004
+    ],
+    [
+     "programador",
+     50.120000000000005
+    ],
+    [
+     "camera",
+     50.190000000000005
+    ]
+   ]
+  }
+ ]
+}
