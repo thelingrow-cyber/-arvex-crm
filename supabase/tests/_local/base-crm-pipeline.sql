@@ -31,6 +31,7 @@ create table if not exists public.parcelas (
 );
 alter table public.leads enable row level security;
 alter table public.status_history enable row level security;
+create unique index if not exists agente_sdr_historico_wa_id_uidx on public.agente_sdr_historico (wa_id) where wa_id is not null;
 alter table public.agente_sdr_historico enable row level security;
 alter table public.vendas enable row level security;
 alter table public.parcelas enable row level security;
