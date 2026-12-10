@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Primeiros 14 dias e saúde da carteira · **Empresa:** Viziom · **Sala:** Suporte · **Coordenador:** Vitor
+**Etiqueta:** Primeiros 14 dias e saúde da carteira · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
 
 ## O que faz
 Cuida de cada ótica do teste ao fechamento e depois da saúde da carteira. Segue o processo da turma (liberação no dia do aviso, check-in de 48 h, check-in da metade, conversa de continuidade) e, para quem já paga, mede o uso toda manhã: conversas que a IA atendeu, conexão, vencimento. Deixa o check-in em rascunho, porque dono de ótica não chama sozinho.

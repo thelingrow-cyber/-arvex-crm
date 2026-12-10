@@ -127,10 +127,10 @@ O **Suporte das óticas** e o **SDR** respondem sozinhos, mas só no **verde** (
 | Funcionário | Sala | Gatilho | Barreira | Falta para trabalhar |
 |---|---|---|---|---|
 | **VISÃO** | centro | 8h placar e fila · vermelho na hora · 17h relembra | não fala com cliente | N8N/VPS (A4), fila da conta viziom |
-| **Suporte das óticas** | Suporte | a ótica escreve · 18h fechamento | verde sozinho (nível 1) · erro da IA da ótica: avisa a ótica e registra, sem chamar o Vitor · amarelo rascunho · vermelho para | G1 (Codex fora da turma), base verde aprovada, número no trabalhador com takeover |
-| **Sucesso das óticas** (novo) | Suporte | 9h termômetro e check-ins (D2, D7, D12) · sexta upsell | check-in só com OK | leitura do uso por conta, modelos de check-in |
-| **Ajustes da Vizi** (novo) | Suporte | pedido da ótica ou erro da IA dela, vindo do Suporte | sem risco e só naquela ótica: aplica na hora (teste antes e depois, cópia da ficha), avisa a ótica e registra no banco de melhorias · arriscado ou para todas: OK do Vitor | empacotar aplicar_ficha.py, criar o banco de melhorias gerais |
-| **Monitor de conexões** | Suporte | a cada 15 min | sem IA; não mexe na conexão | N8N/VPS (A2) |
+| **Suporte das óticas** | CS | a ótica escreve · 18h fechamento | verde sozinho (nível 1) · erro da IA da ótica: avisa a ótica e registra, sem chamar o Vitor · amarelo rascunho · vermelho para | G1 (Codex fora da turma), base verde aprovada, número no trabalhador com takeover |
+| **Sucesso das óticas** (novo) | CS | 9h termômetro e check-ins (D2, D7, D12) · sexta upsell | check-in só com OK | leitura do uso por conta, modelos de check-in |
+| **Ajustes da Vizi** (novo) | CS | pedido da ótica ou erro da IA dela, vindo do Suporte | sem risco e só naquela ótica: aplica na hora (teste antes e depois, cópia da ficha), avisa a ótica e registra no banco de melhorias · arriscado ou para todas: OK do Vitor | empacotar aplicar_ficha.py, criar o banco de melhorias gerais |
+| **Monitor de conexões** | CS | a cada 15 min | sem IA; não mexe na conexão | N8N/VPS (A2) |
 | **Scout** | Comercial | 7h prospecção · segunda mercado | não fala com ninguém; origem registrada | ON1, SC0, C1, base legal |
 | **SDR da Viziom** | Comercial | 9h abordagens · lead escreve · sexta relatório | 1ª mensagem = modelo aprovado na Meta; depois verde/amarelo/vermelho | C2, C4 (API oficial), base comercial |
 | **Carrossel** (novo) | Marketing | dias úteis 7h, prévia até 11h | só o padrão do Codex (posts_v2.py, G1–G10); publica com "pode" | handoff diário, banco de 20 pautas, horário da grade |

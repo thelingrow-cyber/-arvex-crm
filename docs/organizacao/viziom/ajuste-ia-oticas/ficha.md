@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Ajusta a IA de cada ótica · **Empresa:** Viziom · **Sala:** Suporte · **Coordenador:** Vitor
+**Etiqueta:** Ajusta a IA de cada ótica · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
 
 ## O que faz
 Quando a ótica pede para a IA dela responder diferente, ou quando a IA dela errou com um cliente final, ajusta a ficha do agente SÓ daquela ótica, testa com o modelo real antes e depois e, se não for arriscado, aplica na hora, sem esperar o Vitor, com cópia da ficha antiga. Avisa a ótica que está feito e registra o caso no banco de melhorias gerais. O que é arriscado ou muda a estrutura sobe para o OK.

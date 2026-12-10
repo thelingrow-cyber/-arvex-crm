@@ -273,7 +273,7 @@ fs.writeFileSync(path.join(RAIZ, "supabase", "rollback", NOME_MIG),
   `delete from public.funcionarios_ia where conta_id = ${VZ};\n\n` + v1);
 
 // ---------- fichas ----------
-const SALA_NOME = { suporte: "Suporte", comercial: "Comercial", marketing: "Marketing", produto: "Produto" };
+const SALA_NOME = { suporte: "CS", comercial: "Comercial", marketing: "Marketing", produto: "Produto" };
 const nomeDe = s => F.find(f => f.slug === s).nome;
 const ligTexto = slug => {
   const entra = LIGA.filter(l => l[1] === slug && l[2] === "passagem").map(([a]) => `recebe de **${nomeDe(a)}**`);

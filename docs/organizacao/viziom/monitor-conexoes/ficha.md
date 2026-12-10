@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Alerta de IA de ótica parada · **Empresa:** Viziom · **Sala:** Suporte · **Coordenador:** Vitor
+**Etiqueta:** Alerta de IA de ótica parada · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
 
 ## O que faz
 A cada 15 minutos confere a conexão de WhatsApp de cada ótica: caída, ou "surda" (sem mensagem recebida há horas em horário comercial). Avisa no grupo Operação antes de a ótica reclamar e passa ao Suporte o rascunho do aviso para a ótica.

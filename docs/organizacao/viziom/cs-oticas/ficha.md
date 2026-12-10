@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Responde a ótica que escreve · **Empresa:** Viziom · **Sala:** Suporte · **Coordenador:** Vitor
+**Etiqueta:** Responde a ótica que escreve · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
 
 ## O que faz
 É quem atende a ótica cliente quando ela escreve no número de Suporte da Viziom. Classifica cada mensagem em verde, amarelo ou vermelho: no verde responde sozinho com a resposta documentada; no amarelo deixa o rascunho para aprovar; no vermelho para, avisa uma pessoa na hora e diz à ótica que a equipe já foi chamada. Às 18h fecha o dia com o que ficou aberto.
