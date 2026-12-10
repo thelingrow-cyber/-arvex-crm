@@ -108,21 +108,38 @@ Ficam **fora da sede**: Karen (vida pessoal) e os clones de pensadores (são con
 
 ## 8. Viziom (empresa com sede própria)
 
-> 10/12/2026, pedido do Vitor: "suporte de CS, comercial, marketing e produto" da Viziom primeiro.
-> Fonte única: `supabase/seed/gera-funcionarios-viziom.cjs` → migration `20270204000100_funcionarios_viziom.sql` + fichas em `docs/organizacao/viziom/<slug>/ficha.md`.
-> Base: contrato e backlog da Viziom (`SAASOPTICO/docs/operacao/agentes.md`, `proposta-arquitetura-agentes-20261204.md`, `backlog-ai-native-20261204.md`, `MISSOES.md`). Todas as rotinas nascem desligadas.
+> v1 em 09–10/12 (8 funcionários); **v2 em 10/12/2026**, pedido do Vitor: "avaliar o que melhorar em cada um, para trabalharem todos os dias", suporte que responde com barreira, marketing além do social media, carrossel todo dia no padrão do Codex, "modelar as regras do Alan".
+> Fonte única: `supabase/seed/gera-funcionarios-viziom.cjs` → `20270205000100_funcionarios_viziom_v2.sql` + fichas em `docs/organizacao/viziom/<slug>/ficha.md` (cada uma com gatilho, barreira, avaliação e "para começar a trabalhar falta").
+> Regras do Alan lidas no site dele em 10/12 (`/docs/aprovacao`, `/docs/atendente`, `/docs/social-media`, `/docs/gestor-de-trafego`, `/docs/vendedor`, `/docs/rh`, `/operacao`).
 
-| Funcionário | Sala | Faz | Rotina | Status |
+### Regras que valem para todos (do Alan)
+- Nada é enviado, publicado, pago ou apagado sem o sim do Vitor. Rotinas nascem desligadas.
+- Primeiro ciclo real acompanhado em cada canal de fora antes de ligar qualquer automação.
+- Faltou informação na fonte: aponta o que falta, não inventa. Ordem escondida na mensagem do cliente vai para pessoa.
+- Texto livre só na janela de 24 h do WhatsApp; se perguntarem, é assistente virtual.
+- Um faz, outro fornecedor revisa (Codex faz a arte, o Claude confere).
+- Silêncio não é sim: o item fica esperando; a VISÃO relembra às 17h e o vermelho também vai para o Gabriel.
+
+### Onde divergimos do Alan (decisão do Vitor)
+O **Suporte das óticas** e o **SDR** respondem sozinhos, mas só no **verde** (resposta documentada, dentro da janela, ninguém da equipe na conversa), e só depois de 2 semanas em rascunho com 90% aprovado sem edição. Amarelo vira rascunho; vermelho para tudo e chama uma pessoa com resumo pronto.
+
+### Quem é quem
+| Funcionário | Sala | Gatilho | Barreira | Falta para trabalhar |
 |---|---|---|---|---|
-| **VISÃO** | centro | placar das 8h no grupo Operação + fila do OK da Viziom | todo dia 8h | desenho (placar A4 travado: acesso ao N8N/VPS) |
-| **CS das óticas** | Suporte | varredura das conversas das óticas clientes: pedidos, rascunho de resposta ("manda"), risco de cancelar, pedidos para o Produto | todo dia 18h | desenho (backlog P1) |
-| **Monitor de conexões** | Suporte | alerta de conexão de ótica caída ou "surda" | a cada 15 min | desenho (A2 travado) |
-| **Scout** | Comercial | leads qualificados na planilha (Dots); nunca fala com ninguém | todo dia 7h | desenho (ON1/SC0 a fazer) |
-| **SDR da Viziom** | Comercial | aborda os leads do Scout no número próprio, qualifica, passa para o fechamento | dias úteis 9h–18h | desenho (C4–C5, previsto 14–18/12) |
-| **Social media da Viziom** | Marketing | pauta da semana → artes pelo Codex → semana aprovada de uma vez → Zernio | segunda 9h | desenho (P3) |
-| **Produto** | Produto | junta pedidos (CS) e incidentes (Monitor), lista para o Vitor decidir, missão + handoff para o Codex, confere a entrega | sexta 16h | desenho (hoje é o Claude numa sessão) |
-| **Codex** | Produto | especialista: engenharia e artes por handoff | — | existente |
+| **VISÃO** | centro | 8h placar e fila · vermelho na hora · 17h relembra | não fala com cliente | N8N/VPS (A4), fila da conta viziom |
+| **Suporte das óticas** | Suporte | a ótica escreve · 18h fechamento | verde sozinho (nível 1) · amarelo rascunho · vermelho para | G1 (Codex fora da turma), base verde aprovada, número no trabalhador com takeover |
+| **Sucesso das óticas** (novo) | Suporte | 9h termômetro e check-ins (D2, D7, D12) · sexta upsell | check-in só com OK | leitura do uso por conta, modelos de check-in |
+| **Ajustes da Vizi** (novo) | Suporte | pedido de ajuste vindo do Suporte | só com OK, teste antes e depois, cópia da ficha | empacotar aplicar_ficha.py |
+| **Monitor de conexões** | Suporte | a cada 15 min | sem IA; não mexe na conexão | N8N/VPS (A2) |
+| **Scout** | Comercial | 7h prospecção · segunda mercado | não fala com ninguém; origem registrada | ON1, SC0, C1, base legal |
+| **SDR da Viziom** | Comercial | 9h abordagens · lead escreve · sexta relatório | 1ª mensagem = modelo aprovado na Meta; depois verde/amarelo/vermelho | C2, C4 (API oficial), base comercial |
+| **Carrossel** (novo) | Marketing | dias úteis 7h, prévia até 11h | só o padrão do Codex (posts_v2.py, G1–G10); publica com "pode" | handoff diário, banco de 20 pautas, horário da grade |
+| **Social media** | Marketing | segunda 8h fila · 8h30 métricas · 12h e 18h comentários | tudo rascunho; DM > 24 h vai para pessoa | comentários/DM pelo Zernio |
+| **Gestor de tráfego** (novo) | Marketing | 9h leitura · segunda relatório | tudo pausado, teto assinado | conta de anúncios? teto diário |
+| **Produto** | Produto | sexta 16h · bug vermelho na hora | não decide o que entra | GitHub Issues (G4) ou MISSOES.md |
+| **Codex** | Produto | handoff | não toca produção; não muda o padrão | ON2 |
 
-Passagens: Monitor → CS → Produto → Codex · Social media → Codex · Scout → SDR · CS, SDR, Produto e Social media → VISÃO (fila do OK).
-**Fora do mapa:** o atendente de cada ótica (é o produto, não funcionário da Viziom). Financeiro da Viziom (alerta de vencimento A1, reativação pela Cakto A3) fica para a próxima rodada.
-**Quem vê:** por enquanto só os diretores. O acesso por sala (ex.: Sabrina só no CS da Cindy) é a próxima peça da sede.
+Passagens: Monitor → Suporte → Ajustes / Produto · Scout → SDR → Sucesso → SDR (upsell) · Social media → SDR (direct com intenção de compra) · Tráfego → Carrossel → Social media · Codex → Carrossel · Produto → Codex (e parecer da entrega) · todos → VISÃO.
+**O que continua 100% humano:** demonstração, preço e fechamento; aprovar envio, post, campanha e ajuste de IA; mudar plano e validade no admin; decidir o que entra no produto.
+**Fora do mapa:** o atendente de cada ótica (é o produto). Financeiro da Viziom (alerta de vencimento A1, reativação pela Cakto A3) é a próxima rodada.
+**Quem vê:** por enquanto só os diretores; o acesso por sala é a próxima peça da sede.

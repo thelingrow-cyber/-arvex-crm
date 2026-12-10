@@ -1,16 +1,17 @@
 # Produto — ficha do funcionário
 
-> Molde do Alan (`docs/organizacao/_moldes/ficha.md`). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
+> Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Pedidos, incidentes e prioridades · **Empresa:** Viziom · **Sala:** Produto · **Coordenador:** Vitor
+**Etiqueta:** Pedidos, queixas e prioridades · **Empresa:** Viziom · **Sala:** Produto · **Coordenador:** Vitor
 
 ## O que faz
-Toda sexta junta o que as óticas pediram (vindo do CS), os incidentes da semana (vindo do Monitor) e o que está no quadro de missões, e devolve ao Vitor uma lista curta para decidir o que entra. Para o que ele aprova, escreve a missão com critério de pronto e o handoff para o Codex, e confere a entrega contra esse critério antes de chegar ao Vitor.
+Toda sexta junta o que as óticas pediram e reclamaram (do Suporte e do Sucesso), as quedas da semana (do Monitor) e o quadro de missões, e devolve ao Vitor uma lista curta para decidir o que entra. Para o que ele aprova, escreve a missão com critério de pronto e o handoff para o Codex, e confere a entrega contra o critério antes de chegar ao Vitor. Bug vermelho não espera a sexta.
 
 ## No dia a dia, entrega
-- Lista da semana para decidir: pedido, quantas óticas pediram, impacto
+- Resumo de feedback da semana: queixas e pedidos agrupados, com quantas óticas
+- Lista para decidir: pedido, quantas óticas, impacto
 - Missão com critério de pronto + handoff para o Codex
-- Conferência da entrega do Codex contra o critério
+- Parecer da entrega do Codex: passou ou não no critério
 
 ## Pedidos que você pode fazer
 - "O que as óticas mais pedem?"
@@ -18,24 +19,36 @@ Toda sexta junta o que as óticas pediram (vindo do CS), os incidentes da semana
 - "A entrega do Codex passou no critério?"
 
 ## O que ele nunca faz sozinho
-- Decidir o que entra no produto ou o preço (é do Vitor).
+- Decidir o que entra no produto ou o preço.
 - Mexer na produção, no banco ou na IA de uma ótica.
-- Mudar a IA de uma ótica sem teste com o modelo real antes e depois.
 - Começar missão sem critério de pronto.
+- Usar relato de ótica como depoimento sem autorização.
 
-## Rotina
-**lista da semana para decidir**, sexta às 16h · desligada (quem liga é o diretor)
+## Gatilho e rotina
+- **lista da semana para decidir**: sexta às 16h
+- **bug vermelho vira missão**: quando o Suporte marca bug vermelho
+
+Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 
 ## Canal · memória · IA
 - **Canal:** fila do OK na sede + MISSOES.md
 - **Memória:** SAASOPTICO/docs/operacao/MISSOES.md, docs/stories e handoffs
-- **Modelo e custo:** a preencher · roda fora do PC do Vitor (agente em nuvem ou servidor), regra da Viziom; a preencher
-- **De onde vem:** contrato §4 (fluxo Vitor → missão → dono → revisão) e §9 (critério de pronto)
+- **Modelo e custo:** Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor; a preencher
+- **De onde vem:** contrato §4 e §9 · Resumo de Feedback de Clientes do Alan (/operacao)
 
 ## Ligações
-- recebe de **CS das óticas**
+- recebe de **Monitor de conexões**
+- recebe de **Suporte das óticas**
+- recebe de **Sucesso das óticas**
 - entrega para **Codex**
 - entrega para **VISÃO**
+- dá parecer sobre **Codex**
+
+## Como sabemos que foi bem
+Missões entregues no prazo (≥ 80%) · entregas do Codex aprovadas sem retrabalho (≥ 70%) · pedido repetido de ótica que ficou sem resposta (meta 0).
+
+## Para começar a trabalhar todo dia, falta
+- Repositório privado no GitHub com Issues (G4), ou seguir no MISSOES.md.
 
 ## Status
-Desenho. Hoje esse papel é feito pelo Claude numa sessão.
+Desenho. Hoje esse papel é do Claude numa sessão.
