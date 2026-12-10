@@ -4,7 +4,7 @@
 
 - Pedido do Vitor: mapear funcionários por empresa no molde do Alan (ex.: CS da Cindy acessado só pela Sabrina; CS só das óticas na Viziom) e criar primeiro os da Viziom: suporte/CS, comercial, marketing e produto.
 - Feito: `supabase/seed/gera-funcionarios-viziom.cjs` → `supabase/migrations/20270204000100_funcionarios_viziom.sql` (+ rollback) e 8 fichas em `docs/organizacao/viziom/`: VISÃO (centro), CS das óticas, Monitor de conexões, Scout, SDR da Viziom, Social media, Produto, Codex; 9 ligações; rotinas todas desligadas. `docs/organizacao/MAPA.md` §8.
-- Ensaio na produção VERDE junto com `20270201000100_contas_cindy_viziom.sql` (8 funcionários, 0 rotinas ligadas, ARVEX e leads intactos, volta ok). Gravar foi bloqueado pelo modo automático → **Vitor roda:** `node supabase/aplicar/uma.mjs 20270201000100_contas_cindy_viziom.sql --gravar` e depois `node supabase/aplicar/uma.mjs 20270204000100_funcionarios_viziom.sql --gravar`.
+- Ensaio na produção VERDE junto com `20270201000100_contas_cindy_viziom.sql` (8 funcionários, 0 rotinas ligadas, ARVEX e leads intactos, volta ok). **GRAVADO na produção pelo Vitor (10/12):** conta Viziom (5 salas) + Cindy (4 salas) e os 8 funcionários; conferido por fora: VISÃO no centro, 9 ligações, 0 rotinas ligadas.
 - Próximo: acesso por sala (membro → salas; Sabrina só no CS da Cindy) com @data-engineer; sala CS da Cindy + funcionário "CS da Mentoria" (fonte: `docs/crm/MODULO-CS.md`); Financeiro da Viziom (A1/A3). Em aberto desde 09/12: migration da memória da empresa (`20270203000100`, sem commit, falta o exportador do Obsidian).
 
 ## Referências externas no centro do painel (07/12/2026, tarde · Orion → Bia/roteirista → Uma/Dex)
