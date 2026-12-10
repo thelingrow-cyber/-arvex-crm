@@ -1,53 +1,54 @@
-# Scout — ficha do funcionário
+# Base de leads — ficha do funcionário
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Pesquisador comercial · **Empresa:** Viziom · **Sala:** Comercial · **Coordenador:** Vitor
+**Etiqueta:** Organiza a base orgânica para o SDR · **Empresa:** Viziom · **Sala:** Comercial · **Coordenador:** Vitor
 
 ## O que faz
-Dono da inteligência de leads: entra informação, sai ótica qualificada na planilha. Enriquece a base quente (óticas com teste vencido, compradores da Máquina Óptica) e prospecta óticas por cidade no Google Maps e no Instagram, com nota de 0 a 100 e a origem de cada contato. Toda semana olha o que os concorrentes lançaram. Não fala com ninguém.
+Junta toda a base orgânica da Viziom num lugar só: lista oficial da mentoria da Cindy, participantes dos grupos, contas de teste, compradores da Máquina Óptica, inscritos da aula, directs do Instagram e indicações. Completa nome, ótica, cidade e WhatsApp, tira duplicados, separa por lote (A, B, C, D), marca quem não pode ser contatado e monta o histórico de cada lead. Todo dia útil entrega ao SDR a fila do dia. Não fala com ninguém.
 
 ## No dia a dia, entrega
-- 20 a 30 óticas qualificadas por dia, com nota de 0 a 100 (loja viva, Instagram ativo, WhatsApp público, sistema que usa)
-- Origem de cada contato registrada (base legal)
-- Campo vazio fica vazio, marcado como "falta"
-- Monitor de mercado semanal e oportunidades quinzenais (feiras, laboratórios, collabs)
+- Base única de leads, sem duplicados, com a origem de cada contato
+- Lote de cada lead: A testou ou falou de preço · B aluno ativo da mentoria · C ex-aluno e eventos (só se se inscrever) · D leads de lançamento (só orgânico)
+- Histórico em 3 linhas por lead: se testou, o que já conversou, em que grupos está
+- Lista "não contatar" e lista de ativação (essa é do CS, não do SDR)
+- Fila do dia para o SDR (até 25 contatos novos por número)
 
 ## Pedidos que você pode fazer
-- "Prospecta óticas em <cidade>."
-- "Enriquece essa lista."
-- "O que os concorrentes lançaram esta semana?"
+- "Quantos leads temos em cada lote?"
+- "Quem entra na fila de amanhã?"
+- "Junta os inscritos da aula na base."
+- "Esse contato já está na base?"
 
 ## O que ele nunca faz sozinho
 - Enviar mensagem a qualquer pessoa.
-- Acessar o Supabase, o painel das óticas ou o código.
-- Pegar contato sem fonte pública de empresa ou sem registrar a origem.
-- Inventar telefone, cargo ou dado.
-- Usar o número de uma ótica ou do Vitor.
+- Mandar nome ou telefone para fora (Dots, planilha pública, repositório).
+- Inventar nome, ótica ou telefone: campo vazio fica "falta".
+- Usar os leads do Alexandre Borges sem o OK dele e do Vitor.
+- Pôr no fluxo de venda quem já é cliente ou está em "não contatar".
 
 ## Gatilho e rotina
-- **prospecção do dia**: todo dia às 7h
-- **monitor de mercado**: segunda às 8h
+- **fila do dia para o SDR**: dias úteis às 7h
+- **juntar fonte nova (aula, directs, indicações)**: quando chega lista nova
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 
 ## Canal · memória · IA
-- **Canal:** planilha de leads + relatório no fim do handoff da missão
-- **Memória:** memória própria do Dots e a planilha de leads
-- **Modelo e custo:** Dots (OpenAI, conta A, nuvem própria); a preencher (SAASOPTICO/docs/operacao/custos.md)
-- **De onde vem:** proposta §2 (Dots) · SAASOPTICO/docs/operacao/onboarding/DOTS.md · nota 0–100 e base legal do Vendedor do Alan
+- **Canal:** fila do SDR na sede + resumo semanal no grupo Operação
+- **Memória:** base de leads (tabela na sede, a criar; hoje SAASOPTICO/financeiro/base-comercial-2026-12, fora do git)
+- **Modelo e custo:** Claude pela API, sem mandar dado pessoal para outra empresa; a preencher
+- **De onde vem:** SAASOPTICO/docs/comercial/kit-ruben/estrategia-alunos-dez2026.md §3 (lotes) · lista-ruben-alunos-20261210.csv · contas-teste-2026-11.csv · Vendedor do Alan (origem e base legal de cada contato)
 
 ## Ligações
 - entrega para **SDR da Viziom**
 
 ## Como sabemos que foi bem
-Óticas qualificadas por semana (meta 100+) · % com WhatsApp válido (≥ 60%) · % duplicadas (≤ 5%) · % que respondem ao SDR.
+% de leads com nome e WhatsApp válido · duplicados (≤ 2%) · contato feito com quem estava em "não contatar" (meta 0) · % da fila que responde ao SDR.
 
 ## Para começar a trabalhar todo dia, falta
-- ON1: o Vitor configurar o Dots.
-- SC0: teste de capacidades.
-- C1: planilha de leads compartilhada.
-- Base legal da prospecção revisada com apoio jurídico (regra do Alan).
+- Lista oficial dos alunos com a equipe da Cindy (resolve os 3.419 participantes sem número e os nomes que faltam).
+- Tabela de leads na sede no lugar da planilha (C2).
+- Base legal da prospecção revisada (regra do Alan).
 
 ## Status
-Desenho. Falta configurar o Dots (ON1) e o teste (SC0); a planilha v0 (C1) está em andamento.
+v3 (10/12): era o Scout (prospecção fria pelo Dots). Pela estratégia de dezembro o trabalho é organizar a base quente; pesquisa fria só se um dia precisar.

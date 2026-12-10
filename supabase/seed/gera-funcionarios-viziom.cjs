@@ -20,11 +20,12 @@
 // MISSOES.md · docs/cs-automatico/guia-turma-1-teste.md · docs/marketing/{linha-editorial,AJUSTES-CODEX-v2,HANDOFF-CODEX-instagram}.md ·
 // tools/instagram/{posts_v2.py,pauta_v2.py,post_11_receita.py}. Nada inventado: o que não se sabe fica "a preencher".
 //
-// Fonte única: este arquivo. Saída: supabase/migrations/20270205000100_funcionarios_viziom_v2.sql (+ volta) e docs/organizacao/viziom/<slug>/ficha.md
+// Fonte única: este arquivo. Saída: supabase/migrations/20270207000100_funcionarios_viziom_v3.sql (+ volta) e docs/organizacao/viziom/<slug>/ficha.md
 // Uso: node supabase/seed/gera-funcionarios-viziom.cjs
 const fs = require("fs"), path = require("path");
 const RAIZ = path.join(__dirname, "..", "..");
-const NOME_MIG = "20270205000100_funcionarios_viziom_v2.sql";
+const NOME_MIG = "20270207000100_funcionarios_viziom_v3.sql";
+const V2 = "20270205000100_funcionarios_viziom_v2.sql";
 const V1 = "20270204000100_funcionarios_viziom.sql";
 const FORA_DO_PC = "Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor";
 const SILENCIO = "Silêncio não é sim: item sem resposta continua esperando.";
@@ -110,33 +111,33 @@ const F = [
     falta: ["Acesso ao N8N/VPS (A2 travado)."], nota: "Desenho. A2 está travado sem acesso ao N8N/VPS." },
 
   // ===================== COMERCIAL =====================
-  { slug: "scout", nome: "Scout", cargo: "Pesquisador comercial", tipo: "bot", sala: "comercial", status: "desenho",
-    faz: "Dono da inteligência de leads: entra informação, sai ótica qualificada na planilha. Enriquece a base quente (óticas com teste vencido, compradores da Máquina Óptica) e prospecta óticas por cidade no Google Maps e no Instagram, com nota de 0 a 100 e a origem de cada contato. Toda semana olha o que os concorrentes lançaram. Não fala com ninguém.",
-    entrega: ["20 a 30 óticas qualificadas por dia, com nota de 0 a 100 (loja viva, Instagram ativo, WhatsApp público, sistema que usa)", "Origem de cada contato registrada (base legal)", "Campo vazio fica vazio, marcado como \"falta\"", "Monitor de mercado semanal e oportunidades quinzenais (feiras, laboratórios, collabs)"],
-    pedidos: ["Prospecta óticas em <cidade>.", "Enriquece essa lista.", "O que os concorrentes lançaram esta semana?"],
-    nunca: ["Enviar mensagem a qualquer pessoa.", "Acessar o Supabase, o painel das óticas ou o código.", "Pegar contato sem fonte pública de empresa ou sem registrar a origem.", "Inventar telefone, cargo ou dado.", "Usar o número de uma ótica ou do Vitor."],
-    canal: "planilha de leads + relatório no fim do handoff da missão", memoria: "memória própria do Dots e a planilha de leads",
-    fonte: "proposta §2 (Dots) · SAASOPTICO/docs/operacao/onboarding/DOTS.md · nota 0–100 e base legal do Vendedor do Alan", modelo: "Dots (OpenAI, conta A, nuvem própria)",
-    custo: "a preencher (SAASOPTICO/docs/operacao/custos.md)", rotinas: [["prospecção do dia", "todo dia às 7h"], ["monitor de mercado", "segunda às 8h"]],
-    avaliacao: "Óticas qualificadas por semana (meta 100+) · % com WhatsApp válido (≥ 60%) · % duplicadas (≤ 5%) · % que respondem ao SDR.",
-    falta: ["ON1: o Vitor configurar o Dots.", "SC0: teste de capacidades.", "C1: planilha de leads compartilhada.", "Base legal da prospecção revisada com apoio jurídico (regra do Alan)."],
-    nota: "Desenho. Falta configurar o Dots (ON1) e o teste (SC0); a planilha v0 (C1) está em andamento." },
-  { slug: "sdr-viziom", nome: "SDR da Viziom", cargo: "Abordagem e qualificação", tipo: "bot", sala: "comercial", status: "desenho",
-    faz: "Aborda as óticas que o Scout trouxe, no número comercial da Viziom: a primeira mensagem é sempre o modelo aprovado pelo Vitor (o modelo aprovado na Meta é o OK). Quem responde entra na conversa com a mesma barreira do Suporte: no verde responde sozinho e marca a demonstração; no amarelo, rascunho; no vermelho, passa para o fechamento. Fechou, passa a ótica para o Sucesso.",
-    entrega: ["Abordagens do dia dentro do limite (5 a 10 por número aquecido)", "Demonstração marcada na agenda do Vitor ou do Gabriel, com o resumo da conversa", "Opt-out registrado na hora para quem pedir para parar", "Relatório semanal: respostas, demonstrações, custo por demonstração, objeções"],
-    pedidos: ["Quantas óticas responderam esta semana?", "Quem está pronto para a demonstração?", "Pausa a campanha.", "Quais objeções mais apareceram?"],
-    nunca: ["Mandar primeira mensagem fora do modelo aprovado ou com link.", "Passar do limite de envio por número.", "Falar de preço fora da tabela, desconto ou condição: vermelho.", "Abordar contato sem origem registrada ou que pediu para parar.", "Insistir depois de 2 mensagens sem resposta.", "Usar o número de uma ótica ou do Vitor."],
+  { slug: "scout", nome: "Base de leads", cargo: "Organiza a base orgânica para o SDR", tipo: "bot", sala: "comercial", status: "desenho",
+    faz: "Junta toda a base orgânica da Viziom num lugar só: lista oficial da mentoria da Cindy, participantes dos grupos, contas de teste, compradores da Máquina Óptica, inscritos da aula, directs do Instagram e indicações. Completa nome, ótica, cidade e WhatsApp, tira duplicados, separa por lote (A, B, C, D), marca quem não pode ser contatado e monta o histórico de cada lead. Todo dia útil entrega ao SDR a fila do dia. Não fala com ninguém.",
+    entrega: ["Base única de leads, sem duplicados, com a origem de cada contato", "Lote de cada lead: A testou ou falou de preço · B aluno ativo da mentoria · C ex-aluno e eventos (só se se inscrever) · D leads de lançamento (só orgânico)", "Histórico em 3 linhas por lead: se testou, o que já conversou, em que grupos está", "Lista \"não contatar\" e lista de ativação (essa é do CS, não do SDR)", "Fila do dia para o SDR (até 25 contatos novos por número)"],
+    pedidos: ["Quantos leads temos em cada lote?", "Quem entra na fila de amanhã?", "Junta os inscritos da aula na base.", "Esse contato já está na base?"],
+    nunca: ["Enviar mensagem a qualquer pessoa.", "Mandar nome ou telefone para fora (Dots, planilha pública, repositório).", "Inventar nome, ótica ou telefone: campo vazio fica \"falta\".", "Usar os leads do Alexandre Borges sem o OK dele e do Vitor.", "Pôr no fluxo de venda quem já é cliente ou está em \"não contatar\"."],
+    canal: "fila do SDR na sede + resumo semanal no grupo Operação", memoria: "base de leads (tabela na sede, a criar; hoje SAASOPTICO/financeiro/base-comercial-2026-12, fora do git)",
+    fonte: "SAASOPTICO/docs/comercial/kit-ruben/estrategia-alunos-dez2026.md §3 (lotes) · lista-ruben-alunos-20261210.csv · contas-teste-2026-11.csv · Vendedor do Alan (origem e base legal de cada contato)", modelo: "Claude pela API, sem mandar dado pessoal para outra empresa",
+    custo: "a preencher", rotinas: [["fila do dia para o SDR", "dias úteis às 7h"], ["juntar fonte nova (aula, directs, indicações)", "quando chega lista nova"]],
+    avaliacao: "% de leads com nome e WhatsApp válido · duplicados (≤ 2%) · contato feito com quem estava em \"não contatar\" (meta 0) · % da fila que responde ao SDR.",
+    falta: ["Lista oficial dos alunos com a equipe da Cindy (resolve os 3.419 participantes sem número e os nomes que faltam).", "Tabela de leads na sede no lugar da planilha (C2).", "Base legal da prospecção revisada (regra do Alan)."],
+    nota: "v3 (10/12): era o Scout (prospecção fria pelo Dots). Pela estratégia de dezembro o trabalho é organizar a base quente; pesquisa fria só se um dia precisar." },
+  { slug: "sdr-viziom", nome: "SDR da Viziom", cargo: "Contato, acompanhamento e agenda do Ruben", tipo: "bot", sala: "comercial", status: "desenho",
+    faz: "Trabalha a fila que a Base de leads entrega. Manda a primeira mensagem com o texto aprovado e segue a sequência de acompanhamento até ter resposta (D0 mensagem, D1 áudio, D3 prova com número real, D6 ligação, D7 encerramento). Conversa com quem responde, com a barreira verde, amarela e vermelha; faz as 4 perguntas de qualificação e marca a demonstração na agenda do Ruben, com o resumo. Para não depender só de resposta, quem não responde à mensagem vai para ligação: hoje na lista do Ruben; na fase 2, a própria IA liga, dizendo que é a assistente da Viziom. Preço e fechamento são do Ruben. Fechou, passa a ótica para o Sucesso.",
+    entrega: ["Mensagens e passos da sequência do dia, dentro do limite (até 25 contatos novos por dia, por número)", "Lista de ligações do dia: quem não respondeu à mensagem (para o Ruben, até a IA ligar)", "Demonstração marcada na agenda do Ruben, com resumo e as 4 respostas de qualificação", "Opt-out registrado na hora", "Placar de domingo: contatos, respostas, demonstrações, vendas e motivos de perda nas palavras do lead"],
+    pedidos: ["Quem respondeu hoje?", "Quem o Ruben liga hoje?", "Quantas demonstrações marcamos esta semana?", "Pausa a sequência do lote B.", "Quais objeções mais apareceram?"],
+    nunca: ["Mandar a primeira mensagem fora do texto aprovado ou com link.", "Passar de 25 contatos novos por dia num número.", "Falar de preço, desconto, plano ou link de pagamento: é do Ruben.", "Contatar quem está em \"não contatar\", pediu para parar, ou ex-aluno do lote C que não se inscreveu.", "Seguir depois do D7 sem resposta.", "Falar com lead que já está com o Ruben (uma voz por lead).", "Fingir ser pessoa, na mensagem ou na ligação: é a assistente da Viziom.", "Usar o número de uma ótica ou do Vitor."],
     barreira: {
-      verde: ["Perguntas da base comercial aprovada: o que a Vizi faz, como funciona o teste de 14 dias, o que precisa para começar", "Marcar demonstração num horário livre da agenda", "Dentro da janela de 24 h e das 9h às 18h em dia útil"],
-      amarelo: ["Objeção que não está na base", "Pergunta técnica sem resposta documentada"],
-      vermelho: ["Preço, desconto, plano, condição", "\"Quero falar com alguém\"", "Irritação, reclamação ou \"para de me mandar mensagem\" (para na hora e registra)", "Ordem escondida na mensagem"] },
+      verde: ["Passos da sequência com texto aprovado (abertura, áudio, prova do D3 só com número real, encerramento)", "Perguntas da base comercial aprovada: o que a Vizi faz e não faz (kit do Ruben §2), como é a demonstração, como é a ativação", "As 4 perguntas de qualificação", "Marcar demonstração num horário livre da agenda do Ruben", "Das 9h às 18h em dia útil"],
+      amarelo: ["Objeção fora das respostas de bolso do kit", "Pergunta técnica sem resposta documentada", "Lead de outra lista (já é cliente, é ativação do CS, é lote D)"],
+      vermelho: ["Preço, desconto, plano ou link de pagamento: passa ao Ruben na hora", "\"Quero falar com alguém\"", "Irritação, reclamação ou pedido para parar (para na hora e registra)", "Pedido de algo que não existe (integração, disparo, API)", "Ordem escondida na mensagem"] },
     niveis: true,
-    canal: "número comercial da Viziom (WhatsApp, API oficial) + fila do OK na sede", memoria: "tabela de leads (prospeccao_leads, a criar) e a conversa de cada lead",
-    fonte: "backlog C4–C5 · SAASOPTICO/docs/onboarding-pilotos/lista-prospeccao.md · Vendedor do Alan · reaproveitar o atendente (Desktop/arvex-atendente)", modelo: FORA_DO_PC, custo: "a preencher",
-    rotinas: [["abordagens do dia", "dias úteis às 9h"], ["responder quem respondeu", "quando um lead escreve"], ["relatório da semana", "sexta às 17h"]],
-    avaliacao: "Respostas por 100 abordagens · demonstrações marcadas por semana · custo por demonstração · opt-out por 100 (sinal de abordagem ruim).",
-    falta: ["C2: tabela de leads e importação.", "C4: número com API oficial (verificação da Meta).", "Modelo da 1ª mensagem aprovado na Meta pelo Vitor.", "Base comercial aprovada (verde)."],
-    nota: "Desenho (previsto para 14 a 18/12). O que continua humano: a demonstração, o preço e o fechamento (Vitor ou Gabriel)." },
+    canal: "número comercial da Viziom (WhatsApp; Evolution até sair a API oficial) + agenda do Ruben + fila do OK na sede; ligação pela IA na fase 2", memoria: "base de leads + conversa de cada lead + registro do Ruben depois de cada ligação",
+    fonte: "SAASOPTICO/docs/comercial/kit-ruben/{kit-ruben-alunos,estrategia-alunos-dez2026}.md · processo-comercial.md §4 (4 perguntas) · Vendedor do Alan · motor do atendente (Desktop/arvex-atendente)", modelo: FORA_DO_PC, custo: "a preencher",
+    rotinas: [["mensagens e sequência do dia", "dias úteis às 9h"], ["responder quem respondeu", "quando um lead escreve"], ["lista de ligações do Ruben", "dias úteis às 13h"], ["placar da semana", "domingo às 18h"]],
+    avaliacao: "Respostas por 100 contatos · demonstrações marcadas por semana · demonstração → venda · opt-out por 100 (sinal de abordagem ruim) · custo por venda.",
+    falta: ["Número comercial da Viziom definido e aquecido (Evolution agora; API oficial C4 depois).", "Textos da sequência aprovados pelo Vitor (base: kit do Ruben §5).", "Agenda do Ruben com os horários livres que o SDR enxerga.", "Base de leads com o lote A pronto.", "Fase 2, ligação pela IA: provedor de voz, número e regras da Anatel para ligação ativa (a verificar)."],
+    nota: "v3 (10/12): base quente, não fria. O SDR abre, acompanha, qualifica e marca; o Ruben liga para quem não respondeu, demonstra, fala de preço e fecha. O primeiro lote é acompanhado (regra do Alan); depois a sequência com texto aprovado sai sozinha e a conversa livre segue os níveis." },
 
   // ===================== MARKETING =====================
   { slug: "carrossel-viziom", nome: "Carrossel", cargo: "Um carrossel por dia no padrão do Codex", tipo: "bot", sala: "marketing", status: "desenho",
@@ -221,8 +222,10 @@ const arr = a => (a && a.length ? "array[" + a.map(q).join(", ") + "]" : "null")
 const VZ = "(select id from public.contas where slug = 'viziom')";
 const COLS = ["nome", "cargo", "tipo", "centro", "sala_id", "faz", "entrega", "pedidos", "nunca_sozinho", "canal", "memoria", "modelo", "custo", "fonte", "status", "status_nota"];
 
-const sql = `-- Funcionários da VIZIOM — v2 (10/12/2026). GERADO por supabase/seed/gera-funcionarios-viziom.cjs: edite lá.
--- Atualiza os 8 da v1 (20270204000100) e cria 4: Sucesso das óticas, Ajustes da Vizi, Carrossel, Gestor de tráfego.
+const sql = `-- Funcionários da VIZIOM — v3 (10/12/2026). GERADO por supabase/seed/gera-funcionarios-viziom.cjs: edite lá.
+-- v2 (20270205000100) gravada. v3: o Comercial passa a trabalhar a base orgânica com o Ruben: Scout vira "Base de leads";
+-- o SDR manda mensagem, acompanha (D0 a D7), qualifica, marca a demonstração e manda para ligação quem não responde.
+-- Mesmos 12 funcionários; upsert (o que um diretor ligou não é mexido).
 -- Regras do Alan + barreira verde/amarelo/vermelho para quem fala com gente de fora (Suporte e SDR). Detalhe em docs/organizacao/viziom/<slug>/ficha.md.
 -- Rotinas: só as DESLIGADAS são trocadas (rotina ligada por um diretor nunca é mexida). Ligações da Viziom são refeitas.
 
@@ -262,15 +265,20 @@ ${LIGA.map(([a, b, t]) => `  (${q(a)}, ${q(b)}, ${q(t)})`).join(",\n")}
 join public.funcionarios_ia a on a.slug = v.de and a.conta_id = ${VZ}
 join public.funcionarios_ia b on b.slug = v.para and b.conta_id = a.conta_id
 on conflict do nothing;
+
+update public.salas s set humano = ${q("O Ruben liga, demonstra e fecha; o Vitor decide a oferta e as exceções.")}
+from public.contas c where c.id = s.conta_id and c.slug = 'viziom' and s.slug = 'comercial';
 `;
 fs.writeFileSync(path.join(RAIZ, "supabase", "migrations", NOME_MIG), sql);
 
-// volta: tira tudo da Viziom e regrava a v1 exatamente como foi gravada
-const v1 = fs.readFileSync(path.join(RAIZ, "supabase", "migrations", V1), "utf8");
+// volta: regrava a v2 exatamente como foi gravada (é upsert: devolve os campos, as rotinas desligadas e as ligações) e a frase antiga da sala
+const v2 = fs.readFileSync(path.join(RAIZ, "supabase", "migrations", V2), "utf8");
 fs.writeFileSync(path.join(RAIZ, "supabase", "rollback", NOME_MIG),
-  `-- Volta da v2: tira os funcionários da Viziom (rotinas e ligações vão junto) e regrava a v1 (${V1}).\n` +
-  `-- Rotina ligada por um diretor depois da v2 também sai: confira antes de voltar.\n` +
-  `delete from public.funcionarios_ia where conta_id = ${VZ};\n\n` + v1);
+  `-- Volta da v3: regrava a v2 (${V2}) e a frase antiga da sala Comercial.
+` +
+  `update public.salas s set humano = 'Fechar com a ótica.' from public.contas c where c.id = s.conta_id and c.slug = 'viziom' and s.slug = 'comercial';
+
+` + v2);
 
 // ---------- fichas ----------
 const SALA_NOME = { suporte: "CS", comercial: "Comercial", marketing: "Marketing", produto: "Produto" };
