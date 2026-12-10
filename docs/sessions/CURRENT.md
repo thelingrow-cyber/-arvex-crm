@@ -1,5 +1,12 @@
 # Ponto de retomada
 
+## Funcionários da Viziom na sede (10/12/2026, Claude Code, Orion)
+
+- Pedido do Vitor: mapear funcionários por empresa no molde do Alan (ex.: CS da Cindy acessado só pela Sabrina; CS só das óticas na Viziom) e criar primeiro os da Viziom: suporte/CS, comercial, marketing e produto.
+- Feito: `supabase/seed/gera-funcionarios-viziom.cjs` → `supabase/migrations/20270204000100_funcionarios_viziom.sql` (+ rollback) e 8 fichas em `docs/organizacao/viziom/`: VISÃO (centro), CS das óticas, Monitor de conexões, Scout, SDR da Viziom, Social media, Produto, Codex; 9 ligações; rotinas todas desligadas. `docs/organizacao/MAPA.md` §8.
+- Ensaio na produção VERDE junto com `20270201000100_contas_cindy_viziom.sql` (8 funcionários, 0 rotinas ligadas, ARVEX e leads intactos, volta ok). Gravar foi bloqueado pelo modo automático → **Vitor roda:** `node supabase/aplicar/uma.mjs 20270201000100_contas_cindy_viziom.sql --gravar` e depois `node supabase/aplicar/uma.mjs 20270204000100_funcionarios_viziom.sql --gravar`.
+- Próximo: acesso por sala (membro → salas; Sabrina só no CS da Cindy) com @data-engineer; sala CS da Cindy + funcionário "CS da Mentoria" (fonte: `docs/crm/MODULO-CS.md`); Financeiro da Viziom (A1/A3). Em aberto desde 09/12: migration da memória da empresa (`20270203000100`, sem commit, falta o exportador do Obsidian).
+
 ## Referências externas no centro do painel (07/12/2026, tarde · Orion → Bia/roteirista → Uma/Dex)
 
 - Decisão do Vitor: o centro do sistema são as **referências externas para replicar** (copiar o gancho, melhorar o resto); brasileiras só para modelar. O painel vira software interno da ARVEX para servir fundadores (multi-cliente depois).

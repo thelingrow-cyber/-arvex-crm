@@ -105,3 +105,24 @@ Ficam **fora da sede**: Karen (vida pessoal) e os clones de pensadores (são con
 > - **Novos funcionários (desenho, rotina desligada):** Social media (Marketing), Clipador (Marketing → Rui), Auditor de promessas (Marketing, parecer sobre Gestor de tráfego e Disparo, **outro fornecedor**: revisão cruzada), **Oráculo** (sala **Oferta**, espionagem de mercado: anúncios, ofertas, preços e lançamentos dos concorrentes → Gestor de tráfego).
 > - **Novos especialistas:** Imagem (**Codex**, como o time do Alan), Mestre de Skills (o Vitor confirmou: temos que ter; vira o RH com 3+ times).
 > - **Fora do cadastro:** Cindy de Bolso (sistema das alunas, não é funcionário da ARVEX).
+
+## 8. Viziom (empresa com sede própria)
+
+> 10/12/2026, pedido do Vitor: "suporte de CS, comercial, marketing e produto" da Viziom primeiro.
+> Fonte única: `supabase/seed/gera-funcionarios-viziom.cjs` → migration `20270204000100_funcionarios_viziom.sql` + fichas em `docs/organizacao/viziom/<slug>/ficha.md`.
+> Base: contrato e backlog da Viziom (`SAASOPTICO/docs/operacao/agentes.md`, `proposta-arquitetura-agentes-20261204.md`, `backlog-ai-native-20261204.md`, `MISSOES.md`). Todas as rotinas nascem desligadas.
+
+| Funcionário | Sala | Faz | Rotina | Status |
+|---|---|---|---|---|
+| **VISÃO** | centro | placar das 8h no grupo Operação + fila do OK da Viziom | todo dia 8h | desenho (placar A4 travado: acesso ao N8N/VPS) |
+| **CS das óticas** | Suporte | varredura das conversas das óticas clientes: pedidos, rascunho de resposta ("manda"), risco de cancelar, pedidos para o Produto | todo dia 18h | desenho (backlog P1) |
+| **Monitor de conexões** | Suporte | alerta de conexão de ótica caída ou "surda" | a cada 15 min | desenho (A2 travado) |
+| **Scout** | Comercial | leads qualificados na planilha (Dots); nunca fala com ninguém | todo dia 7h | desenho (ON1/SC0 a fazer) |
+| **SDR da Viziom** | Comercial | aborda os leads do Scout no número próprio, qualifica, passa para o fechamento | dias úteis 9h–18h | desenho (C4–C5, previsto 14–18/12) |
+| **Social media da Viziom** | Marketing | pauta da semana → artes pelo Codex → semana aprovada de uma vez → Zernio | segunda 9h | desenho (P3) |
+| **Produto** | Produto | junta pedidos (CS) e incidentes (Monitor), lista para o Vitor decidir, missão + handoff para o Codex, confere a entrega | sexta 16h | desenho (hoje é o Claude numa sessão) |
+| **Codex** | Produto | especialista: engenharia e artes por handoff | — | existente |
+
+Passagens: Monitor → CS → Produto → Codex · Social media → Codex · Scout → SDR · CS, SDR, Produto e Social media → VISÃO (fila do OK).
+**Fora do mapa:** o atendente de cada ótica (é o produto, não funcionário da Viziom). Financeiro da Viziom (alerta de vencimento A1, reativação pela Cakto A3) fica para a próxima rodada.
+**Quem vê:** por enquanto só os diretores. O acesso por sala (ex.: Sabrina só no CS da Cindy) é a próxima peça da sede.
