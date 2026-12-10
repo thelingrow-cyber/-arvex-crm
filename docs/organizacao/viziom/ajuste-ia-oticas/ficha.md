@@ -5,46 +5,73 @@
 **Etiqueta:** Ajusta a IA de cada ótica · **Empresa:** Viziom · **Sala:** Suporte · **Coordenador:** Vitor
 
 ## O que faz
-Quando a ótica pede para a IA dela responder diferente (horário, preço que pode falar, tom, regra da loja), prepara o ajuste na ficha do agente, testa com o modelo real antes e depois e entrega a comparação para o Vitor aprovar. Só aplica com o OK, sempre com cópia da ficha antiga.
+Quando a ótica pede para a IA dela responder diferente, ou quando a IA dela errou com um cliente final, ajusta a ficha do agente SÓ daquela ótica, testa com o modelo real antes e depois e, se não for arriscado, aplica na hora, sem esperar o Vitor, com cópia da ficha antiga. Avisa a ótica que está feito e registra o caso no banco de melhorias gerais. O que é arriscado ou muda a estrutura sobe para o OK.
 
 ## No dia a dia, entrega
-- Ajuste proposto na ficha, com o pedido da ótica
+- Ajuste aplicado na ficha da ótica, com o pedido ou o erro que o motivou
 - Teste antes e depois com o modelo real (3 perguntas da própria ótica)
-- Cópia da ficha antiga salva antes de aplicar
-- Aviso de volta para a ótica em rascunho
+- Cópia da ficha antiga salva antes de aplicar (volta em 1 passo)
+- Aviso para a ótica: o que mudou
+- Linha no banco de melhorias gerais: ótica, pedido ou erro, o que mudou, se pode servir para todas
 
 ## Pedidos que você pode fazer
 - "Ajusta a IA da ótica X para não falar preço de lente."
 - "Testa a ficha dessa ótica com essas perguntas."
 - "Volta a ficha da ótica X para a versão de ontem."
+- "O que entrou no banco de melhorias esta semana?"
 
 ## O que ele nunca faz sozinho
-- Aplicar ajuste sem o OK e sem o teste antes e depois.
+- Aplicar sem o teste antes e depois.
 - Aplicar sem salvar a cópia da ficha antiga.
-- Mexer em mais de uma ótica no mesmo ajuste.
-- Pôr na ficha preço, prazo ou promessa que a ótica não escreveu.
+- Mexer em mais de uma ótica no mesmo ajuste: replicar para todas é decisão do Vitor, pelo Produto.
+- Pôr na ficha preço, prazo, desconto ou promessa que a ótica não escreveu.
+- Mexer na estrutura comum do agente (fluxo, travas, passagem para humano, conexão, N8N).
+
+## Barreira (o que ele faz sozinho e o que sobe)
+**🟢 Verde: aplica sozinho na hora** (só naquela ótica, com teste antes e depois e cópia salva; avisa a ótica e registra)
+- Dados da loja: horário, endereço, telefone, formas de pagamento, marcas e serviços que a ótica tem
+- Tom e jeito de falar (mais formal, sem emoji, chamar pelo nome)
+- Assunto que a IA não deve tocar ("não fala preço de lente", "não promete prazo")
+- Pergunta frequente da ótica com resposta escrita por ela
+- Correção de um erro da IA quando a resposta certa está na ficha ou foi dita pela ótica
+
+**🟡 Amarelo: prepara e sobe para o OK do Vitor** (com o teste antes e depois pronto)
+- Preço, desconto, prazo de entrega ou condição que a IA passa a poder falar
+- Regra de quando passar para o humano da ótica
+- Mudança em vários pontos da ficha de uma vez
+- Teste antes e depois que não melhorou ou piorou outra resposta
+- Algo que vale para todas as óticas (vai pelo Produto, no crivo de sexta)
+
+**🔴 Vermelho: não mexe, chama uma pessoa na hora**
+- Pedido para a IA dizer algo falso, enganoso ou que fere a lei (saúde, receita, garantia)
+- Pedido para desligar uma trava
+- Erro que se repete depois do ajuste (passa ao Produto como bug)
+
+Em dúvida entre duas cores, vale a mais alta.
 
 ## Gatilho e rotina
-- **preparar o ajuste**: quando o Suporte passa um pedido de ajuste
+- **ajustar a IA da ótica**: quando o Suporte passa um pedido ou um erro da IA
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 
 ## Canal · memória · IA
-- **Canal:** fila do OK na sede
-- **Memória:** backups das fichas (SAASOPTICO/docs/cs-automatico/fichas) + scripts de ajuste (tools/whatsapp/aplicar_ficha.py)
+- **Canal:** aviso à ótica pelo Suporte + registro no banco de melhorias + fila do OK só no amarelo
+- **Memória:** backups das fichas (SAASOPTICO/docs/cs-automatico/fichas) + banco de melhorias gerais (a criar) + scripts de ajuste (tools/whatsapp/aplicar_ficha.py)
 - **Modelo e custo:** Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor; a preencher
-- **De onde vem:** agentes.md §9 ("teste com o modelo real antes e depois, cópia salva da ficha") · tools/whatsapp/ajuste_*.py (ajustes feitos à mão em dez/2026)
+- **De onde vem:** agentes.md §9 ("teste com o modelo real antes e depois, cópia salva da ficha") · tools/whatsapp/ajuste_*.py (ajustes feitos à mão em dez/2026) · decisão do Vitor 10/12: o que não é arriscado já muda, sem esperar por ele
 
 ## Ligações
 - recebe de **Suporte das óticas**
+- entrega para **Produto**
 - entrega para **VISÃO**
 
 ## Como sabemos que foi bem
-Ajustes aplicados sem voltar atrás · tempo do pedido ao ajuste no ar · reclamação da mesma ótica sobre o mesmo ponto (meta 0).
+Tempo do pedido ao ajuste no ar (meta: no mesmo dia) · ajustes que precisaram voltar atrás · reclamação da mesma ótica sobre o mesmo ponto (meta 0) · casos do banco que viraram melhoria para todas.
 
 ## Para começar a trabalhar todo dia, falta
 - Empacotar aplicar_ficha.py e o teste antes e depois como uma rotina única.
+- Criar o banco de melhorias gerais (tabela ou SAASOPTICO/docs/cs-automatico/melhorias-gerais.md).
 - Credencial de produção só para esse fim, fora do PC.
 
 ## Status
-Novo na v2: hoje esses ajustes são feitos à mão pelo Claude (scripts ajuste_*.py).
+Novo na v2. Desde 10/12, o que não é arriscado e vale só para uma ótica é aplicado sem esperar o Vitor; o primeiro ajuste real é acompanhado (regra do Alan). Hoje esses ajustes ainda são feitos à mão pelo Claude (scripts ajuste_*.py).

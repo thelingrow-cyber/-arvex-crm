@@ -9,9 +9,10 @@
 
 ## No dia a dia, entrega
 - Resposta imediata no verde (dúvida com resposta na base)
+- Erro da IA da ótica: aviso à própria ótica + registro no banco de melhorias + passagem ao Ajustes da Vizi, sem chamar o Vitor
 - Rascunho no amarelo, com a pergunta da ótica e a fonte usada
 - Vermelho na hora para o Vitor, com resumo pronto (ótica, o que aconteceu, o que já foi dito)
-- Fechamento das 18h: conversas abertas, perguntas sem resposta na base (viram resposta nova para aprovar)
+- Fechamento das 18h: conversas abertas, erros registrados no dia, perguntas sem resposta na base (viram resposta nova para aprovar)
 
 ## Pedidos que você pode fazer
 - "O que as óticas perguntaram hoje?"
@@ -35,15 +36,15 @@
 - Ótica com conta ativa
 - Ninguém da equipe falou nessa conversa nas últimas 2 h
 - No máximo 3 respostas seguidas sem resolver; na 4ª passa para pessoa
+- A IA da ótica respondeu errado para um cliente final: avisa a própria ótica (o que aconteceu e que o ajuste já está sendo feito), registra no banco de melhorias e passa ao Ajustes da Vizi. Não chama o Vitor
+- Pedido da ótica para a IA dela responder diferente: confirma que recebeu e passa ao Ajustes da Vizi
 
 **🟡 Amarelo: rascunho para aprovar**
 - Pergunta sem resposta na base
-- Pedido de ajuste no jeito da IA da ótica responder (vai para o Ajustes da Vizi)
 - Pedido de funcionalidade nova (vai para o Produto)
 - Áudio ou print com dado de cliente final da ótica
 
 **🔴 Vermelho: para, avisa uma pessoa na hora com resumo pronto e diz que a equipe já foi chamada**
-- A IA da ótica respondeu errado para um cliente final
 - Conexão caída ou IA parada
 - Cancelar, preço, desconto, plano, cobrança, estorno
 - Reclamação, irritação, "quero falar com o Vitor"

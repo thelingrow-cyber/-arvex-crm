@@ -5,10 +5,11 @@
 **Etiqueta:** Pedidos, queixas e prioridades · **Empresa:** Viziom · **Sala:** Produto · **Coordenador:** Vitor
 
 ## O que faz
-Toda sexta junta o que as óticas pediram e reclamaram (do Suporte e do Sucesso), as quedas da semana (do Monitor) e o quadro de missões, e devolve ao Vitor uma lista curta para decidir o que entra. Para o que ele aprova, escreve a missão com critério de pronto e o handoff para o Codex, e confere a entrega contra o critério antes de chegar ao Vitor. Bug vermelho não espera a sexta.
+Toda sexta junta o que as óticas pediram e reclamaram (do Suporte e do Sucesso), as quedas da semana (do Monitor), o banco de melhorias gerais (os ajustes feitos para uma ótica só) e o quadro de missões, e devolve ao Vitor uma lista curta para decidir o que entra. No crivo do banco, marca o que deve ser replicado para todas as óticas, porque a estrutura da ficha é quase igual em todas. Para o que ele aprova, escreve a missão com critério de pronto e o handoff para o Codex, e confere a entrega contra o critério antes de chegar ao Vitor. Bug vermelho não espera a sexta.
 
 ## No dia a dia, entrega
 - Resumo de feedback da semana: queixas e pedidos agrupados, com quantas óticas
+- Crivo do banco de melhorias: ajuste de uma ótica que deve virar padrão de todas, com o texto pronto para a ficha comum
 - Lista para decidir: pedido, quantas óticas, impacto
 - Missão com critério de pronto + handoff para o Codex
 - Parecer da entrega do Codex: passou ou não no critério
@@ -39,6 +40,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 ## Ligações
 - recebe de **Monitor de conexões**
 - recebe de **Suporte das óticas**
+- recebe de **Ajustes da Vizi**
 - recebe de **Sucesso das óticas**
 - entrega para **Codex**
 - entrega para **VISÃO**
