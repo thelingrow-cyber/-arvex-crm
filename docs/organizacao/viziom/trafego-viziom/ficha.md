@@ -5,7 +5,7 @@
 **Etiqueta:** Anúncios pagos, sempre pausados · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
 
 ## O que faz
-Acompanha os anúncios da Viziom: calcula o retorno líquido (desconta impostos, taxas e custo), avisa quando o anúncio cansa e prepara o pacote de subida sempre PAUSADO, dentro do teto diário que o Vitor assinou. Pede ao Carrossel os criativos de que precisa.
+Só começa com os pré-requisitos do plano de dezembro: site novo no ar, demonstração gravada e o SDR respondendo no mesmo dia. O primeiro teste é pequeno, com a verba que o Vitor definir: reconhecimento 40%, conversa no WhatsApp do SDR 40% e remarketing 20%. Depois acompanha os anúncios: calcula o retorno líquido (desconta impostos, taxas e custo), avisa quando o anúncio cansa e prepara o pacote de subida sempre PAUSADO, dentro do teto diário que o Vitor assinou. Os criativos vêm dos Vídeos (a demonstração gravada) e do Carrossel; a prova, dos Casos reais. Quem clica cai no WhatsApp do SDR.
 
 ## No dia a dia, entrega
 - Leitura diária: custo por conversa, custo por demonstração, retorno líquido por anúncio
@@ -35,18 +35,21 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - **Canal:** fila do OK na sede
 - **Memória:** histórico de campanhas e resultados (a criar)
 - **Modelo e custo:** Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor; a preencher
-- **De onde vem:** Gestor de Tráfego do Alan · base: squads/marketing (media-buyer)
+- **De onde vem:** Gestor de Tráfego do Alan · SAASOPTICO/docs/plano-dezembro-2026.md, etapa 4 (a partir de 21/12, 40/40/20) · base: squads/marketing (media-buyer)
 
 ## Ligações
+- recebe de **Vídeos e Reels**
 - entrega para **Carrossel**
+- entrega para **SDR da Viziom**
 - entrega para **VISÃO**
 
 ## Como sabemos que foi bem
 Custo por demonstração marcada · retorno líquido por real investido · fadiga avisada antes de o custo subir 30%.
 
 ## Para começar a trabalhar todo dia, falta
+- Pré-requisitos do plano: site novo no ar (o que está no ar ainda é o quebrado), demonstração gravada e SDR respondendo no mesmo dia.
 - Saber se a Viziom tem conta de anúncios e campanha ativa (a preencher).
-- Teto diário assinado pelo Vitor.
+- Teto diário e verba do teste assinados pelo Vitor.
 - Leitura do gerenciador de anúncios (só leitura).
 
 ## Status

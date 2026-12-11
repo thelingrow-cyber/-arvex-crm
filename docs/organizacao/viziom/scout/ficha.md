@@ -40,6 +40,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - **De onde vem:** SAASOPTICO/docs/comercial/kit-ruben/estrategia-alunos-dez2026.md §3 (lotes) · lista-ruben-alunos-20261210.csv · contas-teste-2026-11.csv · Vendedor do Alan (origem e base legal de cada contato)
 
 ## Ligações
+- recebe de **Aulas e eventos**
 - entrega para **SDR da Viziom**
 
 ## Como sabemos que foi bem

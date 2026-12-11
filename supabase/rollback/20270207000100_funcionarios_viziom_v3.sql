@@ -1,5 +1,10 @@
--- Volta da v3: regrava a v2 (20270205000100_funcionarios_viziom_v2.sql) e a frase antiga da sala Comercial.
+-- Volta da v3: tira os funcionários novos da v3, devolve as frases das salas Comercial e Marketing e regrava a v2 (20270205000100_funcionarios_viziom_v2.sql).
+delete from public.ligacoes where conta_id = (select id from public.contas where slug = 'viziom') and (de_id in (select id from public.funcionarios_ia where conta_id = (select id from public.contas where slug = 'viziom') and slug in ('casos-viziom', 'aulas-viziom', 'video-viziom'))
+  or para_id in (select id from public.funcionarios_ia where conta_id = (select id from public.contas where slug = 'viziom') and slug in ('casos-viziom', 'aulas-viziom', 'video-viziom')));
+delete from public.rotinas where conta_id = (select id from public.contas where slug = 'viziom') and funcionario_id in (select id from public.funcionarios_ia where conta_id = (select id from public.contas where slug = 'viziom') and slug in ('casos-viziom', 'aulas-viziom', 'video-viziom'));
+delete from public.funcionarios_ia where conta_id = (select id from public.contas where slug = 'viziom') and slug in ('casos-viziom', 'aulas-viziom', 'video-viziom');
 update public.salas s set humano = 'Fechar com a ótica.' from public.contas c where c.id = s.conta_id and c.slug = 'viziom' and s.slug = 'comercial';
+update public.salas s set humano = 'Aprovar marca, campanha e post.' from public.contas c where c.id = s.conta_id and c.slug = 'viziom' and s.slug = 'marketing';
 
 -- Funcionários da VIZIOM — v2 (10/12/2026). GERADO por supabase/seed/gera-funcionarios-viziom.cjs: edite lá.
 -- Atualiza os 8 da v1 (20270204000100) e cria 4: Sucesso das óticas, Ajustes da Vizi, Carrossel, Gestor de tráfego.

@@ -41,6 +41,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - recebe de **SDR da Viziom**
 - entrega para **SDR da Viziom**
 - entrega para **Produto**
+- entrega para **Casos reais**
 - entrega para **VISÃO**
 
 ## Como sabemos que foi bem

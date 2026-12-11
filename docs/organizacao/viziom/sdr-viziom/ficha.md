@@ -76,6 +76,8 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - recebe de **Sucesso das óticas**
 - recebe de **Base de leads**
 - recebe de **Social media da Viziom**
+- recebe de **Casos reais**
+- recebe de **Gestor de tráfego da Viziom**
 - entrega para **Sucesso das óticas**
 - entrega para **VISÃO**
 

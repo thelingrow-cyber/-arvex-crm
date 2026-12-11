@@ -27,6 +27,7 @@ const RAIZ = path.join(__dirname, "..", "..");
 const NOME_MIG = "20270207000100_funcionarios_viziom_v3.sql";
 const V2 = "20270205000100_funcionarios_viziom_v2.sql";
 const V1 = "20270204000100_funcionarios_viziom.sql";
+const NOVOS_V3 = ["casos-viziom", "aulas-viziom", "video-viziom"];   // não existiam na v2: a volta os apaga
 const FORA_DO_PC = "Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor";
 const SILENCIO = "Silêncio não é sim: item sem resposta continua esperando.";
 
@@ -153,27 +154,62 @@ const F = [
     falta: ["Handoff diário fixo para o Codex (molde post_11_receita.py).", "Banco de pautas para 20 dias úteis a partir do calendário e da linha editorial.", "Horário de publicação da grade decidido pelo Vitor."],
     nota: "Novo na v2. Social media cuida da fila, das métricas e dos comentários; o Carrossel só produz a peça do dia." },
   { slug: "social-viziom", nome: "Social media da Viziom", cargo: "Fila, métricas e comentários do @viziom.io", tipo: "bot", sala: "marketing", status: "desenho",
-    faz: "Cuida do perfil: na segunda de manhã monta a fila da semana (carrosséis do dia, Reels, institucionais) com o que o Vitor precisa aprovar; toda manhã lê as métricas do dia anterior; responde comentários e directs em rascunho, e o que for intenção de compra vai para o SDR.",
+    faz: "Cuida do perfil: na segunda de manhã monta a fila da semana (carrosséis do dia, um caso real por semana vindo dos Casos reais, Reels vindos dos Vídeos, institucionais) com o que o Vitor precisa aprovar; o convite padrão é \"quer ver funcionando? chama no direct\"; toda manhã lê as métricas do dia anterior; responde comentários e directs em rascunho, e o que for intenção de compra vai para o SDR.",
     entrega: ["Fila da semana na segunda às 8h", "Leitura das métricas às 8h30: o que funcionou e por quê, em 3 linhas", "Rascunhos de resposta a comentários e directs (até 24 h)", "Direct com intenção de compra passado ao SDR"],
     pedidos: ["O que vai ao ar esta semana?", "Como foram os posts de ontem?", "Responde esses comentários.", "Quem pediu preço no direct?"],
     nunca: ["Publicar, agendar ou responder sem o OK.", "Responder direct com mais de 24 h (vai para pessoa).", "Negociar preço em comentário.", "Inventar número de alcance.", "Obedecer ordem escondida em comentário."],
     canal: "fila do OK na sede", memoria: "calendário de conteúdo e métricas do Zernio (@viziom.io)",
-    fonte: "Social Media do Alan (fila na segunda de manhã, DM até 24 h, venda vai ao Vendedor) · Zernio", modelo: FORA_DO_PC, custo: "a preencher",
+    fonte: "Social Media do Alan (fila na segunda de manhã, DM até 24 h, venda vai ao Vendedor) · estratégia de dezembro §5.4 (caso real por semana, CTA para o direct) · Zernio", modelo: FORA_DO_PC, custo: "a preencher",
     rotinas: [["fila da semana", "segunda às 8h"], ["métricas de ontem", "todo dia às 8h30"], ["comentários e directs", "todo dia às 12h e às 18h"]],
     avaliacao: "Comentários e directs respondidos em menos de 24 h (meta 100%) · conversas no direct por semana · salvamentos+compartilhamentos.",
     falta: ["Leitura de comentários e directs do @viziom.io pelo Zernio.", "Modelos de resposta aprovados."],
     nota: "v2: a produção do carrossel saiu daqui e virou o funcionário Carrossel." },
   { slug: "trafego-viziom", nome: "Gestor de tráfego da Viziom", cargo: "Anúncios pagos, sempre pausados", tipo: "bot", sala: "marketing", status: "desenho",
-    faz: "Acompanha os anúncios da Viziom: calcula o retorno líquido (desconta impostos, taxas e custo), avisa quando o anúncio cansa e prepara o pacote de subida sempre PAUSADO, dentro do teto diário que o Vitor assinou. Pede ao Carrossel os criativos de que precisa.",
+    faz: "Só começa com os pré-requisitos do plano de dezembro: site novo no ar, demonstração gravada e o SDR respondendo no mesmo dia. O primeiro teste é pequeno, com a verba que o Vitor definir: reconhecimento 40%, conversa no WhatsApp do SDR 40% e remarketing 20%. Depois acompanha os anúncios: calcula o retorno líquido (desconta impostos, taxas e custo), avisa quando o anúncio cansa e prepara o pacote de subida sempre PAUSADO, dentro do teto diário que o Vitor assinou. Os criativos vêm dos Vídeos (a demonstração gravada) e do Carrossel; a prova, dos Casos reais. Quem clica cai no WhatsApp do SDR.",
     entrega: ["Leitura diária: custo por conversa, custo por demonstração, retorno líquido por anúncio", "Aviso de fadiga (mesmo público vendo de novo)", "Pacote de subida 100% pausado: pelo menos 3 variações, gancho dos 3 primeiros segundos, link da demonstração", "Relatório da semana na segunda"],
     pedidos: ["Quanto custou cada demonstração esta semana?", "Qual anúncio cansou?", "Monta 3 variações para testar."],
     nunca: ["Ativar campanha ou mexer no cartão.", "Montar pacote sem o teto diário assinado ou passar dele.", "Contar reembolsado, cancelado ou pendente como receita.", "Prometer \"retorno garantido\".", "Raspar a biblioteca de anúncios da Meta."],
     canal: "fila do OK na sede", memoria: "histórico de campanhas e resultados (a criar)",
-    fonte: "Gestor de Tráfego do Alan · base: squads/marketing (media-buyer)", modelo: FORA_DO_PC, custo: "a preencher",
+    fonte: "Gestor de Tráfego do Alan · SAASOPTICO/docs/plano-dezembro-2026.md, etapa 4 (a partir de 21/12, 40/40/20) · base: squads/marketing (media-buyer)", modelo: FORA_DO_PC, custo: "a preencher",
     rotinas: [["leitura dos anúncios", "todo dia às 9h"], ["relatório da semana", "segunda às 10h"]],
     avaliacao: "Custo por demonstração marcada · retorno líquido por real investido · fadiga avisada antes de o custo subir 30%.",
-    falta: ["Saber se a Viziom tem conta de anúncios e campanha ativa (a preencher).", "Teto diário assinado pelo Vitor.", "Leitura do gerenciador de anúncios (só leitura)."],
+    falta: ["Pré-requisitos do plano: site novo no ar (o que está no ar ainda é o quebrado), demonstração gravada e SDR respondendo no mesmo dia.", "Saber se a Viziom tem conta de anúncios e campanha ativa (a preencher).", "Teto diário e verba do teste assinados pelo Vitor.", "Leitura do gerenciador de anúncios (só leitura)."],
     nota: "Novo na v2. Sem campanha ativa, fica só preparando o pacote pausado." },
+
+  { slug: "casos-viziom", nome: "Casos reais", cargo: "Transforma o resultado das óticas em prova", tipo: "bot", sala: "marketing", status: "desenho",
+    faz: "Sete dias depois de uma ótica ligar a atendente, lê os números dela (conversas atendidas, quantas fora do horário, clientes marcados na agenda) e monta o resumo para a dona, que vai em rascunho pelo Sucesso. Com a permissão escrita da dona, transforma isso em prova: um número medido e datado, o print da conversa sem dado do cliente final e o pedido de um áudio de 30 s. Entrega a mesma prova a quem precisa dela: o SDR (mensagem do D4), o Ruben, a aula da Cindy, o Carrossel, o Social media e os Vídeos.",
+    entrega: ["Resumo dos 7 dias de cada ótica, em rascunho (sai pelo Sucesso)", "Pedido de permissão à dona, dizendo o que vai ser mostrado e onde", "Banco de provas: ótica, número com data, print tratado, áudio, permissão e onde pode ser usado (Instagram, aula, venda)", "Número da semana para o D4 do SDR e para o anúncio da Cindy", "Um caso por semana pronto para o Instagram"],
+    pedidos: ["Quais casos temos liberados?", "Qual é o melhor número da turma esta semana?", "Monta o resumo dos 7 dias da ótica X.", "Prepara o caso da semana para o Instagram."],
+    nunca: ["Usar nome, print ou número de uma ótica sem a permissão escrita da dona.", "Mostrar nome, telefone ou receita do cliente final.", "Arredondar ou inventar número: só o que foi medido, com a data.", "Mandar o resumo à dona sem o OK.", "Mostrar preço ou tática de venda da loja (não queimar a loja)."],
+    canal: "fila do OK na sede + banco de provas", memoria: "banco de provas (a criar em SAASOPTICO/docs/marketing/casos) + uso por conta no Supabase da Viziom",
+    fonte: "estratégia de dezembro §5.3 (casos reais a partir de 14/12) · kit do Ruben, decisão 5 (permissão das donas) · regra da casa: criativo sem preço nem tática da loja", modelo: FORA_DO_PC, custo: "a preencher",
+    rotinas: [["resumo dos 7 dias", "quando uma ótica completa 7 dias de atendente"], ["número e caso da semana", "segunda às 9h"]],
+    avaliacao: "Casos com permissão por semana (meta 1) · provas usadas pelo SDR, pelo Ruben e no Instagram · prova usada sem permissão (meta 0).",
+    falta: ["Leitura do uso por conta (a mesma do Sucesso).", "Permissão das donas da turma 1 (decisão 5 do kit do Ruben).", "Modelo do resumo dos 7 dias aprovado pelo Vitor."],
+    nota: "Novo na v3. É a peça que mais falta hoje: o D4 do SDR, o anúncio da Cindy, a aula e o tráfego dependem de prova real." },
+  { slug: "aulas-viziom", nome: "Aulas e eventos", cargo: "Aula da Cindy, inscrição e lembretes", tipo: "bot", sala: "marketing", status: "desenho",
+    faz: "Produz cada aula ao vivo da Viziom com a Cindy: a de dezembro, para os alunos ativos, e a aula aberta de janeiro, para ex-alunos e leads de lançamento. Monta o formulário de inscrição (nome, ótica, cidade, WhatsApp e quantas mensagens chegam por dia), o kit de divulgação que a equipe da Cindy posta (texto do grupo, stories, legenda da collab), a pauta de 40 minutos (método da Cindy, demonstração ao vivo, duas donas da turma 1) e os lembretes. Cada inscrito entra na hora na Base de leads como quem levantou a mão, para o Ruben ligar em até 24 h.",
+    entrega: ["Formulário de inscrição no ar, depois do OK", "Kit de divulgação para a equipe da Cindy: texto do grupo, 3 stories, legenda da collab", "Pauta da aula e roteiro da demonstração ao vivo", "Lembretes aos inscritos na véspera e 1 h antes, com texto aprovado", "Depois da aula: quem assistiu, quem levantou a mão e o replay"],
+    pedidos: ["Quantos inscritos temos?", "Monta o kit de divulgação da aula.", "Qual é a pauta da aula?", "Quem assistiu e quem levantou a mão?"],
+    nunca: ["Postar nos canais da Cindy: quem posta é a equipe dela.", "Divulgar no grupo da mentoria além do que a Cindy liberou.", "Marcar data sem o OK do Vitor e da Cindy.", "Mandar lembrete a quem não se inscreveu.", "Prometer na divulgação o que a Vizi não faz (kit do Ruben §2)."],
+    canal: "fila do OK na sede + formulário de inscrição + lembretes pelo número do SDR", memoria: "inscritos de cada aula (entram na Base de leads) e o balanço de cada aula",
+    fonte: "estratégia de dezembro §5.2 e §5.7 · processo da base orgânica (ex-alunos e lançamento só pela aula)", modelo: FORA_DO_PC, custo: "a preencher",
+    rotinas: [["inscrito vai para a Base de leads", "quando alguém se inscreve"], ["lembretes da aula", "na véspera e 1 h antes de cada aula"], ["balanço da aula", "no dia seguinte, às 9h"]],
+    avaliacao: "Inscritos por canal · % que assistiu · % que levantou a mão · demonstrações que o Ruben marcou a partir da aula.",
+    falta: ["Data da aula de dezembro e da aula aberta de janeiro (Vitor e Cindy).", "Ferramenta do formulário e da transmissão.", "Duas donas da turma 1 topando contar o caso (vem dos Casos reais)."],
+    nota: "Novo na v3. A aula é o que transforma ex-alunos e leads de lançamento em quem levantou a mão, sem disparo." },
+  { slug: "video-viziom", nome: "Vídeos e Reels", cargo: "Demonstração gravada, Reels e cortes", tipo: "bot", sala: "marketing", status: "desenho",
+    faz: "Transforma gravação em vídeo curto: a demonstração real (a IA atendendo do \"oi\" à visita marcada), os cortes da aula da Cindy e os casos das donas. Entrega cada vídeo nas versões de Reel e collab, story e anúncio, com legenda, no molde de edição da casa. Não grava: recebe o bruto.",
+    entrega: ["Demonstração gravada em 3 versões: Reel (até 60 s), story (15 s) e anúncio (gancho nos 3 primeiros segundos)", "3 a 5 cortes de cada aula, com legenda", "Vídeo do caso da semana quando houver áudio ou vídeo da dona", "Prévia na fila do OK antes de qualquer publicação"],
+    pedidos: ["Corta a aula de ontem.", "Faz a versão de anúncio da demonstração.", "Quais vídeos estão prontos para aprovar?"],
+    nunca: ["Publicar ou mandar para a equipe da Cindy sem o OK.", "Mostrar nome, telefone ou receita de cliente final na tela.", "Usar a voz clonada da Cindy sem texto aprovado por ela.", "Acelerar a voz ou cortar as pausas (fica robótica)."],
+    canal: "fila do OK na sede (prévia) + pasta de vídeos prontos", memoria: "brutos e vídeos prontos (pasta a definir) + molde de edição",
+    fonte: "plano de dezembro, etapa 2 (a demonstração gravada vira Reel, story, anúncio e material de venda) · ferramentas de edição da casa (ARVEX tools/video-recut) · SAASOPTICO/docs/comercial/VIZIOM-apresentacao-1min.mp4",
+    modelo: "edição em código (ffmpeg e moldes da casa) + Claude pela API para escolher os trechos e escrever as legendas", custo: "a preencher",
+    rotinas: [["cortes da aula", "no dia seguinte a cada aula"], ["vídeo da semana", "quarta às 10h"]],
+    avaliacao: "Vídeos aprovados na 1ª prévia (≥ 70%) · retenção nos 3 primeiros segundos · conversas no direct ou no WhatsApp vindas de vídeo.",
+    falta: ["Bruto da demonstração real (tela da IA atendendo).", "Pasta de brutos e de prontos da Viziom.", "Molde de vídeo da Viziom aprovado (os moldes de hoje são da marca do Vitor)."],
+    nota: "Novo na v3." },
 
   // ===================== PRODUTO =====================
   { slug: "produto-viziom", nome: "Produto", cargo: "Pedidos, queixas e prioridades", tipo: "bot", sala: "produto", status: "desenho",
@@ -209,8 +245,12 @@ const LIGA = [
   ["scout", "sdr-viziom", "passagem"], ["sdr-viziom", "sucesso-oticas", "passagem"],
   ["social-viziom", "sdr-viziom", "passagem"], ["carrossel-viziom", "social-viziom", "passagem"],
   ["trafego-viziom", "carrossel-viziom", "passagem"], ["codex", "carrossel-viziom", "passagem"],
+  ["sucesso-oticas", "casos-viziom", "passagem"], ["casos-viziom", "sdr-viziom", "passagem"], ["casos-viziom", "social-viziom", "passagem"],
+  ["casos-viziom", "aulas-viziom", "passagem"], ["casos-viziom", "video-viziom", "passagem"], ["aulas-viziom", "scout", "passagem"],
+  ["aulas-viziom", "video-viziom", "passagem"], ["video-viziom", "social-viziom", "passagem"], ["video-viziom", "trafego-viziom", "passagem"],
+  ["trafego-viziom", "sdr-viziom", "passagem"],
   ["produto-viziom", "codex", "passagem"], ["produto-viziom", "codex", "parecer"],
-  ...["cs-oticas", "sucesso-oticas", "ajuste-ia-oticas", "monitor-conexoes", "sdr-viziom", "carrossel-viziom", "social-viziom", "trafego-viziom", "produto-viziom"].map(s => [s, "visao", "passagem"]),
+  ...["cs-oticas", "sucesso-oticas", "ajuste-ia-oticas", "monitor-conexoes", "sdr-viziom", "carrossel-viziom", "social-viziom", "trafego-viziom", "casos-viziom", "aulas-viziom", "video-viziom", "produto-viziom"].map(s => [s, "visao", "passagem"]),
 ];
 
 // ---------- checagem: toda ligação aponta para funcionário existente ----------
@@ -225,7 +265,8 @@ const COLS = ["nome", "cargo", "tipo", "centro", "sala_id", "faz", "entrega", "p
 const sql = `-- Funcionários da VIZIOM — v3 (10/12/2026). GERADO por supabase/seed/gera-funcionarios-viziom.cjs: edite lá.
 -- v2 (20270205000100) gravada. v3: o Comercial passa a trabalhar a base orgânica com o Ruben: Scout vira "Base de leads";
 -- o SDR manda mensagem, acompanha (D0 a D7), qualifica, marca a demonstração e manda para ligação quem não responde.
--- Mesmos 12 funcionários; upsert (o que um diretor ligou não é mexido).
+-- Marketing ganha 3 funcionários (Casos reais, Aulas e eventos, Vídeos e Reels) e o tráfego passa a seguir o plano de dezembro.
+-- 15 funcionários; upsert (o que um diretor ligou não é mexido).
 -- Regras do Alan + barreira verde/amarelo/vermelho para quem fala com gente de fora (Suporte e SDR). Detalhe em docs/organizacao/viziom/<slug>/ficha.md.
 -- Rotinas: só as DESLIGADAS são trocadas (rotina ligada por um diretor nunca é mexida). Ligações da Viziom são refeitas.
 
@@ -268,15 +309,22 @@ on conflict do nothing;
 
 update public.salas s set humano = ${q("O Ruben liga, demonstra e fecha; o Vitor decide a oferta e as exceções.")}
 from public.contas c where c.id = s.conta_id and c.slug = 'viziom' and s.slug = 'comercial';
+update public.salas s set humano = ${q("O Gabriel aprova pauta, caso e vídeo e cuida da collab; a Cindy e a equipe dela postam nos canais dela; o Vitor decide marca e verba.")}
+from public.contas c where c.id = s.conta_id and c.slug = 'viziom' and s.slug = 'marketing';
 `;
 fs.writeFileSync(path.join(RAIZ, "supabase", "migrations", NOME_MIG), sql);
 
 // volta: regrava a v2 exatamente como foi gravada (é upsert: devolve os campos, as rotinas desligadas e as ligações) e a frase antiga da sala
 const v2 = fs.readFileSync(path.join(RAIZ, "supabase", "migrations", V2), "utf8");
 fs.writeFileSync(path.join(RAIZ, "supabase", "rollback", NOME_MIG),
-  `-- Volta da v3: regrava a v2 (${V2}) e a frase antiga da sala Comercial.
+  `-- Volta da v3: tira os funcionários novos da v3, devolve as frases das salas Comercial e Marketing e regrava a v2 (${V2}).
 ` +
-  `update public.salas s set humano = 'Fechar com a ótica.' from public.contas c where c.id = s.conta_id and c.slug = 'viziom' and s.slug = 'comercial';
+  `delete from public.ligacoes where conta_id = ${VZ} and (de_id in (select id from public.funcionarios_ia where conta_id = ${VZ} and slug in (${NOVOS_V3.map(q).join(", ")}))
+  or para_id in (select id from public.funcionarios_ia where conta_id = ${VZ} and slug in (${NOVOS_V3.map(q).join(", ")})));
+delete from public.rotinas where conta_id = ${VZ} and funcionario_id in (select id from public.funcionarios_ia where conta_id = ${VZ} and slug in (${NOVOS_V3.map(q).join(", ")}));
+delete from public.funcionarios_ia where conta_id = ${VZ} and slug in (${NOVOS_V3.map(q).join(", ")});
+update public.salas s set humano = 'Fechar com a ótica.' from public.contas c where c.id = s.conta_id and c.slug = 'viziom' and s.slug = 'comercial';
+update public.salas s set humano = 'Aprovar marca, campanha e post.' from public.contas c where c.id = s.conta_id and c.slug = 'viziom' and s.slug = 'marketing';
 
 ` + v2);
 
@@ -357,4 +405,4 @@ ${f.nota}
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "ficha.md"), md);
 }
-console.error(`v2: ${F.length} funcionários (${F.map(f => f.nome).join(", ")}) · ${F.reduce((n, f) => n + f.rotinas.length, 0)} rotinas · ${LIGA.length} ligações`);
+console.error(`v3: ${F.length} funcionários (${F.map(f => f.nome).join(", ")}) · ${F.reduce((n, f) => n + f.rotinas.length, 0)} rotinas · ${LIGA.length} ligações`);

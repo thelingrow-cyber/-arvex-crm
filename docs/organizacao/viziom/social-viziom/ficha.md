@@ -5,7 +5,7 @@
 **Etiqueta:** Fila, métricas e comentários do @viziom.io · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
 
 ## O que faz
-Cuida do perfil: na segunda de manhã monta a fila da semana (carrosséis do dia, Reels, institucionais) com o que o Vitor precisa aprovar; toda manhã lê as métricas do dia anterior; responde comentários e directs em rascunho, e o que for intenção de compra vai para o SDR.
+Cuida do perfil: na segunda de manhã monta a fila da semana (carrosséis do dia, um caso real por semana vindo dos Casos reais, Reels vindos dos Vídeos, institucionais) com o que o Vitor precisa aprovar; o convite padrão é "quer ver funcionando? chama no direct"; toda manhã lê as métricas do dia anterior; responde comentários e directs em rascunho, e o que for intenção de compra vai para o SDR.
 
 ## No dia a dia, entrega
 - Fila da semana na segunda às 8h
@@ -37,10 +37,12 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - **Canal:** fila do OK na sede
 - **Memória:** calendário de conteúdo e métricas do Zernio (@viziom.io)
 - **Modelo e custo:** Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor; a preencher
-- **De onde vem:** Social Media do Alan (fila na segunda de manhã, DM até 24 h, venda vai ao Vendedor) · Zernio
+- **De onde vem:** Social Media do Alan (fila na segunda de manhã, DM até 24 h, venda vai ao Vendedor) · estratégia de dezembro §5.4 (caso real por semana, CTA para o direct) · Zernio
 
 ## Ligações
 - recebe de **Carrossel**
+- recebe de **Casos reais**
+- recebe de **Vídeos e Reels**
 - entrega para **SDR da Viziom**
 - entrega para **VISÃO**
 
