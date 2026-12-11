@@ -5,7 +5,7 @@
 **Etiqueta:** Anúncios pagos, sempre pausados · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
 
 ## O que faz
-Só começa com os pré-requisitos do plano de dezembro: site novo no ar, demonstração gravada e o SDR respondendo no mesmo dia. O primeiro teste é pequeno, com a verba que o Vitor definir: reconhecimento 40%, conversa no WhatsApp do SDR 40% e remarketing 20%. Depois acompanha os anúncios: calcula o retorno líquido (desconta impostos, taxas e custo), avisa quando o anúncio cansa e prepara o pacote de subida sempre PAUSADO, dentro do teto diário que o Vitor assinou. Os criativos vêm dos Vídeos (a demonstração gravada) e do Carrossel; a prova, dos Casos reais. Quem clica cai no WhatsApp do SDR.
+Só começa com os pré-requisitos do plano de dezembro: site novo no ar, demonstração gravada e o SDR respondendo no mesmo dia. O primeiro teste é pequeno, com a verba que o Vitor definir: reconhecimento 40%, conversa no WhatsApp do SDR 40% e remarketing 20%. Depois acompanha os anúncios: calcula o retorno líquido (desconta impostos, taxas e custo), avisa quando o anúncio cansa e prepara o pacote de subida sempre PAUSADO, dentro do teto diário que o Vitor assinou. Os criativos vêm do Designer e dos Vídeos, o texto do Redator, a prova dos Casos reais e a página das Páginas e site; a leitura é conferida pelo Analista. Quem clica cai no WhatsApp do SDR.
 
 ## No dia a dia, entrega
 - Leitura diária: custo por conversa, custo por demonstração, retorno líquido por anúncio
@@ -38,10 +38,14 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - **De onde vem:** Gestor de Tráfego do Alan · SAASOPTICO/docs/plano-dezembro-2026.md, etapa 4 (a partir de 21/12, 40/40/20) · base: squads/marketing (media-buyer)
 
 ## Ligações
+- recebe de **Chefe de marketing**
+- recebe de **Redator**
+- recebe de **Designer**
 - recebe de **Vídeos e Reels**
 - entrega para **Carrossel**
 - entrega para **SDR da Viziom**
 - entrega para **VISÃO**
+- recebe parecer de **Analista de métricas**
 
 ## Como sabemos que foi bem
 Custo por demonstração marcada · retorno líquido por real investido · fadiga avisada antes de o custo subir 30%.

@@ -48,9 +48,14 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - recebe de **Carrossel**
 - recebe de **Social media da Viziom**
 - recebe de **Gestor de tráfego da Viziom**
-- recebe de **Casos reais**
-- recebe de **Aulas e eventos**
+- recebe de **Chefe de marketing**
+- recebe de **Redator**
+- recebe de **Designer**
 - recebe de **Vídeos e Reels**
+- recebe de **Analista de métricas**
+- recebe de **Referências e pautas**
+- recebe de **Páginas e site**
+- recebe de **Casos reais**
 - recebe de **Produto**
 
 ## Como sabemos que foi bem

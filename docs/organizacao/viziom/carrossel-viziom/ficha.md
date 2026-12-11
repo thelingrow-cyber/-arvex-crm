@@ -41,6 +41,8 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 ## Ligações
 - recebe de **Gestor de tráfego da Viziom**
 - recebe de **Codex**
+- recebe de **Chefe de marketing**
+- recebe de **Referências e pautas**
 - entrega para **Social media da Viziom**
 - entrega para **VISÃO**
 

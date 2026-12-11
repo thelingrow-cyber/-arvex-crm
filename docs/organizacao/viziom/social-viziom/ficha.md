@@ -5,17 +5,15 @@
 **Etiqueta:** Fila, métricas e comentários do @viziom.io · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
 
 ## O que faz
-Cuida do perfil: na segunda de manhã monta a fila da semana (carrosséis do dia, um caso real por semana vindo dos Casos reais, Reels vindos dos Vídeos, institucionais) com o que o Vitor precisa aprovar; o convite padrão é "quer ver funcionando? chama no direct"; toda manhã lê as métricas do dia anterior; responde comentários e directs em rascunho, e o que for intenção de compra vai para o SDR.
+Cuida do perfil: na segunda de manhã monta a fila da semana (carrosséis do dia, um caso real por semana vindo dos Casos reais, Reels dos Vídeos, stories do Designer, institucionais) com o que o Vitor precisa aprovar; o convite padrão é "quer ver funcionando? chama no direct"; responde comentários e directs em rascunho, e o que for intenção de compra vai para o SDR.
 
 ## No dia a dia, entrega
 - Fila da semana na segunda às 8h
-- Leitura das métricas às 8h30: o que funcionou e por quê, em 3 linhas
 - Rascunhos de resposta a comentários e directs (até 24 h)
 - Direct com intenção de compra passado ao SDR
 
 ## Pedidos que você pode fazer
 - "O que vai ao ar esta semana?"
-- "Como foram os posts de ontem?"
 - "Responde esses comentários."
 - "Quem pediu preço no direct?"
 
@@ -28,7 +26,6 @@ Cuida do perfil: na segunda de manhã monta a fila da semana (carrosséis do dia
 
 ## Gatilho e rotina
 - **fila da semana**: segunda às 8h
-- **métricas de ontem**: todo dia às 8h30
 - **comentários e directs**: todo dia às 12h e às 18h
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
@@ -41,8 +38,10 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 
 ## Ligações
 - recebe de **Carrossel**
-- recebe de **Casos reais**
+- recebe de **Chefe de marketing**
+- recebe de **Designer**
 - recebe de **Vídeos e Reels**
+- recebe de **Casos reais**
 - entrega para **SDR da Viziom**
 - entrega para **VISÃO**
 
@@ -54,4 +53,4 @@ Comentários e directs respondidos em menos de 24 h (meta 100%) · conversas no 
 - Modelos de resposta aprovados.
 
 ## Status
-v2: a produção do carrossel saiu daqui e virou o funcionário Carrossel.
+v2: a produção do carrossel saiu daqui e virou o funcionário Carrossel. v3: as métricas foram para o Analista.

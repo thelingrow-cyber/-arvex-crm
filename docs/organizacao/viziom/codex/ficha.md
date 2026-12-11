@@ -32,6 +32,7 @@ Sem rotina: é chamado quando precisa.
 - **De onde vem:** contrato agentes.md §1–2 · SAASOPTICO/docs/operacao/onboarding/CODEX.md
 
 ## Ligações
+- recebe de **Páginas e site**
 - recebe de **Produto**
 - entrega para **Carrossel**
 - recebe parecer de **Produto**
