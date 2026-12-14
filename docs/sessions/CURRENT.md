@@ -10,6 +10,9 @@
 - **Desligar na hora:** `update atend_conexoes set ia_ativa = false where instancia = 'arvex-agente-sdr'`.
 - Não testado com o número de verdade: envio, recebimento, áudio.
 - **Cards arquivados (pedido do Vitor, 14/12):** os 854 leads saíram do quadro da Sede (`leads.arquivado_em`, migration `20270210000100`, main `e9fb49f`). Nada apagado; CRM antigo e Relatório mostram tudo. Card volta sozinho com mensagem nova, ou no botão "Voltar para o quadro". Desfazer tudo: `update leads set arquivado_em = null, arquivado_por = null where arquivado_por = 'lote 14/12/2026 (pedido do Vitor)'`. Ficaram 21 conversas de números sem card.
+- Retorno marcado de lead arquivado volta ao quadro na data (`20270211000100`, gravada).
+- **Follow-up (decidir cadência com o Vitor antes de construir):** medido no histórico, com 666 toques feitos à mão. Quem já conversou e recebe o 1º toque em 4–24 h responde 54%, depois disso 31–39%; 2º e 3º toques ~22%; do 4º em diante ~10%. Quem nunca respondeu: 23% / 8% / 13% / 6%. 10–12 h responde 43%, demais faixas 17–30%. 87 de 171 conversas sem venda em que a última fala foi nossa ficaram sem nenhum toque. Venda: mediana 3,5 dias, 41 de 44 em até 14.
+- **Coach de call:** plugin (`docs/plugin-meet-transcriber`) → `ingest-meeting` → `analyze-meeting` já existe; falta ligar a call ao lead, mostrar na Sede e provar a separação de quem fala numa call real. 10 calls analisadas, a última em 07/08, nenhuma da Thalita.
 
 ## Comercial da Cindy na Sede, publicado (14/12/2026, tarde, Claude Code, Orion → Dex/Dara/Gage)
 
