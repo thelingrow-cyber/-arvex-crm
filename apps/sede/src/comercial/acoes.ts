@@ -31,6 +31,11 @@ const demo: typeof acoesReais = {
   lerTranscricao: async id => salaDemo().transcricao(id),
   resultadoCall: async (id, resultado) => salaDemo().mudarCall(id, { resultado }),
   ligarCall: async (id, l) => salaDemo().mudarCall(id, { lead_id: l.id, cliente_nome: l.nome }),
+  souEu: async () => true,
+  lerConversaCoach: async id => salaDemo().conversaCoach(id),
+  perguntarCoach: async (id, p) => { await new Promise(r => setTimeout(r, 900)); return salaDemo().perguntarCoach(id, p); },
+  lerFichaCoach: async () => salaDemo().fichaCoach(),
+  corrigirFichaCoach: async t => salaDemo().corrigirFicha(t),
   analisarCall: async id => salaDemo().mudarCall(id, { status: "done", nota_geral: 5.2 }),
 };
 const acoesReais = {
@@ -38,5 +43,6 @@ const acoesReais = {
   criarLead: real.criarLead, garantirLead: real.garantirLead, lerNotas: real.lerNotas, anotar: real.anotar, registrarVenda: real.registrarVenda,
   resolver: real.resolver, responder: real.responder, conexao: real.conexao, qr: real.qr, desconectar: real.desconectar as () => Promise<unknown>, sincronizar: real.sincronizar, midia: real.midia,
   lerCalls: calls.lerCalls, lerTranscricao: calls.lerTranscricao, resultadoCall: calls.resultadoCall, ligarCall: calls.ligarCall, analisarCall: calls.analisarCall,
+  souEu: calls.souEu, lerConversaCoach: calls.lerConversaCoach, perguntarCoach: calls.perguntarCoach, lerFichaCoach: calls.lerFichaCoach, corrigirFichaCoach: calls.corrigirFichaCoach,
 };
 export const acoes = emDemo ? demo : acoesReais;

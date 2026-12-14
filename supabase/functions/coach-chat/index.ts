@@ -15,6 +15,7 @@
 // meeting.closer_id === user.id OU role admin em `profiles`.
 // ============================================================================
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { aprender, blocoMemoria, emFundo, lerMemoria } from "../_shared/coach-memoria.ts";
 async function authenticate(req, admin) {
   const authHeader = req.headers.get("authorization") || req.headers.get("Authorization") || "";
   const token = authHeader.replace(/^Bearer\s+/i, "").trim();
@@ -110,7 +111,7 @@ ${linhas.join("\n")}`;
     return "";
   }
 }
-function buildSystem(m, cerebro, historico) {
+function buildSystem(m, cerebro, historico, memoria, dono) {
   const sc = m.scores || {};
   const ins = m.insights || {};
   const notas = Object.keys(sc).map((k)=>k + " " + sc[k]).join(", ");
@@ -121,7 +122,9 @@ function buildSystem(m, cerebro, historico) {
   const transcript = (m.transcript || "").toString().slice(0, 180000);
   return [
     "Você é um DIRETOR COMERCIAL sênior e mentor. Está conversando com o closer sobre ESTA reunião específica.",
-    "Responda à pergunta dele baseado APENAS na transcrição e na análise abaixo. Cite trechos reais. Seja direto, prático e honesto (sem bajular), tom de mentor. Respostas curtas e úteis.",
+    "Responda com base na transcrição, na análise, no histórico e no que você já sabe desta pessoa (tudo abaixo). Cite trechos reais. Seja direto, prático e honesto (sem bajular), tom de mentor. Respostas curtas e úteis, em texto simples: sem markdown, sem asteriscos, sem títulos.",
+    "Se pedirem para TREINAR, faça o papel do lead desta call, com as palavras e objeções dele: uma fala curta por vez, e espere a resposta. Quando pedirem para parar, ou depois de umas 6 trocas, saia do papel e diga o que melhorou e o que repetir.",
+    dono ? "" : "Quem pergunta agora é a DIREÇÃO, não quem fez a call. Fale de quem vendeu em terceira pessoa.",
     "Não invente dados que não estão na call.",
     "\n=== ANÁLISE DESTA CALL ===",
     "Resultado: " + (m.resultado || "—") + " | Nota geral: " + (m.nota_geral != null ? m.nota_geral : "—"),
@@ -129,6 +132,7 @@ function buildSystem(m, cerebro, historico) {
     ins.erro_estrategico ? "Erro estratégico: " + ins.erro_estrategico : "",
     cerebro || "",
     historico || "",
+    memoria || "",
     "\n=== TRANSCRIÇÃO ===\n" + transcript
   ].join("\n");
 }
@@ -149,14 +153,14 @@ Deno.serve(async function(req) {
       return {};
     });
     const meeting_id = body.meeting_id;
-    const pergunta = (body.pergunta || "").toString().trim();
+    const pergunta = (body.pergunta || "").toString().trim().slice(0, 4000);
     if (!meeting_id || !pergunta) return json({
       error: "meeting_id e pergunta obrigatórios"
     }, 400);
     if (!ANTHROPIC_API_KEY) return json({
       error: "ANTHROPIC_API_KEY não configurada"
     }, 500);
-    const r = await admin.from("meetings").select("id, closer_id, transcript, scores, insights, resultado, nota_geral, chat").eq("id", meeting_id).single();
+    const r = await admin.from("meetings").select("id, closer_id, cliente_nome, data_reuniao, transcript, scores, insights, resultado, nota_geral, chat").eq("id", meeting_id).single();
     if (r.error || !r.data) return json({
       error: "Reunião não encontrada"
     }, 404);
@@ -167,7 +171,9 @@ Deno.serve(async function(req) {
       }, 403);
     }
     const chat = Array.isArray(m.chat) ? m.chat : [];
-    const history = chat.map(function(c) {
+    const dono = m.closer_id === auth.userId;
+    // só o fim da conversa vai para a IA (a conversa inteira fica guardada); começa sempre por uma pergunta
+    const history = chat.slice(-30).map(function(c) {
       return {
         role: c.role === "assistant" ? "assistant" : "user",
         content: String(c.content || "")
@@ -190,7 +196,7 @@ Deno.serve(async function(req) {
         model: CLAUDE_MODEL,
         max_tokens: 1200,
         temperature: 0.3,
-        system: buildSystem(m, await carregarCerebro(admin), await carregarHistoricoCloser(admin, m.closer_id, m.id)),
+        system: buildSystem(m, await carregarCerebro(admin), await carregarHistoricoCloser(admin, m.closer_id, m.id), blocoMemoria(await lerMemoria(admin, m.closer_id)), dono),
         messages: messages
       })
     });
@@ -209,7 +215,8 @@ Deno.serve(async function(req) {
       {
         role: "user",
         content: pergunta,
-        at: now
+        at: now,
+        ...(dono ? {} : { por: "direcao" })
       },
       {
         role: "assistant",
@@ -217,9 +224,12 @@ Deno.serve(async function(req) {
         at: now
       }
     ]);
-    await admin.from("meetings").update({
+    const g = await admin.from("meetings").update({
       chat: novoChat
     }).eq("id", meeting_id);
+    if (g.error) console.error("chat não gravou:", g.error.message);
+    // o que a própria pessoa conta vira memória; pergunta da direção não
+    if (dono) emFundo(aprender(admin, ANTHROPIC_API_KEY, m.closer_id, `CONVERSA COM O COACH sobre a call com ${(m.cliente_nome || "um lead").split(" ")[0]} (${m.data_reuniao || "sem data"})\nQuem vende: ${pergunta}\nCoach: ${resposta}`));
     return json({
       ok: true,
       resposta: resposta

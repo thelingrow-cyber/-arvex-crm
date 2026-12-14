@@ -362,6 +362,28 @@ test("calls (demo): análise, medidas contadas, mensagem cai na conversa, result
   await painel.getByRole("button", { name: "Abrir na conversa" }).click();
   await expect(page.getByLabel("Mensagem para o lead")).toHaveValue(/Fiquei pensando no que você falou/);
 });
+test("calls (demo): conversa com o coach fica salva na call; ficha do que ele sabe abre e se corrige", async ({ page }) => {
+  await page.goto(CINDY + "/sala/comercial/calls/c-regina");
+  const painel = page.getByRole("complementary", { name: "Análise da call" }), coach = painel.getByRole("region", { name: "Conversa com o coach" });
+  await expect(painel).toContainText("Onde foi bem");
+  await painel.getByRole("button", { name: "Conversar com o coach" }).click();
+  await expect(coach.getByLabel("Mensagem para o coach")).toBeFocused();
+  await coach.getByRole("button", { name: "Onde a call virou?" }).click();
+  await expect(coach).toContainText("Coach pensando");
+  await expect(coach.locator(".bal.lead")).toContainText("quanto isso te custa por mês?");
+  await coach.getByLabel("Mensagem para o coach").fill("E o marido dela?"); await page.keyboard.press("Enter");
+  await expect(coach.locator(".digit")).toHaveCount(1); await expect(coach.locator(".digit")).toHaveCount(0);
+  await expect(coach.locator(".bal")).toHaveCount(4);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await page.evaluate(() => { location.hash = location.hash.replace("/c-regina", ""); });
+  await page.getByRole("button", { name: /O que o coach sabe de você/ }).click();
+  await page.getByRole("button", { name: "Corrigir" }).click();
+  await page.getByLabel("O que o coach sabe de você").fill("Vai bem:\n- Faz a conta da base");
+  await page.getByRole("button", { name: "Salvar" }).click();
+  await expect(page.locator(".ficha-coach")).toContainText("Faz a conta da base");
+  await page.locator(".mod-lista .crow", { hasText: "Regina Souza" }).click();
+  await expect(coach.locator(".bal")).toHaveCount(4);   // saiu e voltou: a conversa continua lá
+});
 test("calls (demo): call sem lead é ligada a um; a ficha do lead mostra a call; link direto abre", async ({ page }) => {
   await page.goto(CINDY + "/sala/comercial/calls/c-solta");
   const painel = page.getByRole("complementary", { name: "Análise da call" });

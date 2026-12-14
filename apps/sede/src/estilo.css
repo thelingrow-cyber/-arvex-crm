@@ -243,5 +243,9 @@ body[data-modo="pagina"] { overflow: auto; font-size: 15px; }
 .transc { display: grid; gap: 12px; margin-top: 12px; } .transc p { max-width: 68ch; line-height: 1.5; overflow-wrap: anywhere; } .transc b { font-weight: 500; }
 .instalar { margin-bottom: 12px; line-height: 1.5; } .instalar p { margin: 0; } .instalar ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--tx2); }
 .instalar b { font-weight: 500; color: var(--tx); } .instalar code { font: 400 12px var(--mono); color: var(--tx); user-select: all; } .instalar .bt { display: inline-flex; }
+.coach { display: grid; gap: 12px; padding: 16px; border-radius: 10px; background: var(--s2); } .coach p { margin: 0; } .coach-m { display: grid; gap: 10px; } .coach-m:empty { display: none; } .coach .composer textarea { field-sizing: content; }
+.miudo { font-size: var(--f12); } .ficha-coach { gap: 10px; margin-bottom: 10px; } .ficha-coach p { margin: 0; white-space: pre-wrap; line-height: 1.5; color: var(--tx2); } .ficha-coach .btns { align-items: center; }
+.ficha-coach .abre { all: unset; display: flex; justify-content: space-between; gap: 10px; cursor: pointer; font-size: var(--f13); } .ficha-coach .abre:focus-visible { outline: 2px solid var(--live); outline-offset: 4px; border-radius: 4px; }
+.ficha-coach textarea { width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: rgba(255,255,255,.05); color: var(--tx); font: inherit; line-height: 1.5; resize: vertical; }
 @media (min-width: 901px) { .calls .volta { display: none; } }
 @media (max-width: 900px) { .salamod.calls.aberta .mod-lista, .calls .fecha { display: none; } .salamod.calls.aberta .mod-painel { margin: 0; max-height: none; } .calls .volta { display: grid; } }

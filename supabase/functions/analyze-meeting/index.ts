@@ -21,6 +21,7 @@
 //   SUPABASE_ANON_KEY            (injetado automaticamente)
 // ============================================================================
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { aprender, blocoMemoria, emFundo, lerMemoria } from "../_shared/coach-memoria.ts";
 const CLAUDE_MODEL = "claude-sonnet-4-6"; // qualidade p/ análise; trocar p/ claude-haiku-4-5 se quiser mais barato
 const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
 const DIMENSOES = [
@@ -375,7 +376,7 @@ Deno.serve(async (req)=>{
     }, 400);
     if (!ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY não configurada");
     // lê a reunião ANTES de mexer em qualquer status — precisa do closer_id p/ checar posse
-    const { data: meetingRow, error: mErr0 } = await admin.from("meetings").select("id, closer_id, transcript").eq("id", meeting_id).single();
+    const { data: meetingRow, error: mErr0 } = await admin.from("meetings").select("id, closer_id, transcript, cliente_nome, data_reuniao, resultado").eq("id", meeting_id).single();
     if (mErr0 || !meetingRow) return json({
       error: "Reunião não encontrada"
     }, 404);
@@ -394,6 +395,7 @@ Deno.serve(async (req)=>{
     if (!transcript) throw new Error("Transcrição vazia");
     const cerebro = await carregarCerebro(admin);
     const historico = await carregarHistoricoCloser(admin, meetingRow.closer_id, meeting_id);
+    const memoria = blocoMemoria(await lerMemoria(admin, meetingRow.closer_id));
     // 4. chama Claude (temp 0, tool use força JSON)
     const resp = await fetch(ANTHROPIC_URL, {
       method: "POST",
@@ -406,7 +408,7 @@ Deno.serve(async (req)=>{
         model: CLAUDE_MODEL,
         max_tokens: 3000,
         temperature: 0,
-        system: SYSTEM + cerebro + historico,
+        system: SYSTEM + cerebro + historico + memoria,
         tools: [
           TOOL
         ],
@@ -455,6 +457,13 @@ Deno.serve(async (req)=>{
       analyzed_at: new Date().toISOString()
     }).eq("id", meeting_id);
     if (upErr) throw new Error(`Falha ao gravar: ${upErr.message}`);
+    // o coach guarda o que esta call ensinou sobre quem vendeu (vale para a próxima análise e para a conversa)
+    emFundo(aprender(admin, ANTHROPIC_API_KEY, meetingRow.closer_id, [
+      `ANÁLISE DE UMA CALL: ${meetingRow.data_reuniao ?? "sem data"}, lead ${(meetingRow.cliente_nome ?? "sem nome").split(" ")[0]}, resultado ${meetingRow.resultado ?? "aberto"}, nota ${nota_geral}`,
+      `Notas: ${DIMENSOES.map((d)=>`${d} ${scores[d]}`).join(", ")}`,
+      `Funcionou: ${insights.acertos.join(" | ")}`, `Atrapalhou: ${insights.erros.join(" | ")}`,
+      `Erro de condução: ${insights.erro_estrategico}`, `Missão dada para a próxima: ${insights.missao}`
+    ].join("\n")));
     return json({
       ok: true,
       meeting_id,

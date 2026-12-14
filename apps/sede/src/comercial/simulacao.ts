@@ -1,6 +1,6 @@
 // Só no modo demonstração (?demo=1): a sala Comercial "viva" com dados fictícios — o Agente SDR conversa (com "digitando…"),
 // leads novos chegam, a IA e a pipeline automática movem cards. Na produção nada disto roda: a sala mostra o que o banco tem.
-import type { Call } from "./callsDados";
+import type { Call, Fala } from "./callsDados";
 import { avulso, indexar, separar, type DadosComercial, type EdicaoLead, type LeadV, type Mov, type Msg, type Nota } from "./dados";
 import { chaveTel, lerEstadoIa, mesmoTel } from "./regras";
 
@@ -67,7 +67,7 @@ const TRANSCRICAO = `(Quem vende nesta call: Thalita. Lead: Regina Souza. Transc
 [00:03:20] Regina: Gostei, mas preciso falar com o meu marido antes de decidir.`;
 function callsDemo(): Call[] {
   const x = (cid: string, lead: string | null, nome: string | null, dias: number, n: number | null, e: Partial<Call> = {}): Call => ({
-    id: cid, lead_id: lead, cliente_nome: nome, closer_nome: "Thalita", data_reuniao: new Date(Date.now() - dias * 86_400_000).toISOString().slice(0, 10), created_at: min(dias * 1440), resultado: "aberto",
+    id: cid, closer_id: "thalita", lead_id: lead, cliente_nome: nome, closer_nome: "Thalita", data_reuniao: new Date(Date.now() - dias * 86_400_000).toISOString().slice(0, 10), created_at: min(dias * 1440), resultado: "aberto",
     status: n === null ? "pending" : "done", nota_geral: n, notas: null,
     scores: n === null ? null : { rapport: n + 1.5, diagnostico: n - 1.2, escuta: n, transicao: n - 2, valor: n, objecoes: n - 0.5, controle: n + 0.5, fechamento: n - 0.8 },
     insights: n === null ? null : {
@@ -96,6 +96,15 @@ export class SalaDemo {
   lerCalls(): Call[] { return this.calls.map(c => ({ ...c })); }
   transcricao(cid: string) { return cid === "c-regina" ? TRANSCRICAO : "Texto antigo, sem marcação de quem falou."; }
   mudarCall(cid: string, m: Partial<Call>) { const c = this.calls.find(x => x.id === cid); if (c) Object.assign(c, m); }
+  private coach = new Map<string, Fala[]>();
+  private ficha = { texto: "Vai bem:\n- Cria conexão rápido com a dona da ótica\n\nAinda trava:\n- Mostra o programa cedo, logo depois do primeiro problema\n\nCombinado para treinar:\n- Perguntar o custo de não mudar antes de abrir a tela", em: min(60), minha: true };
+  conversaCoach(cid: string): Fala[] { return [...(this.coach.get(cid) ?? [])]; }
+  perguntarCoach(cid: string, p: string) {
+    const r = "A call virou quando você abriu o programa com um minuto de conversa. A Regina tinha acabado de dizer que a equipe só vende a lente mais barata. Ali cabia uma pergunta: quanto isso te custa por mês?", at = new Date().toISOString();
+    this.coach.set(cid, [...this.conversaCoach(cid), { role: "user", content: p, at }, { role: "assistant", content: r, at }]); return r;
+  }
+  fichaCoach() { return { ...this.ficha }; }
+  corrigirFicha(texto: string) { this.ficha.texto = texto; }
   dados(): DadosComercial {
     const porTel = indexar(this.d.msgs), deLead = new Set(this.d.leads.map(l => chaveTel(l.tel)));
     return { ...separar(this.d.leads.map(l => ({ ...l })), porTel), movs: [...this.d.movs], msgs: [...this.d.msgs], porTel, avulsos: [...porTel].filter(([k]) => !deLead.has(k)).map(([k, ms]) => avulso(k, ms)),

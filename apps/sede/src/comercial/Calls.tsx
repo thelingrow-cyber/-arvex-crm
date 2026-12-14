@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { acoes } from "./acoes";
 import type { ComercialCtx } from "./AoVivo";
 import type { Call } from "./callsDados";
+import { ConversaCoach, FichaCoach } from "./Coach";
 import { DIMENSOES, evolucao, falas, medir, minSeg, NOME_RESULTADO, nota, travou, type Resultado } from "./callsRegras";
 import { NOME_ETAPA } from "./dados";
 
@@ -39,6 +40,7 @@ export default function Calls({ c, conta }: { c: ComercialCtx; conta: string }) 
         {(ajuda || !daqui.length) && <Instalar vazio={!daqui.length} />}
         {missao && <div className="tile missao"><span className="t3">Treinar na próxima call</span><p>{missao.insights!.missao}</p></div>}
         {ev.n > 0 && <p className="t2 evol">Nota média {ev.n === 1 ? "da última call" : `das últimas ${ev.n} calls`}: <b>{nota(ev.media)}</b>{ev.antes !== null && <> (antes, {nota(ev.antes)})</>}.{ev.pior && <> Ponto mais baixo: <b>{ev.pior.nome.toLowerCase()}</b>, {nota(ev.pior.media)}.</>}</p>}
+        <FichaCoach closerId={quem ? daqui.find(x => x.closer_nome === quem && x.closer_id)?.closer_id ?? "" : null} nome={quem || null} avisar={c.avisar} />
         {c.diretor && gente.length > 1 && <div style={{ marginBottom: 10 }}><select className="busca-mod" style={{ maxWidth: 220 }} value={quem} onChange={e => setQuem(e.target.value)} aria-label="Quem fez a call"><option value="">Todos</option>{gente.map(g => <option key={g}>{g}</option>)}</select></div>}
         {lista.length > 0 && <div className="tile" style={{ padding: 0, gap: 0 }}>{lista.map(x => (
           <button key={x.id} className={`srow crow ${x.id === sel ? "sel-row" : ""}`} aria-current={x.id === sel || undefined} onClick={() => abrir(x.id)}>
@@ -99,16 +101,18 @@ function Detalhe({ c, x, ler }: { c: ComercialCtx; x: Call; ler: () => Promise<v
           {msg && <div className="prox"><h4>Mensagem para mandar hoje</h4><p>{msg}</p><div className="btns">
             {lead?.tel && <button className="bt br" onClick={() => { const b = baseRota(); c.rascunhar(lead.id, msg); location.hash = b + "/sala/comercial/conversas"; }}>Abrir na conversa</button>}
             <button className="bt" onClick={() => navigator.clipboard.writeText(msg).then(() => c.avisar("Copiado."), () => setErro("O navegador não deixou copiar."))}>Copiar</button></div></div>}
-          {a.resumo_diretor && <div><h4>O que decidiu esta call</h4><p>{a.resumo_diretor}</p></div>}
+          {a.resumo_diretor && <div><h4>O que decidiu esta call</h4><p>{a.resumo_diretor}</p><button className="bt" style={{ marginTop: 10 }} onClick={() => { const k = document.getElementById("coach"); k?.querySelector(".composer")?.scrollIntoView({ block: "center" }); k?.querySelector("textarea")?.focus({ preventScroll: true }); }}>Conversar com o coach</button></div>}
+          <Lista t="Onde foi bem" xs={a.acertos} />
           {a.missao && <div><h4>Treinar na próxima</h4><p>{a.missao}</p></div>}
           <Lista t="Perguntas que faltaram" xs={a.faltou} />
           {a.dor_dominante && <div><h4>A dor de verdade</h4><p>{a.dor_dominante}</p></div>}
           {a.objecao?.explicacao && <div><h4>Objeção{a.objecao.tipo === "genuina" ? " real" : a.objecao.tipo === "falsa" ? " de fachada" : ""}</h4><p>{a.objecao.explicacao}</p></div>}
           {a.erro_estrategico && <div><h4>Onde a condução falhou</h4><p>{a.erro_estrategico}</p></div>}
-          <Lista t="O que funcionou" xs={a.acertos} /><Lista t="O que atrapalhou" xs={a.erros} />
+          <Lista t="O que atrapalhou" xs={a.erros} />
         </>}
         {m && <div><h4>Contado na transcrição</h4><dl className="kv"><dt>Quem vende falou</dt><dd>{Math.round(m.minha * 100)}% da conversa</dd><dt>Maior fala seguida</dt><dd>{minSeg(m.monologo)}</dd><dt>Perguntas feitas</dt><dd>{m.perguntas}</dd></dl></div>}
         {x.scores && x.status === "done" && <div><h4>Notas</h4><div className="notas-c">{DIMENSOES.filter(d => typeof x.scores![d.id] === "number").map(d => { const n = Number(x.scores![d.id]); return <div key={d.id}><span className="t2">{d.nome}</span><span className="meter"><i style={{ width: `${n * 10}%`, background: cor(n) }} /></span><span className="mono">{nota(n)}</span></div>; })}</div></div>}
+        {x.status === "done" && <ConversaCoach callId={x.id} closerId={x.closer_id} />}
         {x.notas && <div><h4>Anotações da call</h4><p style={{ whiteSpace: "pre-wrap" }}>{x.notas}</p></div>}
         {txt && <div><button className="bt" aria-expanded={ver} onClick={() => setVer(!ver)}>{ver ? "Esconder a transcrição" : "Ler a transcrição"}</button>
           {ver && <div className="transc">{fs.length ? fs.map((f, i) => <p key={i}><b style={{ color: f.vende ? "var(--brass)" : "var(--live)" }}>{f.nome}</b> <small className="mono t3">{Math.floor(f.t / 60)}:{String(f.t % 60).padStart(2, "0")}</small><br />{f.texto}</p>) : <p style={{ whiteSpace: "pre-wrap" }}>{txt}</p>}</div>}</div>}

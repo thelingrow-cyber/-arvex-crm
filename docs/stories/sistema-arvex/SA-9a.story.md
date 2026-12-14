@@ -62,6 +62,9 @@ Pedido do Vitor: melhorar o coach de call e criar o plugin para a SDR.
 - [x] Sede → Calls: lista, análise, medidas contadas, mensagem pronta que cai na conversa, resultado, ligar a um lead, analisar de novo; a ficha do lead mostra as calls.
 - [x] O card vai para "Call feita" quando a call chega (`call_move_card`).
 - [ ] Call real no Meet conferida pelo Vitor.
+- [x] Conversa com o coach em cada call, salva na call, com treino em que ele faz o papel do lead (`Coach.tsx`, função `coach-chat`).
+- [x] Tabela `coach_memoria` gravada na produção: a própria pessoa lê e corrige, a direção só lê.
+- [ ] Publicar `coach-chat` e `analyze-meeting` com a memória (código e testes prontos; até lá, o coach lembra das últimas 12 análises, mas não do que foi dito no chat).
 
 Arquivos: `docs/plugin-meet-transcriber/*` · `apps/sede/src/comercial/{Calls.tsx,callsDados.ts,callsRegras.ts}` · `apps/sede/testes/calls.test.ts` · `apps/sede/public/plugin/` · `supabase/{migrations,rollback}/20270212000100_call_move_card.sql`.
 Conferido: 8 testes do núcleo, 5 do plano B, 9 cenários com a extensão de verdade num Meet simulado, 46 de regra e 52 de tela na Sede; análise de produção com call fictícia (43 s, linha apagada); permissões da SDR ensaiadas e desfeitas (vê só as próprias calls, não grava em nome de outro).
