@@ -30,7 +30,7 @@ export default defineConfig({
         ],
       },
       // versão nova entra na hora (sem esperar fechar todas as abas); o main.tsx recarrega a página quando ela assume
-      workbox: { navigateFallback: "/sede/index.html", navigateFallbackAllowlist: [/^\/sede\//], skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true },
+      workbox: { navigateFallback: "/sede/index.html", navigateFallbackAllowlist: [/^\/sede\//], navigateFallbackDenylist: [/^\/sede\/plugin\//], skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true },
     }),
   ],
 });

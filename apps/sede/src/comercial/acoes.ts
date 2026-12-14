@@ -1,5 +1,6 @@
 // Tudo o que a equipe FAZ na sala Comercial passa por aqui: no banco (produção) ou na simulação (?demo=1), com a mesma assinatura.
 import { emDemo } from "../dados/fonte";
+import * as calls from "./callsDados";
 import * as real from "./dados";
 import { salaDemo } from "./simulacao";
 
@@ -26,10 +27,16 @@ const demo: typeof acoesReais = {
   desconectar: async () => { conectadoDemo = false; },
   sincronizar: async () => 0,
   midia: async () => AUDIO_DEMO,
+  lerCalls: async () => salaDemo().lerCalls(),
+  lerTranscricao: async id => salaDemo().transcricao(id),
+  resultadoCall: async (id, resultado) => salaDemo().mudarCall(id, { resultado }),
+  ligarCall: async (id, l) => salaDemo().mudarCall(id, { lead_id: l.id, cliente_nome: l.nome }),
+  analisarCall: async id => salaDemo().mudarCall(id, { status: "done", nota_geral: 5.2 }),
 };
 const acoesReais = {
   moverLead: real.moverLead, reordenar: real.reordenar, editarLead: real.editarLead, assumirLead: real.assumirLead, devolverLead: real.devolverLead, arquivarLead: real.arquivarLead,
   criarLead: real.criarLead, garantirLead: real.garantirLead, lerNotas: real.lerNotas, anotar: real.anotar, registrarVenda: real.registrarVenda,
   resolver: real.resolver, responder: real.responder, conexao: real.conexao, qr: real.qr, desconectar: real.desconectar as () => Promise<unknown>, sincronizar: real.sincronizar, midia: real.midia,
+  lerCalls: calls.lerCalls, lerTranscricao: calls.lerTranscricao, resultadoCall: calls.resultadoCall, ligarCall: calls.ligarCall, analisarCall: calls.analisarCall,
 };
 export const acoes = emDemo ? demo : acoesReais;

@@ -1,5 +1,6 @@
 // Só no modo demonstração (?demo=1): a sala Comercial "viva" com dados fictícios — o Agente SDR conversa (com "digitando…"),
 // leads novos chegam, a IA e a pipeline automática movem cards. Na produção nada disto roda: a sala mostra o que o banco tem.
+import type { Call } from "./callsDados";
 import { avulso, indexar, separar, type DadosComercial, type EdicaoLead, type LeadV, type Mov, type Msg, type Nota } from "./dados";
 import { chaveTel, lerEstadoIa, mesmoTel } from "./regras";
 
@@ -57,6 +58,28 @@ function base(): Base & { roteiro: Record<string, { linhas: Linha[]; i: number }
   return { leads, movs, msgs, roteiro };
 }
 
+const TRANSCRICAO = `(Quem vende nesta call: Thalita. Lead: Regina Souza. Transcrito da legenda automática do Meet.)
+[00:00:04] Thalita: Oi, Regina! Tudo bem? Me conta da sua ótica: quanto tempo de loja?
+[00:00:15] Regina: Tudo bem. São nove anos, e esse ano foi o mais difícil. Entra gente, mas sai sem comprar.
+[00:00:40] Thalita: Entendi. E qual o ticket médio hoje?
+[00:00:46] Regina: Uns trezentos e cinquenta. Minha equipe só vende a lente mais barata.
+[00:01:05] Thalita: Então deixa eu te mostrar como funciona o programa. São quatro meses, com encontros toda semana, material para a equipe e acompanhamento.
+[00:03:20] Regina: Gostei, mas preciso falar com o meu marido antes de decidir.`;
+function callsDemo(): Call[] {
+  const x = (cid: string, lead: string | null, nome: string | null, dias: number, n: number | null, e: Partial<Call> = {}): Call => ({
+    id: cid, lead_id: lead, cliente_nome: nome, closer_nome: "Thalita", data_reuniao: new Date(Date.now() - dias * 86_400_000).toISOString().slice(0, 10), created_at: min(dias * 1440), resultado: "aberto",
+    status: n === null ? "pending" : "done", nota_geral: n, notas: null,
+    scores: n === null ? null : { rapport: n + 1.5, diagnostico: n - 1.2, escuta: n, transicao: n - 2, valor: n, objecoes: n - 0.5, controle: n + 0.5, fechamento: n - 0.8 },
+    insights: n === null ? null : {
+      resumo_diretor: "Você criou conexão rápido, mas mostrou o programa um minuto depois de ouvir o primeiro problema. Ela ainda não tinha sentido quanto custa continuar assim.",
+      dor_dominante: "A equipe não sabe vender lente de valor, e ela carrega a loja sozinha.", objecao: { tipo: "genuina", explicacao: "O marido decide junto, e isso só apareceu no fim." },
+      erro_estrategico: "Apresentou antes de perguntar quem mais decide.", missao: "Antes de abrir a tela, pergunte o que acontece com a loja se nada mudar em 12 meses.", pior_dimensao: "transicao",
+      proxima_acao_lead: "Oi, Regina! Fiquei pensando no que você falou, de a equipe só vender a lente mais barata. Quer que eu explique o programa para você e o seu marido juntos, amanhã às 19h?",
+      acertos: ["Abriu a conversa pela história da loja"], erros: ["Falou mais de 2 minutos seguidos sobre a entrega"], faltou: ["Além de você, quem mais participa dessa decisão?", "Quanto a loja faturou no mês passado?"], sugestoes: [],
+    }, ...e });
+  return [x("c-nova", "l-teresa", "Teresa Rocha", 0, null), x("c-regina", "l-regina", "Regina Souza", 1, 5.4, { notas: "Marido cuida do financeiro." }), x("c-solta", null, null, 3, 4.6), x("c-helena", "l-helena", "Helena Reis", 8, 7.2, { resultado: "ganhou" })];
+}
+
 export class SalaDemo {
   d = base();
   digitando = new Set<string>();   // lead_id com o agente "digitando…"
@@ -69,6 +92,10 @@ export class SalaDemo {
 
   private estados = new Map<string, string>();
   private notas = new Map<string, Nota[]>();
+  private calls: Call[] = callsDemo();
+  lerCalls(): Call[] { return this.calls.map(c => ({ ...c })); }
+  transcricao(cid: string) { return cid === "c-regina" ? TRANSCRICAO : "Texto antigo, sem marcação de quem falou."; }
+  mudarCall(cid: string, m: Partial<Call>) { const c = this.calls.find(x => x.id === cid); if (c) Object.assign(c, m); }
   dados(): DadosComercial {
     const porTel = indexar(this.d.msgs), deLead = new Set(this.d.leads.map(l => chaveTel(l.tel)));
     return { ...separar(this.d.leads.map(l => ({ ...l })), porTel), movs: [...this.d.movs], msgs: [...this.d.msgs], porTel, avulsos: [...porTel].filter(([k]) => !deLead.has(k)).map(([k, ms]) => avulso(k, ms)),

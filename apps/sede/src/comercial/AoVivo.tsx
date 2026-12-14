@@ -28,6 +28,8 @@ export interface ComercialCtx { d: DadosComercial; digitando: Set<string>; ler: 
   /** abre o formulário: null = lead novo */
   editar: (l: LeadV | null) => void;
   avisar: (msg: string) => void;
+  /** texto já escrito na conversa de um lead (a pessoa confere e envia) */
+  rascunho: { id: string; texto: string } | null; rascunhar: (leadId: string, texto: string) => void;
   /** a IA está mesmo cuidando deste lead? (agente ligado e conversa não assumida) */
   comIa: (l: LeadV) => boolean }
 
@@ -117,7 +119,7 @@ export default function AoVivo({ c }: { c: ComercialCtx }) {
 const LIM_MSG = 120;
 export function Conversa({ c, lead, msgs, seguindo, modo = "vivo", onVoltar }: { c: ComercialCtx; lead: LeadV; msgs: Msg[]; seguindo: boolean; modo?: "vivo" | "caixa"; onVoltar?: () => void }) {
   const { eu, d } = c;
-  const [txt, setTxt] = useState(""), [msg, setMsg] = useState(""), [ocupado, setOcupado] = useState(false), [tudo, setTudo] = useState(false);
+  const [txt, setTxt] = useState(() => (c.rascunho?.id === lead.id ? c.rascunho.texto : "")), [msg, setMsg] = useState(""), [ocupado, setOcupado] = useState(false), [tudo, setTudo] = useState(false);
   const caixa = useRef<HTMLDivElement>(null), campo = useRef<HTMLTextAreaElement>(null), noFim = useRef(true);
   const digitando = c.digitando.has(lead.id), ia = c.comIa(lead), pediu = !ia && iaPediu(lead, msgs[msgs.length - 1]?.autor);
   const podeDevolver = d.ia.ligada && !lead.semLead && (!d.ia.teste || d.ia.chavesTeste.has(chaveTel(lead.tel)));   // em teste, fora da lista o botão não faria nada
@@ -143,7 +145,7 @@ export function Conversa({ c, lead, msgs, seguindo, modo = "vivo", onVoltar }: {
     noFim.current = true;
     const foiOk = await agir(async () => { if (ia) await comLead(id => acoes.assumirLead(id, eu))(); await acoes.responder(tel, t); },
       ia ? "Enviado. A IA parou de responder este lead; devolva quando quiser." : "Enviado pelo WhatsApp.");
-    if (foiOk) setTxt(""); campo.current?.focus();
+    if (foiOk) { setTxt(""); if (c.rascunho) c.rascunhar(lead.id, ""); } campo.current?.focus();
   };
   const vis = tudo ? msgs : msgs.slice(-LIM_MSG), comMidia = vis.filter(m => m.midia && m.waId).slice(-6);
   const anonimo = (m: Msg) => lead.semLead && m.autor === "lead";

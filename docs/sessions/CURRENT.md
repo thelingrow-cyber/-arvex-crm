@@ -1,5 +1,12 @@
 # Ponto de retomada
 
+## Calls na Sede + plugin ARVEX Call 1.0.0 (14/12/2026, noite, Claude Code, Orion → Dex/Dara/Gage)
+
+- Pedido do Vitor: melhorar o coach de call inteiro e criar o plugin para mandar à SDR. Story `SA-9a`, seção "Calls e plugin".
+- **No ar:** aba Calls na Sede (main `52c0390`), plugin em `/sede/plugin/arvex-call.zip`, passo a passo em Calls → Instalar no Chrome. Gatilho `20270212000100_call_move_card` gravado (volta em `supabase/rollback/`).
+- Captura nova: canal de dados do Meet (`captions_v2`), tela só como plano B. Sem chave dentro do plugin: login da Sede. Testes e como publicar versão: `docs/plugin-meet-transcriber/README.md`.
+- **Falta:** (1) o Vitor testar 5 min numa call real no Meet (a captura só foi provada num Meet simulado); (2) com isso certo, mandar o texto à SDR (só com o OK do Vitor no texto); (3) construir o follow-up com a cadência proposta (abaixo), em teste só no número do Vitor.
+
 ## SDR IA ligada em teste e acesso da SDR liberado (14/12/2026, fim da tarde, Claude Code, Orion → Dara/Dex/Gage)
 
 - Pedido do Vitor: ligar a SDR IA e mandar o acesso para a SDR no grupo.
@@ -12,7 +19,7 @@
 - **Cards arquivados (pedido do Vitor, 14/12):** os 854 leads saíram do quadro da Sede (`leads.arquivado_em`, migration `20270210000100`, main `e9fb49f`). Nada apagado; CRM antigo e Relatório mostram tudo. Card volta sozinho com mensagem nova, ou no botão "Voltar para o quadro". Desfazer tudo: `update leads set arquivado_em = null, arquivado_por = null where arquivado_por = 'lote 14/12/2026 (pedido do Vitor)'`. Ficaram 21 conversas de números sem card.
 - Retorno marcado de lead arquivado volta ao quadro na data (`20270211000100`, gravada).
 - **Follow-up (decidir cadência com o Vitor antes de construir):** medido no histórico, com 666 toques feitos à mão. Quem já conversou e recebe o 1º toque em 4–24 h responde 54%, depois disso 31–39%; 2º e 3º toques ~22%; do 4º em diante ~10%. Quem nunca respondeu: 23% / 8% / 13% / 6%. 10–12 h responde 43%, demais faixas 17–30%. 87 de 171 conversas sem venda em que a última fala foi nossa ficaram sem nenhum toque. Venda: mediana 3,5 dias, 41 de 44 em até 14.
-- **Coach de call:** plugin (`docs/plugin-meet-transcriber`) → `ingest-meeting` → `analyze-meeting` já existe; falta ligar a call ao lead, mostrar na Sede e provar a separação de quem fala numa call real. 10 calls analisadas, a última em 07/08, nenhuma da Thalita.
+- **Coach de call:** feito, ver a seção de cima.
 
 ## Comercial da Cindy na Sede, publicado (14/12/2026, tarde, Claude Code, Orion → Dex/Dara/Gage)
 

@@ -1,20 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "ARVEX Meet Transcriber",
-  "version": "0.1.0",
-  "description": "Captura a transcrição (legendas) do Google Meet e exporta em .txt — sem pagar, sem gravar áudio. Para o Sales Coach do ARVEX.",
-  "permissions": ["storage", "downloads"],
-  "host_permissions": ["https://meet.google.com/*"],
-  "action": {
-    "default_popup": "popup.html",
-    "default_title": "ARVEX Meet Transcriber"
-  },
+  "name": "ARVEX Call",
+  "version": "1.0.0",
+  "description": "Acompanha a call de venda no Google Meet: transcreve pela legenda (não grava áudio), lembra o que falta perguntar e manda a análise para a Sede.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://meet.google.com/*", "https://sgeoikzyahhdrncesbpn.supabase.co/*", "https://arvex-crm.vercel.app/*"],
+  "icons": { "128": "icone-128.png" },
+  "action": { "default_popup": "entrar.html", "default_title": "ARVEX Call", "default_icon": "icone-128.png" },
+  "background": { "service_worker": "fundo.js" },
   "content_scripts": [
-    {
-      "matches": ["https://meet.google.com/*"],
-      "js": ["caption-parser.js", "transcript-core.js", "content.js"],
-      "css": ["styles.css"],
-      "run_at": "document_idle"
-    }
-  ]
+    { "matches": ["https://meet.google.com/*"], "js": ["canal-meet.js"], "run_at": "document_start", "world": "MAIN" },
+    { "matches": ["https://meet.google.com/*"], "js": ["caption-parser.js", "transcript-core.js", "nucleo-call.js", "content.js"], "run_at": "document_idle" }
+  ],
+  "web_accessible_resources": [{ "resources": ["styles.css"], "matches": ["https://meet.google.com/*"] }]
 }

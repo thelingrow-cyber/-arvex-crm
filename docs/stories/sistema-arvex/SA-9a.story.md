@@ -53,3 +53,15 @@ Mandar arquivo e áudio pela Sede (a ponte só envia texto), Reuniões/Coach, Co
 ### SDR IA em teste (14/12/2026)
 - `supabase/migrations/20270209000100_atendente_so_novos.sql` + rollback + `supabase/tests/fatia3/atendente_so_novos.sql` (23 testes)
 - `apps/sede/src/comercial/*`: estado real da IA (`comercial_ia`), "precisa de você", "confirmar call", "Passar para a IA"
+
+### Calls e plugin ARVEX Call (14/12/2026)
+Pedido do Vitor: melhorar o coach de call e criar o plugin para a SDR.
+- [x] Plugin captura a legenda direto do canal do Meet (tela como plano B), só começa no clique e envia sozinho no fim, com nova tentativa se a rede cair.
+- [x] Login da Sede no lugar da chave compartilhada; a call nasce ligada ao lead.
+- [x] Durante a call: perguntas do roteiro que faltam, quanto cada um falou e 3 dicas por regra fixa (preço cedo, monólogo, falar demais).
+- [x] Sede → Calls: lista, análise, medidas contadas, mensagem pronta que cai na conversa, resultado, ligar a um lead, analisar de novo; a ficha do lead mostra as calls.
+- [x] O card vai para "Call feita" quando a call chega (`call_move_card`).
+- [ ] Call real no Meet conferida pelo Vitor.
+
+Arquivos: `docs/plugin-meet-transcriber/*` · `apps/sede/src/comercial/{Calls.tsx,callsDados.ts,callsRegras.ts}` · `apps/sede/testes/calls.test.ts` · `apps/sede/public/plugin/` · `supabase/{migrations,rollback}/20270212000100_call_move_card.sql`.
+Conferido: 8 testes do núcleo, 5 do plano B, 9 cenários com a extensão de verdade num Meet simulado, 46 de regra e 52 de tela na Sede; análise de produção com call fictícia (43 s, linha apagada); permissões da SDR ensaiadas e desfeitas (vê só as próprias calls, não grava em nome de outro).

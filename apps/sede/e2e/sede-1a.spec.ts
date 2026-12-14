@@ -213,7 +213,7 @@ test("sala Comercial por dentro (demo): abas Conversas, Leads com ficha e Relat�
   await expect(page.locator(".top .crumb")).toContainText("Comercial / Conversas");
   // as partes da sala ficam embaixo de Comercial no menu, não em "Empresa"
   await expect(page.getByRole("link", { name: "Comercial ao vivo" })).toHaveCount(0);
-  if (largo(page)) await expect(page.locator(".side .nav a.sub")).toHaveText(["Ao vivo", "Pipeline", "Conversas", "Leads", "Relatório"]);
+  if (largo(page)) await expect(page.locator(".side .nav a.sub")).toHaveText(["Ao vivo", "Pipeline", "Conversas", "Calls", "Leads", "Relatório"]);
   await expect(page.getByRole("group", { name: "Grupo de conversas" }).getByRole("button", { pressed: true })).toContainText("Esperando resposta");
   await expect(page.locator(".mod-lista .srow").first()).toBeVisible();
   await page.getByRole("group", { name: "Partes da sala Comercial" }).getByRole("link", { name: "Leads", exact: true }).click();
@@ -234,7 +234,7 @@ const CINDY = "/sede/?demo=1&papel=equipe#/conta/cindy";
 test("equipe da Cindy: entra direto nas conversas e só vê o Comercial (AC-7)", async ({ page }) => {
   await page.goto("/sede/?demo=1&papel=equipe");
   await expect(page.getByRole("heading", { name: "Conversas" })).toBeVisible();
-  const partes = ["Ao vivo", "Pipeline", "Conversas", "Leads", "Relatório"];
+  const partes = ["Ao vivo", "Pipeline", "Conversas", "Calls", "Leads", "Relatório"];
   if (largo(page)) await expect(page.locator(".side .nav a")).toHaveText(partes);
   await expect(page.getByRole("group", { name: "Partes da sala Comercial" }).getByRole("link")).toHaveText(partes);
   await page.goto(CINDY + "/mesa");   // link digitado à mão também cai no Comercial
@@ -340,4 +340,37 @@ test("arquivar (demo): o card sai do quadro e das conversas, fica em Arquivados 
   await page.locator(".tbl tbody tr", { hasText: "Carla Mendes" }).click();
   await page.getByRole("button", { name: "Voltar para o quadro" }).click();
   await expect(page.locator(".vazio")).toContainText("Nenhum lead arquivado");
+});
+
+test("calls (demo): análise, medidas contadas, mensagem cai na conversa, resultado abre o passo do card", async ({ page }) => {
+  await page.goto(CINDY + "/sala/comercial/calls");
+  const lista = page.locator(".mod-lista .crow"), painel = page.getByRole("complementary", { name: "Análise da call" });
+  await expect(lista).toHaveCount(4);
+  await expect(lista.first()).toContainText("analisando");
+  await expect(page.locator(".missao")).toContainText("se nada mudar em 12 meses");
+  await page.getByRole("button", { name: "Instalar no Chrome" }).click();
+  await expect(page.getByRole("link", { name: "Baixar o ARVEX Call" })).toHaveAttribute("href", "/sede/plugin/arvex-call.zip");
+  await page.getByRole("button", { name: "Instalar no Chrome" }).click();
+  await lista.filter({ hasText: "Regina Souza" }).click();
+  await expect(painel).toContainText("Além de você, quem mais participa dessa decisão?");
+  await expect(painel.locator(".kv")).toContainText("Perguntas feitas");
+  await painel.getByRole("button", { name: "Ler a transcrição" }).click();
+  await expect(painel.locator(".transc p")).toHaveCount(6);
+  await painel.getByRole("button", { name: "Não fechou" }).click();
+  await expect(painel.getByRole("button", { name: "Marcar como perdido" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await painel.getByRole("button", { name: "Abrir na conversa" }).click();
+  await expect(page.getByLabel("Mensagem para o lead")).toHaveValue(/Fiquei pensando no que você falou/);
+});
+test("calls (demo): call sem lead é ligada a um; a ficha do lead mostra a call; link direto abre", async ({ page }) => {
+  await page.goto(CINDY + "/sala/comercial/calls/c-solta");
+  const painel = page.getByRole("complementary", { name: "Análise da call" });
+  await painel.getByLabel("Buscar o lead desta call").fill("carla");
+  await painel.getByRole("button", { name: "Carla Mendes" }).click();
+  await expect(painel.locator(".dh")).toContainText("Carla Mendes");
+  await expect(painel.getByRole("button", { name: "Mover para Call feita" })).toBeVisible();
+  await page.getByRole("group", { name: "Partes da sala Comercial" }).getByRole("link", { name: "Leads", exact: true }).click();
+  await page.locator(".tbl tbody tr", { hasText: "Carla Mendes" }).click();
+  await page.getByRole("link", { name: /nota 4,6/ }).click();
+  await expect(painel.locator(".dh")).toContainText("Carla Mendes");
 });

@@ -3,6 +3,7 @@ import { emDemo } from "../dados/fonte";
 import { quando } from "../casca/ui";
 import type { ComercialCtx } from "./AoVivo";
 import { acoes } from "./acoes";
+import { CallsDoLead } from "./Calls";
 import { ETAPAS, NOME_ETAPA, quemMoveu, type LeadV, type Nota } from "./dados";
 import { chaveTel, dataCall, nomeAtendente, telInteiro } from "./regras";
 
@@ -53,6 +54,7 @@ export function Ficha({ c, l, naCaixa }: { c: ComercialCtx; l: LeadV; naCaixa?: 
           {ult?.em && <><dt>Última mensagem</dt><dd className="mono">{quando(ult.em)}</dd></>}
         </dl>
         {l.obs && <div><h4>Observações</h4><p className="t2" style={{ margin: 0, whiteSpace: "pre-wrap" }}>{l.obs}</p></div>}
+        {!naCaixa && <CallsDoLead leadId={l.id} />}
         <div><h4>Notas da equipe</h4>
           <form className="nota-f" onSubmit={e => { e.preventDefault(); anotar(); }}><input className="busca-mod" value={nota} onChange={e => setNota(e.target.value)} placeholder="Anotar (não vai para o lead)…" aria-label="Nova nota" /><button className="bt" disabled={!nota.trim()}>Anotar</button></form>
           {erro && <p className="erro" role="alert">{erro}</p>}

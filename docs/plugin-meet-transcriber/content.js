@@ -1,564 +1,198 @@
 /* ============================================================================
- * ARVEX Meet Transcriber — content.js
- * Roda dentro do meet.google.com. Observa as legendas ao vivo, reconstrói a
- * transcrição (lida com legenda ROLANTE do Meet: texto que cresce e "rola")
- * e mostra um PAINEL LATERAL com a transcrição em tempo real (estilo Tactiq).
- * Guarda em chrome.storage.local. Envia pro CRM em 1 clique.
- * A lógica de merge/dedupe/export vive em transcript-core.js (compartilhada
- * com a regressão em tests/) — aqui só orquestra DOM, storage e rede.
+ * ARVEX Call — content.js: o painel dentro do Meet.
+ * Só começa quando a pessoa clica em Começar (o Meet também é usado para conversa
+ * particular). Ao sair da call, envia sozinho. Lógica em nucleo-call.js; rede em fundo.js.
  * ========================================================================== */
 (function () {
   "use strict";
-  const P = window.ArvexCaptionParser;
-  const Core = window.ArvexTranscriptCore;
-  if (!P || !Core) return;
+  const P = window.ArvexCaptionParser, Core = window.ArvexTranscriptCore, N = window.ArvexNucleoCall;
+  if (!P || !Core || !N || document.getElementById("arvex-call")) return;
+  const codigo = () => (/^\/([a-z]{3,4}-[a-z]{4}-[a-z]{3,4})/.exec(location.pathname) || [])[1] || "";
+  const z = n => String(n).padStart(2, "0");
+  const dia = d => `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
+  const vivo = () => { try { return !!chrome.runtime?.id; } catch { return false; } };
+  const pedir = m => vivo() ? chrome.runtime.sendMessage(m).then(r => { if (!r?.ok) throw new Error(r?.erro || "O plugin não respondeu."); return r.d; }) : Promise.reject(new Error("O plugin foi atualizado. Recarregue esta página."));
 
-  // ---- identidade da reunião: inclui a DATA pra sala recorrente não herdar
-  // a transcrição da call anterior (ADR-5, MEDIUM-1 do DEEP-ANALYSIS-FABLE.md) ----
-  function todayStr() {
-    const d = new Date();
-    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  }
-  const meetingId = (location.pathname.replace(/\//g, "") || "meet") + "_" + todayStr();
-  const STORE_KEY = "arvex_transcript_" + meetingId;
-  const SENT_KEY = "arvex_sent_" + meetingId;
-  const NOTES_KEY = "arvex_notes_" + meetingId;
-  const INGEST_URL = "https://sgeoikzyahhdrncesbpn.supabase.co/functions/v1/ingest-meeting";
-  const PUB_KEY = "sb_publishable_awL7tcTl7HMzkvHqYihHKA_JZwO_CKI";
-  const CLEANUP_DAYS = 7;
-  const CC_LABEL_RE = /ligar legendas|turn on captions|ativar legendas|activar subt[íi]tulos|activer les sous-titres|untertitel aktivieren/i;
+  let eu = null, call = null, nuc = null, aba = "perguntas", aviso = "", idioma = "", nova = null;
+  let candidatos = [], busca = "", escolhido = null, erroLeads = "";
+  let chegouCanal = 0, telaCom = 0, saiuEm = 0, viuCall = false, dom = null, boot = Date.now().toString(36);
+  const pessoasVistas = new Map();
 
-  const store = Core.createStore();
-  let capturing = false;
-  let pollTimer = null;
-  let canaryTimer = null;
-  let observer = null;
-  let selfName = "";
-  let sentAt = null;       // timestamp do último envio bem-sucedido (ou null)
-  let sendInFlight = false;
-  let activeTab = "transcript"; // "transcript" | "notes"
-  let renderedNodes = [];  // paralelo a store.transcript: {groupEl, txEl} já no DOM (render incremental — MEDIUM-3)
+  /* ---------- painel (isolado do Meet por Shadow DOM) ---------- */
+  const casa = document.createElement("div"); casa.id = "arvex-call";
+  const raiz = casa.attachShadow({ mode: "open" });
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = chrome.runtime.getURL("styles.css"); raiz.append(css);
+  const el = (tag, at = {}, ...f) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(at)) { if (v === undefined || v === null || v === false) continue; if (k === "cl") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (k === "value") e.value = v; else e.setAttribute(k, v === true ? "" : v); }
+    e.append(...f.flat().filter(x => x !== null && x !== undefined && x !== false)); return e;
+  };
+  const painel = el("section", { cl: "p", "aria-label": "ARVEX Call" }), puxador = el("button", { cl: "pux", hidden: true, onclick: () => abrir(true) }, "ARVEX");
+  raiz.append(painel, puxador);
+  // digitar no painel não pode acionar os atalhos do Meet (c, m, ctrl+d…)
+  for (const t of ["keydown", "keyup", "keypress"]) casa.addEventListener(t, e => e.stopPropagation());
+  function abrir(v) { painel.hidden = !v; puxador.hidden = v; puxador.classList.toggle("grav", !!call && !call.fim); }
 
-  // canário de captura (ADR-1.1): detecta falha SILENCIOSA (região some / zero linhas)
-  let regionMissingSince = 0;
-  let emptyRowsSince = 0;
-  let statusState = "idle"; // idle | ok | cc-trying | cc-off | parser-stale
+  const minutos = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return (s >= 3600 ? Math.floor(s / 3600) + ":" + z(Math.floor(s / 60) % 60) : Math.floor(s / 60)) + ":" + z(s % 60); };
+  const topo = extra => el("header", {}, el("b", {}, "ARVEX"), el("span", { cl: "t3" }, "call"), el("span", { cl: "esp" }), extra, el("button", { cl: "ib", "aria-label": "Recolher", onclick: () => abrir(false) }, "–"));
 
-  // Guard 2 (ADR-9, DEEP-ANALYSIS-FABLE.md §6.4): se o caminho principal (dsyhDe) achou
-  // nós há <2s e agora sumiu momentaneamente (o Meet reconstrói o DOM da legenda), pula
-  // o tick em vez de cair no fallback (menos confiável, pode criar turno espúrio).
-  let lastMainPathNodesSeenAt = 0;
-  const TRANSIENT_GRACE_MS = 2000;
+  function desenhar() {
+    const foco = raiz.activeElement?.id, fim = raiz.activeElement?.selectionStart;
+    painel.replaceChildren(...(!eu && !(call && call.fim) && !call ? telaLogin() : !call ? telaInicio() : call.fim ? telaFim() : telaCall()));
+    if (foco) { const f = raiz.getElementById(foco); if (f) { f.focus(); try { if (fim != null) f.setSelectionRange(fim, fim); } catch { /* campo sem seleção */ } } }
+    if (call && !call.fim) pintar();
+  }
+  const telaLogin = () => [topo(), el("div", { cl: "c" }, el("h2", {}, "Entre para começar"), el("p", { cl: "t2" }, "É o mesmo login da Sede. Depois de entrar, volte para esta aba."), el("button", { cl: "bt br", onclick: () => pedir({ t: "abrirLogin" }).catch(falha) }, "Entrar"), msgErro())];
+  const msgErro = () => aviso ? el("p", { cl: "erro", role: "alert" }, aviso) : null;
+  const falha = e => { aviso = e.message; desenhar(); };
 
-  // Flight recorder (ADR-8): ring buffer dos últimos ticks — pra diagnosticar de fato
-  // (não adivinhar) o que aconteceu numa call real. Sai junto no copyDebug().
-  const RECORDER_MAX = 120;
-  let recorder = [];
-  function recordTick(path, rowCount, rowsInfo, mergeEvents) {
-    recorder.push({ t: Date.now(), path, rowCount, rows: rowsInfo || [], merges: mergeEvents || [] });
-    if (recorder.length > RECORDER_MAX) recorder.shift();
+  function listaLeads() {
+    return el("div", { id: "lista" },
+      erroLeads ? el("p", { cl: "erro" }, erroLeads) : !candidatos.length ? el("p", { cl: "t3" }, busca ? "Nenhum lead com esse nome ou número." : "Nenhuma call marcada. Busque pelo nome.") :
+      candidatos.map(l => el("button", { cl: "lead", "aria-pressed": String(escolhido?.id === l.id), onclick: () => { escolhido = escolhido?.id === l.id ? null : l; if (call) { call.lead = escolhido; salvar(); } desenhar(); } }, el("b", {}, l.nome), el("span", { cl: "t3" }, [l.etapa, l.fim && "final " + l.fim].filter(Boolean).join(" · ")))));
   }
+  let tBusca = 0, vez = 0;
+  const buscar = (agora = false) => { clearTimeout(tBusca); tBusca = setTimeout(async () => { const n = ++vez; try { const r = await pedir({ t: "leads", q: busca }); if (n !== vez) return; candidatos = r; erroLeads = ""; } catch (e) { if (n !== vez) return; erroLeads = e.message; } const a = raiz.getElementById("lista"); if (a) a.replaceWith(listaLeads()); }, agora ? 0 : 350); };
+  const campoLead = () => [el("input", { id: "busca", cl: "in", placeholder: "Buscar nome ou telefone", "aria-label": "Buscar lead", value: busca, oninput: e => { busca = e.target.value; buscar(); } }), listaLeads()];
+  const telaInicio = () => [topo(), el("div", { cl: "c rola" },
+    nova && el("p", { cl: "nota" }, `Saiu a versão ${nova} do plugin. Baixe na Sede, em Calls.`),
+    el("h2", {}, "Com quem é a call?"), campoLead()),
+    el("footer", {}, el("p", { cl: "t2" }, "Avise o lead: “vou usar um assistente que transcreve a nossa conversa, tudo bem?”"), msgErro(),
+      el("button", { cl: "bt br", disabled: !codigo(), onclick: comecar }, escolhido ? `Começar com ${escolhido.nome.split(" ")[0]}` : "Começar sem escolher lead"), !codigo() && el("p", { cl: "t3" }, "Entre em uma reunião para começar."))];
 
-  // ---- storage: transcrição + metadado de quando foi salva (pra limpeza por idade) ----
-  function save() {
-    try { chrome.storage.local.set({ [STORE_KEY]: { transcript: store.transcript, updatedAt: Date.now() } }); } catch (e) {}
-  }
-  function load(cb) {
-    try {
-      chrome.storage.local.get([STORE_KEY, SENT_KEY, NOTES_KEY], (r) => {
-        const rec = r && r[STORE_KEY];
-        store.transcript = (rec && rec.transcript) || [];
-        sentAt = (r && r[SENT_KEY]) || null;
-        cb && cb((r && r[NOTES_KEY]) || "");
-      });
-    } catch (e) { cb && cb(""); }
-  }
-  // limpeza: transcrições de reuniões >7 dias somem sozinhas (MEDIUM-1)
-  function cleanupOldTranscripts() {
-    try {
-      chrome.storage.local.get(null, (all) => {
-        const now = Date.now();
-        const toRemove = [];
-        for (const k in all) {
-          if (!k.indexOf || k.indexOf("arvex_transcript_") !== 0) continue;
-          const rec = all[k];
-          const ts = (rec && rec.updatedAt) || 0;
-          if (ts && now - ts > CLEANUP_DAYS * 24 * 3600 * 1000) toRemove.push(k);
-        }
-        if (toRemove.length) chrome.storage.local.remove(toRemove);
-      });
-    } catch (e) {}
-  }
+  const telaCall = () => [topo([el("span", { cl: "vivo", id: "tempo" }, "0:00")]),
+    el("div", { cl: "quem" }, el("b", {}, call.lead?.nome || "Sem lead escolhido"), el("div", { cl: "barra", id: "barra", role: "img" }, el("i")), el("span", { cl: "t3", id: "parte" })),
+    el("p", { cl: "dica", id: "dica", role: "status" }),
+    el("nav", {}, [["perguntas", "Perguntas"], ["transcricao", "Transcrição"], ["notas", "Notas"]].map(([id, n]) => el("button", { "aria-pressed": String(aba === id), onclick: () => { aba = id; desenhar(); } }, n))),
+    aba === "notas" ? el("textarea", { id: "notas", placeholder: "Anote aqui. Vai junto com a call.", oninput: e => { call.notas = e.target.value; salvar(); } , value: call.notas }) : el("div", { cl: "c rola", id: "corpo" }),
+    el("footer", {}, msgErro(), el("button", { cl: "bt", onclick: () => encerrar() }, "Encerrar e enviar"))];
 
-  // ---- nome do usuário: troca "Você" pelo nome real (config ou auto-detect) ----
-  function loadSelfName() {
-    try {
-      chrome.storage.local.get(["arvex_self_name"], (r) => {
-        selfName = (r && r.arvex_self_name) || detectSelfName() || "";
-        renderTranscript();
-      });
-      if (chrome.storage.onChanged) {
-        chrome.storage.onChanged.addListener((ch, area) => {
-          if (area === "local" && ch.arvex_self_name) {
-            selfName = ch.arvex_self_name.newValue || detectSelfName() || "";
-            renderTranscript();
-          }
-        });
-      }
-    } catch (e) {}
+  function corpoPerguntas() {
+    return N.PERGUNTAS.map(p => { const f = !!nuc.estado.marcadas[p.id]; return el("button", { cl: "perg" + (f ? " f" : ""), "aria-pressed": String(f), onclick: () => { nuc.marcar(p.id, !f); pintar(true); salvar(); } }, el("span", { cl: "cx", "aria-hidden": "true" }, f ? "✓" : ""), el("span", {}, el("b", {}, p.nome), !f && el("span", { cl: "t2" }, p.dica))); });
   }
-  function detectSelfName() {
-    const hit = [...document.querySelectorAll("[aria-label]")]
-      .map((el) => el.getAttribute("aria-label") || "")
-      .find((l) => /\((você|voc[eê]|you)\)\s*$/i.test(l));
-    return hit ? hit.replace(/\s*\((você|voc[eê]|you)\)\s*$/i, "").trim() : "";
+  let assinatura = "";
+  /** Atualiza só o que muda durante a call: reescrever tudo a cada fala atrapalharia quem está lendo ou digitando. */
+  function pintar(forca) {
+    if (!call || call.fim || !nuc) return;
+    const q = id => raiz.getElementById(id), agora = Date.now(), m = nuc.medidas(agora);
+    const t = q("tempo"); if (!t) return;
+    t.textContent = minutos(agora - call.inicio);
+    const pc = Math.round(m.minhaParte * 100);
+    q("barra").firstChild.style.width = pc + "%"; q("barra").setAttribute("aria-label", `Você falou ${pc}%`);
+    q("parte").textContent = m.total < 30 ? "Esperando a conversa começar" : `Você falou ${pc}% · o lead ${100 - pc}%`;
+    const problema = problemaDeCaptura(agora), d = problema ? null : nuc.dica(agora), dk = q("dica"), tx = problema || d?.texto || "";
+    if (dk.textContent !== tx) dk.textContent = tx; dk.className = "dica" + (tx ? " on" : "") + (problema ? " ruim" : "");
+    puxador.classList.toggle("alerta", !!tx);
+    const corpo = q("corpo"); if (!corpo) return;
+    const sig = aba + (aba === "perguntas" ? JSON.stringify(nuc.estado.marcadas) : nuc.estado.frases.length + ":" + (nuc.estado.frases.at(-1)?.t.length || 0) + JSON.stringify(nuc.estado.nomes) + nuc.estado.eu);
+    if (!forca && sig === assinatura && corpo.childElementCount) return; assinatura = sig;
+    if (aba === "perguntas") { corpo.replaceChildren(...corpoPerguntas()); return; }
+    const noFim = corpo.scrollTop + corpo.clientHeight >= corpo.scrollHeight - 60;
+    const fs = nuc.falas().slice(-60);
+    corpo.replaceChildren(...(fs.length ? fs.map(f => el("p", { cl: "fala" + (f.eu ? " eu" : "") }, el("b", {}, f.nome), f.t)) : [el("p", { cl: "t3" }, "O que for falado aparece aqui.")]));
+    if (noFim) corpo.scrollTop = corpo.scrollHeight;
   }
-  function resolveSpeaker(sp) {
-    if (!sp) return "";
-    if (P.SELF_NAMES && P.SELF_NAMES.test(sp)) return selfName || sp;
-    return sp;
+  function problemaDeCaptura(agora) {
+    if (idioma && !/^pt/i.test(idioma)) return "A legenda do Meet está em outro idioma. Em Configurações → Legendas, troque o idioma da reunião para Português (Brasil).";
+    if (!nuc.estado.frases.length && agora - call.ligouEm > 45000) return "Ainda não chegou nenhuma fala. Ligue a legenda do Meet (botão CC ou tecla C).";
+    return "";
   }
 
-  // ---- tick: lê o parser, upserta no core, renderiza, roda o canário ----
-  function tick() {
-    if (!capturing) return;
-
-    // Guard 2: checagem barata de candidatos do caminho principal ANTES de chamar
-    // o parser de verdade — se sumiram agora mas existiam há <2s, pula este tick.
-    let mainPathNodeCount = 0;
-    try { mainPathNodeCount = document.querySelectorAll('[jsname="dsyhDe"]').length; } catch (e) {}
-    const now = Date.now();
-    if (mainPathNodeCount > 0) {
-      lastMainPathNodesSeenAt = now;
-    } else if (lastMainPathNodesSeenAt && now - lastMainPathNodesSeenAt < TRANSIENT_GRACE_MS) {
-      recordTick("skipped-transient", 0, []);
-      return;
-    }
-
-    let region = null, rows = [];
-    try { region = P.findRegion(); rows = P.parseRows(region); } catch (e) {}
-    const mergeEvents = [];
-    for (const row of rows) {
-      store.upsert(row, { onChange: (turn, isNew, kind) => mergeEvents.push({ speaker: turn.speaker || "", kind: kind || (isNew ? "new" : "?") }) });
-    }
-    recordTick(P.getLastPath ? P.getLastPath() : "unknown", rows.length,
-      rows.map((r) => ({ speaker: r.speaker || "", text: (r.text || "").slice(0, 40) })), mergeEvents);
-    save();
-    renderTranscript();
-    updateBadge();
-    runCanary(!!region, rows.length);
+  function telaFim() {
+    const e = call.envio || {}, curta = !e.estado;
+    const linha = { enviando: "Enviando para a Sede…", analisando: "Enviada. A análise fica pronta em cerca de 1 minuto.", pronta: "Análise pronta.", falhou: "Não enviou ainda: " + String(e.erro || "").replace(/\.?$/, ".") + " A call está guardada aqui e eu tento de novo sozinho.", semAnalise: e.erro, sumiu: e.erro }[e.estado] || "Call curta demais para analisar. Não foi enviada.";
+    const res = (v, n) => el("button", { cl: "bt", "aria-pressed": String(call.resultado === v), onclick: async () => { const antes = call.resultado; call.resultado = v; desenhar(); try { await pedir({ t: "resultado", id: call.id, resultado: v }); aviso = ""; } catch (x) { call.resultado = antes; aviso = "Não gravou: " + x.message; } desenhar(); } }, n);
+    return [topo(), el("div", { cl: "c rola" }, el("h2", {}, call.lead?.nome || "Call encerrada"), el("p", { cl: "t2", role: "status" }, linha),
+      e.estado === "pronta" && el("div", { cl: "res" }, el("span", { cl: "nota-g" }, String(e.nota ?? "–").replace(".", ",")), el("span", { cl: "t3" }, "nota geral")),
+      e.missao && el("div", { cl: "missao" }, el("b", {}, "Na próxima call"), el("p", {}, e.missao)),
+      !curta && el("div", {}, el("h3", {}, "Como terminou?"), el("div", { cl: "tres" }, res("ganhou", "Fechou"), res("aberto", "Vai pensar"), res("perdeu", "Não fechou"))), msgErro()),
+      el("footer", {}, curta && call.texto && el("button", { cl: "bt", onclick: () => enviarAgora() }, "Enviar mesmo assim"), !eu && el("button", { cl: "bt br", onclick: () => pedir({ t: "abrirLogin" }).catch(falha) }, "Entrar"),
+        e.estado === "falhou" && eu && el("button", { cl: "bt", onclick: () => enviarAgora() }, "Tentar agora"),
+        e.meeting && el("button", { cl: "bt br", onclick: () => pedir({ t: "abrirSede", meeting: e.meeting }).catch(falha) }, "Abrir na Sede"),
+        el("button", { cl: "bt", onclick: () => { call = null; nuc = null; escolhido = null; aviso = ""; viuCall = false; desenhar(); buscar(true); } }, "Nova call"))];
   }
 
-  // ---- canário (ADR-1.1): região sumiu 15s OU região existe mas 0 linhas por 30s ----
-  function runCanary(regionFound, rowCount) {
-    const now = Date.now();
-    if (!regionFound) {
-      if (!regionMissingSince) regionMissingSince = now;
-      emptyRowsSince = 0;
-      if (now - regionMissingSince > 15000) setStatus("cc-off");
-      return;
-    }
-    regionMissingSince = 0;
-    if (rowCount === 0) {
-      if (!emptyRowsSince) emptyRowsSince = now;
-      if (now - emptyRowsSince > 30000) setStatus("parser-stale");
-    } else {
-      emptyRowsSince = 0;
-      setStatus("ok");
-    }
+  /* ---------- a call ---------- */
+  let tSalvar = 0;
+  function gravarJa() {
+    clearTimeout(tSalvar); tSalvar = 0; if (!call || !nuc || !vivo()) return Promise.resolve();
+    call.texto = nuc.texto() && cabecalho() + nuc.texto(); call.palavras = nuc.medidas(Date.now()).total; call.estado = nuc.estado; call.mexida = Date.now();
+    const { envio, ...resto } = call;   // o envio é do fundo: aqui não se mexe nele
+    return chrome.storage.local.get("call_" + call.id).then(r => chrome.storage.local.set({ ["call_" + resto.id]: { ...resto, envio: r["call_" + resto.id]?.envio || {} } })).catch(() => {});
   }
+  const salvar = () => { tSalvar ||= setTimeout(gravarJa, 1500); };
+  const cabecalho = () => `(Quem vende nesta call: ${nuc.estado.meuNome || "o closer"}.${call.lead ? ` Lead: ${call.lead.nome}.` : ""} Transcrito da legenda automática do Meet.)\n`;
 
-  function start() {
-    if (capturing) return;
-    capturing = true;
-    regionMissingSince = 0; emptyRowsSince = 0;
-    if (!P.findRegion()) {
-      setStatus("cc-trying");
-      tryEnableCC((ok) => { attachObserver(); setStatus(ok ? "ok" : "cc-off"); });
-    } else {
-      attachObserver();
-      setStatus("ok");
-    }
-    pollTimer = setInterval(tick, 700);
-    renderControls();
+  async function comecar() {
+    const a = new Date(); aviso = "";
+    call = { id: `${codigo()}_${dia(a)}_${z(a.getHours())}${z(a.getMinutes())}${z(a.getSeconds())}`, codigo: codigo(), dia: dia(a), inicio: +a, ligouEm: +a, fim: 0, lead: escolhido && { id: escolhido.id, nome: escolhido.nome }, notas: "", resultado: "aberto" };
+    nuc = N.criar({ meuNome: eu?.nome || "" });
+    iniciarEscuta(); await gravarJa(); pedir({ t: "comecou", id: call.id }).catch(() => {}); desenhar();
   }
-  function attachObserver() {
-    const region = P.findRegion();
-    if (region && !observer) {
-      observer = new MutationObserver(() => tick());
-      observer.observe(region, { childList: true, subtree: true, characterData: true });
-    }
+  function iniciarEscuta() {
+    chegouCanal = 0; telaCom = 0; saiuEm = 0; idioma = ""; dom = Core.createStore(); call.ligouEm = Date.now();
+    for (const p of pessoasVistas.values()) nuc.pessoa(p);
+    window.postMessage({ arvexCallPede: 1 }, location.origin); ligarLegenda(0);
   }
-  // auto-CC (ADR-6): tenta ligar a legenda sozinho ao iniciar, se ela não estiver visível
-  function tryEnableCC(cb) {
-    const btn = [...document.querySelectorAll("button[aria-label], [role=button][aria-label]")]
-      .find((b) => CC_LABEL_RE.test(b.getAttribute("aria-label") || ""));
-    if (!btn) { cb(false); return; }
-    try { btn.click(); } catch (e) {}
-    let tries = 0;
-    const iv = setInterval(() => {
-      tries++;
-      if (P.findRegion()) { clearInterval(iv); cb(true); }
-      else if (tries >= 15) { clearInterval(iv); cb(false); } // ~3s (15 * 200ms)
-    }, 200);
+  async function encerrar() {
+    if (!call || call.fim) return;
+    call.fim = Date.now(); await gravarJa(); abrir(true); desenhar();
+    if (call.palavras >= 60) enviarAgora(); 
   }
-  function stop() {
-    capturing = false;
-    clearInterval(pollTimer); pollTimer = null;
-    if (observer) { observer.disconnect(); observer = null; }
-    regionMissingSince = 0; emptyRowsSince = 0;
-    tick();
-    setStatus("idle");
-    renderControls();
-  }
-  function clearAll() {
-    store.clear();
-    renderedNodes = [];
-    save(); renderTranscript(); updateBadge();
-  }
+  function enviarAgora() { call.envio = { ...call.envio, estado: "enviando" }; aviso = ""; desenhar(); pedir({ t: "enviar", id: call.id }).catch(e => { call.envio = { estado: "falhou", erro: e.message }; desenhar(); }); }
 
-  // ---- export: agora com timestamp [hh:mm:ss] relativo ao início (ADR-5 / HIGH-3) ----
-  function asText() {
-    return store.asText({ resolveSpeaker, withTimestamps: true });
+  /* ---------- legenda do Meet ---------- */
+  const icone = re => [...document.querySelectorAll("i, span.google-symbols, .google-symbols")].find(x => re.test((x.textContent || "").trim()));
+  const botaoCC = () => [...document.querySelectorAll("button[aria-label], [role=button][aria-label]")].find(b => /(ativar|desativar|ligar|desligar) (as )?legendas|turn (on|off) captions/i.test(b.getAttribute("aria-label") || "")) || icone(/^(closed_caption(_off|_disabled)?|translate_cc)$/)?.closest("button");
+  const legendaLigada = b => { const p = b.getAttribute("aria-pressed"); if (p) return p === "true"; return /desativar|desligar|turn off/i.test(b.getAttribute("aria-label") || ""); };
+  function ligarLegenda(n) {
+    if (!call || call.fim || n > 10) return; const b = botaoCC();
+    if (b && legendaLigada(b)) return; if (b) b.click();
+    setTimeout(() => ligarLegenda(n + 1), b ? 2000 : 3000);
   }
+  const naCall = () => !!(icone(/^call_end$/) || document.querySelector('[aria-label*="Sair da chamada"], [aria-label*="Leave call"]'));
 
-  // ============================ PAINEL LATERAL (ADR-7) ============================
-  function buildPanel() {
-    if (document.getElementById("arvex-panel")) return;
-    const p = document.createElement("div");
-    p.id = "arvex-panel";
-    p.innerHTML =
-      '<div id="arvex-head">' +
-        '<span id="arvex-logo">ARVEX</span>' +
-        '<span id="arvex-title">Meet Transcriber</span>' +
-        '<button id="arvex-rec" class="arvex-icon" title="Iniciar/parar">●</button>' +
-        '<button id="arvex-crm-icon" class="arvex-icon" title="Estado do envio ao CRM">☁</button>' +
-        '<button id="arvex-gear" class="arvex-icon" title="Configurar">⚙</button>' +
-        '<button id="arvex-min" class="arvex-icon" title="Recolher">–</button>' +
-      '</div>' +
-      '<div id="arvex-config" class="arvex-hidden">' +
-        '<label>Seu nome</label><input id="cfg-name" placeholder="Ex: Vitor Simões" />' +
-        '<label>E-mail (CRM)</label><input id="cfg-email" type="email" placeholder="voce@email.com" />' +
-        '<label>Chave de envio (CRM)</label><input id="cfg-key" type="password" placeholder="x-arvex-key" />' +
-        '<button id="cfg-close">Fechar</button>' +
-      '</div>' +
-      '<div id="arvex-status" class="arvex-hidden"></div>' +
-      '<div id="arvex-tabs">' +
-        '<button id="tab-transcript" class="active">Transcrição</button>' +
-        '<button id="tab-notes">Notas</button>' +
-      '</div>' +
-      '<div id="arvex-list"></div>' +
-      '<textarea id="arvex-notes-text" class="arvex-hidden" placeholder="Anote aqui — vai junto pro CRM"></textarea>' +
-      '<div id="arvex-foot">' +
-        '<div class="arvex-foot-row">' +
-          '<button id="arvex-toggle"></button>' +
-          '<span id="arvex-badge">0 linhas</span>' +
-          '<button id="arvex-copy" title="Copiar">⧉</button>' +
-          '<button id="arvex-menu-btn" title="Mais ações">⋯</button>' +
-        '</div>' +
-        '<div id="arvex-menu" class="arvex-hidden">' +
-          '<button id="arvex-dl">⤓ Baixar .txt</button>' +
-          '<button id="arvex-dbg">🐞 Diagnóstico</button>' +
-          '<button id="arvex-clear">🗑 Limpar</button>' +
-        '</div>' +
-        '<div class="arvex-foot-row">' +
-          '<input id="arvex-cliente" placeholder="Nome do cliente" />' +
-          '<button id="arvex-crm" title="Criar reunião + análise no CRM">⬆ Enviar ao CRM</button>' +
-        '</div>' +
-      '</div>';
-    document.body.appendChild(p);
-
-    const tab = document.createElement("button");
-    tab.id = "arvex-tab"; tab.textContent = "ARVEX ›"; tab.title = "Abrir transcrição";
-    tab.style.display = "none";
-    document.body.appendChild(tab);
-
-    p.querySelector("#arvex-toggle").addEventListener("click", () => (capturing ? stop() : start()));
-    p.querySelector("#arvex-rec").addEventListener("click", () => (capturing ? stop() : start()));
-    p.querySelector("#arvex-copy").addEventListener("click", () =>
-      navigator.clipboard.writeText(asText()).then(() => flash("Copiado!")));
-    p.querySelector("#arvex-dl").addEventListener("click", download);
-    p.querySelector("#arvex-clear").addEventListener("click", () => { if (confirmClear()) clearAll(); });
-    p.querySelector("#arvex-crm").addEventListener("click", sendToCRM);
-    p.querySelector("#arvex-dbg").addEventListener("click", copyDebug);
-    p.querySelector("#arvex-menu-btn").addEventListener("click", () =>
-      p.querySelector("#arvex-menu").classList.toggle("arvex-hidden"));
-    p.querySelector("#arvex-min").addEventListener("click", () => {
-      p.classList.add("hidden"); tab.style.display = "block";
-    });
-    tab.addEventListener("click", () => { p.classList.remove("hidden"); tab.style.display = "none"; });
-
-    p.querySelector("#tab-transcript").addEventListener("click", () => switchTab("transcript"));
-    p.querySelector("#tab-notes").addEventListener("click", () => switchTab("notes"));
-
-    p.querySelector("#arvex-gear").addEventListener("click", () => openConfig());
-    p.querySelector("#cfg-close").addEventListener("click", () => closeConfig());
-
-    const notesEl = p.querySelector("#arvex-notes-text");
-    let notesSaveTimer = null;
-    notesEl.addEventListener("input", () => {
-      clearTimeout(notesSaveTimer);
-      notesSaveTimer = setTimeout(() => {
-        try { chrome.storage.local.set({ [NOTES_KEY]: notesEl.value }); } catch (e) {}
-      }, 400);
-    });
-
-    renderControls();
-    renderTranscript();
-    renderSentBadge();
-  }
-
-  function switchTab(name) {
-    activeTab = name;
-    const list = document.getElementById("arvex-list");
-    const notes = document.getElementById("arvex-notes-text");
-    const tt = document.getElementById("tab-transcript");
-    const tn = document.getElementById("tab-notes");
-    if (name === "transcript") {
-      list.classList.remove("arvex-hidden"); notes.classList.add("arvex-hidden");
-      tt.classList.add("active"); tn.classList.remove("active");
-    } else {
-      list.classList.add("arvex-hidden"); notes.classList.remove("arvex-hidden");
-      tn.classList.add("active"); tt.classList.remove("active");
-    }
-  }
-
-  function openConfig() {
-    try {
-      chrome.storage.local.get(["arvex_self_name", "arvex_closer_email", "arvex_ingest_key"], (r) => {
-        document.getElementById("cfg-name").value = (r && r.arvex_self_name) || "";
-        document.getElementById("cfg-email").value = (r && r.arvex_closer_email) || "";
-        document.getElementById("cfg-key").value = (r && r.arvex_ingest_key) || "";
-      });
-    } catch (e) {}
-    document.getElementById("arvex-config").classList.remove("arvex-hidden");
-  }
-  function closeConfig() {
-    const name = document.getElementById("cfg-name").value.trim();
-    const email = document.getElementById("cfg-email").value.trim();
-    const key = document.getElementById("cfg-key").value.trim();
-    try {
-      chrome.storage.local.set({ arvex_self_name: name, arvex_closer_email: email, arvex_ingest_key: key });
-    } catch (e) {}
-    document.getElementById("arvex-config").classList.add("arvex-hidden");
-  }
-
-  // status badge (canário + auto-CC) — oculto quando tudo ok e sem nada a comunicar
-  function setStatus(state) {
-    statusState = state;
-    const el = document.getElementById("arvex-status");
-    if (!el) return;
-    const MAP = {
-      idle: null,
-      ok: null,
-      "cc-trying": "⏳ Ligando a legenda (CC)…",
-      "cc-off": "⚠ Legenda (CC) não detectada — ligue manualmente",
-      "parser-stale": "⚠ Sem captura há 30s — toque para copiar diagnóstico",
-    };
-    const msg = MAP[state];
-    if (!msg) { el.classList.add("arvex-hidden"); el.textContent = ""; return; }
-    el.textContent = msg;
-    el.classList.remove("arvex-hidden");
-    el.onclick = state === "parser-stale" ? copyDebug : null;
-  }
-
-  let clearArmed = false;
-  function confirmClear() {
-    if (clearArmed) { clearArmed = false; return true; }
-    clearArmed = true; flash("Clique de novo pra limpar");
-    setTimeout(() => (clearArmed = false), 2500);
-    return false;
-  }
-
-  function renderControls() {
-    const t = document.getElementById("arvex-toggle");
-    const rec = document.getElementById("arvex-rec");
-    if (!t) return;
-    t.textContent = capturing ? "⏸ Parar" : "⏺ Transcrever";
-    t.className = capturing ? "rec" : "";
-    if (rec) rec.className = "arvex-icon" + (capturing ? " rec" : "");
-    updateBadge();
-  }
-  function updateBadge() {
-    const b = document.getElementById("arvex-badge");
-    if (b) b.textContent = store.transcript.length + (store.transcript.length === 1 ? " linha" : " linhas");
-  }
-  function renderSentBadge() {
-    const btn = document.getElementById("arvex-crm");
-    if (!btn) return;
-    if (sendInFlight) { btn.textContent = "Enviando…"; btn.disabled = true; return; }
-    btn.disabled = false;
-    if (sentAt) {
-      const d = new Date(sentAt);
-      const hhmm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
-      btn.textContent = "✓ Enviada às " + hhmm + " · Reenviar";
-    } else {
-      btn.textContent = "⬆ Enviar ao CRM";
-    }
-  }
-  // Render INCREMENTAL (MEDIUM-3): antes reconstruía innerHTML da lista inteira a cada
-  // tick (700ms) — em calls longas isso cresce O(n) por tick E destrói qualquer seleção
-  // de texto que o usuário estivesse fazendo. Agora só cria/atualiza os nós que mudaram.
-  function renderTranscript() {
-    const list = document.getElementById("arvex-list");
-    if (!list) return;
-    if (!store.transcript.length) {
-      renderedNodes = [];
-      list.innerHTML =
-        '<div id="arvex-empty">' +
-          '<div class="arvex-empty-step">1. Ligue a legenda (CC) do Meet — ou deixe a ARVEX tentar sozinha</div>' +
-          '<div class="arvex-empty-step">2. Clique em <b>⏺ Transcrever</b></div>' +
-          '<div class="arvex-empty-step">3. Fale — o texto aparece aqui em tempo real</div>' +
-        '</div>';
-      return;
-    }
-    if (list.querySelector("#arvex-empty")) { list.innerHTML = ""; renderedNodes = []; }
-    const near = list.scrollTop + list.clientHeight >= list.scrollHeight - 40;
-    for (let i = 0; i < store.transcript.length; i++) {
-      const turn = store.transcript[i];
-      const sp = resolveSpeaker(turn.speaker);
-      const existing = renderedNodes[i];
-      if (existing) {
-        if (existing.txEl.textContent !== turn.text) existing.txEl.textContent = turn.text;
-        continue;
-      }
-      const prevSp = i > 0 ? resolveSpeaker(store.transcript[i - 1].speaker) : null;
-      let groupEl = (i > 0 && sp === prevSp && renderedNodes[i - 1]) ? renderedNodes[i - 1].groupEl : null;
-      if (!groupEl) {
-        groupEl = document.createElement("div");
-        groupEl.className = "arvex-group";
-        if (sp) {
-          const d = new Date(turn.at);
-          const hhmm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
-          const spEl = document.createElement("div");
-          spEl.className = "arvex-sp";
-          spEl.textContent = sp + " ";
-          const timeEl = document.createElement("span");
-          timeEl.className = "arvex-time";
-          timeEl.textContent = hhmm;
-          spEl.appendChild(timeEl);
-          groupEl.appendChild(spEl);
-        }
-        list.appendChild(groupEl);
-      }
-      const txEl = document.createElement("div");
-      txEl.className = "arvex-tx";
-      txEl.textContent = turn.text;
-      groupEl.appendChild(txEl);
-      renderedNodes[i] = { groupEl, txEl };
-    }
-    if (near) list.scrollTop = list.scrollHeight;
-  }
-
-  function flash(msg) {
-    const f = document.createElement("div"); f.className = "arvex-flash"; f.textContent = msg;
-    document.body.appendChild(f); setTimeout(() => f.remove(), 1600);
-  }
-  function download() {
-    const blob = new Blob([asText()], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = "transcricao-meet-" + meetingId + ".txt";
-    a.click(); URL.revokeObjectURL(url);
-  }
-
-  // ADR-8: copia HTML da legenda + flight recorder juntos (diagnóstico real, não
-  // adivinhado) — usar no MEIO e no FIM da call de teste (protocolo ADR-10).
-  function copyDebug() {
-    const t = document.querySelector('[jsname="dsyhDe"]');
-    let region = t
-      ? (t.closest(".a4cQT") || t.parentElement)
-      : [...document.querySelectorAll('[role="region"][aria-label]')]
-          .find((el) => /caption|legenda|subtitle/i.test(el.getAttribute("aria-label") || ""));
-    const payload = JSON.stringify({
-      html: region ? region.outerHTML.slice(0, 8000) : "(legenda não visível no momento)",
-      recorder: recorder,
-    }, null, 2);
-    navigator.clipboard.writeText(payload)
-      .then(() => flash("Diagnóstico copiado! Cole no chat"))
-      .catch(() => flash("Erro ao copiar diagnóstico"));
-  }
-
-  // ---- enviar pro CRM: idempotency key (client_key) + retry c/ backoff + estado persistente ----
-  // ⚠️ Dedup de verdade (upsert por client_key) depende da Edge Function ingest-meeting
-  // aceitar/usar esse campo (ADR-4) — fora do alcance deste ambiente (repo arvex-crm não
-  // acessível aqui). O que dá pra garantir client-side: não reenviar em duplo-clique
-  // (botão desabilitado durante o envio) e reenviar automaticamente com backoff em falha.
-  function sendToCRM() {
-    if (!store.transcript.length) { flash("Nada pra enviar ainda"); return; }
-    if (sendInFlight) return;
-    chrome.storage.local.get(["arvex_closer_email", "arvex_ingest_key"], (r) => {
-      const email = (r && r.arvex_closer_email) || "";
-      const ingestKey = (r && r.arvex_ingest_key) || "";
-      const clienteEl = document.getElementById("arvex-cliente");
-      const cliente = clienteEl ? clienteEl.value.trim() : "";
-      const notesEl = document.getElementById("arvex-notes-text");
-      const notas = notesEl ? notesEl.value.trim() : "";
-      const payload = JSON.stringify({
-        transcript: asText(),
-        closer_email: email,
-        cliente: cliente,
-        client_key: meetingId,
-        notas: notas,
-      });
-      sendInFlight = true;
-      renderSentBadge();
-      flash("Enviando…");
-      attemptSend(payload, ingestKey, 0);
-    });
-  }
-  function attemptSend(payload, ingestKey, attempt) {
-    const delays = [0, 2000, 6000];
-    const headers = { "apikey": PUB_KEY, "Content-Type": "application/json" };
-    if (ingestKey) headers["x-arvex-key"] = ingestKey;
-    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timeoutId = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
-    fetch(INGEST_URL, { method: "POST", headers, body: payload, signal: ctrl ? ctrl.signal : undefined })
-      .then((res) => { if (timeoutId) clearTimeout(timeoutId); return res.json(); })
-      .then((d) => {
-        sendInFlight = false;
-        if (d && d.ok) {
-          sentAt = Date.now();
-          try { chrome.storage.local.set({ [SENT_KEY]: sentAt }); } catch (e) {}
-          flash("Enviado! Análise rodando no CRM");
-        } else {
-          flash("Erro: " + ((d && d.error) || "falha"));
-        }
-        renderSentBadge();
-      })
-      .catch(() => {
-        if (timeoutId) clearTimeout(timeoutId);
-        if (attempt < delays.length - 1) {
-          setTimeout(() => attemptSend(payload, ingestKey, attempt + 1), delays[attempt + 1]);
-        } else {
-          sendInFlight = false;
-          flash("Erro de rede ao enviar (tentei " + delays.length + "x)");
-          renderSentBadge();
-        }
-      });
-  }
-
-  // ---- mensagens do popup ----
-  try {
-    chrome.runtime.onMessage.addListener((msg, _s, reply) => {
-      if (msg.cmd === "status") reply({ capturing, count: store.transcript.length, text: asText() });
-      if (msg.cmd === "start") { start(); reply({ ok: true }); }
-      if (msg.cmd === "stop") { stop(); reply({ ok: true }); }
-      if (msg.cmd === "clear") { clearAll(); reply({ ok: true }); }
-      return true;
-    });
-  } catch (e) {}
-
-  load((notes) => {
-    buildPanel();
-    loadSelfName();
-    const notesEl = document.getElementById("arvex-notes-text");
-    if (notesEl) notesEl.value = notes || "";
-    cleanupOldTranscripts();
+  window.addEventListener("message", e => {
+    const m = e.data; if (e.source !== window || !m?.arvexCall) return;
+    if (m.t === "pessoas") { for (const p of m.pessoas || []) { pessoasVistas.set(p.quem, p); nuc?.pessoa(p); } return; }
+    if (m.t !== "legenda" || !call || call.fim) return;
+    chegouCanal = Date.now(); if (m.idioma) idioma = m.idioma;
+    if (nuc.legenda(m, chegouCanal)) salvar();
   });
-
-  // Hook de teste (regressão em tests/) — nunca ativo em produção real do Meet.
-  if (typeof window !== "undefined" && window.__ARVEX_TEST__) {
-    window.__arvexDebug = { store, renderTranscript, updateBadge, sendToCRM, tick, getRecorder: () => recorder, setCapturing: (v) => { capturing = v; } };
+  /** A cada instante: plano B pela tela, nomes que faltam, fim da call e o desenho. */
+  function passo() {
+    if (!vivo()) { if (call && !call.fim && !aviso) falha(new Error("O plugin foi atualizado. Recarregue esta página para continuar.")); return; }
+    if (!call || call.fim || !nuc) return;
+    const agora = Date.now();
+    let linhas = []; try { linhas = P.parseRows(P.findRegion() || document.createElement("div")); } catch { /* o Meet mudou a tela */ }
+    if (chegouCanal) { if (linhas.length) nuc.nomePelaTela(linhas); }
+    else if (linhas.length) {
+      telaCom ||= agora;
+      for (const l of linhas) dom.upsert(l, {});
+      if (agora - telaCom > 6000) {   // dá tempo do canal aparecer; se não vier, vale a tela
+        nuc.estado.fonte = "tela"; let mudou = false;
+        dom.transcript.forEach((t, i) => { const quem = "nome:" + (t.speaker || "?"); nuc.pessoa({ quem, nome: t.speaker, eu: P.SELF_NAMES.test(t.speaker || "") }); if (nuc.frase({ k: `tela${boot}:${i}`, quem, texto: t.text }, t.at)) mudou = true; });
+        if (mudou) salvar();
+      }
+    }
+    if (naCall()) { viuCall = true; saiuEm = 0; } else if (viuCall) { saiuEm ||= agora; if (agora - saiuEm > 4000) { encerrar(); return; } }
+    pintar();
   }
+  addEventListener("pagehide", () => { if (call && !call.fim) gravarJa(); });
+
+  if (vivo()) chrome.storage.onChanged.addListener((m, area) => {
+    if (area !== "local") return;
+    if (m.sessao) { const antes = !!eu; eu = m.sessao.newValue ? { nome: m.sessao.newValue.nome || m.sessao.newValue.email } : null; if (nuc && eu) nuc.estado.meuNome = eu.nome; if (antes !== !!eu && !(call && !call.fim)) { desenhar(); if (eu && !call) buscar(true); } }
+    const k = call && "call_" + call.id; if (k && m[k]?.newValue && call.fim) { const n = m[k].newValue.envio || {}; if (JSON.stringify(n) !== JSON.stringify(call.envio)) { call.envio = n; desenhar(); } }
+  });
+  (async () => {
+    document.documentElement.append(casa);
+    const tudo = await chrome.storage.local.get(null); nova = tudo.nova || null;
+    eu = await pedir({ t: "eu" }).catch(() => (tudo.sessao ? { nome: tudo.sessao.nome } : null));
+    // recarregou a página no meio da call: continua a mesma
+    const aberta = Object.entries(tudo).filter(([k, c]) => k.startsWith("call_") && !c.fim && c.codigo && c.codigo === codigo() && Date.now() - c.mexida < 900000).map(([, c]) => c).sort((a, b) => b.mexida - a.mexida)[0];
+    if (aberta) { call = aberta; nuc = N.criar(aberta.estado); iniciarEscuta(); pedir({ t: "comecou", id: call.id }).catch(() => {}); }
+    abrir(!!codigo()); desenhar(); if (eu && !call) buscar(true);
+    let cod = codigo(); setInterval(() => { if (codigo() !== cod) { cod = codigo(); if (!call) { abrir(!!cod); desenhar(); } } passo(); }, 700);
+  })();
 })();

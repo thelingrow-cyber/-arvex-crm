@@ -4,6 +4,7 @@ import { emDemo, meuNome } from "../dados/fonte";
 import { quando } from "../casca/ui";
 import { acoes } from "./acoes";
 import AoVivo, { comTransicao, type ComercialCtx } from "./AoVivo";
+import Calls from "./Calls";
 import Conversas from "./Conversas";
 import { assinarComercial, ETAPAS, lerComercial, NOME_ETAPA, quemMoveu, telCurto, type DadosComercial, type LeadV } from "./dados";
 import { FormLead, MudarEtapa } from "./Dialogos";
@@ -15,9 +16,9 @@ import { useWhatsApp } from "./WhatsApp";
 
 // A sala Comercial por dentro: o que era o CRM, organizado em abas sobre os MESMOS dados (uma leitura só, ao vivo).
 // Ao vivo = acompanhar os agentes · Conversas = caixa do atendimento · Leads = a lista com a ficha · Relatório = os números.
-export type AbaComercial = "ao-vivo" | "pipeline" | "conversas" | "leads" | "relatorio";
+export type AbaComercial = "ao-vivo" | "pipeline" | "conversas" | "calls" | "leads" | "relatorio";
 export const ABAS_COMERCIAL: { id: AbaComercial; nome: string }[] = [
-  { id: "ao-vivo", nome: "Ao vivo" }, { id: "pipeline", nome: "Pipeline" }, { id: "conversas", nome: "Conversas" }, { id: "leads", nome: "Leads" }, { id: "relatorio", nome: "Relatório" },
+  { id: "ao-vivo", nome: "Ao vivo" }, { id: "pipeline", nome: "Pipeline" }, { id: "conversas", nome: "Conversas" }, { id: "calls", nome: "Calls" }, { id: "leads", nome: "Leads" }, { id: "relatorio", nome: "Relatório" },
 ];
 
 function useComercial(conta: Conta) {
@@ -56,6 +57,7 @@ export default function SalaComercial({ conta, aba, diretor }: { conta: Conta; a
   const [mudar, setMudar] = useState<{ lead: LeadV; para: string; posicao?: number } | null>(null);
   const [form, setForm] = useState<{ lead: LeadV | null } | null>(null);
   const [aviso, setAviso] = useState("");
+  const [rascunho, setRascunho] = useState<{ id: string; texto: string } | null>(null);   // mensagem sugerida pela call, já escrita na conversa
   // a conversa pode abrir já com o lead escolhido na ficha; as outras partes abrem limpas (no celular a ficha cobriria o quadro)
   useEffect(() => { if (aba !== "conversas") setSel(null); }, [aba]);
   useEffect(() => { meuNome().then(n => n && setEu(n)).catch(() => {}); }, []);
@@ -73,10 +75,10 @@ export default function SalaComercial({ conta, aba, diretor }: { conta: Conta; a
     } catch (e) { setAviso("Não moveu: " + (e as Error).message); }
     ler();
   }
-  const c: ComercialCtx = { d, digitando, ler, sel, setSel, eu, diretor, zap, mover, editar: lead => setForm({ lead }), avisar: setAviso, comIa: l => !l.agente_pausado && d.ia.chaves.has(chaveTel(l.tel)) };
+  const c: ComercialCtx = { d, digitando, ler, sel, setSel, eu, diretor, zap, mover, editar: lead => setForm({ lead }), avisar: setAviso, rascunho, rascunhar: (id, texto) => { setRascunho(texto ? { id, texto } : null); setSel(id); }, comIa: l => !l.agente_pausado && d.ia.chaves.has(chaveTel(l.tel)) };
   return (
     <>
-      {aba === "conversas" ? <Conversas c={c} /> : aba === "pipeline" ? <Pipeline c={c} /> : aba === "leads" ? <Leads c={c} /> : aba === "relatorio" ? <Relatorio c={c} diretor={diretor} /> : <AoVivo c={c} />}
+      {aba === "conversas" ? <Conversas c={c} /> : aba === "calls" ? <Calls c={c} conta={conta.slug} /> : aba === "pipeline" ? <Pipeline c={c} /> : aba === "leads" ? <Leads c={c} /> : aba === "relatorio" ? <Relatorio c={c} diretor={diretor} /> : <AoVivo c={c} />}
       {mudar && <MudarEtapa {...mudar} onFechar={() => setMudar(null)} onFeito={m => { setMudar(null); setAviso(m); ler(); }} />}
       {form && <FormLead lead={form.lead} equipe={d.equipe} eu={eu} diretor={diretor} onFechar={() => setForm(null)} onFeito={(m, id) => { setForm(null); setAviso(m); if (id) setSel(id); ler(); }} />}
       <div className={`toast-s ${aviso || erro ? "on" : ""}`} role="status">{aviso || (erro ? `Sem atualizar agora: ${erro}` : "")}</div>
