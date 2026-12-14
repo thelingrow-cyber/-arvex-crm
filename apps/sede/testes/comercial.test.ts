@@ -116,6 +116,11 @@ test("avisos do card: sem contato, parado e retomada", () => {
   assert.equal(aviso(l("volta_depois", { reabordar_em: "2026-12-14" }), undefined, agora)?.txt, "retomar hoje");
   assert.equal(aviso(l("volta_depois", { reabordar_em: "2026-12-01" }), undefined, agora)?.forte, true);
   assert.equal(aviso(l("contato"), undefined, agora), null);
+  const local = (hs: number) => { const d = new Date(agora + hs * 3_600_000), z = (n: number) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; };
+  assert.deepEqual(aviso(l("call", { data_call: local(-2) }), undefined, agora), { txt: "a call aconteceu?", forte: false });
+  assert.equal(aviso(l("call", { data_call: local(-30) }), undefined, agora)?.forte, true);
+  assert.equal(aviso(l("call", { data_call: local(72) }), undefined, agora), null);
+  assert.equal(aviso(l("call", { data_call: "a combinar" }), undefined, agora), null);
 });
 test("ordem na coluna: soltar entre dois cards fica entre os dois; sem posição vem depois, o mais novo primeiro", () => {
   const c = (id: string, posicao: number | null, dia = 1) => ({ id, posicao, created_at: `2026-12-0${dia}T00:00:00Z` });

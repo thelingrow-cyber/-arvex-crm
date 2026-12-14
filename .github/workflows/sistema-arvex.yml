@@ -35,7 +35,7 @@ jobs:
       - name: Edge Function registrar-evento (tratamento)
         run: node --test supabase/functions/registrar-evento/tratar.test.ts
       - name: Memória do coach
-        run: node --test supabase/functions/_shared/coach-memoria.test.ts
+        run: node --test supabase/functions/_shared/coach-memoria.test.ts supabase/functions/_shared/formulario.test.ts
       - name: cliente registrar (sem rede)
         run: python3 tools/sede/registrar.py --teste
       - name: hook de commit

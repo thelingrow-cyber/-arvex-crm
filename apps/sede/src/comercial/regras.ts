@@ -174,6 +174,13 @@ export function aviso(l: Pick<LeadV, "status" | "created_at" | "reabordar_em"> &
     const d = new Date(agora), hoje = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     return l.reabordar_em > hoje ? null : l.reabordar_em < hoje ? { txt: "retomada atrasada", forte: true } : { txt: "retomar hoje", forte: false };
   }
+  // a hora marcada já passou e o card continua em Agendado: ninguém disse se a call aconteceu (o plugin move sozinho quando grava)
+  if (l.status === "call" && l.data_call) {
+    const h = (agora - Date.parse(l.data_call)) / 3_600_000;
+    if (h >= 1) return { txt: "a call aconteceu?", forte: h >= 12 };
+    const d = new Date(agora), hoje = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    return l.data_call.startsWith(hoje) ? { txt: "call hoje " + l.data_call.slice(11, 16), forte: false } : null;
+  }
   if (PEDE_PASSO.includes(l.status)) {
     const dias = Math.floor((agora - Date.parse(ultimoMov ?? l.created_at)) / 86_400_000);
     return dias < 3 ? null : { txt: `${dias} dias parado`, forte: dias >= 7 };

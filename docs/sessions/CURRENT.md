@@ -1,5 +1,10 @@
 # Ponto de retomada
 
+## Comercial da Cindy: porta de entrada (14/12/2026, noite, Orion → Dex/Dara)
+- Achado: aplicações do formulário novo da Black não entram no CRM desde 18/11 (função lia códigos do formulário antigo). Corrigido no código e ensaiado; **falta gravar** `20270214000100_comercial_entrada.sql` e publicar `respondi-webhook` (OK do Vitor), conferir o webhook no Respondi e importar as respostas perdidas.
+- A Thalita já usa a Sede (2 vendas de R$ 2.597 em 14/12; WhatsApp do comercial conectado em 14/12 à tarde).
+- Abertos com o Vitor: lembrete de call (pronto, desligado e sem rotina agendada), aviso de escalada da IA sem número, retorno automático (cadência), passagem de venda para o CS (CS parado desde 08/06), parcelas a confirmar.
+
 ## Cofre do Obsidian separado por negócio (14/12/2026, noite, Claude Code, Orion)
 
 - Pedido do Vitor: cada negócio separado. 8 negócios no vault `Documents/SecondBrain`, cada um com Painel, Inteligência, Voz e Comandos. Começar pela nota de Comandos do negócio.
