@@ -34,4 +34,6 @@ alter table public.status_history enable row level security;
 create unique index if not exists agente_sdr_historico_wa_id_uidx on public.agente_sdr_historico (wa_id) where wa_id is not null;
 alter table public.agente_sdr_historico enable row level security;
 alter table public.vendas enable row level security;
-alter table public.parcelas enable row level security;
+alter table public.parcelas enable row level security;-- ficha do Agente SDR, só o que as migrations usam (a tabela completa existe desde o CRM antigo)
+create table if not exists public.agente_sdr (id uuid primary key default gen_random_uuid(), nome text not null, ativo boolean default false, modelo text, instrucoes text, created_at timestamptz default now());
+alter table public.agente_sdr enable row level security;

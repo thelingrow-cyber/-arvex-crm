@@ -4,7 +4,7 @@ import { quando } from "../casca/ui";
 import type { ComercialCtx } from "./AoVivo";
 import { acoes } from "./acoes";
 import { ETAPAS, NOME_ETAPA, quemMoveu, type LeadV, type Nota } from "./dados";
-import { chaveTel, dataCall, telInteiro } from "./regras";
+import { chaveTel, dataCall, nomeAtendente, telInteiro } from "./regras";
 
 /** Ficha do lead: os dados, mudar de etapa, editar, anotar, o caminho no funil. Igual no Pipeline, em Leads e ao lado da conversa. */
 export function Ficha({ c, l, naCaixa }: { c: ComercialCtx; l: LeadV; naCaixa?: boolean }) {
@@ -34,7 +34,7 @@ export function Ficha({ c, l, naCaixa }: { c: ComercialCtx; l: LeadV; naCaixa?: 
           {!naCaixa && l.tel && <a className="bt" href={`${base}/sala/comercial/conversas`} onClick={() => c.setSel(l.id)}>Conversa{ms.length ? ` (${ms.length})` : ""}</a>}
         </div>
         <dl className="kv">
-          <dt>Quem atende</dt><dd>{c.comIa(l) ? "Agente SDR" : l.atendente ?? l.resp ?? "equipe"}</dd>
+          <dt>Quem atende</dt><dd>{c.comIa(l) ? "Agente SDR" : nomeAtendente(l.atendente) ?? l.resp ?? "equipe"}</dd>
           {l.closer && <><dt>Closer</dt><dd>{l.closer}</dd></>}
           {l.proximo_passo && <><dt>Próximo passo</dt><dd>{l.proximo_passo}</dd></>}
           {l.data_call && <><dt>Call</dt><dd>{dataCall(l.data_call)}</dd></>}

@@ -309,3 +309,14 @@ test("pipeline: arrastar pergunta o que a etapa exige; venda fecha com parcelas;
   await expect(page.locator(".toast-s")).toContainText("venda registrada");
   await expect(col("Fechado").locator(".card", { hasText: "Ótica Teste" })).toHaveCount(1);
 });
+test("IA em teste (demo): a tela diz que é teste e só o número liberado aparece com a IA", async ({ page }) => {
+  await page.goto("/sede/?demo=1&papel=equipe&ia=teste#/conta/cindy/sala/comercial/conversas");
+  await expect(page.getByRole("group", { name: "Grupo de conversas" }).getByRole("button", { name: /Com o Agente SDR/ })).toContainText("1");
+  await page.getByRole("group", { name: "Grupo de conversas" }).getByRole("button", { name: /Todas/ }).click();
+  await page.locator(".mod-lista .srow", { hasText: "Carla Mendes" }).click();
+  await expect(page.locator(".mod-painel .quem")).toContainText("a IA não responde");
+  await expect(page.getByRole("button", { name: /para a IA/ })).toHaveCount(0);   // fora da lista o botão não faria nada
+  if (!largo(page)) await page.getByRole("button", { name: "Voltar para a lista" }).click();
+  await page.getByRole("group", { name: "Partes da sala Comercial" }).getByRole("link", { name: "Ao vivo", exact: true }).click();
+  await expect(page.locator(".vivo-top")).toContainText("a IA está em teste");
+});

@@ -54,12 +54,13 @@ test("relatório: captados por criação; etapas por transição no período; co
   assert.equal(relatorio(leads, movs, 0, agora).captados, 3);
 });
 test("conversa: IA cuidando, esperando resposta da equipe ou aguardando o lead", () => {
-  assert.equal(grupoConversa(false, "lead"), "ia");
-  assert.equal(grupoConversa(true, "lead"), "esperando");
-  assert.equal(grupoConversa(true, "humano"), "aguardando");
+  assert.equal(grupoConversa(true, "lead"), "ia");
+  assert.equal(grupoConversa(false, "lead"), "esperando");
+  assert.equal(grupoConversa(false, "humano"), "aguardando");
 });
 
 // ---- SA-9a: o que a Thalita usa no dia a dia ----
+import { callAConfirmar, IA_PEDIU, iaPediu, lerEstadoIa, nomeAtendente } from "../src/comercial/regras.ts";
 import { apelidos, aviso, campos, chaveTel, dataCall, emIso, emReais, numeroEnvio, ordemColuna, parcelas, posicaoNova, resolvida, telInteiro } from "../src/comercial/regras.ts";
 
 test("telefone: com e sem 55 e nono dígito são a mesma pessoa; envio sempre com DDI", () => {
@@ -77,8 +78,10 @@ test("hora da mensagem: número em ms (como está no banco), segundos e texto vi
   for (const x of [null, undefined, "", "ontem", 0]) assert.equal(emIso(x), null);
 });
 test("IA desligada: ninguém fica 'com o agente'; resolvida reabre quando o lead fala", () => {
-  assert.equal(grupoConversa(false, "lead", false), "esperando");
-  assert.equal(grupoConversa(false, "humano", false), "aguardando");
+  assert.equal(lerEstadoIa({ ligada: false, chaves: ["8587039472"] }).chaves.size, 0);
+  for (const x of [null, undefined, "x", [], { ligada: "sim" }]) assert.equal(lerEstadoIa(x).ligada, false);
+  const t = lerEstadoIa({ ligada: true, teste: true, chaves: ["1"], chaves_teste: ["1"] });
+  assert.ok(t.teste && t.chaves.has("1") && t.chavesTeste.has("1"));
   const ms = [{ autor: "lead", em: "2026-12-08T10:00:00Z" }, { autor: "humano", em: "2026-12-08T11:00:00Z" }];
   assert.equal(resolvida(undefined, ms), false);
   assert.equal(resolvida("2026-12-08T10:30:00Z", ms), true);
@@ -128,4 +131,19 @@ test("parcelas: a soma fecha nos centavos e o mês curto não é pulado", () => 
   assert.equal(Math.round(p.reduce((a, x) => a + x.valor, 0) * 100), 100000);
   assert.deepEqual(p.map(x => x.vencimento), ["2027-01-31", "2027-02-28", "2027-03-31"]);
   assert.equal(dataCall("2026-12-18T15:00"), "18/12 15:00"); assert.equal(dataCall("18h"), "18h");
+});
+test("a IA pediu ajuda: vai para 'esperando resposta' mesmo com a IA falando por último, até alguém da equipe responder", () => {
+  const l = { agente_pausado: true, atendente: IA_PEDIU };
+  assert.equal(grupoConversa(false, "agente", iaPediu(l, "agente")), "esperando");
+  assert.equal(grupoConversa(false, "humano", iaPediu(l, "humano")), "aguardando");
+  assert.equal(iaPediu({ agente_pausado: true, atendente: "Thalita" }, "agente"), false);
+  assert.equal(nomeAtendente(IA_PEDIU), "a equipe");
+  assert.equal(nomeAtendente("Thalita"), "Thalita");
+});
+test("call marcada pela IA: pede confirmação até alguém pôr o dia e a hora", () => {
+  const l = { status: "call", created_at: "2026-12-14T10:00:00Z", reabordar_em: null, data_call: null as string | null, proximo_passo: "Confirmar call pedida à IA: 15/12/2026 (tarde). 16h, e-mail x@exemplo.com" };
+  assert.deepEqual(aviso(l, undefined), { txt: "confirmar call", forte: true });
+  assert.equal(callAConfirmar({ ...l, data_call: "2026-12-15T16:00" }), false);
+  assert.equal(callAConfirmar({ ...l, proximo_passo: "mandar proposta" }), false);
+  assert.equal(callAConfirmar({ ...l, status: "perdido" }), false);
 });

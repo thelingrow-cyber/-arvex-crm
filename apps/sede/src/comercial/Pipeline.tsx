@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type DragEvent } from "react";
 import type { ComercialCtx } from "./AoVivo";
 import { ETAPAS, type LeadV } from "./dados";
-import { aviso, chaveTel, dataCall, ordemColuna, posicaoNova } from "./regras";
+import { aviso, chaveTel, dataCall, iaPediu, ordemColuna, posicaoNova } from "./regras";
 import { Ficha } from "./Ficha";
 
 // O quadro de trabalho (o Pipeline do CRM): arrastar muda a etapa e a ordem; tocar abre a ficha, que também move (celular).
@@ -52,7 +52,7 @@ export default function Pipeline({ c }: { c: ComercialCtx }) {
               <div className="col-h"><span className="dot" style={{ ["--c" as string]: e.fase === "closer" ? "#C8A96E" : e.fase === "fim" ? "#7FA894" : e.fase === "pausa" ? "#6B7470" : "#7FC8B0" }} />{e.nome}<span className="num">{ls.length}</span>{soma > 0 && <span className="num" title="Soma dos valores da coluna">{reais(soma)}</span>}</div>
               <div className="cards">
                 {ls.slice(0, n).map(l => {
-                  const av = aviso(l, ult.get(l.id)), ms = c.d.porTel.get(chaveTel(l.tel)), esp = ms?.[ms.length - 1]?.autor === "lead" && !(c.d.iaLigada && !l.agente_pausado);
+                  const av = aviso(l, ult.get(l.id)), ms = c.d.porTel.get(chaveTel(l.tel)), uAut = ms?.[ms.length - 1]?.autor, esp = !c.comIa(l) && (uAut === "lead" || iaPediu(l, uAut));
                   return (
                     <div key={l.id} data-lead={l.id} role="button" tabIndex={0} draggable className={`card lc pc ${aberto?.id === l.id ? "sel" : ""} ${arr === l.id ? "indo" : ""} ${alvo?.col === e.id && alvo.antes === l.id ? "aqui" : ""}`}
                       onDragStart={x => { x.dataTransfer.effectAllowed = "move"; x.dataTransfer.setData("text/plain", l.id); setArr(l.id); }} onDragEnd={() => { setArr(null); setAlvo(null); }}

@@ -2,7 +2,7 @@
 // Regras herdadas do CRM (docs/crm/index.html): ids de etapa não mudam (quente = "Call feita", call = "Agendado");
 // "assumir" = leads.agente_pausado (a IA para naquele lead); a resposta sai pela evolution-proxy (action "send").
 import { sb } from "../lib/supabase";
-import { apelidos, chaveTel, daEmpresa, digitos, emIso, numeroEnvio, telInteiro, type CamposEtapa } from "./regras";
+import { apelidos, chaveTel, daEmpresa, digitos, emIso, lerEstadoIa, numeroEnvio, telInteiro, type CamposEtapa, type EstadoIa } from "./regras";
 export { daEmpresa, digitos, mesmoTel, quemMoveu, telCurto } from "./regras";
 
 export interface Etapa { id: string; nome: string; fase: "sdr" | "closer" | "fim" | "pausa" }
@@ -31,8 +31,8 @@ export interface LeadV {
 }
 export interface Mov { id: string; lead_id: string; de: string | null; para: string; at: string; por: string | null }
 export interface Msg { id: string; tel: string; autor: "lead" | "agente" | "humano"; por: string | null; texto: string; em: string | null; n?: number; midia?: string | null; waId?: string | null }
-/** porTel: mensagens por telefone (chaveTel), em ordem · avulsos: conversas sem lead · iaLigada: o Agente SDR está mesmo no ar */
-export interface DadosComercial { leads: LeadV[]; movs: Mov[]; msgs: Msg[]; porTel: Map<string, Msg[]>; avulsos: LeadV[]; iaLigada: boolean; estados: Map<string, string>; equipe: string[] }
+/** porTel: mensagens por telefone (chaveTel), em ordem · avulsos: conversas sem lead · ia: o que o Agente SDR está fazendo de verdade */
+export interface DadosComercial { leads: LeadV[]; movs: Mov[]; msgs: Msg[]; porTel: Map<string, Msg[]>; avulsos: LeadV[]; ia: EstadoIa; estados: Map<string, string>; equipe: string[] }
 
 const COL_LEAD = "id, nome, tel, expert, status, posicao, created_at, agente_pausado, atendente, ticket, proximo_passo, reabordar_em, data_call, origem, resp, closer, motivo_perda, socio, obs";
 
@@ -88,7 +88,7 @@ export async function lerComercial(contaSlug: string): Promise<DadosComercial> {
     tudo<LeadV>((a, b) => sb.from("leads").select(COL_LEAD).order("created_at", { ascending: false }).order("id").range(a, b)),
     tudo<Mov>((a, b) => sb.from("status_history").select("id, lead_id, de, para, at, por").gte("at", desde).order("at", { ascending: false }).order("id").range(a, b)),
     lerMsgs(),
-    unica<{ ativo: boolean }>(sb.from("agente_sdr").select("ativo")),
+    sb.rpc("comercial_ia").then(r => lerEstadoIa(r.error ? null : r.data)),   // falhou: mostra desligada, nunca "a IA cuida"
     unica<{ session_id: string; resolvida_em: string | null }>(sb.from("conversa_estado").select("session_id, resolvida_em").not("resolvida_em", "is", null).order("resolvida_em", { ascending: false }).limit(PAG)),
     unica<{ name: string | null; display_name: string | null; role: string | null }>(sb.from("profiles").select("name, display_name, role").limit(200)),
   ]);
@@ -100,7 +100,7 @@ export async function lerComercial(contaSlug: string): Promise<DadosComercial> {
   const msgs = todas.filter(m => { const k = chaveTel(m.tel); return daqui.has(k) || (contaSlug === "cindy" && !deLead.has(k)); });
   const porTel = indexar(msgs);
   const avulsos = [...porTel].filter(([k]) => !daqui.has(k)).map(([k, ms]) => avulso(k, ms));
-  return { leads, movs, msgs, porTel, avulsos, iaLigada: ag.some(a => a.ativo === true), estados: new Map(est.reverse().map(e => [chaveTel(e.session_id), e.resolvida_em!])),
+  return { leads, movs, msgs, porTel, avulsos, ia: ag, estados: new Map(est.reverse().map(e => [chaveTel(e.session_id), e.resolvida_em!])),
     equipe: [...new Set(perfis.filter(p => p.display_name && (p.role === "admin" || p.role === "sdr")).map(p => p.display_name!))].sort() };
 }
 /** Conversa sem lead, com cara de lead (id "tel:<chave>"), para a caixa tratar tudo igual. */
@@ -124,7 +124,7 @@ export function assinarComercial(aoMudar: () => void): () => void {
 /* ---------- intervenções (sempre de uma pessoa logada; o banco registra quem) ---------- */
 export type EdicaoLead = Partial<Pick<LeadV, "nome" | "tel" | "origem" | "resp" | "closer" | "ticket" | "socio" | "obs" | "data_call" | "proximo_passo" | "reabordar_em">>;
 /** Só conta como gravado se o banco devolver a linha: quando a regra de acesso barra, ele não dá erro, só não muda nada. */
-async function atualizar(id: string, c: (EdicaoLead | CamposEtapa) & { status?: string; posicao?: number; agente_pausado?: boolean; atendente?: string | null }) {
+async function atualizar(id: string, c: (EdicaoLead | CamposEtapa) & { status?: string; posicao?: number; agente_pausado?: boolean; atendente?: string | null; ia_devolvida_em?: string }) {
   const { data, error } = await sb.from("leads").update(c).eq("id", id).select("id");
   if (error) throw new Error(error.message);
   if (!data?.length) throw new Error("este lead está no nome de outra pessoa; peça a um diretor para passar para você");
@@ -135,7 +135,8 @@ export const reordenar = (id: string, posicao: number) => atualizar(id, { posica
 export const editarLead = (id: string, c: EdicaoLead) => atualizar(id, c);
 /** Assumir a conversa: a IA para de responder este lead (mesmo campo do CRM). */
 export const assumirLead = (id: string, quem: string) => atualizar(id, { agente_pausado: true, atendente: quem });
-export const devolverLead = (id: string) => atualizar(id, { agente_pausado: false, atendente: null });
+/** Devolver: libera a IA neste lead, mesmo antigo. A hora que vale é a do banco (gatilho). */
+export const devolverLead = (id: string) => atualizar(id, { agente_pausado: false, atendente: null, ia_devolvida_em: new Date().toISOString() });
 
 export async function criarLead(c: EdicaoLead & { nome: string; status?: string }): Promise<string> {
   const { data, error } = await sb.from("leads").insert({ expert: "Cindy Batista", status: "novo", activities: [], ...c }).select("id").single();

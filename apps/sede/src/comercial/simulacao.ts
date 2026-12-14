@@ -1,7 +1,7 @@
 // Só no modo demonstração (?demo=1): a sala Comercial "viva" com dados fictícios — o Agente SDR conversa (com "digitando…"),
 // leads novos chegam, a IA e a pipeline automática movem cards. Na produção nada disto roda: a sala mostra o que o banco tem.
 import { avulso, indexar, type DadosComercial, type EdicaoLead, type LeadV, type Mov, type Msg, type Nota } from "./dados";
-import { chaveTel, mesmoTel } from "./regras";
+import { chaveTel, lerEstadoIa, mesmoTel } from "./regras";
 
 type Base = Pick<DadosComercial, "leads" | "movs" | "msgs">;
 
@@ -72,7 +72,14 @@ export class SalaDemo {
   dados(): DadosComercial {
     const porTel = indexar(this.d.msgs), deLead = new Set(this.d.leads.map(l => chaveTel(l.tel)));
     return { leads: this.d.leads.map(l => ({ ...l })), movs: [...this.d.movs], msgs: [...this.d.msgs], porTel, avulsos: [...porTel].filter(([k]) => !deLead.has(k)).map(([k, ms]) => avulso(k, ms)),
-      iaLigada: new URLSearchParams(location.search).get("ia") !== "desligada", estados: new Map(this.estados), equipe: ["Gabriel", "Thalita", "Vitor"] };
+      ia: this.ia(porTel), estados: new Map(this.estados), equipe: ["Gabriel", "Thalita", "Vitor"] };
+  }
+  /** na demonstração a IA cuida de todo mundo que a equipe não assumiu (?ia=desligada apaga, ?ia=teste simula o modo teste) */
+  private ia(porTel: Map<string, Msg[]>) {
+    const modo = new URLSearchParams(location.search).get("ia"), ligada = modo !== "desligada";
+    const todas = [...this.d.leads.filter(l => !l.agente_pausado).map(l => chaveTel(l.tel)), ...[...porTel.keys()].filter(k => !this.d.leads.some(l => chaveTel(l.tel) === k))];
+    const teste = modo === "teste" ? [chaveTel(this.lead("l-larissa")?.tel)] : [];
+    return lerEstadoIa({ ligada, teste: modo === "teste", chaves: modo === "teste" ? todas.filter(k => teste.includes(k)) : todas, chaves_teste: teste });
   }
   editar(lid: string, c: EdicaoLead & Partial<LeadV>) { const l = this.lead(lid); if (l) { Object.assign(l, c); this.avisar(); } }
   criar(c: EdicaoLead & { nome: string; status?: string }): string {

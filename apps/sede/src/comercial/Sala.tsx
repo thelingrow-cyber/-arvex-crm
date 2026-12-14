@@ -9,7 +9,7 @@ import { assinarComercial, ETAPAS, lerComercial, NOME_ETAPA, quemMoveu, telCurto
 import { FormLead, MudarEtapa } from "./Dialogos";
 import { Ficha } from "./Ficha";
 import Pipeline from "./Pipeline";
-import { chaveTel, pergunta, relatorio } from "./regras";
+import { chaveTel, nomeAtendente, pergunta, relatorio } from "./regras";
 import { salaDemo } from "./simulacao";
 import { useWhatsApp } from "./WhatsApp";
 
@@ -73,7 +73,7 @@ export default function SalaComercial({ conta, aba, diretor }: { conta: Conta; a
     } catch (e) { setAviso("Não moveu: " + (e as Error).message); }
     ler();
   }
-  const c: ComercialCtx = { d, digitando, ler, sel, setSel, eu, diretor, zap, mover, editar: lead => setForm({ lead }), avisar: setAviso, comIa: l => d.iaLigada && !l.agente_pausado };
+  const c: ComercialCtx = { d, digitando, ler, sel, setSel, eu, diretor, zap, mover, editar: lead => setForm({ lead }), avisar: setAviso, comIa: l => !l.agente_pausado && d.ia.chaves.has(chaveTel(l.tel)) };
   return (
     <>
       {aba === "conversas" ? <Conversas c={c} /> : aba === "pipeline" ? <Pipeline c={c} /> : aba === "leads" ? <Leads c={c} /> : aba === "relatorio" ? <Relatorio c={c} diretor={diretor} /> : <AoVivo c={c} />}
@@ -108,7 +108,7 @@ function Leads({ c }: { c: ComercialCtx }) {
             <tr key={l.id} className="lkr" tabIndex={0} onClick={() => c.setSel(l.id)} onKeyDown={e => { if (e.key === "Enter") c.setSel(l.id); }} style={aberto?.id === l.id ? { background: "rgba(255,255,255,.04)" } : undefined}>
               <td><b style={{ fontWeight: 500 }}>{l.nome}</b><br /><span className="mono t3" style={{ fontSize: 11 }}>{telCurto(l.tel)}{l.origem ? " · " + l.origem : ""}</span></td>
               <td><span className={`pill ${l.status === "fechado" ? "trab" : l.status === "perdido" ? "erro" : "sem"}`}>{NOME_ETAPA[l.status] ?? l.status}</span></td>
-              <td>{c.comIa(l) ? <span className="t2">Agente SDR</span> : <span className="pill voce">{l.atendente ?? l.resp ?? "equipe"}</span>}</td>
+              <td>{c.comIa(l) ? <span className="t2">Agente SDR</span> : <span className="pill voce">{nomeAtendente(l.atendente) ?? l.resp ?? "equipe"}</span>}</td>
               <td>{qm ? <span className="t2" style={{ fontSize: 12 }}>{qm.nome} · {quando(u!.at)}</span> : <span className="t3">—</span>}</td>
               <td className="mono t3" style={{ fontSize: 12 }}>{quando(l.created_at)}</td>
             </tr>); })}

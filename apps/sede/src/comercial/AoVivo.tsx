@@ -4,7 +4,7 @@ import { emDemo } from "../dados/fonte";
 import { Act, Ic, quando } from "../casca/ui";
 import { acoes } from "./acoes";
 import { ETAPAS, NOME_ETAPA, quemMoveu, telCurto, type DadosComercial, type LeadV, type Mov, type Msg } from "./dados";
-import { chaveTel, resolvida, telInteiro } from "./regras";
+import { chaveTel, iaPediu, nomeAtendente, resolvida, telInteiro } from "./regras";
 import { Midia, type Zap } from "./WhatsApp";
 
 // Sala Comercial AO VIVO: a Thalita acompanha os agentes trabalhando (cards andando, conversa chegando) e se mete quando quiser.
@@ -66,7 +66,7 @@ export default function AoVivo({ c }: { c: ComercialCtx }) {
   return (
     <div className="salavivo">
       <div className="vivo-top">
-        <div className="hd"><h1>Comercial ao vivo</h1><span className="mono">{emDemo ? "demonstração · " : ""}{d.iaLigada ? "os agentes trabalham, você acompanha · se quiser, se mete" : "o Agente SDR está desligado: a equipe atende"}</span></div>
+        <div className="hd"><h1>Comercial ao vivo</h1><span className="mono">{emDemo ? "demonstração · " : ""}{d.ia.teste ? "a IA está em teste: responde só aos números liberados" : d.ia.ligada ? "os agentes trabalham, você acompanha · se quiser, se mete" : "o Agente SDR está desligado: a equipe atende"}</span></div>
         <span className="sp" />
         <span className="nums"><span className="me"><b>{atend}</b> com a equipe</span><span><b>{iaHoje}</b> movidos pela IA hoje</span><span><b>{noFunil.length}</b> no funil</span></span>
         <span className="live"><span className="pulse" /><span className="lt">ao vivo</span></span>
@@ -80,15 +80,15 @@ export default function AoVivo({ c }: { c: ComercialCtx }) {
               <div className="cards">
                 {ls.slice(0, LIM_COL).map(l => {
                   const m = ultMov.get(l.id), q = m ? quemMoveu(m.por) : null, dg = digitando.has(l.id);
-                  const ms = msgsDe(l), ult = ms[ms.length - 1], ia = comIa(l), esperando = !ia && ult?.autor === "lead";
+                  const ms = msgsDe(l), ult = ms[ms.length - 1], ia = comIa(l), pediu = !ia && iaPediu(l, ult?.autor), esperando = !ia && (ult?.autor === "lead" || pediu);
                   return (
                     <button key={l.id} className={`card lc ${aberto?.id === l.id ? "sel" : ""} ${esperando ? "voce" : ""} ${recente(l.id) ? "chegou" : ""}`}
                       style={{ viewTransitionName: `lead-${l.id.replace(/[^a-zA-Z0-9_-]/g, "")}` }} onClick={() => setSel(l.id)}>
                       <span className="tl">{l.nome}</span>
                       <span className="ft">
                         {dg ? <span className="pill trab">digitando…</span>
-                          : esperando ? <span className="pill voce">esperando resposta</span>
-                          : l.atendente && !ia ? <span className="pill voce">{l.atendente}</span>
+                          : esperando ? <span className="pill voce">{pediu ? "precisa de você" : "esperando resposta"}</span>
+                          : l.atendente && !ia ? <span className="pill voce">{nomeAtendente(l.atendente)}</span>
                           : q ? <span className={`pill ${q.ia ? "trab" : "sem"}`}>{q.ia ? "IA" : q.nome} · {quando(m!.at)}</span>
                           : <span className="t3">{quando(l.created_at)}</span>}
                         <span className="sp" />{ms.length > 0 && <span className="mono t3">{ms.length}</span>}
@@ -118,7 +118,8 @@ export function Conversa({ c, lead, msgs, seguindo, modo = "vivo", onVoltar }: {
   const { eu, d } = c;
   const [txt, setTxt] = useState(""), [msg, setMsg] = useState(""), [ocupado, setOcupado] = useState(false), [tudo, setTudo] = useState(false);
   const caixa = useRef<HTMLDivElement>(null), campo = useRef<HTMLTextAreaElement>(null), noFim = useRef(true);
-  const digitando = c.digitando.has(lead.id), ia = c.comIa(lead);
+  const digitando = c.digitando.has(lead.id), ia = c.comIa(lead), pediu = !ia && iaPediu(lead, msgs[msgs.length - 1]?.autor);
+  const podeDevolver = d.ia.ligada && !lead.semLead && (!d.ia.teste || d.ia.chavesTeste.has(chaveTel(lead.tel)));   // em teste, fora da lista o botão não faria nada
   // só acompanha o fim se a pessoa já estava no fim: quem subiu para ler não é puxado de volta a cada mensagem
   useEffect(() => { const x = caixa.current; if (x && noFim.current) x.scrollTop = x.scrollHeight; }, [msgs.length, digitando]);
   // a resposta vai para o número da conversa (é o que o WhatsApp reconhece); sem conversa, o do cadastro
@@ -132,7 +133,7 @@ export function Conversa({ c, lead, msgs, seguindo, modo = "vivo", onVoltar }: {
   // sem lead, a primeira ação cria um com este telefone (como no CRM)
   const comLead = (f: (id: string) => Promise<unknown>) => async () => f(await acoes.garantirLead(lead));
   const assumir = () => agir(comLead(id => acoes.assumirLead(id, eu)), "Você assumiu. A IA parou de responder este lead.");
-  const devolver = () => agir(() => acoes.devolverLead(lead.id), "Devolvido. A IA volta a cuidar deste lead.");
+  const devolver = () => agir(() => acoes.devolverLead(lead.id), "Devolvido. A IA responde a próxima mensagem deste lead.");
   const passar = (quem: string) => agir(comLead(id => acoes.assumirLead(id, quem)), `Conversa passada para ${quem}.`);
   const resolver = () => agir(() => acoes.resolver(tel!, foi ? null : eu), foi ? "Conversa reaberta." : "Resolvida. Volta sozinha se o lead escrever.");
   // mandar mensagem a qualquer hora: se a IA estava cuidando, ela para neste lead antes (para não responderem os dois)
@@ -157,9 +158,9 @@ export function Conversa({ c, lead, msgs, seguindo, modo = "vivo", onVoltar }: {
       </div>
       <div className="quem">
         {ia ? <><span className="pill trab">Agente SDR cuidando</span>{digitando && <span className="t3">digitando…</span>}<span className="sp" /><button className="bt" onClick={assumir} disabled={ocupado}><Ic n="pediu" />Assumir</button></>
-          : <><span className="pill voce">com {lead.atendente ?? lead.resp ?? "a equipe"}</span>{d.iaLigada && <span className="t3">a IA não responde</span>}<span className="sp" />
+          : <><span className="pill voce">{pediu ? "a IA pediu ajuda" : <>com {nomeAtendente(lead.atendente) ?? lead.resp ?? "a equipe"}</>}</span>{d.ia.ligada && <span className="t3">a IA não responde</span>}<span className="sp" />
             {modo === "caixa" && <select className="busca-mod mv" value="" aria-label="Passar a conversa para" disabled={ocupado} onChange={e => { if (e.target.value) passar(e.target.value); }}><option value="">Passar para…</option>{d.equipe.filter(x => x !== lead.atendente).map(x => <option key={x}>{x}</option>)}</select>}
-            {d.iaLigada && <button className="bt" onClick={devolver} disabled={ocupado}>Devolver para a IA</button>}</>}
+            {podeDevolver && <button className="bt" onClick={devolver} disabled={ocupado} title="A IA passa a responder este lead a partir da próxima mensagem dele">{lead.agente_pausado ? "Devolver para a IA" : "Passar para a IA"}</button>}</>}
       </div>
       <div className="msgs" aria-live="polite" ref={caixa} onScroll={e => { const x = e.currentTarget; noFim.current = x.scrollHeight - x.scrollTop - x.clientHeight < 80; }}>
         {vis.length < msgs.length && <button className="bt mais" onClick={() => { noFim.current = false; setTudo(true); }}>Mostrar as {msgs.length - vis.length} anteriores</button>}

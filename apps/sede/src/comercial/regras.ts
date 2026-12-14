@@ -107,10 +107,24 @@ export function relatorio(leads: LeadR[], movs: MovR[], dias: number, agora = Da
 
 /* ---------- Conversas (como o Atendimento do CRM: tudo derivado, ninguém marca à mão; só "resolvida" é de mão) ---------- */
 export type Grupo = "esperando" | "ia" | "aguardando";
-/** esperando = é da equipe e o lead falou por último · aguardando = da equipe e nós falamos por último · ia = o agente cuida (só se estiver ligado) */
-export function grupoConversa(pausado: boolean, ultimoAutor: "lead" | "agente" | "humano" | undefined, iaLigada = true): Grupo {
-  if (iaLigada && !pausado) return "ia";
-  return ultimoAutor === "lead" ? "esperando" : "aguardando";
+/** esperando = é da equipe e o lead falou por último (ou a IA pediu ajuda) · aguardando = da equipe e nós falamos por último · ia = o agente cuida deste lead */
+export function grupoConversa(comIa: boolean, ultimoAutor: "lead" | "agente" | "humano" | undefined, pediu = false): Grupo {
+  if (comIa) return "ia";
+  return ultimoAutor === "lead" || pediu ? "esperando" : "aguardando";
+}
+/** A IA passou o lead para a equipe e ninguém falou com ele ainda. A marca é a que o atendente grava em leads.atendente. */
+export const IA_PEDIU = "equipe (pedido do Agente SDR)";
+export const iaPediu = (l: { agente_pausado: boolean; atendente: string | null }, ultimoAutor: string | undefined) =>
+  l.agente_pausado && l.atendente === IA_PEDIU && ultimoAutor !== "humano";
+/** Nome de quem atende, sem a marca interna. */
+export const nomeAtendente = (a: string | null | undefined) => a === IA_PEDIU ? "a equipe" : a;
+
+/** O que o banco diz da IA (função comercial_ia): ligada, em teste, e de quais telefones cuida. Resposta estranha = desligada. */
+export interface EstadoIa { ligada: boolean; teste: boolean; chaves: Set<string>; chavesTeste: Set<string> }
+export function lerEstadoIa(r: unknown): EstadoIa {
+  const o = (r && typeof r === "object" ? r : {}) as Record<string, unknown>, lista = (x: unknown) => new Set(Array.isArray(x) ? x.map(String).filter(Boolean) : []);
+  const ligada = o.ligada === true;
+  return { ligada, teste: ligada && o.teste === true, chaves: ligada ? lista(o.chaves) : new Set(), chavesTeste: lista(o.chaves_teste) };
 }
 /** Resolvida só enquanto a marca for mais nova que a última fala do lead: ele responder reabre sozinho. */
 export function resolvida(marcadaEm: string | null | undefined, msgs: { autor: string; em: string | null }[]): boolean {
@@ -144,8 +158,12 @@ export function campos(etapa: string, r: RespostaEtapa): { ok: CamposEtapa } | {
   return { ok: {} };
 }
 
-/** Aviso do card: sem contato (Novo), parado (fechamento), retomar (Abordar no futuro). */
-export function aviso(l: Pick<LeadV, "status" | "created_at" | "reabordar_em">, ultimoMov: string | undefined, agora = Date.now()): { txt: string; forte: boolean } | null {
+/** A IA combinou a call com o lead e falta a equipe confirmar (pôr o dia e a hora). O texto é o que o atendente grava. */
+export const callAConfirmar = (l: { status: string; data_call?: string | null; proximo_passo?: string | null }) =>
+  !l.data_call && !["fechado", "perdido"].includes(l.status) && !!l.proximo_passo?.startsWith("Confirmar call pedida à IA:");
+/** Aviso do card: call a confirmar, sem contato (Novo), parado (fechamento), retomar (Abordar no futuro). */
+export function aviso(l: Pick<LeadV, "status" | "created_at" | "reabordar_em"> & Partial<Pick<LeadV, "data_call" | "proximo_passo">>, ultimoMov: string | undefined, agora = Date.now()): { txt: string; forte: boolean } | null {
+  if (callAConfirmar(l)) return { txt: "confirmar call", forte: true };
   if (l.status === "volta_depois" && l.reabordar_em) {
     const d = new Date(agora), hoje = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     return l.reabordar_em > hoje ? null : l.reabordar_em < hoje ? { txt: "retomada atrasada", forte: true } : { txt: "retomar hoje", forte: false };

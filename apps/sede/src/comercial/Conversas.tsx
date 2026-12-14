@@ -4,7 +4,7 @@ import { Conversa, type ComercialCtx } from "./AoVivo";
 import { avulso, NOME_ETAPA, type LeadV } from "./dados";
 import { NovaConversa } from "./Dialogos";
 import { Ficha } from "./Ficha";
-import { chaveTel, grupoConversa, resolvida, type Grupo } from "./regras";
+import { callAConfirmar, chaveTel, grupoConversa, iaPediu, nomeAtendente, resolvida, type Grupo } from "./regras";
 import { BarraZap, ConectarZap } from "./WhatsApp";
 
 // A caixa do atendimento: todas as conversas do número, com ou sem lead. Os grupos saem da própria conversa; só "resolvida" é marcada à mão.
@@ -29,12 +29,13 @@ export default function Conversas({ c }: { c: ComercialCtx }) {
     for (const l of c.d.avulsos) porChave.set(chaveTel(l.tel), l);
     return [...c.d.porTel].flatMap(([k, ms]) => {
       const l = porChave.get(k), ult = ms[ms.length - 1]; if (!l || !ult) return [];
-      const g: G = resolvida(c.d.estados.get(k), ms) ? "resolvidas" : grupoConversa(l.agente_pausado, ult.autor, c.d.iaLigada);
-      return [{ k, l, ult, g, nova: ult.autor === "lead" && (ult.n ?? 0) > Math.max(vistas.base, vistas.v[k] ?? 0) }];
-    }).sort((a, b) => (b.ult.em ?? "").localeCompare(a.ult.em ?? "") || (b.ult.n ?? 0) - (a.ult.n ?? 0));
+      const g: G = resolvida(c.d.estados.get(k), ms) ? "resolvidas" : grupoConversa(c.comIa(l), ult.autor, iaPediu(l, ult.autor));
+      const pediu = g === "esperando" && iaPediu(l, ult.autor);
+      return [{ k, l, ult, g, pediu, nova: ult.autor === "lead" && (ult.n ?? 0) > Math.max(vistas.base, vistas.v[k] ?? 0) }];
+    }).sort((a, b) => Number(b.pediu) - Number(a.pediu) || (b.ult.em ?? "").localeCompare(a.ult.em ?? "") || (b.ult.n ?? 0) - (a.ult.n ?? 0));
   }, [c.d, vistas]);
   const doGrupo = (g: G) => g === "todas" ? convs.filter(x => x.g !== "resolvidas") : convs.filter(x => x.g === g);
-  const grupos = ([["esperando", "Esperando resposta"], ...(c.d.iaLigada ? [["ia", "Com o Agente SDR"]] : []), ["aguardando", "Aguardando o lead"], ["todas", "Todas"], ["resolvidas", "Resolvidas"]] as [G, string][]);
+  const grupos = ([["esperando", "Esperando resposta"], ...(c.d.ia.ligada ? [["ia", "Com o Agente SDR"]] : []), ["aguardando", "Aguardando o lead"], ["todas", "Todas"], ["resolvidas", "Resolvidas"]] as [G, string][]);
   const [g, setG] = useState<G>(() => doGrupo("esperando").length ? "esperando" : "todas");
   const t = q.trim().toLowerCase(), qd = t.replace(/\D/g, "");
   const lista = t ? convs.filter(x => x.l.nome.toLowerCase().includes(t) || (qd.length >= 4 && x.k.includes(chaveTel(qd)))) : doGrupo(g);   // a busca olha todos os grupos
@@ -61,13 +62,13 @@ export default function Conversas({ c }: { c: ComercialCtx }) {
         <input className="busca-mod larga" placeholder="Buscar nome ou telefone…" value={q} onChange={e => setQ(e.target.value)} aria-label="Buscar conversa" />
         {!t && <div className="chips" role="group" aria-label="Grupo de conversas">{grupos.map(([id, nome]) => <button key={id} className="chipb" aria-pressed={g === id} onClick={() => { setG(id); setLim(60); }}>{nome} <span className="mono">{doGrupo(id).length}</span></button>)}</div>}
         <div className="sess" style={{ marginTop: 10 }}>
-          {lista.length ? lista.slice(0, lim).map(({ k, l, ult, g: gr, nova: nv }) => (
+          {lista.length ? lista.slice(0, lim).map(({ k, l, ult, g: gr, pediu, nova: nv }) => (
             <button key={k} className={`srow ${kAberta === k ? "sel-row" : ""} ${nv ? "nova" : ""}`} onClick={() => { setQr(false); c.setSel(l.id); }}>
               <span className={`av ${c.comIa(l) ? "ia" : "h"}`} aria-hidden="true">{l.semLead ? "?" : l.nome.slice(0, 2).toUpperCase()}</span>
               <span><span className="nm"><b>{l.nome}</b></span>
                 <span className="la"><span className="corta">{ult.autor === "lead" ? "" : ult.autor === "agente" ? "IA: " : "Equipe: "}{ult.texto}</span></span>
-                <span className="mono t3 et">{l.semLead ? "sem cadastro" : NOME_ETAPA[l.status] ?? l.status}{l.atendente ? ` · ${l.atendente}` : ""}</span></span>
-              <span className="tm">{ult.em ? quando(ult.em) : ""}{c.digitando.has(l.id) ? <span className="pill trab">digitando</span> : nv ? <span className="pill voce">nova</span> : gr === "esperando" && (t || g !== "esperando") ? <span className="pill voce">responder</span> : null}</span>
+                <span className="mono t3 et">{l.semLead ? "sem cadastro" : NOME_ETAPA[l.status] ?? l.status}{l.atendente ? ` · ${nomeAtendente(l.atendente)}` : ""}</span></span>
+              <span className="tm">{ult.em ? quando(ult.em) : ""}{c.digitando.has(l.id) ? <span className="pill trab">digitando</span> : pediu ? <span className="pill voce">precisa de você</span> : callAConfirmar(l) ? <span className="pill voce">confirmar call</span> : nv ? <span className="pill voce">nova</span> : gr === "esperando" && (t || g !== "esperando") ? <span className="pill voce">responder</span> : null}</span>
             </button>)) : <div className="vazio">{t ? "Nada encontrado." : VAZIO[g]}</div>}
         </div>
         {lista.length > lim && <button className="bt" style={{ marginTop: 10 }} onClick={() => setLim(lim + 120)}>Mostrar mais ({lista.length - lim})</button>}
