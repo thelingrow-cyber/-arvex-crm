@@ -1,7 +1,7 @@
 // node --test supabase/functions/_shared/coach-memoria.test.ts
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { aprender, blocoMemoria, caber, MEMORIA_MAX, pedidoMemoria } from "./coach-memoria.ts";
+import { aprender, blocoMemoria, caber, MEMORIA_MAX, pedidoMemoria, semVazios } from "./coach-memoria.ts";
 
 /** Banco e IA de mentira: guarda o que seria gravado. */
 function cenario(atual: string, resposta: unknown, ok = true) {
@@ -17,6 +17,7 @@ test("a ficha nunca passa do limite nem corta frase no meio", () => {
   assert.equal(caber("linha boa aqui\nlinha que passa", 20), "linha boa aqui");
   assert.ok(caber("x".repeat(9000)).length <= MEMORIA_MAX);
 });
+test("título sem item sai da ficha", () => assert.equal(semVazios("Vai bem:\n- escuta\n\nAinda trava:\n\nComo prefere receber orientação:\n"), "Vai bem:\n- escuta"));
 test("ficha vazia e data aparecem no pedido", () => assert.match(pedidoMemoria("", "n", "14/12/2026"), /14\/12\/2026[\s\S]*\(vazia\)/));
 test("aprende: junta a novidade ao que já sabia e grava", async () => {
   const c = cenario("Ainda trava: preço cedo", ia("Vai bem: preço só depois da dor"));
