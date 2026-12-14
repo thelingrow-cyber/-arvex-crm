@@ -1,12 +1,22 @@
 # Ponto de retomada
 
+## SDR IA ligada em teste e acesso da SDR liberado (14/12/2026, fim da tarde, Claude Code, Orion → Dara/Dex/Gage)
+
+- Pedido do Vitor: ligar a SDR IA e mandar o acesso para a SDR no grupo.
+- **Gravado na produção:** `20270208000100` (acesso da SDR à conta Cindy + Pipeline ao vivo) e `20270209000100_atendente_so_novos` (regra única `atend_ia_estado`: a IA só responde lead novo ou devolvido; lead casado por DDD + 8 dígitos; `comercial_ia()` é o que a Sede mostra). 23 testes de banco, ida e volta verdes.
+- **IA:** repo privado `arvex-atendente` (`c825560`), imagem `arvex-atendente:2` no VPS (a `:1` ficou para volta). Webhook da instância `arvex-agente-sdr` trocado da ponte n8n para o atendente; o anterior está em `/root/arvex-atendente-v2/webhook-anterior.json` (VPS). `ia_ativa` e `agente_sdr.ativo` ligados, **com trava: só o número do Vitor recebe resposta**. Conversa simulada aprovada (preço, call, pedir pessoa, reclamação).
+- **Sede publicada** (main `be1b6c2`): "precisa de você", "confirmar call", aviso de IA em teste, "Passar para a IA".
+- **Falta:** (1) Vitor aprovar o texto do grupo TEAM COMERCIAL; (2) a SDR ler o QR em Conversas → Conectar (número fora desde 09/12); (3) Vitor conversar com a IA como lead; (4) aprovado, abrir para leads novos: `update atend_conexoes set trava_telefones = '{}'` e `docker service update --force arvex-atendente_api`.
+- **Desligar na hora:** `update atend_conexoes set ia_ativa = false where instancia = 'arvex-agente-sdr'`.
+- Não testado com o número de verdade: envio, recebimento, áudio.
+
 ## Comercial da Cindy na Sede, publicado (14/12/2026, tarde, Claude Code, Orion → Dex/Dara/Gage)
 
 - Pedido do Vitor: focar na Cindy dentro da Sede (CRM, chat, comercial); a Thalita já quer usar. Story `docs/stories/sistema-arvex/SA-9a.story.md`.
 - **No ar:** https://arvex-crm.vercel.app/sede/ (branch `main`, c791d2b; origem `master` 2596372). Primeira vez da Sede em produção. O CRM na raiz não mudou. Para publicar de novo: `npm run build` em `apps/sede`, copiar `dist` para `sede/` na worktree da `main`, commit e push.
 - Feito: aba Pipeline (arrastar, perguntas por etapa, venda com parcelas, avisos de parado), Conversas (com e sem lead, não lidas, resolver, passar, nova, mídia, QR), ficha editável com notas, e a equipe entra só no Comercial.
 - Corrigido, só aparecia com dado real: hora da mensagem em número, corte de 1.000 linhas, "IA cuidando" com o agente desligado, mensagens que só chegavam com o CRM aberto.
-- **Falta:** (1) gravar `supabase/migrations/20270208000100_comercial_cindy_equipe.sql` (acesso da SDR + pipeline ao vivo; ensaio verde); (2) a SDR ler o QR: o número está desconectado desde 09/12; (3) testar envio, recebimento e mídia com o número ligado.
+- **Falta:** (1) ~~gravar a migration de acesso~~ feito; (2) a SDR ler o QR: o número está desconectado desde 09/12; (3) testar envio, recebimento e mídia com o número ligado.
 - Próximas da fila: mandar arquivo/áudio pela Sede, Reuniões, Cobranças, CS da Cindy, trava por sala no banco.
 - A demonstração tinha dois nomes de leads reais, trocados por inventados. Os antigos continuam no histórico do Git, que é público.
 

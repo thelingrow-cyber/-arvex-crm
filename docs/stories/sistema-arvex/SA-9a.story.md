@@ -1,6 +1,6 @@
 # SA-9a: Comercial da Cindy pronto para a Thalita trabalhar (Pipeline, Conversas e acesso)
 
-**Status:** InReview (falta gravar a migração do acesso e o teste da Thalita)
+**Status:** InReview (acesso gravado em 14/12; falta a Thalita conectar o número e testar)
 **Épico:** [EPIC-SA](../../epics/EPIC-SA-sistema-arvex.md) · **Plano:** `plan/crm-para-sede.md` (ordem 1 a 3) · **Tamanho:** G
 **Executor:** @dev (Dex) na tela · @data-engineer (Dara) no acesso · @qa (Quinn) na revisão
 **Pedido:** Vitor, 14/12/2026 — "focar na Cindy a parte da Sede, principalmente do CRM em si, o chat, a parte comercial; a Thalita que usa já tá querendo".
@@ -21,7 +21,7 @@
 - [x] **AC-4 Pipeline:** aba própria com arrastar, ordem na coluna (`posicao`), avisos de parado/sem contato/retomar e as perguntas do CRM em cada etapa (motivo, data da call, próximo passo, retomada, venda com parcelas).
 - [x] **AC-5 Leads:** criar, editar e anotar; gravação recusada pelo banco aparece como erro, nunca como sucesso.
 - [x] **AC-6 Verdade:** com o Agente SDR desligado, nada na tela diz que a IA está atendendo.
-- [ ] **AC-7 Acesso:** a Thalita entra e vê só o Comercial da Cindy; soma em R$ e financeiro só para diretor.
+- [x] **AC-7 Acesso:** a Thalita entra e vê só o Comercial da Cindy; soma em R$ e financeiro só para diretor.
 - [x] **AC-8:** o CRM atual continua no ar, com os mesmos dados.
 
 ## Fora desta story (próximas)
@@ -49,3 +49,7 @@ Mandar arquivo e áudio pela Sede (a ponte só envia texto), Reuniões/Coach, Co
 |---|---|---|
 | 14/12/2026 | @sm (River) · @po (Pax) | desenhada a partir do plano aprovado em 08/12 e do levantamento da produção |
 | 14/12/2026 | @dev (Dex) · @data-engineer (Dara) | construído, ensaiado e testado; nomes da demonstração trocados por inventados |
+
+### SDR IA em teste (14/12/2026)
+- `supabase/migrations/20270209000100_atendente_so_novos.sql` + rollback + `supabase/tests/fatia3/atendente_so_novos.sql` (23 testes)
+- `apps/sede/src/comercial/*`: estado real da IA (`comercial_ia`), "precisa de você", "confirmar call", "Passar para a IA"
