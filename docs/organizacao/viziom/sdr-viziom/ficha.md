@@ -81,6 +81,11 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **Sucesso das óticas**
 - entrega para **VISÃO**
 
+## Especialistas que consulta
+- `comercial/sdr-playbook-manager`
+- `comercial/closer-coach`
+- `marketing/copy-chief`
+
 ## Como sabemos que foi bem
 Respostas por 100 contatos · demonstrações marcadas por semana · demonstração → venda · opt-out por 100 (sinal de abordagem ruim) · custo por venda.
 

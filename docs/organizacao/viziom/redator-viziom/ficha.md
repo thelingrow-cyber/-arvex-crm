@@ -32,7 +32,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 ## Canal · memória · IA
 - **Canal:** linha de produção na sede
 - **Memória:** ficha da Viziom, linha editorial e textos já aprovados
-- **Modelo e custo:** Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor; anúncio revisado também por outro fornecedor (regra do Alan); a preencher
+- **Modelo e custo:** Claude pelo plano do Vitor (Claude Code), na máquina dele, com o agendador do Windows; só roda com o PC ligado; anúncio revisado também por outro fornecedor (regra do Alan); a preencher
 - **De onde vem:** squads/marketing/agents/copy-chief.md (revisão) · SAASOPTICO/docs/marketing/linha-editorial.md · docs/comercial/vizi-faz-nao-faz.md
 
 ## Ligações
@@ -43,6 +43,11 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **Gestor de tráfego da Viziom**
 - entrega para **Páginas e site**
 - entrega para **VISÃO**
+
+## Especialistas que consulta
+- `marketing/copy-chief`
+- `clone/eugene-schwartz`
+- `clone/hormozi`
 
 ## Como sabemos que foi bem
 Texto aprovado sem reescrita (≥ 70%) · ângulo vencedor nos anúncios · promessa fora do que a Vizi faz (meta 0).

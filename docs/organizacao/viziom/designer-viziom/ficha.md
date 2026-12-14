@@ -43,6 +43,10 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **Vídeos e Reels**
 - entrega para **VISÃO**
 
+## Especialistas que consulta
+- `webdesign/creative-director`
+- `branding/identity-keeper`
+
 ## Como sabemos que foi bem
 Peça aprovada na 1ª prévia (≥ 70%) · criativo vencedor nos anúncios.
 

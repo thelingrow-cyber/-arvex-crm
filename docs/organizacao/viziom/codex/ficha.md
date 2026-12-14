@@ -37,6 +37,9 @@ Sem rotina: é chamado quando precisa.
 - entrega para **Carrossel**
 - recebe parecer de **Produto**
 
+## Especialistas que consulta
+- (nenhum)
+
 ## Como sabemos que foi bem
 % de entregas aprovadas sem retrabalho (≥ 70%) · prazo cumprido (≥ 80%).
 

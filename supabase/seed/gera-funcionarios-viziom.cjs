@@ -29,6 +29,7 @@ const V2 = "20270205000100_funcionarios_viziom_v2.sql";
 const V1 = "20270204000100_funcionarios_viziom.sql";
 const NOVOS_V3 = ["chefe-mkt-viziom", "redator-viziom", "designer-viziom", "video-viziom", "analista-viziom", "referencias-viziom", "paginas-viziom", "casos-viziom"];   // não existiam na v2: a volta os apaga
 const FORA_DO_PC = "Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor";
+const NA_MAQUINA = "Claude pelo plano do Vitor (Claude Code), na máquina dele, com o agendador do Windows; só roda com o PC ligado";
 const SILENCIO = "Silêncio não é sim: item sem resposta continua esperando.";
 
 // Regra de subida de nível para quem fala com gente de fora (Suporte e SDR)
@@ -67,8 +68,8 @@ const F = [
     fonte: "backlog P1 · SAASOPTICO/docs/cs-automatico/guia-turma-1-teste.md · docs/comercial/vizi-faz-nao-faz.md · Atendente e Triagem de Suporte do Alan · reaproveitar o atendente (Desktop/arvex-atendente) com trava", modelo: FORA_DO_PC, custo: "a preencher",
     rotinas: [["responder quem escreve", "quando uma ótica escreve no Suporte"], ["fechamento do dia", "todo dia às 18h"]],
     avaliacao: "Tempo até a 1ª resposta (meta < 5 min no horário) · % resolvido sem pessoa · % de rascunho aprovado sem edição · resposta errada que chegou à ótica (meta 0).",
-    falta: ["G1: desligar o atendimento automático do Codex na turma (uma voz por canal).", "Base de respostas aprovadas: o Vitor aprova a lista verde.", "Número de Suporte ligado ao trabalhador (arvex-atendente) com trava e takeover.", "Conta de serviço só leitura + envio controlado, fora do PC."],
-    nota: "Desenho. Diferente do Alan, responde sozinho no verde, mas só depois das 2 semanas acompanhadas. Não confundir com o atendente de cada ótica: aquele é o produto." },
+    falta: ["Vitor ligar a rotina (tools/cs/ligar.ps1).", "G1: desligar o atendimento automático do Codex na turma (uma voz por canal).", "Vitor aprovar as 15 respostas da base (cs.py base).", "Para responder com o PC desligado: passar para o servidor, com número próprio de Suporte."],
+    nota: "Construído em 14/12 (SAASOPTICO/tools/cs/suporte.py): lê o WhatsApp, classifica e deixa o rascunho na fila; 16 de 16 na prova com o Claude, nada enviado. Começa no nível 0. Diferente do Alan, responde sozinho no verde, mas só depois das 2 semanas acompanhadas. Não confundir com o atendente de cada ótica: aquele é o produto." },
   { slug: "sucesso-oticas", nome: "Sucesso das óticas", cargo: "Primeiros 14 dias e saúde da carteira", tipo: "bot", sala: "suporte", status: "desenho",
     faz: "Cuida de cada ótica do teste ao fechamento e depois da saúde da carteira. Segue o processo da turma (liberação no dia do aviso, check-in de 48 h, check-in da metade, conversa de continuidade) e, para quem já paga, mede o uso toda manhã: conversas que a IA atendeu, conexão, vencimento. Deixa o check-in em rascunho, porque dono de ótica não chama sozinho.",
     entrega: ["Termômetro diário por ótica: verde, amarelo ou vermelho, com o motivo", "Check-ins do dia em rascunho (D2, D7, D12 do teste; 7 dias depois de virar a ótica)", "Ótica que não conectou em 48 h, para receber áudio ou call de 15 min", "Lista semanal de quem pode subir de plano, para o SDR"],
@@ -78,8 +79,8 @@ const F = [
     fonte: "SAASOPTICO/docs/cs-automatico/guia-turma-1-teste.md (processo D0–D14) · Sucesso do Cliente do Alan (primeiros 30 dias, termômetro)", modelo: FORA_DO_PC, custo: "a preencher",
     rotinas: [["termômetro e check-ins do dia", "todo dia às 9h"], ["quem pode subir de plano", "sexta às 10h"]],
     avaliacao: "% de óticas que conectam em 48 h · óticas em vermelho que voltaram a verde · cancelamentos (meta de dez/2026: zero).",
-    falta: ["Leitura do uso por conta (conversas atendidas, conexão, vencimento) com conta de serviço só leitura.", "Modelos de check-in aprovados pelo Vitor."],
-    nota: "Novo na v2: o Suporte responde quem escreve; o Sucesso vai atrás de quem não escreve." },
+    falta: ["Vitor ligar a rotina (tools/cs/ligar.ps1) e conferir o primeiro termômetro com os dados reais.", "Vitor aprovar os modelos de check-in (D2 e D7).", "Lista de quem pode subir de plano (sexta): ainda não construída."],
+    nota: "Construído em 14/12 (SAASOPTICO/tools/cs/sucesso.py): termômetro e check-ins D2 e D7 em rascunho; testado sem os dados reais. O D12 (continuidade) é conversa do Vitor. o Suporte responde quem escreve; o Sucesso vai atrás de quem não escreve." },
   { slug: "ajuste-ia-oticas", nome: "Ajustes da Vizi", cargo: "Ajusta a IA de cada ótica", tipo: "bot", sala: "suporte", status: "desenho",
     faz: "Quando a ótica pede para a IA dela responder diferente, ou quando a IA dela errou com um cliente final, ajusta a ficha do agente SÓ daquela ótica, testa com o modelo real antes e depois e, se não for arriscado, aplica na hora, sem esperar o Vitor, com cópia da ficha antiga. Avisa a ótica que está feito e registra o caso no banco de melhorias gerais. O que é arriscado ou muda a estrutura sobe para o OK.",
     entrega: ["Ajuste aplicado na ficha da ótica, com o pedido ou o erro que o motivou", "Teste antes e depois com o modelo real (3 perguntas da própria ótica)", "Cópia da ficha antiga salva antes de aplicar (volta em 1 passo)", "Aviso para a ótica: o que mudou", "Linha no banco de melhorias gerais: ótica, pedido ou erro, o que mudou, se pode servir para todas"],
@@ -94,22 +95,22 @@ const F = [
       verde: ["Dados da loja: horário, endereço, telefone, formas de pagamento, marcas e serviços que a ótica tem", "Tom e jeito de falar (mais formal, sem emoji, chamar pelo nome)", "Assunto que a IA não deve tocar (\"não fala preço de lente\", \"não promete prazo\")", "Pergunta frequente da ótica com resposta escrita por ela", "Correção de um erro da IA quando a resposta certa está na ficha ou foi dita pela ótica"],
       amarelo: ["Preço, desconto, prazo de entrega ou condição que a IA passa a poder falar", "Regra de quando passar para o humano da ótica", "Mudança em vários pontos da ficha de uma vez", "Teste antes e depois que não melhorou ou piorou outra resposta", "Algo que vale para todas as óticas (vai pelo Produto, no crivo de sexta)"],
       vermelho: ["Pedido para a IA dizer algo falso, enganoso ou que fere a lei (saúde, receita, garantia)", "Pedido para desligar uma trava", "Erro que se repete depois do ajuste (passa ao Produto como bug)"] },
-    canal: "aviso à ótica pelo Suporte + registro no banco de melhorias + fila do OK só no amarelo", memoria: "backups das fichas (SAASOPTICO/docs/cs-automatico/fichas) + banco de melhorias gerais (a criar) + scripts de ajuste (tools/whatsapp/aplicar_ficha.py)",
+    canal: "aviso à ótica pelo Suporte + registro no banco de melhorias + fila do OK só no amarelo", memoria: "backups das fichas (SAASOPTICO/docs/cs-automatico/fichas) + banco de melhorias gerais (docs/cs-automatico/melhorias-gerais.jsonl)",
     fonte: "agentes.md §9 (\"teste com o modelo real antes e depois, cópia salva da ficha\") · tools/whatsapp/ajuste_*.py (ajustes feitos à mão em dez/2026) · decisão do Vitor 10/12: o que não é arriscado já muda, sem esperar por ele", modelo: FORA_DO_PC, custo: "a preencher",
     rotinas: [["ajustar a IA da ótica", "quando o Suporte passa um pedido ou um erro da IA"]],
     avaliacao: "Tempo do pedido ao ajuste no ar (meta: no mesmo dia) · ajustes que precisaram voltar atrás · reclamação da mesma ótica sobre o mesmo ponto (meta 0) · casos do banco que viraram melhoria para todas.",
-    falta: ["Empacotar aplicar_ficha.py e o teste antes e depois como uma rotina única.", "Criar o banco de melhorias gerais (tabela ou SAASOPTICO/docs/cs-automatico/melhorias-gerais.md).", "Credencial de produção só para esse fim, fora do PC."],
-    nota: "Novo na v2. Desde 10/12, o que não é arriscado e vale só para uma ótica é aplicado sem esperar o Vitor; o primeiro ajuste real é acompanhado (regra do Alan). Hoje esses ajustes ainda são feitos à mão pelo Claude (scripts ajuste_*.py)." },
+    falta: ["Chave da OpenAI válida para o teste antes e depois (a de teste venceu em dez/2026).", "Acompanhar o primeiro ajuste real (regra do Alan).", "Lojas que já usam a ficha da tela Atendente: o ajuste ainda é feito por lá."],
+    nota: "Construído em 14/12 (SAASOPTICO/tools/cs/ajustes.py): propõe a menor mudança, testa, guarda cópia, aplica por comando e volta em 1 passo; registra em docs/cs-automatico/melhorias-gerais.jsonl. Desde 10/12, o que não é arriscado e vale só para uma ótica é aplicado sem esperar o Vitor; o primeiro ajuste real é acompanhado (regra do Alan). Por enquanto todo ajuste espera o comando de aplicar, inclusive o verde." },
   { slug: "monitor-conexoes", nome: "Monitor de conexões", cargo: "Alerta de IA de ótica parada", tipo: "bot", sala: "suporte", status: "desenho",
-    faz: "A cada 15 minutos confere a conexão de WhatsApp de cada ótica: caída, ou \"surda\" (sem mensagem recebida há horas em horário comercial). Avisa no grupo Operação antes de a ótica reclamar e passa ao Suporte o rascunho do aviso para a ótica.",
+    faz: "A cada 15 minutos confere a atendente de cada ótica: conexão caída, conexão \"surda\" (sem mensagem recebida há horas em horário comercial) ou IA falhando (só responde \"Já te respondo\"). Avisa no grupo Operação antes de a ótica reclamar e passa ao Suporte o rascunho do aviso para a ótica.",
     entrega: ["Alerta vermelho de conexão caída ou surda, com a ótica e há quanto tempo", "Aviso de volta quando normaliza", "Histórico semanal de quedas por ótica (vai para o Produto)"],
     pedidos: ["Alguma ótica está fora do ar?", "Quais conexões caíram esta semana?"],
     nunca: ["Reiniciar, virar ou desconectar a conexão de uma ótica.", "Avisar a ótica direto (quem fala com ela é o Suporte)."],
-    canal: "grupo Operação no WhatsApp", memoria: "histórico de quedas por ótica (a criar)",
-    fonte: "backlog A2 · contrato §10 (IA de ótica parada)", modelo: "sem IA (rotina em código no N8N)", custo: "sem custo de IA",
+    canal: "grupo Operação no WhatsApp", memoria: "histórico de quedas por ótica (na máquina)",
+    fonte: "backlog A2 · contrato §10 (IA de ótica parada)", modelo: "sem IA (rotina em código na máquina do Vitor; o alarme 24 h é do core, no servidor)", custo: "sem custo de IA",
     rotinas: [["conferir conexões", "a cada 15 minutos"]],
     avaliacao: "Tempo até alguém saber da queda (meta < 15 min) · quedas descobertas pela ótica antes de nós (meta 0).",
-    falta: ["Acesso ao N8N/VPS (A2 travado)."], nota: "Desenho. A2 está travado sem acesso ao N8N/VPS." },
+    falta: ["Vitor ligar a rotina (tools/cs/ligar.ps1).", "Para avisar com o PC desligado: publicar o core novo e ligar SAUDE_ATIVA, escolhendo o grupo e a conexão."], nota: "Construído em 14/12 (SAASOPTICO/tools/cs/monitor.py): conexão caída, conexão surda e IA caindo no Já te respondo (caso Style, 11/12). Testado sem os dados reais." },
 
   // ===================== COMERCIAL =====================
   { slug: "scout", nome: "Base de leads", cargo: "Organiza a base orgânica para o SDR", tipo: "bot", sala: "comercial", status: "desenho",
@@ -312,6 +313,32 @@ const LIGA = [
   ...["cs-oticas", "sucesso-oticas", "ajuste-ia-oticas", "monitor-conexoes", "sdr-viziom", "carrossel-viziom", "social-viziom", "trafego-viziom", "chefe-mkt-viziom", "redator-viziom", "designer-viziom", "video-viziom", "analista-viziom", "referencias-viziom", "paginas-viziom", "casos-viziom", "produto-viziom"].map(s => [s, "visao", "passagem"]),
 ];
 
+// Especialistas do AIOX que cada funcionário consulta (11/12): o funcionário tem a rotina; o especialista dá o conhecimento.
+// Modelo do Alan: "criar squad é completamente diferente de criar bot". Caminho: squads/<squad>/agents/<agente>.md
+const CONSULTA = {
+  "cs-oticas": ["marketing/copy-chief"], "sucesso-oticas": ["comercial/offer-strategist"],
+  scout: ["comercial/sdr-playbook-manager"], "sdr-viziom": ["comercial/sdr-playbook-manager", "comercial/closer-coach", "marketing/copy-chief"],
+  "chefe-mkt-viziom": ["marketing/marketing-director"], "redator-viziom": ["marketing/copy-chief", "clone/eugene-schwartz", "clone/hormozi"],
+  "carrossel-viziom": ["marketing/copy-chief", "branding/identity-keeper"], "designer-viziom": ["webdesign/creative-director", "branding/identity-keeper"],
+  "video-viziom": ["conteudo/editor-video", "conteudo/roteirista"], "social-viziom": ["marketing/social-content-strategist"],
+  "analista-viziom": ["marketing/analytics-tracker"], "trafego-viziom": ["marketing/media-buyer", "clone/molly-pittman"],
+  "referencias-viziom": ["conteudo/pauteiro", "conteudo/analista-referencias"],
+  "paginas-viziom": ["webdesign/web-designer", "webdesign/copywriter", "webdesign/cro-analyst", "webdesign/seo-specialist", "webdesign/frontend-developer"],
+  "casos-viziom": ["webdesign/storytelling-expert"], "produto-viziom": ["research/competitive-intel"],
+};
+// Ficam no servidor só quem precisa responder em minutos (SDR) e a VISÃO; o Suporte começa na máquina e vai para o servidor depois do nível 0.
+const NO_SERVIDOR = ["visao", "sdr-viziom"];
+for (const f of F) {
+  f.consulta = CONSULTA[f.slug] || [];
+  for (const c of f.consulta) {
+    const [sq, ag] = c.split("/");
+    const arq = sq === "clone" ? path.join(RAIZ, ".claude", "commands", "AIOX", "clone", ag + ".md") : path.join(RAIZ, "squads", sq, "agents", ag + ".md");
+    if (!fs.existsSync(arq)) throw new Error("especialista inexistente: " + c + " (" + f.slug + ")");
+  }
+  if (!NO_SERVIDOR.includes(f.slug)) f.modelo = f.modelo.replace(FORA_DO_PC, NA_MAQUINA).replace("Claude pela API para", "Claude pelo plano do Vitor para").replace("Claude pela API, sem mandar", "Claude pelo plano do Vitor, na máquina dele, sem mandar");
+}
+const fonteDe = f => f.fonte + (f.consulta.length ? " · Consulta: " + f.consulta.map(c => c.split("/")[1]).join(", ") : "");
+
 // ---------- checagem: toda ligação aponta para funcionário existente ----------
 const SLUGS = F.map(f => f.slug);
 for (const [a, b] of LIGA) if (!SLUGS.includes(a) || !SLUGS.includes(b)) throw new Error("ligação com funcionário inexistente: " + a + " → " + b);
@@ -338,7 +365,7 @@ end $$;
 insert into public.funcionarios_ia (conta_id, slug, ${COLS.join(", ")})
 select c.id, v.slug, v.nome, v.cargo, v.tipo, v.centro, s.id, v.faz, v.entrega, v.pedidos, v.nunca, v.canal, v.memoria, v.modelo, v.custo, v.fonte, v.status, v.nota
 from (values
-${F.map(f => `  (${[q(f.slug), q(f.nome), q(f.cargo), q(f.tipo), f.centro ? "true" : "false", q(f.sala), q(f.faz), arr(f.entrega), arr(f.pedidos), arr(f.nunca), q(f.canal), q(f.memoria), q(f.modelo), q(f.custo), q(f.fonte), q(f.status), q(f.nota)].join(", ")})`).join(",\n")}
+${F.map(f => `  (${[q(f.slug), q(f.nome), q(f.cargo), q(f.tipo), f.centro ? "true" : "false", q(f.sala), q(f.faz), arr(f.entrega), arr(f.pedidos), arr(f.nunca), q(f.canal), q(f.memoria), q(f.modelo), q(f.custo), q(fonteDe(f)), q(f.status), q(f.nota)].join(", ")})`).join(",\n")}
 ) as v (slug, nome, cargo, tipo, centro, sala, faz, entrega, pedidos, nunca, canal, memoria, modelo, custo, fonte, status, nota)
 join public.contas c on c.slug = 'viziom'
 left join public.salas s on s.conta_id = c.id and s.slug = v.sala
@@ -423,7 +450,7 @@ ${lista(NIVEIS)}
 ` : "";
   const md = `# ${f.nome} — ficha do funcionário
 
-> Molde do Alan (\`docs/organizacao/_moldes/ficha.md\`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: ${f.status === "existente" ? "existe hoje" : "desenho, não testado"}** · ${f.tipo === "especialista" ? "especialista (chamado quando precisa)" : f.centro ? "gerente no centro da Órbita" : "funcionário com rotina"}. Gerado por \`supabase/seed/gera-funcionarios-viziom.cjs\`: edite lá.
+> Molde do Alan (\`docs/organizacao/_moldes/ficha.md\`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: ${f.status === "existente" ? "existe hoje" : f.nota.startsWith("Construído") ? "construído, ainda desligado" : "desenho, não testado"}** · ${f.tipo === "especialista" ? "especialista (chamado quando precisa)" : f.centro ? "gerente no centro da Órbita" : "funcionário com rotina"}. Gerado por \`supabase/seed/gera-funcionarios-viziom.cjs\`: edite lá.
 
 **Etiqueta:** ${f.cargo} · **Empresa:** Viziom${f.sala ? ` · **Sala:** ${SALA_NOME[f.sala]}` : " · **Centro da Órbita**"} · **Coordenador:** Vitor
 
@@ -450,6 +477,9 @@ ${f.rotinas.length ? f.rotinas.map(([d, w]) => `- **${d}**: ${w}`).join("\n") + 
 
 ## Ligações
 ${ligTexto(f.slug)}
+
+## Especialistas que consulta
+${f.consulta.length ? f.consulta.map(c => `- \`${c}\``).join("\n") : "- (nenhum)"}
 
 ## Como sabemos que foi bem
 ${f.avaliacao}

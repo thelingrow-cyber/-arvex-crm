@@ -58,6 +58,9 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - recebe de **Casos reais**
 - recebe de **Produto**
 
+## Especialistas que consulta
+- (nenhum)
+
 ## Como sabemos que foi bem
 Minutos por dia do Vitor em aprovações (meta ≤ 20) · itens que passaram de 48 h esperando · falhas silenciosas (meta 0).
 

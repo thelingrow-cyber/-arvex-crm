@@ -18,8 +18,8 @@ select c.id, u.id::uuid, 'diretor' from public.contas c,
   (values ('00000000-0000-0000-0000-00000000000a'), ('00000000-0000-0000-0000-00000000000b')) as u (id)
 where c.slug in ('arvex', 'outros-projetos');
 select is((select count(*)::int from public.funcionarios_ia f join public.contas c on c.id = f.conta_id where c.slug = 'arvex' and f.tipo = 'bot'), 18, 'cadastro: 18 bots na ARVEX (8 + 5 do Comercial e Financeiro + 5 do fechamento)');
-select is((select slug from public.funcionarios_ia where centro), 'gerente', 'cadastro: o Gerente é o único no centro');
-select is((select count(*)::int from public.funcionarios_ia where tipo = 'especialista'), 51, 'cadastro: 51 especialistas no banco (49 + Imagem e Mestre de Skills)');
+select is((select string_agg(c.slug || ':' || f.slug, ',' order by c.slug) from public.funcionarios_ia f join public.contas c on c.id = f.conta_id where f.centro), 'arvex:gerente,viziom:visao', 'cadastro: um no centro por empresa (Gerente na ARVEX, VISÃO na Viziom)');
+select is((select count(*)::int from public.funcionarios_ia f join public.contas c on c.id = f.conta_id where c.slug = 'arvex' and f.tipo = 'especialista'), 51, 'cadastro: 51 especialistas na ARVEX (49 + Imagem e Mestre de Skills)');
 select is((select c.slug from public.funcionarios_ia f join public.contas c on c.id = f.cliente_id where f.slug = 'disparo'), 'cindy', 'o Disparo trabalha para a Cindy');
 select is((select string_agg(f.slug, ',' order by f.slug) from public.rotinas r join public.funcionarios_ia f on f.id = r.funcionario_id where r.ligada), 'clone-grupos,karen,maestro,rui', 'rotinas ligadas: só o que roda de verdade hoje');
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', true); set local role authenticated;

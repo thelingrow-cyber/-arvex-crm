@@ -34,7 +34,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 ## Canal · memória · IA
 - **Canal:** fila do OK na sede + MISSOES.md
 - **Memória:** SAASOPTICO/docs/operacao/MISSOES.md, docs/stories e handoffs
-- **Modelo e custo:** Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor; a preencher
+- **Modelo e custo:** Claude pelo plano do Vitor (Claude Code), na máquina dele, com o agendador do Windows; só roda com o PC ligado; a preencher
 - **De onde vem:** contrato §4 e §9 · Resumo de Feedback de Clientes do Alan (/operacao)
 
 ## Ligações
@@ -45,6 +45,9 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **Codex**
 - entrega para **VISÃO**
 - dá parecer sobre **Codex**
+
+## Especialistas que consulta
+- `research/competitive-intel`
 
 ## Como sabemos que foi bem
 Missões entregues no prazo (≥ 80%) · entregas do Codex aprovadas sem retrabalho (≥ 70%) · pedido repetido de ótica que ficou sem resposta (meta 0).

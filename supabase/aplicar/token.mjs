@@ -6,6 +6,7 @@
 //   node supabase/aplicar/token.mjs gerar <slug> [--rotulo "máquina do Vitor"]            (ensaio: gera e desfaz)
 //   node supabase/aplicar/token.mjs gerar <slug> [--rotulo "..."] --gravar                 (grava e salva o arquivo)
 //   node supabase/aplicar/token.mjs revogar <slug> [--gravar]                               (revoga todos os ativos)
+//   ... --conta viziom                                                                      (padrão: arvex)
 // Banco: SUPABASE_DB_URL (produção). Diretor: SEDE_VITOR=<uuid> ou o perfil "Vitor".
 import pg from "pg";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -14,6 +15,7 @@ import { join } from "node:path";
 const [acao, slug] = process.argv.slice(2);
 const GRAVAR = process.argv.includes("--gravar");
 const ir = process.argv.indexOf("--rotulo"), rotulo = ir > 0 ? process.argv[ir + 1] : null;
+const ic = process.argv.indexOf("--conta"), conta = ic > 0 ? process.argv[ic + 1] : "arvex";   // a mesma sede serve a ARVEX, a Viziom e a Cindy
 if (!["listar", "gerar", "revogar"].includes(acao) || (acao !== "listar" && !slug)) { console.error("uso: listar | gerar <slug> [--rotulo x] [--gravar] | revogar <slug> [--gravar]"); process.exit(2); }
 if (!process.env.SUPABASE_DB_URL) { console.error("falta SUPABASE_DB_URL"); process.exit(2); }
 const db = new pg.Client({ connectionString: process.env.SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } });
@@ -29,8 +31,8 @@ if (acao === "listar") {
 }
 
 const vitor = process.env.SEDE_VITOR || (await um("select id from public.profiles where display_name = 'Vitor' and projetos limit 1"))?.id;
-const f = await um("select id from public.funcionarios_ia where slug = $1 and arquivado_em is null and conta_id = (select id from public.contas where slug = 'arvex')", [slug]);
-if (!vitor || !f) { console.error(!vitor ? "não achei o diretor Vitor" : `não há funcionário "${slug}" ativo na ARVEX`); process.exit(2); }
+const f = await um("select id from public.funcionarios_ia where slug = $1 and arquivado_em is null and conta_id = (select id from public.contas where slug = $2)", [slug, conta]);
+if (!vitor || !f) { console.error(!vitor ? "não achei o diretor Vitor" : `não há funcionário "${slug}" ativo na conta ${conta}`); process.exit(2); }
 
 await db.query("begin");
 try {

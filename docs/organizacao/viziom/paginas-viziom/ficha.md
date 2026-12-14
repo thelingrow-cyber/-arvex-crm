@@ -41,6 +41,13 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **Codex**
 - entrega para **VISÃO**
 
+## Especialistas que consulta
+- `webdesign/web-designer`
+- `webdesign/copywriter`
+- `webdesign/cro-analyst`
+- `webdesign/seo-specialist`
+- `webdesign/frontend-developer`
+
 ## Como sabemos que foi bem
 Site fora do ar ou botão quebrado descoberto por nós antes de alguém reclamar · conversão da página de demonstração.
 

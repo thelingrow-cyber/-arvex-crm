@@ -1,6 +1,6 @@
 # Sucesso das óticas — ficha do funcionário
 
-> Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
+> Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: construído, ainda desligado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
 **Etiqueta:** Primeiros 14 dias e saúde da carteira · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
 
@@ -34,7 +34,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 ## Canal · memória · IA
 - **Canal:** fila do OK na sede (check-ins) + grupo Operação (vermelho)
 - **Memória:** planilha do teste (conta_criada, login_enviado, respondeu, proximo_passo) + uso por conta no Supabase da Viziom + fichas por ótica
-- **Modelo e custo:** Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor; a preencher
+- **Modelo e custo:** Claude pelo plano do Vitor (Claude Code), na máquina dele, com o agendador do Windows; só roda com o PC ligado; a preencher
 - **De onde vem:** SAASOPTICO/docs/cs-automatico/guia-turma-1-teste.md (processo D0–D14) · Sucesso do Cliente do Alan (primeiros 30 dias, termômetro)
 
 ## Ligações
@@ -44,12 +44,16 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **Casos reais**
 - entrega para **VISÃO**
 
+## Especialistas que consulta
+- `comercial/offer-strategist`
+
 ## Como sabemos que foi bem
 % de óticas que conectam em 48 h · óticas em vermelho que voltaram a verde · cancelamentos (meta de dez/2026: zero).
 
 ## Para começar a trabalhar todo dia, falta
-- Leitura do uso por conta (conversas atendidas, conexão, vencimento) com conta de serviço só leitura.
-- Modelos de check-in aprovados pelo Vitor.
+- Vitor ligar a rotina (tools/cs/ligar.ps1) e conferir o primeiro termômetro com os dados reais.
+- Vitor aprovar os modelos de check-in (D2 e D7).
+- Lista de quem pode subir de plano (sexta): ainda não construída.
 
 ## Status
-Novo na v2: o Suporte responde quem escreve; o Sucesso vai atrás de quem não escreve.
+Construído em 14/12 (SAASOPTICO/tools/cs/sucesso.py): termômetro e check-ins D2 e D7 em rascunho; testado sem os dados reais. O D12 (continuidade) é conversa do Vitor. o Suporte responde quem escreve; o Sucesso vai atrás de quem não escreve.

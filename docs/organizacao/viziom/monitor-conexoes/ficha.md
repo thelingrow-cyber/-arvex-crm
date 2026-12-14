@@ -1,11 +1,11 @@
 # Monitor de conexões — ficha do funcionário
 
-> Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
+> Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: construído, ainda desligado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
 **Etiqueta:** Alerta de IA de ótica parada · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
 
 ## O que faz
-A cada 15 minutos confere a conexão de WhatsApp de cada ótica: caída, ou "surda" (sem mensagem recebida há horas em horário comercial). Avisa no grupo Operação antes de a ótica reclamar e passa ao Suporte o rascunho do aviso para a ótica.
+A cada 15 minutos confere a atendente de cada ótica: conexão caída, conexão "surda" (sem mensagem recebida há horas em horário comercial) ou IA falhando (só responde "Já te respondo"). Avisa no grupo Operação antes de a ótica reclamar e passa ao Suporte o rascunho do aviso para a ótica.
 
 ## No dia a dia, entrega
 - Alerta vermelho de conexão caída ou surda, com a ótica e há quanto tempo
@@ -27,8 +27,8 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 
 ## Canal · memória · IA
 - **Canal:** grupo Operação no WhatsApp
-- **Memória:** histórico de quedas por ótica (a criar)
-- **Modelo e custo:** sem IA (rotina em código no N8N); sem custo de IA
+- **Memória:** histórico de quedas por ótica (na máquina)
+- **Modelo e custo:** sem IA (rotina em código na máquina do Vitor; o alarme 24 h é do core, no servidor); sem custo de IA
 - **De onde vem:** backlog A2 · contrato §10 (IA de ótica parada)
 
 ## Ligações
@@ -36,11 +36,15 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **Produto**
 - entrega para **VISÃO**
 
+## Especialistas que consulta
+- (nenhum)
+
 ## Como sabemos que foi bem
 Tempo até alguém saber da queda (meta < 15 min) · quedas descobertas pela ótica antes de nós (meta 0).
 
 ## Para começar a trabalhar todo dia, falta
-- Acesso ao N8N/VPS (A2 travado).
+- Vitor ligar a rotina (tools/cs/ligar.ps1).
+- Para avisar com o PC desligado: publicar o core novo e ligar SAUDE_ATIVA, escolhendo o grupo e a conexão.
 
 ## Status
-Desenho. A2 está travado sem acesso ao N8N/VPS.
+Construído em 14/12 (SAASOPTICO/tools/cs/monitor.py): conexão caída, conexão surda e IA caindo no Já te respondo (caso Style, 11/12). Testado sem os dados reais.

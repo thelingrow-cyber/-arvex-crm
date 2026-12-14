@@ -31,7 +31,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 ## Canal · memória · IA
 - **Canal:** linha de produção na sede
 - **Memória:** banco de pautas e referências salvas
-- **Modelo e custo:** Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor; a preencher
+- **Modelo e custo:** Claude pelo plano do Vitor (Claude Code), na máquina dele, com o agendador do Windows; só roda com o PC ligado; a preencher
 - **De onde vem:** Referências do dia da Central do Alan · radar de referências da casa (radar-vs.vercel.app) · regra da casa: copiar só de fora; do Brasil, só a essência
 
 ## Ligações
@@ -39,6 +39,10 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **Vídeos e Reels**
 - entrega para **Chefe de marketing**
 - entrega para **VISÃO**
+
+## Especialistas que consulta
+- `conteudo/pauteiro`
+- `conteudo/analista-referencias`
 
 ## Como sabemos que foi bem
 Pautas usadas por semana · posts vindos de referência com desempenho acima da média.

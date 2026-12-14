@@ -34,7 +34,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 ## Canal · memória · IA
 - **Canal:** fila do OK na sede
 - **Memória:** histórico de campanhas e resultados (a criar)
-- **Modelo e custo:** Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor; a preencher
+- **Modelo e custo:** Claude pelo plano do Vitor (Claude Code), na máquina dele, com o agendador do Windows; só roda com o PC ligado; a preencher
 - **De onde vem:** Gestor de Tráfego do Alan · SAASOPTICO/docs/plano-dezembro-2026.md, etapa 4 (a partir de 21/12, 40/40/20) · base: squads/marketing (media-buyer)
 
 ## Ligações
@@ -46,6 +46,10 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **SDR da Viziom**
 - entrega para **VISÃO**
 - recebe parecer de **Analista de métricas**
+
+## Especialistas que consulta
+- `marketing/media-buyer`
+- `clone/molly-pittman`
 
 ## Como sabemos que foi bem
 Custo por demonstração marcada · retorno líquido por real investido · fadiga avisada antes de o custo subir 30%.

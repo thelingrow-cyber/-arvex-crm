@@ -112,6 +112,8 @@ Ficam **fora da sede**: Karen (vida pessoal) e os clones de pensadores (são con
 > Fonte única: `supabase/seed/gera-funcionarios-viziom.cjs` → `20270205000100_funcionarios_viziom_v2.sql` + fichas em `docs/organizacao/viziom/<slug>/ficha.md` (cada uma com gatilho, barreira, avaliação e "para começar a trabalhar falta").
 > Regras do Alan lidas no site dele em 10/12 (`/docs/aprovacao`, `/docs/atendente`, `/docs/social-media`, `/docs/gestor-de-trafego`, `/docs/vendedor`, `/docs/rh`, `/operacao`).
 
+> **14/12/2026:** o CS foi construído (`SAASOPTICO/tools/cs/`, desligado, nível 0). Só SDR e VISÃO ficam no servidor; os demais rodam na máquina pelo plano do Vitor. Cada ficha lista os especialistas do AIOX que o funcionário consulta.
+
 ### Regras que valem para todos (do Alan)
 - Nada é enviado, publicado, pago ou apagado sem o sim do Vitor. Rotinas nascem desligadas.
 - Primeiro ciclo real acompanhado em cada canal de fora antes de ligar qualquer automação.

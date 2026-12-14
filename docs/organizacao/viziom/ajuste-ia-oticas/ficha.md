@@ -1,6 +1,6 @@
 # Ajustes da Vizi — ficha do funcionário
 
-> Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
+> Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: construído, ainda desligado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
 **Etiqueta:** Ajusta a IA de cada ótica · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
 
@@ -56,8 +56,8 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 
 ## Canal · memória · IA
 - **Canal:** aviso à ótica pelo Suporte + registro no banco de melhorias + fila do OK só no amarelo
-- **Memória:** backups das fichas (SAASOPTICO/docs/cs-automatico/fichas) + banco de melhorias gerais (a criar) + scripts de ajuste (tools/whatsapp/aplicar_ficha.py)
-- **Modelo e custo:** Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor; a preencher
+- **Memória:** backups das fichas (SAASOPTICO/docs/cs-automatico/fichas) + banco de melhorias gerais (docs/cs-automatico/melhorias-gerais.jsonl)
+- **Modelo e custo:** Claude pelo plano do Vitor (Claude Code), na máquina dele, com o agendador do Windows; só roda com o PC ligado; a preencher
 - **De onde vem:** agentes.md §9 ("teste com o modelo real antes e depois, cópia salva da ficha") · tools/whatsapp/ajuste_*.py (ajustes feitos à mão em dez/2026) · decisão do Vitor 10/12: o que não é arriscado já muda, sem esperar por ele
 
 ## Ligações
@@ -65,13 +65,16 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **Produto**
 - entrega para **VISÃO**
 
+## Especialistas que consulta
+- (nenhum)
+
 ## Como sabemos que foi bem
 Tempo do pedido ao ajuste no ar (meta: no mesmo dia) · ajustes que precisaram voltar atrás · reclamação da mesma ótica sobre o mesmo ponto (meta 0) · casos do banco que viraram melhoria para todas.
 
 ## Para começar a trabalhar todo dia, falta
-- Empacotar aplicar_ficha.py e o teste antes e depois como uma rotina única.
-- Criar o banco de melhorias gerais (tabela ou SAASOPTICO/docs/cs-automatico/melhorias-gerais.md).
-- Credencial de produção só para esse fim, fora do PC.
+- Chave da OpenAI válida para o teste antes e depois (a de teste venceu em dez/2026).
+- Acompanhar o primeiro ajuste real (regra do Alan).
+- Lojas que já usam a ficha da tela Atendente: o ajuste ainda é feito por lá.
 
 ## Status
-Novo na v2. Desde 10/12, o que não é arriscado e vale só para uma ótica é aplicado sem esperar o Vitor; o primeiro ajuste real é acompanhado (regra do Alan). Hoje esses ajustes ainda são feitos à mão pelo Claude (scripts ajuste_*.py).
+Construído em 14/12 (SAASOPTICO/tools/cs/ajustes.py): propõe a menor mudança, testa, guarda cópia, aplica por comando e volta em 1 passo; registra em docs/cs-automatico/melhorias-gerais.jsonl. Desde 10/12, o que não é arriscado e vale só para uma ótica é aplicado sem esperar o Vitor; o primeiro ajuste real é acompanhado (regra do Alan). Por enquanto todo ajuste espera o comando de aplicar, inclusive o verde.

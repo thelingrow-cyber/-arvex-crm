@@ -1,6 +1,6 @@
 # Suporte das óticas — ficha do funcionário
 
-> Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
+> Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: construído, ainda desligado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
 **Etiqueta:** Responde a ótica que escreve · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
 
@@ -67,7 +67,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 ## Canal · memória · IA
 - **Canal:** número de Suporte da Viziom (WhatsApp) + fila do OK na sede + grupo Operação (vermelho)
 - **Memória:** conversas por ótica no Supabase da Viziom + base de respostas aprovadas (a montar a partir do guia da turma e das aulas da Ajuda)
-- **Modelo e custo:** Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor; a preencher
+- **Modelo e custo:** Claude pelo plano do Vitor (Claude Code), na máquina dele, com o agendador do Windows; só roda com o PC ligado; a preencher
 - **De onde vem:** backlog P1 · SAASOPTICO/docs/cs-automatico/guia-turma-1-teste.md · docs/comercial/vizi-faz-nao-faz.md · Atendente e Triagem de Suporte do Alan · reaproveitar o atendente (Desktop/arvex-atendente) com trava
 
 ## Ligações
@@ -76,14 +76,17 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **Produto**
 - entrega para **VISÃO**
 
+## Especialistas que consulta
+- `marketing/copy-chief`
+
 ## Como sabemos que foi bem
 Tempo até a 1ª resposta (meta < 5 min no horário) · % resolvido sem pessoa · % de rascunho aprovado sem edição · resposta errada que chegou à ótica (meta 0).
 
 ## Para começar a trabalhar todo dia, falta
+- Vitor ligar a rotina (tools/cs/ligar.ps1).
 - G1: desligar o atendimento automático do Codex na turma (uma voz por canal).
-- Base de respostas aprovadas: o Vitor aprova a lista verde.
-- Número de Suporte ligado ao trabalhador (arvex-atendente) com trava e takeover.
-- Conta de serviço só leitura + envio controlado, fora do PC.
+- Vitor aprovar as 15 respostas da base (cs.py base).
+- Para responder com o PC desligado: passar para o servidor, com número próprio de Suporte.
 
 ## Status
-Desenho. Diferente do Alan, responde sozinho no verde, mas só depois das 2 semanas acompanhadas. Não confundir com o atendente de cada ótica: aquele é o produto.
+Construído em 14/12 (SAASOPTICO/tools/cs/suporte.py): lê o WhatsApp, classifica e deixa o rascunho na fila; 16 de 16 na prova com o Claude, nada enviado. Começa no nível 0. Diferente do Alan, responde sozinho no verde, mas só depois das 2 semanas acompanhadas. Não confundir com o atendente de cada ótica: aquele é o produto.

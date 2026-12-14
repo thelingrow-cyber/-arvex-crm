@@ -1,5 +1,16 @@
 # Ponto de retomada
 
+## CS da Viziom pronto para ligar + v3 ajustada (14/12/2026, madrugada, Claude Code, Orion)
+
+- Pedido do Vitor: deixar redondos os funcionários da Viziom, principalmente o CS; Cindy fica para depois.
+- **CS construído** em `SAASOPTICO/tools/cs/` (Suporte, Sucesso, Ajustes, Monitor; fila única de OK; nível 0; tudo DESLIGADO). 27 testes e 16 de 16 na prova com o Claude. Sucesso e Monitor ainda não rodaram com dado real.
+- **v3 (`20270207000100`)**: entrou a lista de especialistas que cada funcionário consulta; só SDR e VISÃO ficam no servidor, o resto roda na máquina pelo plano do Vitor. Testes locais verdes. **NÃO gravada**: o `SAASOPTICO/tools/cs/ligar.ps1` ensaia e grava.
+- `supabase/aplicar/token.mjs` aceita `--conta viziom` (antes só ARVEX).
+- **Memória da empresa (`20270203000100`)**: as funções estavam abertas para anon; agora só service_role. 16 testes verdes. NÃO gravada; faltam a rota na Edge Function e o exportador do Obsidian.
+- **Incidente na Viziom:** IA das óticas do core só responde "Já te respondo"; causa provável = chave da OpenAI vencida. Passo a passo em `SAASOPTICO/docs/missoes/2026-12-14-ia-parada-e-cs-no-ar.md`.
+- Próximo: Vitor cria a chave e roda `trocar_chave_openai.py --trocar` → `liberar_falha_ia.py --liberar` → `ligar.ps1`. Depois: publicar o core com o alarme; Carrossel; acesso por sala e CS da Cindy.
+- Comercial, Marketing e Produto da Viziom continuam como fichas: nenhum deles tem programa rodando.
+
 ## Funcionários da Viziom na sede (10/12/2026, Claude Code, Orion)
 
 - Pedido do Vitor: mapear funcionários por empresa no molde do Alan (ex.: CS da Cindy acessado só pela Sabrina; CS só das óticas na Viziom) e criar primeiro os da Viziom: suporte/CS, comercial, marketing e produto.

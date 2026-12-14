@@ -34,7 +34,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 ## Canal · memória · IA
 - **Canal:** fila do OK na sede + banco de provas
 - **Memória:** banco de provas (a criar em SAASOPTICO/docs/marketing/casos) + uso por conta no Supabase da Viziom
-- **Modelo e custo:** Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor; a preencher
+- **Modelo e custo:** Claude pelo plano do Vitor (Claude Code), na máquina dele, com o agendador do Windows; só roda com o PC ligado; a preencher
 - **De onde vem:** estratégia de dezembro §5.3 (casos reais) · kit do Ruben, decisão 5 (permissão das donas)
 
 ## Ligações
@@ -43,6 +43,9 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **Social media da Viziom**
 - entrega para **SDR da Viziom**
 - entrega para **VISÃO**
+
+## Especialistas que consulta
+- `webdesign/storytelling-expert`
 
 ## Como sabemos que foi bem
 Casos com permissão por semana (meta 1) · provas usadas em post, anúncio e venda · prova usada sem permissão (meta 0).

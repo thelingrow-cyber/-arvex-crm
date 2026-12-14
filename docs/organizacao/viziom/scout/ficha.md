@@ -36,11 +36,14 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 ## Canal · memória · IA
 - **Canal:** fila do SDR na sede + resumo semanal no grupo Operação
 - **Memória:** base de leads (tabela na sede, a criar; hoje SAASOPTICO/financeiro/base-comercial-2026-12, fora do git)
-- **Modelo e custo:** Claude pela API, sem mandar dado pessoal para outra empresa; a preencher
+- **Modelo e custo:** Claude pelo plano do Vitor, na máquina dele, sem mandar dado pessoal para outra empresa; a preencher
 - **De onde vem:** SAASOPTICO/docs/comercial/kit-ruben/estrategia-alunos-dez2026.md §3 (lotes) · lista-ruben-alunos-20261210.csv · contas-teste-2026-11.csv · Vendedor do Alan (origem e base legal de cada contato)
 
 ## Ligações
 - entrega para **SDR da Viziom**
+
+## Especialistas que consulta
+- `comercial/sdr-playbook-manager`
 
 ## Como sabemos que foi bem
 % de leads com nome e WhatsApp válido · duplicados (≤ 2%) · contato feito com quem estava em "não contatar" (meta 0) · % da fila que responde ao SDR.

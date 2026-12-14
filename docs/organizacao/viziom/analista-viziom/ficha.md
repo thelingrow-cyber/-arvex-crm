@@ -33,13 +33,16 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 ## Canal · memória · IA
 - **Canal:** alerta no grupo Operação + painel na sede
 - **Memória:** histórico de métricas por post e por anúncio
-- **Modelo e custo:** Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor; a preencher
+- **Modelo e custo:** Claude pelo plano do Vitor (Claude Code), na máquina dele, com o agendador do Windows; só roda com o PC ligado; a preencher
 - **De onde vem:** Métricas e conselheiros da Central do Alan · SAASOPTICO/docs/marketing/linha-editorial.md · Zernio (métricas do Instagram)
 
 ## Ligações
 - entrega para **Chefe de marketing**
 - entrega para **VISÃO**
 - dá parecer sobre **Gestor de tráfego da Viziom**
+
+## Especialistas que consulta
+- `marketing/analytics-tracker`
 
 ## Como sabemos que foi bem
 Recomendações adotadas que melhoraram o número seguinte · alerta que chegou antes do custo subir.

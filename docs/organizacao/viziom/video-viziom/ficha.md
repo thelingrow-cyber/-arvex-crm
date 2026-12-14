@@ -32,7 +32,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 ## Canal · memória · IA
 - **Canal:** linha de produção na sede (prévia) + pasta de vídeos prontos
 - **Memória:** brutos e vídeos prontos (pasta a definir) + molde de edição
-- **Modelo e custo:** edição em código (ffmpeg e moldes da casa) + Claude pela API para escolher trechos e escrever legendas; a preencher
+- **Modelo e custo:** edição em código (ffmpeg e moldes da casa) + Claude pelo plano do Vitor para escolher trechos e escrever legendas; a preencher
 - **De onde vem:** plano de dezembro, etapa 2 (a demonstração gravada vira Reel, story, anúncio e material de venda) · ferramentas de edição da casa (ARVEX tools/video-recut) · SAASOPTICO/docs/comercial/VIZIOM-apresentacao-1min.mp4
 
 ## Ligações
@@ -43,6 +43,10 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **Social media da Viziom**
 - entrega para **Gestor de tráfego da Viziom**
 - entrega para **VISÃO**
+
+## Especialistas que consulta
+- `conteudo/editor-video`
+- `conteudo/roteirista`
 
 ## Como sabemos que foi bem
 Vídeos aprovados na 1ª prévia (≥ 70%) · retenção nos 3 primeiros segundos · conversas vindas de vídeo.

@@ -34,7 +34,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 ## Canal · memória · IA
 - **Canal:** conversa com o Vitor e o Gabriel + linha de produção e fila do OK na sede
 - **Memória:** ficha da Viziom (produto, dor, público, ofertas), calendário e histórico de pedidos
-- **Modelo e custo:** Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor; a preencher
+- **Modelo e custo:** Claude pelo plano do Vitor (Claude Code), na máquina dele, com o agendador do Windows; só roda com o PC ligado; a preencher
 - **De onde vem:** Chefe da Central de Marketing do Alan (aula de 21/11: você fala com um, ele distribui) · SAASOPTICO/docs/marketing/{linha-editorial,calendario-institucional-dez2026}.md
 
 ## Ligações
@@ -48,6 +48,9 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **Páginas e site**
 - entrega para **Gestor de tráfego da Viziom**
 - entrega para **VISÃO**
+
+## Especialistas que consulta
+- `marketing/marketing-director`
 
 ## Como sabemos que foi bem
 Pedidos entregues no prazo · peças aprovadas na 1ª prévia · tempo do pedido à peça pronta.

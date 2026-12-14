@@ -46,6 +46,10 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **Social media da Viziom**
 - entrega para **VISÃO**
 
+## Especialistas que consulta
+- `marketing/copy-chief`
+- `branding/identity-keeper`
+
 ## Como sabemos que foi bem
 Aprovado na 1ª prévia (meta ≥ 80%) · tempo da pauta à prévia · salvamentos e compartilhamentos por post · conversas no direct por semana (linha editorial: curtida não paga boleto).
 

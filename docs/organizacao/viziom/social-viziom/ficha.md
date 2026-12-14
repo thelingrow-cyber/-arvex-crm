@@ -33,7 +33,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 ## Canal · memória · IA
 - **Canal:** fila do OK na sede
 - **Memória:** calendário de conteúdo e métricas do Zernio (@viziom.io)
-- **Modelo e custo:** Claude pela API (chave da Viziom só em variável de ambiente), rodando no servidor, não no PC do Vitor; a preencher
+- **Modelo e custo:** Claude pelo plano do Vitor (Claude Code), na máquina dele, com o agendador do Windows; só roda com o PC ligado; a preencher
 - **De onde vem:** Social Media do Alan (fila na segunda de manhã, DM até 24 h, venda vai ao Vendedor) · estratégia de dezembro §5.4 (caso real por semana, CTA para o direct) · Zernio
 
 ## Ligações
@@ -44,6 +44,9 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - recebe de **Casos reais**
 - entrega para **SDR da Viziom**
 - entrega para **VISÃO**
+
+## Especialistas que consulta
+- `marketing/social-content-strategist`
 
 ## Como sabemos que foi bem
 Comentários e directs respondidos em menos de 24 h (meta 100%) · conversas no direct por semana · salvamentos+compartilhamentos.
