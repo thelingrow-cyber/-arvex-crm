@@ -1,5 +1,15 @@
 # Ponto de retomada
 
+## Comercial da Cindy na Sede, publicado (14/12/2026, tarde, Claude Code, Orion → Dex/Dara/Gage)
+
+- Pedido do Vitor: focar na Cindy dentro da Sede (CRM, chat, comercial); a Thalita já quer usar. Story `docs/stories/sistema-arvex/SA-9a.story.md`.
+- **No ar:** https://arvex-crm.vercel.app/sede/ (branch `main`, c791d2b; origem `master` 2596372). Primeira vez da Sede em produção. O CRM na raiz não mudou. Para publicar de novo: `npm run build` em `apps/sede`, copiar `dist` para `sede/` na worktree da `main`, commit e push.
+- Feito: aba Pipeline (arrastar, perguntas por etapa, venda com parcelas, avisos de parado), Conversas (com e sem lead, não lidas, resolver, passar, nova, mídia, QR), ficha editável com notas, e a equipe entra só no Comercial.
+- Corrigido, só aparecia com dado real: hora da mensagem em número, corte de 1.000 linhas, "IA cuidando" com o agente desligado, mensagens que só chegavam com o CRM aberto.
+- **Falta:** (1) gravar `supabase/migrations/20270208000100_comercial_cindy_equipe.sql` (acesso da SDR + pipeline ao vivo; ensaio verde); (2) a SDR ler o QR: o número está desconectado desde 09/12; (3) testar envio, recebimento e mídia com o número ligado.
+- Próximas da fila: mandar arquivo/áudio pela Sede, Reuniões, Cobranças, CS da Cindy, trava por sala no banco.
+- A demonstração tinha dois nomes de leads reais, trocados por inventados. Os antigos continuam no histórico do Git, que é público.
+
 ## CS da Viziom pronto para ligar + v3 ajustada (14/12/2026, madrugada, Claude Code, Orion)
 
 - Pedido do Vitor: deixar redondos os funcionários da Viziom, principalmente o CS; Cindy fica para depois.
