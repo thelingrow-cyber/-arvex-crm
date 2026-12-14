@@ -40,6 +40,7 @@
       const i = indice.get(x.k);
       if (i !== undefined) {
         const f = r.frases[i];
+        if (f.q === "nome:?" && x.quem !== f.q) { f.q = x.quem; f.t = ""; }   // o nome chegou depois da primeira palavra
         if ((x.versao || 0) < (f.v || 0) || (f.t === t)) return false;
         f.t = t; f.v = x.versao || 0; f.at = agora;
       } else {

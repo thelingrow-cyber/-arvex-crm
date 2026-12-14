@@ -72,6 +72,8 @@
         // dentro do turno do outro (bug real encontrado na 1ª call ao vivo).
         const speakerChanged = !!(turn && turn.speaker && row.speaker && turn.speaker !== row.speaker);
         if (turn && !speakerChanged) {
+          // o bloco nasce só com o nome e a fala chega depois: aí se descobre que aquele texto era o nome
+          if (!turn.speaker && row.speaker) { turn.speaker = row.speaker; if (turn.text === row.speaker) turn.text = ""; }
           const merged = bestText(turn.text, text);
           if (merged !== turn.text) {
             let kind = "replaced";

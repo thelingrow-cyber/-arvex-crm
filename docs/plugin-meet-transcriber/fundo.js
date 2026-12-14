@@ -45,9 +45,9 @@ const publico = s => (s ? { nome: s.nome, email: s.email } : null);
 /* ---------- leads: os com call marcada primeiro; a busca vai em todos ---------- */
 async function leads(q) {
   const t = String(q || "").replace(/[^\p{L}\p{N} ]/gu, " ").trim().slice(0, 60), n = t.replace(/\D/g, "");
-  const filtro = !t ? "&status=eq.call" : `&or=(${encodeURIComponent(`nome.ilike.*${t}*` + (n.length >= 4 ? `,tel.ilike.*${n}*` : ""))})`;
-  const ls = await api(`/rest/v1/leads?select=id,nome,tel,status,data_call${filtro}&order=data_call.desc.nullslast,created_at.desc&limit=8`);
-  return ls.map(l => ({ id: l.id, nome: l.nome, fim: String(l.tel || "").replace(/\D/g, "").slice(-4), etapa: ETAPAS[l.status] || l.status }));
+  const filtro = !t ? "&status=eq.call&arquivado_em=is.null" : `&or=(${encodeURIComponent(`nome.ilike.*${t}*` + (n.length >= 4 ? `,tel.ilike.*${n}*` : ""))})`;
+  const ls = await api(`/rest/v1/leads?select=id,nome,tel,status,data_call,arquivado_em${filtro}&order=data_call.desc.nullslast,created_at.desc&limit=8`);
+  return ls.map(l => ({ id: l.id, nome: l.nome, fim: String(l.tel || "").replace(/\D/g, "").slice(-4), etapa: l.arquivado_em ? "Arquivado" : ETAPAS[l.status] || l.status }));
 }
 
 /* ---------- envio ---------- */

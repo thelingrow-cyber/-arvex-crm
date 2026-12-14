@@ -9,6 +9,7 @@ const MEET = (modo) => `<!doctype html><html lang="pt-BR"><body style="margin:0;
 <div id="leg" role="region" aria-label="Legendas" tabindex="0"></div><script>${fs.readFileSync(path.join(__dirname, "proto.js"), "utf8")}</script><script>
 window.atalhos=0;document.addEventListener("keydown",()=>atalhos++);
 cc.onclick=()=>{cc.setAttribute("aria-pressed","true")};sair.onclick=()=>sair.remove();
+window.telaNova=(id,quem,t)=>{let d=document.getElementById("n"+id);if(!d){d=document.createElement("div");d.id="n"+id;d.className="nMcdL";d.innerHTML='<div><img src="data:,"><div><span></span></div></div><div></div>';leg.append(d)}d.querySelector("span").textContent=quem;d.lastElementChild.textContent=t};
 window.tela=(id,quem,t)=>{let d=document.getElementById("l"+id);if(!d){d=document.createElement("div");d.id="l"+id;d.className="a4cQT";d.innerHTML='<div class="NmXUuc"></div><div jsname="dsyhDe"></div>';leg.append(d)}d.children[0].textContent=quem;d.children[1].textContent=t};
 const MODO=${JSON.stringify(modo)};
 window.pronto=(async()=>{ if(MODO==="tela")return;
@@ -99,6 +100,12 @@ window.pronto=(async()=>{ if(MODO==="tela")return;
     await q.evaluate(() => { tela(1, "Você", "Bom dia Carla, tudo bem por aí?"); tela(2, "Carla", "Tudo bem sim, estou aqui na loja"); }); await s.getByRole("button", { name: "Transcrição" }).click();
     await expect(s.locator(".fala")).toHaveCount(2, { timeout: 12000 }); await expect(s.locator(".fala.eu")).toContainText("ThalitaBom dia Carla"); await expect(s.locator(".fala").nth(1)).toContainText("CarlaTudo bem sim");
     modo = "canal"; await q.close();
+  });
+  await passo("call real de 14/12: começou antes de entrar, legenda liga depois; nome em linha própria não gruda na fala", async () => {
+    modo = "tela"; const q = await nova("rea-lcal-lxx"), s = q.locator("#arvex-call section"); await q.evaluate(() => { window.guardado = cc; cc.remove(); });
+    await s.getByRole("button", { name: "Começar sem escolher lead" }).click(); await q.waitForTimeout(4000); await q.evaluate(() => document.body.append(guardado)); await expect(q.locator("#cc")).toHaveAttribute("aria-pressed", "true", { timeout: 8000 });
+    await q.evaluate(() => { telaNova(1, "Você", ""); telaNova(1, "Você", "testando o som"); telaNova(2, "Lucia", ""); }); await q.waitForTimeout(8000); await q.evaluate(() => telaNova(2, "Lucia", "estou te ouvindo")); await s.getByRole("button", { name: "Transcrição" }).click();
+    await expect(s.locator(".fala")).toHaveCount(2, { timeout: 12000 }); await expect(s.locator(".fala.eu")).toHaveText("Thalitatestando o som"); await expect(s.locator(".fala").nth(1)).toHaveText("Luciaestou te ouvindo"); modo = "canal"; await q.close();
   });
   await passo("fechar a aba no meio não perde a call; call curta não é enviada", async () => {
     const antes = est.reunioes.size, q = await nova("qwe-rtyu-iop"), s = q.locator("#arvex-call section"); await s.getByRole("button", { name: /Carla Mendes/ }).click(); await s.getByRole("button", { name: "Começar com Carla" }).click();

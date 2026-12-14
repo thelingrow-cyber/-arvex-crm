@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>pending</title></head><body>
+<!-- Cenário I: sem jsname=dsyhDe; avatar sem alt, nome numa linha e fala na outra (call real de 14/12/2026). -->
+<div id="region" role="region" aria-label="Legendas">
+  <div class="nMcdL" id="t1"><div><img src="data:,"><div><span>Você</span></div></div><div class="f"></div></div>
+  <div class="nMcdL" id="t2"><div><img src="data:,"><div><span>Ana Souza</span></div></div><div class="f"></div></div>
+</div>
+<pre id="result"></pre>
+<script src="../../caption-parser.js"></script><script src="../../transcript-core.js"></script><script src="../harness.js"></script>
+<script>
+window.__runFixture([
+  function (r) { r.querySelector("#t1 .f").textContent = "testando"; },
+  function (r) { r.querySelector("#t1 .f").textContent = "testando o som"; r.querySelector("#t2 .f").textContent = "Estou te ouvindo bem"; }
+], function (transcript) {
+  var expected = [{ speaker: "Você", text: "testando o som" }, { speaker: "Ana Souza", text: "Estou te ouvindo bem" }];
+  transcript = transcript.filter(function (t) { return t.text !== t.speaker; });
+  return { name: "I_nome_em_linha_propria", pass: JSON.stringify(transcript) === JSON.stringify(expected), expected: expected, actual: transcript };
+});
+</script>
+</body></html>

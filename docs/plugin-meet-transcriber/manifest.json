@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ARVEX Call",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Acompanha a call de venda no Google Meet: transcreve pela legenda (não grava áudio), lembra o que falta perguntar e manda a análise para a Sede.",
   "minimum_chrome_version": "111",
   "permissions": ["storage", "alarms"],

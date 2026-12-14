@@ -460,7 +460,8 @@ Deno.serve(async (req)=>{
     }).eq("id", meeting_id);
     if (upErr) throw new Error(`Falha ao gravar: ${upErr.message}`);
     // o coach guarda o que esta call ensinou sobre quem vendeu (vale para a próxima análise e para a conversa)
-    if (primeiraVez) emFundo(aprender(admin, ANTHROPIC_API_KEY, meetingRow.closer_id, [
+    // teste de som ou call cortada não ensina nada sobre a pessoa
+    if (primeiraVez && transcript.split(/\s+/).length >= 150) emFundo(aprender(admin, ANTHROPIC_API_KEY, meetingRow.closer_id, [
       `ANÁLISE DE UMA CALL: ${meetingRow.data_reuniao ?? "sem data"}, lead ${(meetingRow.cliente_nome ?? "sem nome").split(" ")[0]}, resultado ${meetingRow.resultado ?? "aberto"}, nota ${nota_geral}`,
       `Notas: ${DIMENSOES.map((d)=>`${d} ${scores[d]}`).join(", ")}`,
       `Funcionou: ${insights.acertos.join(" | ")}`, `Atrapalhou: ${insights.erros.join(" | ")}`,

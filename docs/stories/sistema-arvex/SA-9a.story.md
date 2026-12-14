@@ -61,7 +61,7 @@ Pedido do Vitor: melhorar o coach de call e criar o plugin para a SDR.
 - [x] Durante a call: perguntas do roteiro que faltam, quanto cada um falou e 3 dicas por regra fixa (preço cedo, monólogo, falar demais).
 - [x] Sede → Calls: lista, análise, medidas contadas, mensagem pronta que cai na conversa, resultado, ligar a um lead, analisar de novo; a ficha do lead mostra as calls.
 - [x] O card vai para "Call feita" quando a call chega (`call_move_card`).
-- [ ] Call real no Meet conferida pelo Vitor.
+- [ ] Call real no Meet conferida pelo Vitor. 1ª tentativa em 14/12 (só uma pessoa falando): chegou na Sede e foi analisada, mas o nome da tela grudou na fala e quem falou saiu sem nome. Corrigido na 1.0.1 (nome em linha própria; legenda liga mesmo se Começar for clicado antes de entrar; lead arquivado sai da lista inicial; teste de som não vira memória). Falta repetir com duas pessoas.
 - [x] Conversa com o coach em cada call, salva na call, com treino em que ele faz o papel do lead (`Coach.tsx`, função `coach-chat`).
 - [x] Tabela `coach_memoria` gravada na produção: a própria pessoa lê e corrige, a direção só lê.
 - [x] `coach-chat` e `analyze-meeting` publicadas com a memória: a análise usa a ficha (provado na produção com a call de teste) e a reanálise da mesma call não conta em dobro. Falta ver a ficha aprender com uma conversa real no chat (exige login).

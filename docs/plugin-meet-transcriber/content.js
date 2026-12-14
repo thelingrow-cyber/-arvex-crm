@@ -121,7 +121,7 @@
     return chrome.storage.local.get("call_" + call.id).then(r => chrome.storage.local.set({ ["call_" + resto.id]: { ...resto, envio: r["call_" + resto.id]?.envio || {} } })).catch(() => {});
   }
   const salvar = () => { tSalvar ||= setTimeout(gravarJa, 1500); };
-  const cabecalho = () => `(Quem vende nesta call: ${nuc.estado.meuNome || "o closer"}.${call.lead ? ` Lead: ${call.lead.nome}.` : ""} Transcrito da legenda automática do Meet.)\n`;
+  const cabecalho = () => `(Quem vende nesta call: ${nuc.estado.meuNome || "o closer"}.${call.lead ? ` Lead: ${call.lead.nome}.` : ""} Transcrito da legenda automática do Meet${nuc.estado.fonte === "tela" ? ", lida da tela" : ""}.)\n`;
 
   async function comecar() {
     const a = new Date(); aviso = "";
@@ -144,11 +144,14 @@
   /* ---------- legenda do Meet ---------- */
   const icone = re => [...document.querySelectorAll("i, span.google-symbols, .google-symbols")].find(x => re.test((x.textContent || "").trim()));
   const botaoCC = () => [...document.querySelectorAll("button[aria-label], [role=button][aria-label]")].find(b => /(ativar|desativar|ligar|desligar) (as )?legendas|turn (on|off) captions/i.test(b.getAttribute("aria-label") || "")) || icone(/^(closed_caption(_off|_disabled)?|translate_cc)$/)?.closest("button");
-  const legendaLigada = b => { const p = b.getAttribute("aria-pressed"); if (p) return p === "true"; return /desativar|desligar|turn off/i.test(b.getAttribute("aria-label") || ""); };
+  let tLegenda = 0;
+  const regiaoLegenda = () => [...document.querySelectorAll('[role="region"][aria-label]')].some(r => /^(legendas|captions)/i.test(r.getAttribute("aria-label")) && r.offsetParent !== null);
+  const legendaLigada = b => { if (regiaoLegenda() && b.getAttribute("aria-pressed") !== "false") return true; const p = b.getAttribute("aria-pressed"); if (p) return p === "true"; return /desativar|desligar|turn off/i.test(b.getAttribute("aria-label") || ""); };
+  // quem clica em Começar antes de entrar na reunião ainda não tem o botão: espera ele aparecer, sem gastar tentativa
   function ligarLegenda(n) {
     if (!call || call.fim || n > 10) return; const b = botaoCC();
     if (b && legendaLigada(b)) return; if (b) b.click();
-    setTimeout(() => ligarLegenda(n + 1), b ? 2000 : 3000);
+    clearTimeout(tLegenda); tLegenda = setTimeout(() => ligarLegenda(n + (b ? 1 : 0)), b ? 2500 : 3000);
   }
   const naCall = () => !!(icone(/^call_end$/) || document.querySelector('[aria-label*="Sair da chamada"], [aria-label*="Leave call"]'));
 

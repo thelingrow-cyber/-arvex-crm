@@ -79,11 +79,18 @@
     if (!list.length) list = root.querySelectorAll("div:has(> img)");
     if (!list.length && root.children) list = root.children;
     for (const b of list) {
+      if (b.tagName === "BUTTON") continue;
       const full = clean(b.innerText);
       if (!full) continue;
-      let speaker = "";
+      // o nome vem numa linha só dele, acima da fala. Visto numa call real (14/12/2026): sem isto,
+      // saía "Você testando o som" como se "Você" fosse parte do que foi dito, e quem falou ficava sem nome.
+      const linhas = (b.innerText || "").split("\n").map(clean).filter(Boolean);
+      const nomeEl = b.querySelector(".NWpY1d, .NmXUuc");
+      let speaker = clean(nomeEl && nomeEl.innerText);
+      if (!speaker && linhas.length > 1 && linhas[0].length < 60) speaker = linhas[0];
+      if (speaker === full || speaker.length >= 60) speaker = "";
       const img = b.querySelector("img[alt]");
-      if (img && img.getAttribute("alt") && img.getAttribute("alt").length < 60) {
+      if (!speaker && img && img.getAttribute("alt") && img.getAttribute("alt").length < 60) {
         speaker = clean(img.getAttribute("alt"));
       }
       let text = full;
