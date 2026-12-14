@@ -6,7 +6,7 @@
 - **Gravado na produção:** `20270208000100` (acesso da SDR à conta Cindy + Pipeline ao vivo) e `20270209000100_atendente_so_novos` (regra única `atend_ia_estado`: a IA só responde lead novo ou devolvido; lead casado por DDD + 8 dígitos; `comercial_ia()` é o que a Sede mostra). 23 testes de banco, ida e volta verdes.
 - **IA:** repo privado `arvex-atendente` (`c825560`), imagem `arvex-atendente:2` no VPS (a `:1` ficou para volta). Webhook da instância `arvex-agente-sdr` trocado da ponte n8n para o atendente; o anterior está em `/root/arvex-atendente-v2/webhook-anterior.json` (VPS). `ia_ativa` e `agente_sdr.ativo` ligados, **com trava: só o número do Vitor recebe resposta**. Conversa simulada aprovada (preço, call, pedir pessoa, reclamação).
 - **Sede publicada** (main `be1b6c2`): "precisa de você", "confirmar call", aviso de IA em teste, "Passar para a IA".
-- **Falta:** (1) Vitor aprovar o texto do grupo TEAM COMERCIAL; (2) a SDR ler o QR em Conversas → Conectar (número fora desde 09/12); (3) Vitor conversar com a IA como lead; (4) aprovado, abrir para leads novos: `update atend_conexoes set trava_telefones = '{}'` e `docker service update --force arvex-atendente_api`.
+- **Falta:** (1) ~~mandar o acesso no grupo TEAM COMERCIAL~~ enviado em 14/12 com o OK do Vitor; (2) a SDR ler o QR em Conversas → Conectar (número fora desde 09/12); (3) Vitor conversar com a IA como lead; (4) aprovado, abrir para leads novos: `update atend_conexoes set trava_telefones = '{}'` e `docker service update --force arvex-atendente_api`.
 - **Desligar na hora:** `update atend_conexoes set ia_ativa = false where instancia = 'arvex-agente-sdr'`.
 - Não testado com o número de verdade: envio, recebimento, áudio.
 
