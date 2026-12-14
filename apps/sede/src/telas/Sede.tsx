@@ -29,7 +29,10 @@ const FICA = ["mesa", "semana", "estrutura", "funcionarios"];
 
 export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { conta: Conta; contas: Conta[]; d: DadosSede; resto: string; onMudou: () => void; onSair?: () => void }) {
   const modelo = useMemo(() => montarModelo(d), [d]);
-  const rota = lerRota(resto);
+  // quem é da equipe de um cliente (ex.: a SDR da Cindy) trabalha só na sala Comercial: menu curto e entrada direto nas conversas
+  const soComercial = d.membros.find(m => m.id === d.eu)?.papel === "equipe" && d.salas.some(s => s.slug === "comercial");
+  const pedida = lerRota(resto);
+  const rota: Vista = soComercial && !(pedida.v === "agora" && pedida.aba) ? { v: "agora", sala: "comercial", aba: "conversas" } : pedida;
   const aba = rota.v === "agora" ? rota.aba : undefined, vivo = !!aba;
   const base = `#/conta/${conta.slug}`;
   const [sel, setSel] = useState<string | null>(null);
@@ -42,8 +45,8 @@ export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { con
   useEffect(() => { setSel(null); setPmenu(false); }, [resto, conta.id]);
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPal(true); }
-      else if (e.key === "Escape") { if (pal) setPal(false); else if (pmenu) setPmenu(false); else if (sel) setSel(null); else if (rota.v === "agora" && rota.sala) location.hash = vivo ? `${base}/sala/${rota.sala}` : base; }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { if (soComercial) return; e.preventDefault(); setPal(true); }
+      else if (e.key === "Escape") { if (pal) setPal(false); else if (pmenu) setPmenu(false); else if (sel) setSel(null); else if (rota.v === "agora" && rota.sala && !vivo) location.hash = base; }
     };
     addEventListener("keydown", tecla); return () => removeEventListener("keydown", tecla);
   });
@@ -89,6 +92,8 @@ export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { con
           {pmenu && menuEmpresas}
         </div>
         <nav className="nav" aria-label="Seções">
+          {soComercial ? <><div className="h">Comercial</div>{ABAS_COMERCIAL.map(x => (
+            <a key={x.id} href={`${base}/sala/comercial/${x.id}`} aria-current={aba === x.id ? "page" : undefined}>{x.id === "ao-vivo" ? <span className="pulse" /> : <span className="dot" />}<span>{x.nome}</span></a>))}</> : <>
           {lnk("", "salas", "Agora", "agora")}
           {lnk("/mesa", "mesa", "Mesa", "mesa", fila.length || null, true)}
           {lnk("/estrutura", "estrutura", "Estrutura", "estrutura")}
@@ -108,10 +113,10 @@ export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { con
               <a key={s.id + x.id} className="sub" href={`${base}/sala/comercial/${x.id}`} aria-current={aba === x.id ? "page" : undefined}>
                 {x.id === "ao-vivo" ? <span className="pulse" /> : <span className="dot" />}<span>{x.nome}</span>
               </a>)) : null,
-          ])}
+          ])}</>}
         </nav>
         <div className="side-foot">
-          {pessoas.map(p => (
+          {soComercial ? <span className="t3" style={{ fontSize: 12, padding: "0 10px" }}>{d.membros.find(m => m.id === d.eu)?.nome}</span> : pessoas.map(p => (
             <button key={p.id} onClick={() => { if (p.id === d.eu) location.hash = `${base}/mesa`; }}>
               <Av nome={p.nome} humano st={p.id === d.eu ? (fila.length ? "voce" : "trab") : "sem"} />
               <span><b style={{ fontWeight: 500 }}>{p.nome}</b><small>{p.id === d.eu ? (fila.length ? `${fila.length} ${fila.length === 1 ? "decisão" : "decisões"} com você` : "nada esperando você") : "diretor"}</small></span>
@@ -122,13 +127,14 @@ export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { con
       <div className="main">
         <header className={`top ${rota.v === "agora" && rota.sala === "comercial" ? "com-abas" : ""}`}>
           <button className="mlogo" onClick={() => setPmenu(!pmenu)} aria-expanded={pmenu} aria-label={`Empresa: ${conta.nome}. Trocar de empresa`} disabled={contas.length < 2}>ARVEX <small>{conta.nome}{contas.length > 1 ? " ⌄" : ""}</small></button>
-          {pmenu && <div className="pmenu-m">{menuEmpresas}<a className="bt" style={{ marginTop: 6 }} href={CONTEUDO_URL} target="_blank" rel="noopener">Conteúdo ↗<span className="vh"> (abre em outra aba)</span></a></div>}
+          {pmenu && <div className="pmenu-m">{menuEmpresas}<a className="bt" hidden={soComercial} style={{ marginTop: 6 }} href={CONTEUDO_URL} target="_blank" rel="noopener">Conteúdo ↗<span className="vh"> (abre em outra aba)</span></a></div>}
           <span className="crumb">{conta.nome} / {rota.v === "agora" && nivel ? <>{vivo ? <>{modelo.salas.find(s => s.id === nivel)?.nome} / <b>{ABAS_COMERCIAL.find(x => x.id === aba)?.nome}</b></> : <>Agora / <b>{modelo.salas.find(s => s.id === nivel)?.nome}</b></>}</> : <b>{NOME_VISTA[rota.v]}</b>}</span>
-          <span className="nums" aria-label="Números da semana"><span><b>{abertas}</b> abertas</span><span><b>{andamento}</b> em andamento</span><span><b>{travadas}</b> travadas</span><span className="me"><b>{modelo.decisoes}</b> com você</span></span>
+          {!soComercial && <span className="nums" aria-label="Números da semana"><span><b>{abertas}</b> abertas</span><span><b>{andamento}</b> em andamento</span><span><b>{travadas}</b> travadas</span><span className="me"><b>{modelo.decisoes}</b> com você</span></span>}
           <span className="sp" />
           {rota.v === "agora" && rota.sala === "comercial" && <span className="seg" role="group" aria-label="Partes da sala Comercial">
-            {[{ id: "", nome: "Órbita" }, ...ABAS_COMERCIAL].map(x => <a key={x.id} className="bt" style={{ background: (aba ?? "") === x.id ? undefined : "transparent" }} href={`${base}/sala/comercial${x.id ? "/" + x.id : ""}`} aria-current={(aba ?? "") === x.id ? "page" : undefined}>{x.nome}</a>)}</span>}
-          <button className="busca" onClick={() => setPal(true)} aria-label="Buscar (Ctrl+K)"><Ic n="busca" /><span>Buscar ou ir para…</span><span className="kbd">Ctrl K</span></button>
+            {[...(soComercial ? [] : [{ id: "", nome: "Órbita" }]), ...ABAS_COMERCIAL].map(x => <a key={x.id} className="bt" style={{ background: (aba ?? "") === x.id ? undefined : "transparent" }} href={`${base}/sala/comercial${x.id ? "/" + x.id : ""}`} aria-current={(aba ?? "") === x.id ? "page" : undefined}>{x.nome}</a>)}</span>}
+          {soComercial && onSair && <button className="bt sair-m" onClick={onSair}>Sair</button>}
+          {!soComercial && <button className="busca" onClick={() => setPal(true)} aria-label="Buscar (Ctrl+K)"><Ic n="busca" /><span>Buscar ou ir para…</span><span className="kbd">Ctrl K</span></button>}
           <span className="live"><span className="pulse" /><span className="lt">ao vivo</span></span>
         </header>
         <main className={`view ${vivo ? "vivo-view" : rota.v === "agora" || rota.v === "estrutura" ? "agora" : ""}`} tabIndex={-1}>
@@ -136,10 +142,10 @@ export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { con
           {view}
         </main>
       </div>
-      <nav className="bottom" aria-label="Navegação">
+      {!soComercial && <nav className="bottom" aria-label="Navegação">
         {([["", "salas", "Agora", "agora"], ["/mesa", "mesa", "Mesa", "mesa"], ["/estrutura", "estrutura", "Estrutura", "estrutura"], ["/funcionarios", "func", "Equipe", "funcionarios"], ["/semana", "semana", "Semana", "semana"]] as const).map(([h, ic, l, v]) => (
           <a key={v} href={`${base}${h}`} aria-current={rota.v === v ? "page" : undefined}><Ic n={ic} /><span>{l}</span>{v === "mesa" && fila.length > 0 && <span className="bd">{fila.length}</span>}</a>))}
-      </nav>
+      </nav>}
       <div className={`scrim ${drawer ? "on" : ""}`} onClick={() => setSel(null)} />
       <aside className={`drawer ${drawer ? "on" : ""}`} aria-hidden={!drawer} aria-label="Detalhe">{drawer && <div className="db"><Detalhe key={sel!} ctx={ctx} alvo={sel!} /></div>}</aside>
       {pal && <Paleta ctx={ctx} contas={contas} fechar={() => setPal(false)} />}

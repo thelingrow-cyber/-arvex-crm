@@ -93,7 +93,10 @@ const eventos: Evento[] = [
 
 // fatia 1c fictícia: a fila do OK de quem está logado (Vitor) e a semana desta segunda, que muda na memória
 
-const membros: Membro[] = [{ id: "p-v", nome: "Vitor", papel: "diretor" }, { id: "p-g", nome: "Gabriel", papel: "diretor" }];
+/** ?demo=1&papel=equipe mostra a Sede como a SDR vê. */
+export const comoEquipe = new URLSearchParams(globalThis.location?.search ?? "").get("papel") === "equipe";
+const EU = comoEquipe ? "p-t" : "p-v";
+const membros: Membro[] = [{ id: "p-v", nome: "Vitor", papel: "diretor" }, { id: "p-g", nome: "Gabriel", papel: "diretor" }, ...(comoEquipe ? [{ id: "p-t", nome: "Thalita", papel: "equipe" as const }] : [])];
 let fila: ItemOk[] = [
   { id: "ok1", funcionario_id: "f-maestro", tipo: "so_voce", titulo: "Prévia do MP-02", detalhe: "no WhatsApp: pode = agenda no Instagram", tarefa_codigo: "MP-02", status: "esperando", criado_em: minAtras(18) },
   { id: "ok2", funcionario_id: "f-gerente", tipo: "so_voce", titulo: "Oferta OF-01", detalhe: "falta decidir preço e garantia; segura Comercial e Marketing", tarefa_codigo: "OF-01", status: "esperando", criado_em: minAtras(95) },
@@ -159,14 +162,14 @@ export function daConta(contaId: string): DadosSede {
       frentes: frentes.filter(f => f.conta_id === contaId), tarefas: tarefas.filter(x => x.conta_id === contaId), salas: salas.filter(s => s.conta_id === contaId),
       funcionarios: [...(contaId === "c-cindy" ? [agenteSdr] : []), ...fora], rotinas: rotinas.filter(r => fora.some(f => f.id === r.funcionario_id)),
       ligacoes: [], eventos: eventos.filter(e => fora.some(f => f.id === e.funcionario_id)), pessoas: [{ id: "p-v", nome: "Vitor" }], semCadastro: false,
-      fila: [], semanas: [], semanaItens: [], membros, eu: "p-v",
+      fila: [], semanas: [], semanaItens: [], membros, eu: EU,
     };
   }
   return {
     frentes: frentes.filter(f => f.conta_id === contaId), tarefas: tarefas.filter(x => x.conta_id === contaId),
     salas: salas.filter(s => s.conta_id === contaId),
     funcionarios: arvex ? funcionarios : [], rotinas: arvex ? rotinas : [], ligacoes: arvex ? ligacoes : [], eventos: arvex ? eventos : [],
-    fila: arvex ? fila : [], semanas: arvex ? semanas : [], semanaItens: arvex ? semanaItens.filter(i => i.semana_id === semanas[0]?.id) : [], membros, eu: "p-v",
+    fila: arvex ? fila : [], semanas: arvex ? semanas : [], semanaItens: arvex ? semanaItens.filter(i => i.semana_id === semanas[0]?.id) : [], membros, eu: EU,
     pessoas: [{ id: "p-v", nome: "Vitor" }, { id: "p-g", nome: "Gabriel" }], semCadastro: false,
   };
 }

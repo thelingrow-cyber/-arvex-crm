@@ -21,7 +21,7 @@ async function lerSeExistir<T>(consulta: Resp<T>): Promise<T[] | null> {
 }
 
 export async function minhasContas(): Promise<Conta[]> {
-  if (emDemo) return demo.contas;
+  if (emDemo) return demo.comoEquipe ? demo.contas.filter(c => c.slug === "cindy") : demo.contas;
   return ler<Conta>(sb.from("contas").select("id, slug, nome, tipo, status").eq("status", "ativa").order("tipo").order("nome"));
 }
 
@@ -130,7 +130,7 @@ async function nomes(salas: Sala[]): Promise<Pessoa[]> {
 
 /** Primeiro nome de quem está logado, para a saudação. */
 export async function meuNome(): Promise<string> {
-  if (emDemo) return "Vitor";
+  if (emDemo) return demo.comoEquipe ? "Thalita" : "Vitor";
   const { data } = await sb.auth.getUser();
   const id = data.user?.id; if (!id) return "";
   const { data: p } = await sb.from("profiles").select("display_name").eq("id", id).maybeSingle();

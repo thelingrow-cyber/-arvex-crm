@@ -1,20 +1,48 @@
 // Regras puras da sala Comercial (sem banco): testadas em testes/comercial.test.ts.
 import type { LeadV } from "./dados";
 
+/** e-mail → nome da equipe (profiles), preenchido pela leitura: "thalitacloser…" vira "Thalita". */
+export const apelidos = new Map<string, string>();
+
 /** Quem moveu: e-mail de pessoa vira o nome antes do @; os robôs têm nome fixo. */
 export function quemMoveu(por: string | null): { nome: string; ia: boolean } {
   if (!por || por === "system") return { nome: "sistema", ia: true };
   if (por === "pipeline-auto") return { nome: "Pipeline automática", ia: true };
-  if (/agente|carol|sdr/i.test(por)) return { nome: "Agente SDR", ia: true };
+  if (apelidos.has(por)) return { nome: apelidos.get(por)!, ia: false };
+  if (!por.includes("@") && /agente|carol|sdr/i.test(por)) return { nome: "Agente SDR", ia: true };
   if (por.includes("@")) { const n = por.split("@")[0].replace(/[._-]+/g, " "); return { nome: n.charAt(0).toUpperCase() + n.slice(1), ia: false }; }
   return { nome: por, ia: false };
 }
 
 export const digitos = (t: string | null | undefined) => String(t ?? "").replace(/\D/g, "");
-/** O mesmo casamento do CRM: dígitos iguais, com ou sem o 55. */
-export const mesmoTel = (a: string | null | undefined, b: string | null | undefined) => {
-  const x = digitos(a), y = digitos(b); return !!x && !!y && (x === y || x.replace(/^55/, "") === y.replace(/^55/, ""));
+/**
+ * Chave do telefone: DDD + 8 dígitos. O mesmo número aparece com e sem 55 e com e sem o nono dígito
+ * (o WhatsApp devolve 5585 8703-9472 para quem está cadastrado como 85 98703-9472).
+ */
+export function chaveTel(t: string | null | undefined): string {
+  let d = digitos(t);
+  if (d.length >= 12 && d.startsWith("55")) d = d.slice(2);
+  if (d.length === 11 && d[2] === "9") d = d.slice(0, 2) + d.slice(3);
+  return d;
+}
+export const mesmoTel = (a: string | null | undefined, b: string | null | undefined) => { const x = chaveTel(a); return !!x && x === chaveTel(b); };
+/** Número para enviar: só dígitos e com o 55 (a ponte manda o número cru; sem DDI iria para outro país). "" = incompleto. */
+export function numeroEnvio(v: string | null | undefined): string {
+  let d = digitos(v);
+  if (d.length === 10 || d.length === 11) d = "55" + d;
+  return d.length >= 12 ? d : "";
+}
+export const telInteiro = (t: string | null | undefined) => {
+  const d = digitos(t).replace(/^55(?=\d{10,11}$)/, "");
+  return d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length === 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : d || "sem telefone";
 };
+/** Hora da mensagem em ISO: o banco guarda número (ms); registros antigos, segundos ou texto. null = não dá para saber. */
+export function emIso(ts: unknown): string | null {
+  if (ts == null || ts === "") return null;
+  const n = typeof ts === "number" ? ts : /^\d+$/.test(String(ts)) ? Number(ts) : Date.parse(String(ts));
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return new Date(n < 1e11 ? n * 1000 : n).toISOString();
+}
 /** Telefone na tela só com o final (o número inteiro está no WhatsApp de quem atende). */
 export const telCurto = (t: string | null) => { const d = digitos(t); return d ? "•••• " + d.slice(-4) : "sem telefone"; };
 
@@ -77,10 +105,78 @@ export function relatorio(leads: LeadR[], movs: MovR[], dias: number, agora = Da
   };
 }
 
-/* ---------- Conversas (como o Atendimento do CRM: tudo derivado, ninguém marca à mão) ---------- */
+/* ---------- Conversas (como o Atendimento do CRM: tudo derivado, ninguém marca à mão; só "resolvida" é de mão) ---------- */
 export type Grupo = "esperando" | "ia" | "aguardando";
-/** esperando = é da equipe e o lead falou por último · aguardando = da equipe e nós falamos por último · ia = o agente cuida */
-export function grupoConversa(pausado: boolean, ultimoAutor: "lead" | "agente" | "humano" | undefined): Grupo {
-  if (!pausado) return "ia";
+/** esperando = é da equipe e o lead falou por último · aguardando = da equipe e nós falamos por último · ia = o agente cuida (só se estiver ligado) */
+export function grupoConversa(pausado: boolean, ultimoAutor: "lead" | "agente" | "humano" | undefined, iaLigada = true): Grupo {
+  if (iaLigada && !pausado) return "ia";
   return ultimoAutor === "lead" ? "esperando" : "aguardando";
 }
+/** Resolvida só enquanto a marca for mais nova que a última fala do lead: ele responder reabre sozinho. */
+export function resolvida(marcadaEm: string | null | undefined, msgs: { autor: string; em: string | null }[]): boolean {
+  if (!marcadaEm) return false;
+  const ult = msgs.reduce((m, x) => x.autor === "lead" && x.em ? Math.max(m, Date.parse(x.em)) : m, 0);
+  return Date.parse(marcadaEm) >= ult;
+}
+
+/* ---------- Pipeline: as perguntas e os avisos do CRM ---------- */
+export const MOTIVOS_PERDA = ["Sem budget", "Não era o perfil", "Não atendeu", "Concorrente", "Sumiu/Ghost", "Outro"];
+/** Sem próximo passo escrito a coluna vira depósito (medido em agosto: 10 leads parados de 13 a 68 dias). */
+export const PEDE_PASSO = ["quente", "fup1", "fup2", "fup3"];
+export const pergunta = (etapa: string) => ["perdido", "call", "volta_depois", "fechado", ...PEDE_PASSO].includes(etapa);
+export interface RespostaEtapa { motivo?: string; outro?: string; dataCall?: string; passo?: string; ticket?: string; retomar?: string }
+export type CamposEtapa = { motivo_perda?: string; data_call?: string; proximo_passo?: string; ticket?: number; reabordar_em?: string };
+const numero = (v: string | undefined) => { const n = parseFloat(String(v ?? "").replace(/\.(?=\d{3}\b)/g, "").replace(",", ".")); return Number.isFinite(n) && n >= 0 ? n : undefined; };
+export const emReais = numero;
+/** O que gravar ao mudar de etapa, ou o que falta responder. */
+export function campos(etapa: string, r: RespostaEtapa): { ok: CamposEtapa } | { falta: string } {
+  const passo = r.passo?.trim();
+  if (etapa === "perdido") {
+    if (!r.motivo) return { falta: "Escolha o motivo da perda." };
+    if (r.motivo !== "Outro") return { ok: { motivo_perda: r.motivo } };
+    return r.outro?.trim() ? { ok: { motivo_perda: r.outro.trim() } } : { falta: "Descreva o motivo." };
+  }
+  if (etapa === "call") return r.dataCall ? { ok: { data_call: r.dataCall } } : { falta: "Escolha o dia e a hora da call." };
+  if (etapa === "volta_depois") return r.retomar ? { ok: { reabordar_em: r.retomar, ...(passo ? { proximo_passo: passo } : {}) } } : { falta: "Escolha a data de retomada." };
+  const t = numero(r.ticket);
+  if (PEDE_PASSO.includes(etapa)) return passo ? { ok: { proximo_passo: passo, ...(etapa === "quente" && t !== undefined ? { ticket: t } : {}) } } : { falta: "Escreva o próximo passo." };
+  if (etapa === "fechado") return { ok: t !== undefined ? { ticket: t } : {} };
+  return { ok: {} };
+}
+
+/** Aviso do card: sem contato (Novo), parado (fechamento), retomar (Abordar no futuro). */
+export function aviso(l: Pick<LeadV, "status" | "created_at" | "reabordar_em">, ultimoMov: string | undefined, agora = Date.now()): { txt: string; forte: boolean } | null {
+  if (l.status === "volta_depois" && l.reabordar_em) {
+    const d = new Date(agora), hoje = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    return l.reabordar_em > hoje ? null : l.reabordar_em < hoje ? { txt: "retomada atrasada", forte: true } : { txt: "retomar hoje", forte: false };
+  }
+  if (PEDE_PASSO.includes(l.status)) {
+    const dias = Math.floor((agora - Date.parse(ultimoMov ?? l.created_at)) / 86_400_000);
+    return dias < 3 ? null : { txt: `${dias} dias parado`, forte: dias >= 7 };
+  }
+  if (l.status !== "novo") return null;
+  const h = Math.floor((agora - Date.parse(l.created_at)) / 3_600_000);
+  return h < 2 ? null : { txt: h < 48 ? `${h} h sem contato` : `${Math.floor(h / 24)} dias sem contato`, forte: h >= 24 };
+}
+type Pos = Pick<LeadV, "id" | "posicao" | "created_at">;
+/** Ordem da coluna: quem foi posto à mão segue `posicao`; o resto, o mais novo primeiro (no CRM era o mais antigo, e o lead de hoje ficava no fim de 390). */
+export const ordemColuna = (a: Pos, b: Pos) => a.posicao != null && b.posicao != null ? a.posicao - b.posicao
+  : a.posicao != null ? -1 : b.posicao != null ? 1 : b.created_at.localeCompare(a.created_at);
+/** Posição nova ao soltar antes de `antesDe` (null = fim), na coluna já ordenada e sem o card arrastado. */
+export function posicaoNova(coluna: Pos[], antesDe: string | null): number {
+  const i = antesDe ? coluna.findIndex(x => x.id === antesDe) : -1, k = i < 0 ? coluna.length : i;
+  // quem nunca foi posto à mão não tem posição e fica depois: solto no meio deles, entra logo atrás do último posicionado
+  const a = coluna.slice(0, k).reduce<number | null>((m, x) => x.posicao ?? m, null), b = coluna[k]?.posicao ?? null;
+  return a != null && b != null ? (a + b) / 2 : b != null ? b - 1000 : a != null ? a + 1000 : 1000;
+}
+/** Parcelas sugeridas: divide em centavos (a última fecha a conta) e vence de mês em mês, sem pular fevereiro. */
+export function parcelas(total: number, n: number, inicio = new Date()): { valor: number; vencimento: string }[] {
+  const cent = Math.round(total * 100), base = Math.floor(cent / n);
+  return Array.from({ length: n }, (_, i) => {
+    const fim = new Date(inicio.getFullYear(), inicio.getMonth() + i + 1, 0).getDate();
+    const d = new Date(inicio.getFullYear(), inicio.getMonth() + i, Math.min(inicio.getDate(), fim));
+    return { valor: (i === n - 1 ? cent - base * (n - 1) : base) / 100, vencimento: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` };
+  });
+}
+/** "2026-12-18T15:00" → "18/12 15:00"; o que foi digitado à mão ("18h") fica como está. */
+export const dataCall = (v: string | null) => { const m = v?.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/); return m ? `${m[3]}/${m[2]} ${m[4]}` : v ?? ""; };

@@ -2,16 +2,22 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Conta } from "../dados/tipos";
 import { emDemo, meuNome } from "../dados/fonte";
 import { quando } from "../casca/ui";
-import AoVivo, { comTransicao, Conversa, type ComercialCtx } from "./AoVivo";
-import { assinarComercial, ETAPAS, lerComercial, mesmoTel, NOME_ETAPA, quemMoveu, telCurto, type DadosComercial, type LeadV } from "./dados";
-import { grupoConversa, relatorio, type Grupo } from "./regras";
+import { acoes } from "./acoes";
+import AoVivo, { comTransicao, type ComercialCtx } from "./AoVivo";
+import Conversas from "./Conversas";
+import { assinarComercial, ETAPAS, lerComercial, NOME_ETAPA, quemMoveu, telCurto, type DadosComercial, type LeadV } from "./dados";
+import { FormLead, MudarEtapa } from "./Dialogos";
+import { Ficha } from "./Ficha";
+import Pipeline from "./Pipeline";
+import { chaveTel, pergunta, relatorio } from "./regras";
 import { salaDemo } from "./simulacao";
+import { useWhatsApp } from "./WhatsApp";
 
 // A sala Comercial por dentro: o que era o CRM, organizado em abas sobre os MESMOS dados (uma leitura só, ao vivo).
 // Ao vivo = acompanhar os agentes · Conversas = caixa do atendimento · Leads = a lista com a ficha · Relatório = os números.
-export type AbaComercial = "ao-vivo" | "conversas" | "leads" | "relatorio";
+export type AbaComercial = "ao-vivo" | "pipeline" | "conversas" | "leads" | "relatorio";
 export const ABAS_COMERCIAL: { id: AbaComercial; nome: string }[] = [
-  { id: "ao-vivo", nome: "Ao vivo" }, { id: "conversas", nome: "Conversas" }, { id: "leads", nome: "Leads" }, { id: "relatorio", nome: "Relatório" },
+  { id: "ao-vivo", nome: "Ao vivo" }, { id: "pipeline", nome: "Pipeline" }, { id: "conversas", nome: "Conversas" }, { id: "leads", nome: "Leads" }, { id: "relatorio", nome: "Relatório" },
 ];
 
 function useComercial(conta: Conta) {
@@ -27,15 +33,17 @@ function useComercial(conta: Conta) {
     etapas.current = sig;
     if (moveu) comTransicao(f); else f();
   }, []);
+  const vez = useRef(0);   // duas leituras ao mesmo tempo: só a última pedida vale, senão um card volta para trás por um instante
   const ler = useCallback(async () => {
     if (emDemo) { const s = salaDemo(); const nd = s.dados(), dg = new Set(s.digitando); aplicar(() => { setD(nd); setDigitando(dg); }, nd); return; }
-    try { const nd = await lerComercial(conta.slug); aplicar(() => setD(nd), nd); setErro(""); } catch (e) { setErro(String((e as Error).message || e)); }
+    const n = ++vez.current;
+    try { const nd = await lerComercial(conta.slug); if (n !== vez.current) return; aplicar(() => setD(nd), nd); setErro(""); } catch (e) { if (n === vez.current) setErro(String((e as Error).message || e)); }
   }, [conta.slug, aplicar]);
   useEffect(() => {
     setD(null); ler();
     if (emDemo) return salaDemo().ouvir(ler);
     const parar = assinarComercial(ler);
-    const id = setInterval(() => { if (document.visibilityState === "visible") ler(); }, 60_000);
+    const id = setInterval(() => { if (document.visibilityState === "visible") ler(); }, 30_000);
     return () => { parar(); clearInterval(id); };
   }, [ler]);
   return { d, digitando, erro, ler };
@@ -45,59 +53,34 @@ export default function SalaComercial({ conta, aba, diretor }: { conta: Conta; a
   const { d, digitando, erro, ler } = useComercial(conta);
   const [sel, setSel] = useState<string | null>(null);
   const [eu, setEu] = useState("Você");
-  useEffect(() => { if (!emDemo) meuNome().then(n => n && setEu(n)).catch(() => {}); }, []);
+  const [mudar, setMudar] = useState<{ lead: LeadV; para: string; posicao?: number } | null>(null);
+  const [form, setForm] = useState<{ lead: LeadV | null } | null>(null);
+  const [aviso, setAviso] = useState("");
+  // a conversa pode abrir já com o lead escolhido na ficha; as outras partes abrem limpas (no celular a ficha cobriria o quadro)
+  useEffect(() => { if (aba !== "conversas") setSel(null); }, [aba]);
+  useEffect(() => { meuNome().then(n => n && setEu(n)).catch(() => {}); }, []);
+  useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(""), 6000); return () => clearTimeout(t); }, [aviso]);
+  const zap = useWhatsApp(conta.slug === "cindy", ler);   // o número do atendimento é o da Cindy
   if (erro && !d) return <div className="page"><p className="aviso">Não carregou a sala Comercial: {erro}</p></div>;
   if (!d) return <div className="page"><p className="t3">Abrindo a sala…</p></div>;
-  if (!d.leads.length) return <div className="page"><div className="empty-p">Nenhum lead desta empresa no banco ainda.<br />Quando os leads chegarem, eles aparecem aqui andando pelas etapas.</div></div>;
-  const c: ComercialCtx = { d, digitando, ler, sel, setSel, eu };
-  if (aba === "conversas") return <Conversas c={c} />;
-  if (aba === "leads") return <Leads c={c} />;
-  if (aba === "relatorio") return <Relatorio c={c} diretor={diretor} />;
-  return <AoVivo c={c} />;
-}
+  if (!d.leads.length && conta.slug !== "cindy") return <div className="page"><div className="empty-p">Nenhum lead desta empresa no banco ainda.<br />Quando os leads chegarem, eles aparecem aqui andando pelas etapas.</div></div>;
 
-const msgsDoLead = (c: ComercialCtx, l: LeadV) => c.d.msgs.filter(m => mesmoTel(m.tel, l.tel));
-
-/* ============ CONVERSAS: a caixa do atendimento ============ */
-const GRUPOS: { id: Grupo | "todas"; nome: string; vazio: string }[] = [
-  { id: "todas", nome: "Todas", vazio: "Nenhuma conversa." },
-  { id: "esperando", nome: "Esperando resposta", vazio: "Ninguém esperando a equipe." },
-  { id: "ia", nome: "Com o Agente SDR", vazio: "Nenhuma conversa com a IA agora." },
-  { id: "aguardando", nome: "Aguardando o lead", vazio: "Nada aguardando o lead." },
-];
-function Conversas({ c }: { c: ComercialCtx }) {
-  const [q, setQ] = useState("");
-  const convs = useMemo(() => c.d.leads.map(l => { const ms = msgsDoLead(c, l); return { l, ms, ult: ms[ms.length - 1] }; })
-    .filter(x => x.ms.length).map(x => ({ ...x, g: grupoConversa(x.l.agente_pausado, x.ult?.autor) }))
-    .sort((a, b) => (b.ult?.em ?? "").localeCompare(a.ult?.em ?? "")), [c]);
-  const n = (id: Grupo | "todas") => id === "todas" ? convs.length : convs.filter(x => x.g === id).length;
-  // abre no primeiro grupo que tem conversa (esperando resposta vem primeiro: é o que precisa da equipe)
-  const [g, setG] = useState<Grupo | "todas">(() => convs.some(y => y.g === "esperando") ? "esperando" : "todas");
-  const lista = convs.filter(x => (g === "todas" || x.g === g) && (!q || x.l.nome.toLowerCase().includes(q.toLowerCase())));
-  const aberto = c.sel ? c.d.leads.find(l => l.id === c.sel) : lista[0]?.l;
+  async function mover(lead: LeadV, para: string, posicao?: number) {
+    if (lead.status !== para && pergunta(para)) { setMudar({ lead, para, posicao }); return; }
+    try {
+      if (lead.status === para) { if (posicao !== undefined) await acoes.reordenar(lead.id, posicao); }
+      else { await acoes.moverLead(lead.id, para, posicao !== undefined ? { posicao } : {}); setAviso(`${lead.nome} foi para ${NOME_ETAPA[para]}.`); }
+    } catch (e) { setAviso("Não moveu: " + (e as Error).message); }
+    ler();
+  }
+  const c: ComercialCtx = { d, digitando, ler, sel, setSel, eu, diretor, zap, mover, editar: lead => setForm({ lead }), avisar: setAviso, comIa: l => d.iaLigada && !l.agente_pausado };
   return (
-    <div className="salamod caixa">
-      <div className="mod-lista">
-        <div className="hd" style={{ marginBottom: 10 }}><h1>Conversas</h1><span className="mono">{convs.length} com mensagem</span></div>
-        <span className="seg" role="group" aria-label="Grupo de conversas" style={{ marginBottom: 10 }}>{GRUPOS.map(x => <button key={x.id} aria-pressed={g === x.id} onClick={() => { setG(x.id); c.setSel(null); }}>{x.nome} <span className="mono">{n(x.id)}</span></button>)}</span>
-        <input className="busca-mod" placeholder="Buscar pelo nome…" value={q} onChange={e => setQ(e.target.value)} aria-label="Buscar conversa" />
-        <div className="sess" style={{ marginTop: 10 }}>
-          {lista.length ? lista.map(({ l, ult, g: gr }) => (
-            <button key={l.id} className={`srow ${aberto?.id === l.id ? "sel-row" : ""}`} onClick={() => c.setSel(l.id)}>
-              <span className={`av ${l.agente_pausado ? "h" : "ia"}`} aria-hidden="true">{l.nome.slice(0, 2).toUpperCase()}</span>
-              <span><span className="nm"><b>{l.nome}</b><span className="mono">{NOME_ETAPA[l.status] ?? l.status}</span></span>
-                <span className="la"><span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{ult?.autor === "lead" ? "" : ult?.autor === "agente" ? "IA: " : "Equipe: "}{ult?.texto}</span></span></span>
-              <span className="tm" style={{ display: "grid", justifyItems: "end", gap: 2 }}>{ult?.em ? quando(ult.em) : ""}{c.digitando.has(l.id) ? <span className="pill trab">digitando</span> : gr === "esperando" ? <span className="pill voce">responder</span> : null}</span>
-            </button>)) : <div className="vazio">{GRUPOS.find(x => x.id === g)!.vazio}</div>}
-        </div>
-      </div>
-      <aside className="vivo-conv glass mod-painel" aria-label="Conversa">
-        {aberto ? <Conversa key={aberto.id} lead={aberto} msgs={msgsDoLead(c, aberto)} digitando={c.digitando.has(aberto.id)} seguindo={false} eu={c.eu} modo="caixa"
-          onSeguir={() => c.setSel(null)} onFixar={() => c.setSel(aberto.id)} onMudou={c.ler} />
-          : <div className="vazio">Escolha uma conversa.</div>}
-      </aside>
-      {aberto && <aside className="glass mod-ficha" aria-label="Ficha do lead"><Ficha c={c} l={aberto} naCaixa /></aside>}
-    </div>
+    <>
+      {aba === "conversas" ? <Conversas c={c} /> : aba === "pipeline" ? <Pipeline c={c} /> : aba === "leads" ? <Leads c={c} /> : aba === "relatorio" ? <Relatorio c={c} diretor={diretor} /> : <AoVivo c={c} />}
+      {mudar && <MudarEtapa {...mudar} onFechar={() => setMudar(null)} onFeito={m => { setMudar(null); setAviso(m); ler(); }} />}
+      {form && <FormLead lead={form.lead} equipe={d.equipe} eu={eu} diretor={diretor} onFechar={() => setForm(null)} onFeito={(m, id) => { setForm(null); setAviso(m); if (id) setSel(id); ler(); }} />}
+      <div className={`toast-s ${aviso || erro ? "on" : ""}`} role="status">{aviso || (erro ? `Sem atualizar agora: ${erro}` : "")}</div>
+    </>
   );
 }
 
@@ -107,14 +90,15 @@ function Leads({ c }: { c: ComercialCtx }) {
   const [q, setQ] = useState("");
   const [lim, setLim] = useState(80);
   const ult = useMemo(() => { const m = new Map<string, { at: string; por: string | null }>(); c.d.movs.forEach(x => { const a = m.get(x.lead_id); if (!a || x.at > a.at) m.set(x.lead_id, x); }); return m; }, [c.d.movs]);
-  const lista = c.d.leads.filter(l => (!et || l.status === et) && (!q || l.nome.toLowerCase().includes(q.toLowerCase())));
+  const t = q.trim().toLowerCase(), qd = t.replace(/\D/g, "");
+  const lista = c.d.leads.filter(l => (!et || l.status === et) && (!t || l.nome.toLowerCase().includes(t) || (qd.length >= 4 && chaveTel(l.tel).includes(qd))));
   const aberto = c.sel ? c.d.leads.find(l => l.id === c.sel) : undefined;
   return (
     <div className={`salamod ${aberto ? "" : "sem-painel"}`}>
       <div className="mod-lista">
-        <div className="hd" style={{ marginBottom: 10 }}><h1>Leads</h1><span className="mono">{lista.length} de {c.d.leads.length}</span></div>
+        <div className="hd" style={{ marginBottom: 10 }}><h1>Leads</h1><span className="mono">{lista.length} de {c.d.leads.length}</span><span style={{ flex: 1 }} /><button className="bt br" onClick={() => c.editar(null)}>Novo lead</button></div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
-          <input className="busca-mod" placeholder="Buscar pelo nome…" value={q} onChange={e => setQ(e.target.value)} aria-label="Buscar lead" />
+          <input className="busca-mod" placeholder="Buscar nome ou telefone…" value={q} onChange={e => setQ(e.target.value)} aria-label="Buscar lead" />
           <select className="busca-mod" style={{ maxWidth: 200 }} value={et} onChange={e => setEt(e.target.value)} aria-label="Filtrar por etapa">
             <option value="">Todas as etapas</option>{ETAPAS.map(e => <option key={e.id} value={e.id}>{e.nome} ({c.d.leads.filter(l => l.status === e.id).length})</option>)}
           </select>
@@ -124,50 +108,15 @@ function Leads({ c }: { c: ComercialCtx }) {
             <tr key={l.id} className="lkr" tabIndex={0} onClick={() => c.setSel(l.id)} onKeyDown={e => { if (e.key === "Enter") c.setSel(l.id); }} style={aberto?.id === l.id ? { background: "rgba(255,255,255,.04)" } : undefined}>
               <td><b style={{ fontWeight: 500 }}>{l.nome}</b><br /><span className="mono t3" style={{ fontSize: 11 }}>{telCurto(l.tel)}{l.origem ? " · " + l.origem : ""}</span></td>
               <td><span className={`pill ${l.status === "fechado" ? "trab" : l.status === "perdido" ? "erro" : "sem"}`}>{NOME_ETAPA[l.status] ?? l.status}</span></td>
-              <td>{l.agente_pausado ? <span className="pill voce">{l.atendente ?? "equipe"}</span> : <span className="t2">Agente SDR</span>}</td>
+              <td>{c.comIa(l) ? <span className="t2">Agente SDR</span> : <span className="pill voce">{l.atendente ?? l.resp ?? "equipe"}</span>}</td>
               <td>{qm ? <span className="t2" style={{ fontSize: 12 }}>{qm.nome} · {quando(u!.at)}</span> : <span className="t3">—</span>}</td>
               <td className="mono t3" style={{ fontSize: 12 }}>{quando(l.created_at)}</td>
             </tr>); })}
         </tbody></table>
         {lista.length > lim && <button className="bt" style={{ marginTop: 10 }} onClick={() => setLim(lim + 200)}>Mostrar mais ({lista.length - lim})</button>}
       </div>
-      {aberto && <aside className="glass mod-painel" style={{ padding: 16, overflowY: "auto" }} aria-label="Ficha do lead"><Ficha c={c} l={aberto} /></aside>}
+      {aberto && <aside className="glass mod-painel" style={{ padding: 16, overflowY: "auto" }} aria-label="Ficha do lead"><Ficha key={aberto.id} c={c} l={aberto} /></aside>}
     </div>
-  );
-}
-
-function Ficha({ c, l, naCaixa }: { c: ComercialCtx; l: LeadV; naCaixa?: boolean }) {
-  const hist = c.d.movs.filter(m => m.lead_id === l.id).sort((a, b) => b.at.localeCompare(a.at));
-  const ms = msgsDoLead(c, l);
-  const base = location.hash.replace(/\/sala\/comercial\/.*$/, "");
-  return (
-    <>
-      <div className="dh" style={{ padding: "0 0 12px", border: 0 }}>
-        <span className={`av lg ${l.agente_pausado ? "h" : "ia"}`} aria-hidden="true">{l.nome.slice(0, 2).toUpperCase()}</span>
-        <span className="tt"><small>lead · {telCurto(l.tel)}</small><b>{l.nome}</b></span>
-        {!naCaixa && <button className="ib" aria-label="Fechar" onClick={() => c.setSel(null)}>✕</button>}
-      </div>
-      <div className="det">
-        <dl className="kv">
-          <dt>Etapa</dt><dd>{NOME_ETAPA[l.status] ?? l.status}</dd>
-          <dt>Quem cuida</dt><dd>{l.agente_pausado ? (l.atendente ?? "equipe") : "Agente SDR"}</dd>
-          {l.expert && <><dt>Expert</dt><dd>{l.expert}</dd></>}
-          {l.origem && <><dt>Origem</dt><dd>{l.origem}</dd></>}
-          {l.closer && <><dt>Closer</dt><dd>{l.closer}</dd></>}
-          {l.data_call && <><dt>Call</dt><dd>{l.data_call}</dd></>}
-          {l.proximo_passo && <><dt>Próximo passo</dt><dd>{l.proximo_passo}</dd></>}
-          {l.reabordar_em && <><dt>Retomar em</dt><dd className="mono">{l.reabordar_em.split("-").reverse().join("/")}</dd></>}
-          {l.ticket ? <><dt>Ticket</dt><dd className="mono">R$ {Number(l.ticket).toLocaleString("pt-BR")}</dd></> : null}
-          {l.motivo_perda && <><dt>Motivo da perda</dt><dd>{l.motivo_perda}</dd></>}
-          <dt>Chegou</dt><dd className="mono">{new Date(l.created_at).toLocaleDateString("pt-BR")}</dd>
-        </dl>
-        <div><h4>Caminho no funil</h4>{hist.length ? <div className="tline">{hist.map(m => { const q = quemMoveu(m.por); return (
-          <div key={m.id} className="it"><span className={`act ${q.ia ? "entregou" : "pediu"}`} aria-hidden="true">•</span><p><b style={{ fontWeight: 500, color: "var(--tx)" }}>{q.nome}</b> moveu de {NOME_ETAPA[m.de ?? ""] ?? m.de ?? "—"} para {NOME_ETAPA[m.para] ?? m.para}<small>{q.ia ? "IA" : "pessoa"}</small></p><span className="mono">{quando(m.at)}</span></div>); })}</div>
-          : <p className="t3">Sem mudança de etapa nos últimos 90 dias.</p>}</div>
-        {!naCaixa && <div><h4>Conversa</h4><p className="t3" style={{ margin: "0 0 8px" }}>{ms.length ? `${ms.length} mensagens · última ${ms[ms.length - 1].em ? quando(ms[ms.length - 1].em!) : ""}` : "Sem conversa registrada."}</p>
-          {ms.length > 0 && <a className="bt" href={`${base}/sala/comercial/conversas`} onClick={() => c.setSel(l.id)}>Abrir a conversa</a>}</div>}
-      </div>
-    </>
   );
 }
 
@@ -211,7 +160,7 @@ function Relatorio({ c, diretor }: { c: ComercialCtx; diretor: boolean }) {
       </div>
       <section><div className="sec-h"><h2>Leads recentes</h2></div>
         <table className="tbl"><thead><tr><th>Nome</th><th>Origem</th><th>Etapa</th><th>Quem cuida</th><th>Chegou</th></tr></thead><tbody>
-          {recentes.map(l => <tr key={l.id}><td>{l.nome}</td><td className="t2">{l.origem ?? "—"}</td><td><span className="pill sem">{NOME_ETAPA[l.status] ?? l.status}</span></td><td className="t2">{l.agente_pausado ? (l.atendente ?? "equipe") : "Agente SDR"}</td><td className="mono t3" style={{ fontSize: 12 }}>{new Date(l.created_at).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</td></tr>)}
+          {recentes.map(l => <tr key={l.id}><td>{l.nome}</td><td className="t2">{l.origem ?? "—"}</td><td><span className="pill sem">{NOME_ETAPA[l.status] ?? l.status}</span></td><td className="t2">{c.comIa(l) ? "Agente SDR" : l.atendente ?? l.resp ?? "equipe"}</td><td className="mono t3" style={{ fontSize: 12 }}>{new Date(l.created_at).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</td></tr>)}
           {!recentes.length && <tr><td colSpan={5} className="t3">Nenhum lead no período.</td></tr>}
         </tbody></table></section>
     </div>

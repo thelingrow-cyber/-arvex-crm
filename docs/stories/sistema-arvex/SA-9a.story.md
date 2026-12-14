@@ -1,0 +1,51 @@
+# SA-9a: Comercial da Cindy pronto para a Thalita trabalhar (Pipeline, Conversas e acesso)
+
+**Status:** InReview (falta gravar a migração do acesso e o teste da Thalita)
+**Épico:** [EPIC-SA](../../epics/EPIC-SA-sistema-arvex.md) · **Plano:** `plan/crm-para-sede.md` (ordem 1 a 3) · **Tamanho:** G
+**Executor:** @dev (Dex) na tela · @data-engineer (Dara) no acesso · @qa (Quinn) na revisão
+**Pedido:** Vitor, 14/12/2026 — "focar na Cindy a parte da Sede, principalmente do CRM em si, o chat, a parte comercial; a Thalita que usa já tá querendo".
+
+## O que a produção mostrou (só leitura, 14/12)
+- A Thalita não é membro de nenhuma conta: entraria na Sede e veria "você ainda não faz parte de nenhuma conta".
+- O número do atendimento está desconectado desde 09/12 e a Sede não tinha onde ler o QR.
+- Quem busca as mensagens no WhatsApp é a tela do CRM (`sync_out` a cada 25 s). A Sede não fazia isso: com o CRM fechado, nenhuma mensagem nova chegaria.
+- A hora da mensagem é número no banco e a Sede esperava texto: a aba Conversas quebraria com dado real (a demonstração escondia).
+- O Agente SDR está desligado, mas a Sede dizia "Agente SDR cuidando" em 841 leads.
+- Toda leitura parava em 1.000 linhas sem avisar (há 6.433 mensagens), e 51 conversas sem lead não apareciam.
+- `leads` e `status_history` não estão no Realtime: o "ao vivo" dependia da releitura de 60 s.
+
+## Critérios de aceite
+- [x] **AC-1 Conversas:** todas as conversas, com ou sem lead, com hora certa, busca por nome e telefone, não lidas, resolver/reabrir, transferir e nova conversa por telefone.
+- [x] **AC-2 WhatsApp:** estado da conexão na tela, QR que se renova sozinho, aviso claro quando desconectado, e a Sede busca as mensagens sem o CRM aberto.
+- [x] **AC-3 Mídia:** áudio, imagem, vídeo e documento recebidos abrem na conversa.
+- [x] **AC-4 Pipeline:** aba própria com arrastar, ordem na coluna (`posicao`), avisos de parado/sem contato/retomar e as perguntas do CRM em cada etapa (motivo, data da call, próximo passo, retomada, venda com parcelas).
+- [x] **AC-5 Leads:** criar, editar e anotar; gravação recusada pelo banco aparece como erro, nunca como sucesso.
+- [x] **AC-6 Verdade:** com o Agente SDR desligado, nada na tela diz que a IA está atendendo.
+- [ ] **AC-7 Acesso:** a Thalita entra e vê só o Comercial da Cindy; soma em R$ e financeiro só para diretor.
+- [x] **AC-8:** o CRM atual continua no ar, com os mesmos dados.
+
+## Fora desta story (próximas)
+Mandar arquivo e áudio pela Sede (a ponte só envia texto), Reuniões/Coach, Cobranças, carteira do CS, trava de acesso por sala dentro do banco.
+
+## File List
+- `apps/sede/src/comercial/`: `Conversas.tsx`, `Pipeline.tsx`, `Ficha.tsx`, `Dialogos.tsx`, `WhatsApp.tsx`, `acoes.ts` (novos) · `dados.ts`, `regras.ts`, `simulacao.ts`, `AoVivo.tsx`, `Sala.tsx`
+- `apps/sede/src/telas/Sede.tsx`, `src/dados/{demo,fonte}.ts`, `src/estilo.css`, `index.html`
+- `apps/sede/testes/comercial.test.ts`, `apps/sede/e2e/sede-1a.spec.ts`
+- `supabase/migrations/20270208000100_comercial_cindy_equipe.sql` e a volta em `supabase/rollback/`
+
+## Como foi conferido
+- 39 testes de regra e 44 de tela (1440 e 390 px); pacote com 174 KB gzip (limite 200).
+- Migração ensaiada na produção com tudo desfeito no fim: como a SDR, vê só a conta Cindy, cria lead, muda etapa, registra venda e parcela, resolve conversa; lead de outra pessoa não é alterado.
+- Telas abertas com uma cópia em memória dos dados reais (854 leads, 6.433 mensagens): 370 conversas, menos de 1 s para abrir, gravação barrada aparece como erro.
+- **Não testado:** enviar, receber, ler o QR e abrir mídia com o número real, que está desconectado desde 09/12.
+
+## Limites conhecidos
+- O menu curto da equipe é da tela. No banco, quem é da conta Cindy lê as tarefas e salas dessa conta (conferido: nada confidencial); a trava por sala fica para outra story.
+- 35 leads estão no nome dos diretores e a SDR não consegue alterá-los (regra antiga do CRM, mantida).
+- "Não lida" fica guardada em cada navegador, não por pessoa (igual ao CRM).
+
+## Change Log
+| Data | Quem | O quê |
+|---|---|---|
+| 14/12/2026 | @sm (River) · @po (Pax) | desenhada a partir do plano aprovado em 08/12 e do levantamento da produção |
+| 14/12/2026 | @dev (Dex) · @data-engineer (Dara) | construído, ensaiado e testado; nomes da demonstração trocados por inventados |

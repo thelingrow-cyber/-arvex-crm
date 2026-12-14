@@ -58,3 +58,74 @@ test("conversa: IA cuidando, esperando resposta da equipe ou aguardando o lead",
   assert.equal(grupoConversa(true, "lead"), "esperando");
   assert.equal(grupoConversa(true, "humano"), "aguardando");
 });
+
+// ---- SA-9a: o que a Thalita usa no dia a dia ----
+import { apelidos, aviso, campos, chaveTel, dataCall, emIso, emReais, numeroEnvio, ordemColuna, parcelas, posicaoNova, resolvida, telInteiro } from "../src/comercial/regras.ts";
+
+test("telefone: com e sem 55 e nono dígito são a mesma pessoa; envio sempre com DDI", () => {
+  const iguais = ["5585987039472", "558587039472", "(85) 98703-9472", "8587039472"].map(chaveTel);
+  assert.equal(new Set(iguais).size, 1);
+  assert.equal(mesmoTel("5585987039472", "5511987039472"), false);   // mesmo final, outro DDD
+  assert.equal(numeroEnvio("(85) 98703-9472"), "5585987039472");
+  assert.equal(numeroEnvio("5585987039472"), "5585987039472");
+  assert.equal(numeroEnvio("98703-9472"), "");
+  assert.equal(telInteiro("558587039472"), "(85) 8703-9472");
+});
+test("hora da mensagem: número em ms (como está no banco), segundos e texto viram ISO", () => {
+  const iso = "2026-12-08T12:00:00.000Z", ms = Date.parse(iso);
+  for (const x of [ms, String(ms), ms / 1000, iso]) assert.equal(emIso(x), iso);
+  for (const x of [null, undefined, "", "ontem", 0]) assert.equal(emIso(x), null);
+});
+test("IA desligada: ninguém fica 'com o agente'; resolvida reabre quando o lead fala", () => {
+  assert.equal(grupoConversa(false, "lead", false), "esperando");
+  assert.equal(grupoConversa(false, "humano", false), "aguardando");
+  const ms = [{ autor: "lead", em: "2026-12-08T10:00:00Z" }, { autor: "humano", em: "2026-12-08T11:00:00Z" }];
+  assert.equal(resolvida(undefined, ms), false);
+  assert.equal(resolvida("2026-12-08T10:30:00Z", ms), true);
+  assert.equal(resolvida("2026-12-08T10:30:00Z", [...ms, { autor: "lead", em: "2026-12-08T12:00:00Z" }]), false);
+});
+test("nome da equipe: o e-mail vira o nome do perfil, mesmo com 'sdr' no endereço", () => {
+  apelidos.set("sdr.cindy@exemplo.com", "Thalita");
+  assert.deepEqual(quemMoveu("sdr.cindy@exemplo.com"), { nome: "Thalita", ia: false });
+  assert.equal(quemMoveu("sdr.outra@exemplo.com").ia, false);
+  apelidos.clear();
+});
+test("etapas: cada uma pede o que o CRM pedia", () => {
+  assert.ok("falta" in campos("perdido", {}));
+  assert.ok("falta" in campos("perdido", { motivo: "Outro", outro: " " }));
+  assert.deepEqual(campos("perdido", { motivo: "Sumiu/Ghost" }), { ok: { motivo_perda: "Sumiu/Ghost" } });
+  assert.ok("falta" in campos("call", {}));
+  assert.ok("falta" in campos("fup2", { passo: "  " }));
+  assert.deepEqual(campos("quente", { passo: "proposta", ticket: "5.000" }), { ok: { proximo_passo: "proposta", ticket: 5000 } });
+  assert.ok("falta" in campos("volta_depois", {}));
+  assert.deepEqual(campos("volta_depois", { retomar: "2027-01-10" }), { ok: { reabordar_em: "2027-01-10" } });
+  assert.deepEqual(campos("contato", {}), { ok: {} });
+  assert.equal(emReais("1.500,50"), 1500.5); assert.equal(emReais("1500.50"), 1500.5); assert.equal(emReais("abc"), undefined);
+});
+test("avisos do card: sem contato, parado e retomada", () => {
+  const agora = new Date(2026, 11, 14, 12).getTime(), h = (n: number) => new Date(agora - n * 3_600_000).toISOString();
+  const l = (status: string, x = {}) => ({ status, created_at: h(24 * 30), reabordar_em: null, ...x });
+  assert.equal(aviso(l("novo", { created_at: h(1) }), undefined, agora), null);
+  assert.deepEqual(aviso(l("novo", { created_at: h(5) }), undefined, agora), { txt: "5 h sem contato", forte: false });
+  assert.equal(aviso(l("fup1"), h(24), agora), null);
+  assert.deepEqual(aviso(l("fup1"), h(24 * 8), agora), { txt: "8 dias parado", forte: true });
+  assert.equal(aviso(l("volta_depois", { reabordar_em: "2026-12-20" }), undefined, agora), null);
+  assert.equal(aviso(l("volta_depois", { reabordar_em: "2026-12-14" }), undefined, agora)?.txt, "retomar hoje");
+  assert.equal(aviso(l("volta_depois", { reabordar_em: "2026-12-01" }), undefined, agora)?.forte, true);
+  assert.equal(aviso(l("contato"), undefined, agora), null);
+});
+test("ordem na coluna: soltar entre dois cards fica entre os dois; sem posição vem depois, o mais novo primeiro", () => {
+  const c = (id: string, posicao: number | null, dia = 1) => ({ id, posicao, created_at: `2026-12-0${dia}T00:00:00Z` });
+  const col = [c("velho", null, 1), c("b", 2000), c("novo", null, 5), c("a", 1000)].sort(ordemColuna);
+  assert.deepEqual(col.map(x => x.id), ["a", "b", "novo", "velho"]);
+  assert.equal(posicaoNova(col, "b"), 1500);
+  assert.equal(posicaoNova(col, "a"), 0);
+  assert.equal(posicaoNova(col, "velho"), 3000);
+  assert.equal(posicaoNova([], null), 1000);
+});
+test("parcelas: a soma fecha nos centavos e o mês curto não é pulado", () => {
+  const p = parcelas(1000, 3, new Date(2027, 0, 31));
+  assert.equal(Math.round(p.reduce((a, x) => a + x.valor, 0) * 100), 100000);
+  assert.deepEqual(p.map(x => x.vencimento), ["2027-01-31", "2027-02-28", "2027-03-31"]);
+  assert.equal(dataCall("2026-12-18T15:00"), "18/12 15:00"); assert.equal(dataCall("18h"), "18h");
+});

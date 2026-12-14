@@ -201,10 +201,9 @@ test("empresas: troca no menu e vê a sede de cada uma, na mesma tela", async ({
   await expect(page.locator(".vivo-conv [role=status]")).toContainText("A IA parou de responder");
   await expect(page.locator(".vivo-conv .bal.humano").last()).toContainText("Oi Rubens, aqui é da equipe");
   await expect(page.locator(".vivo-conv .quem")).toContainText("a IA não responde");
-  await page.getByRole("button", { name: "Mover card" }).click();
   await page.getByLabel("Mover para a etapa").selectOption({ label: "Agendado" });
-  await page.getByLabel("Quando é a call").fill("sexta 10h");
-  await page.getByRole("button", { name: "Mover", exact: true }).click();
+  await page.getByLabel("Dia e hora").fill("2026-12-18T10:00");
+  await page.getByRole("button", { name: "Agendar", exact: true }).click();
   await expect(page.locator(".vcol", { hasText: "Agendado" }).locator(".card.lc", { hasText: "Rubens Alves" })).toHaveCount(1);
   await page.getByRole("button", { name: "Devolver para a IA" }).click();
   await expect(page.locator(".vivo-conv .quem")).toContainText("Agente SDR cuidando");
@@ -214,19 +213,99 @@ test("sala Comercial por dentro (demo): abas Conversas, Leads com ficha e Relat�
   await expect(page.locator(".top .crumb")).toContainText("Comercial / Conversas");
   // as partes da sala ficam embaixo de Comercial no menu, não em "Empresa"
   await expect(page.getByRole("link", { name: "Comercial ao vivo" })).toHaveCount(0);
-  if (largo(page)) await expect(page.locator(".side .nav a.sub")).toHaveText(["Ao vivo", "Conversas", "Leads", "Relatório"]);
-  await expect(page.getByRole("group", { name: "Grupo de conversas" }).getByRole("button", { pressed: true })).toContainText("Todas");
-  if (largo(page)) await expect(page.getByLabel("Ficha do lead")).toBeVisible();   // em tela estreita o chat ocupa tudo
+  if (largo(page)) await expect(page.locator(".side .nav a.sub")).toHaveText(["Ao vivo", "Pipeline", "Conversas", "Leads", "Relatório"]);
+  await expect(page.getByRole("group", { name: "Grupo de conversas" }).getByRole("button", { pressed: true })).toContainText("Esperando resposta");
   await expect(page.locator(".mod-lista .srow").first()).toBeVisible();
   await page.getByRole("group", { name: "Partes da sala Comercial" }).getByRole("link", { name: "Leads", exact: true }).click();
   await expect(page).toHaveURL(/sala\/comercial\/leads$/);
   await page.getByLabel("Filtrar por etapa").selectOption("fup1");
   await expect(page.locator(".tbl tbody tr")).toHaveCount(2);
-  await page.locator(".tbl tbody tr", { hasText: "Disley" }).click();
-  await expect(page.getByLabel("Ficha do lead").locator(".dh .tt b")).toHaveText("Disley Nascimento");
+  await page.locator(".tbl tbody tr", { hasText: "Otávio" }).click();
+  await expect(page.getByLabel("Ficha do lead").locator(".dh .tt b")).toHaveText("Otávio Sampaio");
   await page.getByRole("group", { name: "Partes da sala Comercial" }).getByRole("link", { name: "Relatório", exact: true }).click();
   await expect(page.locator(".kpi", { hasText: "Leads captados" }).locator("b")).not.toHaveText("");
   await expect(page.locator(".kpi", { hasText: "Movidos pela IA" })).toBeVisible();
   await page.getByRole("button", { name: "Tudo", exact: true }).click();
   await expect(page.locator(".kpi", { hasText: "Leads captados" }).locator("b")).toHaveText("14");
+});
+
+// ---- SA-9a: o comercial da Cindy na mão da SDR ----
+const CINDY = "/sede/?demo=1&papel=equipe#/conta/cindy";
+test("equipe da Cindy: entra direto nas conversas e só vê o Comercial (AC-7)", async ({ page }) => {
+  await page.goto("/sede/?demo=1&papel=equipe");
+  await expect(page.getByRole("heading", { name: "Conversas" })).toBeVisible();
+  const partes = ["Ao vivo", "Pipeline", "Conversas", "Leads", "Relatório"];
+  if (largo(page)) await expect(page.locator(".side .nav a")).toHaveText(partes);
+  await expect(page.getByRole("group", { name: "Partes da sala Comercial" }).getByRole("link")).toHaveText(partes);
+  await page.goto(CINDY + "/mesa");   // link digitado à mão também cai no Comercial
+  await expect(page.getByRole("heading", { name: "Conversas" })).toBeVisible();
+  await page.goto(CINDY + "/sala/comercial/pipeline");
+  await expect(page.locator(".pipe .vcol")).toHaveCount(10);
+  await expect(page.locator(".pipe")).not.toContainText("R$");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+test("conversas: responder, resolver, número sem cadastro vira lead e conversa nova (AC-1)", async ({ page }) => {
+  await page.goto(CINDY + "/sala/comercial/conversas");
+  await page.locator(".mod-lista .srow", { hasText: "Carla" }).click();
+  await expect(page.locator(".vivo-conv .bal.lead").last()).toContainText("Posso levar minha sócia?");
+  await page.getByLabel("Mensagem para o lead").fill("Pode sim!");
+  await page.getByLabel("Mensagem para o lead").press("Enter");
+  await expect(page.locator(".vivo-conv .bal.humano").last()).toContainText("Pode sim!");
+  await page.getByRole("button", { name: "Resolver" }).click();
+  await expect(page.getByRole("button", { name: "Reabrir" })).toBeVisible();
+  if (!largo(page)) await page.getByRole("button", { name: "Voltar para a lista" }).click();
+  await page.getByLabel("Buscar conversa").fill("9123-4567");
+  await page.locator(".mod-lista .srow", { hasText: "sem cadastro" }).click();
+  await expect(page.locator(".vivo-conv audio")).toHaveCount(1);
+  await page.getByRole("button", { name: "Assumir", exact: true }).click();
+  await expect(page.locator(".vivo-conv .quem")).toContainText("com Thalita");
+  await expect(page.locator(".vivo-conv .dh small")).toContainText("Conversando");   // virou lead
+  if (!largo(page)) await page.getByRole("button", { name: "Voltar para a lista" }).click();
+  await page.getByRole("button", { name: "Nova", exact: true }).click();
+  await page.getByLabel("WhatsApp do lead").fill("98888");
+  await page.getByRole("button", { name: "Abrir", exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText("incompleto");
+  await page.getByLabel("WhatsApp do lead").fill("(85) 98888-7777");
+  await page.getByRole("button", { name: "Abrir", exact: true }).click();
+  await expect(page.locator(".vivo-conv .dh .tt b")).toHaveText("(85) 98888-7777");
+});
+test("WhatsApp desconectado: avisa, mostra o QR e volta sozinho (AC-2); IA desligada não aparece cuidando (AC-6)", async ({ page }) => {
+  await page.goto("/sede/?demo=1&papel=equipe&zap=desligado&ia=desligada#/conta/cindy/sala/comercial/conversas");
+  await expect(page.getByRole("alert")).toContainText("WhatsApp desconectado");
+  await expect(page.getByRole("button", { name: /Com o Agente SDR/ })).toHaveCount(0);
+  await page.locator(".mod-lista .srow").first().click();
+  await expect(page.getByLabel("Mensagem para o lead")).toBeDisabled();
+  await expect(page.locator(".vivo-conv")).not.toContainText("Agente SDR cuidando");
+  if (!largo(page)) await page.getByRole("button", { name: "Voltar para a lista" }).click();
+  await page.getByRole("button", { name: "Conectar", exact: true }).click();
+  await expect(page.getByAltText("Código QR para conectar o WhatsApp")).toBeVisible();
+  await expect(page.locator(".toast-s")).toContainText("WhatsApp conectado", { timeout: 12_000 });
+});
+test("pipeline: arrastar pergunta o que a etapa exige; venda fecha com parcelas; lead novo e nota (AC-4, AC-5)", async ({ page }) => {
+  await page.goto(CINDY + "/sala/comercial/pipeline");
+  const col = (n: string) => page.locator(".pipe .vcol", { has: page.locator(".col-h", { hasText: n }) });
+  if (largo(page)) {
+    await page.locator(".pipe-b").evaluate(x => { x.scrollLeft = 700; });   // as duas colunas à vista: rolar no meio do gesto trocaria o card
+    await col("Follow-up 1").locator(".card", { hasText: "Otávio" }).dragTo(col("Follow-up 2").locator(".cards"));
+    await page.getByRole("button", { name: "Salvar" }).click();
+    // sem próximo passo não anda (se o lead já tinha um, ele vem preenchido)
+    if (await page.getByRole("alert").count()) { await page.getByLabel("Próximo passo").fill("ligar na terça"); await page.getByRole("button", { name: "Salvar" }).click(); }
+    await expect(col("Follow-up 2").locator(".card", { hasText: "Otávio" })).toHaveCount(1);
+  }
+  await page.getByRole("button", { name: "Novo lead" }).click();
+  await page.getByLabel("Nome", { exact: true }).fill("Ótica Teste");
+  await page.getByLabel("WhatsApp", { exact: true }).fill("85 98888-0000");
+  await page.getByRole("button", { name: "Salvar" }).click();
+  const ficha = page.locator(".pipe-f");
+  await expect(ficha.locator(".dh .tt b")).toHaveText("Ótica Teste");
+  await ficha.getByLabel("Nova nota").fill("pediu retorno de manhã"); await ficha.getByRole("button", { name: "Anotar" }).click();
+  await expect(ficha.locator(".nota")).toContainText("pediu retorno de manhã");
+  await ficha.getByLabel("Mudar de etapa").selectOption({ label: "Fechado" });
+  await page.getByLabel("Valor da venda (R$)").fill("1.000");
+  await page.getByLabel("Condição").selectOption("parcelado");
+  await page.getByLabel("Número de parcelas").fill("3");
+  await expect(page.getByLabel("Valor da parcela 3")).toHaveValue("333,34");
+  await page.getByRole("button", { name: "Registrar a venda" }).click();
+  await expect(page.locator(".toast-s")).toContainText("venda registrada");
+  await expect(col("Fechado").locator(".card", { hasText: "Ótica Teste" })).toHaveCount(1);
 });
