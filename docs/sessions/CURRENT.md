@@ -9,6 +9,7 @@
 - **Falta:** (1) ~~mandar o acesso no grupo TEAM COMERCIAL~~ enviado em 14/12 com o OK do Vitor; (2) a SDR ler o QR em Conversas → Conectar (número fora desde 09/12); (3) Vitor conversar com a IA como lead; (4) aprovado, abrir para leads novos: `update atend_conexoes set trava_telefones = '{}'` e `docker service update --force arvex-atendente_api`.
 - **Desligar na hora:** `update atend_conexoes set ia_ativa = false where instancia = 'arvex-agente-sdr'`.
 - Não testado com o número de verdade: envio, recebimento, áudio.
+- **Cards arquivados (pedido do Vitor, 14/12):** os 854 leads saíram do quadro da Sede (`leads.arquivado_em`, migration `20270210000100`, main `e9fb49f`). Nada apagado; CRM antigo e Relatório mostram tudo. Card volta sozinho com mensagem nova, ou no botão "Voltar para o quadro". Desfazer tudo: `update leads set arquivado_em = null, arquivado_por = null where arquivado_por = 'lote 14/12/2026 (pedido do Vitor)'`. Ficaram 21 conversas de números sem card.
 
 ## Comercial da Cindy na Sede, publicado (14/12/2026, tarde, Claude Code, Orion → Dex/Dara/Gage)
 
