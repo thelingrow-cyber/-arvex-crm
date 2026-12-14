@@ -3,7 +3,9 @@
 ## Cofre do Obsidian separado por negócio (14/12/2026, noite, Claude Code, Orion)
 
 - Pedido do Vitor: cada negócio separado. 8 negócios no vault `Documents/SecondBrain`, cada um com Painel, Inteligência, Voz e Comandos. Começar pela nota de Comandos do negócio.
-- Próximo: rotina semanal que atualiza os painéis; depois, testar um botão "Gerar" no Obsidian com roteiro.
+- **Negócios OS** (plugin no próprio vault, `.obsidian/plugins/negocios-os`): escolhe o negócio, pede e clica em Gerar. Roda `claude -p --restricted` com a pasta do negócio como raiz, só leitura; quem grava é o plugin. Cada botão é uma nota de `Skills/`.
+- **Rotina de segunda, 8h:** `tools/cofre/semana.py --gravar` (tarefa `ARVEX Cofre - segunda 8h`; liga/desliga em `tools/cofre/agendar.ps1`). Atualiza o estado dos painéis e o índice, e manda o resumo no WhatsApp do Vitor. Testes: `python -m unittest discover -s tools/cofre -p "teste_*.py"`. Registro em `%LOCALAPPDATA%\ARVEX\cofre-semana.log`.
+- Fora de propósito: trocar o motor por Codex ou Gemini, porque a trava de pasta por negócio só foi provada com o Claude.
 - Vitor decide: metas novas (o placar de 90 dias venceu em 06/12), os 12 conflitos da marca e a oferta da ARVEX.
 
 ## Calls na Sede + plugin ARVEX Call 1.0.0 (14/12/2026, noite, Claude Code, Orion → Dex/Dara/Gage)
