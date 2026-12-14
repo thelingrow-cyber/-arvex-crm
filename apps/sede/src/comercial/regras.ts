@@ -158,6 +158,12 @@ export function campos(etapa: string, r: RespostaEtapa): { ok: CamposEtapa } | {
   return { ok: {} };
 }
 
+/** Arquivado = marcado e sem mensagem depois disso, dos dois lados: se alguém escrever, o card e a conversa voltam sozinhos. */
+export function estaArquivado(l: { arquivado_em?: string | null }, msgs: { em: string | null }[] | undefined): boolean {
+  if (!l.arquivado_em) return false;
+  const t = Date.parse(l.arquivado_em);
+  return !(msgs ?? []).some(m => m.em && Date.parse(m.em) > t);
+}
 /** A IA combinou a call com o lead e falta a equipe confirmar (pôr o dia e a hora). O texto é o que o atendente grava. */
 export const callAConfirmar = (l: { status: string; data_call?: string | null; proximo_passo?: string | null }) =>
   !l.data_call && !["fechado", "perdido"].includes(l.status) && !!l.proximo_passo?.startsWith("Confirmar call pedida à IA:");

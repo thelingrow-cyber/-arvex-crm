@@ -60,7 +60,7 @@ test("conversa: IA cuidando, esperando resposta da equipe ou aguardando o lead",
 });
 
 // ---- SA-9a: o que a Thalita usa no dia a dia ----
-import { callAConfirmar, IA_PEDIU, iaPediu, lerEstadoIa, nomeAtendente } from "../src/comercial/regras.ts";
+import { callAConfirmar, estaArquivado, IA_PEDIU, iaPediu, lerEstadoIa, nomeAtendente } from "../src/comercial/regras.ts";
 import { apelidos, aviso, campos, chaveTel, dataCall, emIso, emReais, numeroEnvio, ordemColuna, parcelas, posicaoNova, resolvida, telInteiro } from "../src/comercial/regras.ts";
 
 test("telefone: com e sem 55 e nono dígito são a mesma pessoa; envio sempre com DDI", () => {
@@ -146,4 +146,12 @@ test("call marcada pela IA: pede confirmação até alguém pôr o dia e a hora"
   assert.equal(callAConfirmar({ ...l, data_call: "2026-12-15T16:00" }), false);
   assert.equal(callAConfirmar({ ...l, proximo_passo: "mandar proposta" }), false);
   assert.equal(callAConfirmar({ ...l, status: "perdido" }), false);
+});
+test("arquivado: some do quadro e volta sozinho se houver mensagem depois, de qualquer lado", () => {
+  const l = { arquivado_em: "2026-12-14T18:00:00Z" };
+  assert.equal(estaArquivado({ arquivado_em: null }, []), false);
+  assert.equal(estaArquivado({}, undefined), false);
+  assert.equal(estaArquivado(l, undefined), true);
+  assert.equal(estaArquivado(l, [{ em: "2026-12-08T10:00:00Z" }, { em: null }]), true);
+  assert.equal(estaArquivado(l, [{ em: "2026-12-08T10:00:00Z" }, { em: "2026-12-14T18:05:00Z" }]), false);
 });

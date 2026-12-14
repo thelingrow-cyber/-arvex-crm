@@ -1,6 +1,6 @@
 // Só no modo demonstração (?demo=1): a sala Comercial "viva" com dados fictícios — o Agente SDR conversa (com "digitando…"),
 // leads novos chegam, a IA e a pipeline automática movem cards. Na produção nada disto roda: a sala mostra o que o banco tem.
-import { avulso, indexar, type DadosComercial, type EdicaoLead, type LeadV, type Mov, type Msg, type Nota } from "./dados";
+import { avulso, indexar, separar, type DadosComercial, type EdicaoLead, type LeadV, type Mov, type Msg, type Nota } from "./dados";
 import { chaveTel, lerEstadoIa, mesmoTel } from "./regras";
 
 type Base = Pick<DadosComercial, "leads" | "movs" | "msgs">;
@@ -71,7 +71,7 @@ export class SalaDemo {
   private notas = new Map<string, Nota[]>();
   dados(): DadosComercial {
     const porTel = indexar(this.d.msgs), deLead = new Set(this.d.leads.map(l => chaveTel(l.tel)));
-    return { leads: this.d.leads.map(l => ({ ...l })), movs: [...this.d.movs], msgs: [...this.d.msgs], porTel, avulsos: [...porTel].filter(([k]) => !deLead.has(k)).map(([k, ms]) => avulso(k, ms)),
+    return { ...separar(this.d.leads.map(l => ({ ...l })), porTel), movs: [...this.d.movs], msgs: [...this.d.msgs], porTel, avulsos: [...porTel].filter(([k]) => !deLead.has(k)).map(([k, ms]) => avulso(k, ms)),
       ia: this.ia(porTel), estados: new Map(this.estados), equipe: ["Gabriel", "Thalita", "Vitor"] };
   }
   /** na demonstração a IA cuida de todo mundo que a equipe não assumiu (?ia=desligada apaga, ?ia=teste simula o modo teste) */

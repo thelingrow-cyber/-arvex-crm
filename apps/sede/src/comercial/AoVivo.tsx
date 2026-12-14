@@ -58,8 +58,9 @@ export default function AoVivo({ c }: { c: ComercialCtx }) {
 
   const noFunil = d.leads.filter(l => !["perdido", "fechado"].includes(l.status)), atend = noFunil.filter(l => !comIa(l)).length;
   const iaHoje = d.movs.filter(m => quemMoveu(m.por).ia && Date.now() - Date.parse(m.at) < 86_400_000).length;
+  const noQuadro = new Set(d.leads.map(l => l.id));   // card arquivado não volta pela lateral
   const feed = [
-    ...d.movs.slice(0, 12).map(m => { const l = d.leads.find(x => x.id === m.lead_id); const q = quemMoveu(m.por); return { k: "h" + m.id, em: m.at, ia: q.ia, txt: <><b>{q.nome}</b> moveu <b>{l?.nome ?? "lead"}</b> para {NOME_ETAPA[m.para] ?? m.para}</>, lead: m.lead_id }; }),
+    ...d.movs.filter(m => noQuadro.has(m.lead_id)).slice(0, 12).map(m => { const l = d.leads.find(x => x.id === m.lead_id); const q = quemMoveu(m.por); return { k: "h" + m.id, em: m.at, ia: q.ia, txt: <><b>{q.nome}</b> moveu <b>{l?.nome ?? "lead"}</b> para {NOME_ETAPA[m.para] ?? m.para}</>, lead: m.lead_id }; }),
     ...d.msgs.slice(-12).filter(m => m.em).map(m => { const l = porChave.get(chaveTel(m.tel)); return { k: "m" + m.id, em: m.em!, ia: m.autor === "agente", txt: m.autor === "lead" ? <><b>{l?.nome ?? "Lead"}</b> escreveu</> : <><b>{m.autor === "agente" ? "Agente SDR" : (m.por ?? "Equipe")}</b> respondeu <b>{l?.nome ?? "lead"}</b></>, lead: l?.id }; }),
   ].sort((a, b) => b.em.localeCompare(a.em)).slice(0, 14);
 

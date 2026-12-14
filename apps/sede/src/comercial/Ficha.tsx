@@ -15,6 +15,11 @@ export function Ficha({ c, l, naCaixa }: { c: ComercialCtx; l: LeadV; naCaixa?: 
   const ms = c.d.porTel.get(chaveTel(l.tel)) ?? [], ult = ms[ms.length - 1];
   const base = location.hash.replace(/\/sala\/comercial.*$/, "");
   const anotar = async () => { const t = nota.trim(); if (!t) return; try { await acoes.anotar(l.id, t, c.eu); setNota(""); setErro(""); ler(); } catch (e) { setErro("Não anotou: " + (e as Error).message); } };
+  const arquivado = c.d.arquivados.some(x => x.id === l.id);
+  const arquivar = async () => {
+    try { await acoes.arquivarLead(l.id, arquivado ? null : c.eu); c.avisar(arquivado ? `${l.nome} voltou para o quadro.` : `${l.nome} foi arquivado. Se escrever, volta sozinho.`); if (!naCaixa) c.setSel(null); c.ler(); }
+    catch (e) { setErro("Não arquivou: " + (e as Error).message); }
+  };
   const cabeca = (
     <div className="dh" style={{ padding: "0 0 12px", border: 0 }}>
       <span className={`av lg ${c.comIa(l) ? "ia" : "h"}`} aria-hidden="true">{l.semLead ? "?" : l.nome.slice(0, 2).toUpperCase()}</span>
@@ -31,6 +36,7 @@ export function Ficha({ c, l, naCaixa }: { c: ComercialCtx; l: LeadV; naCaixa?: 
             <option value="">{NOME_ETAPA[l.status] ?? l.status} · mudar para…</option>{ETAPAS.filter(e => e.id !== l.status).map(e => <option key={e.id} value={e.id}>{e.nome}</option>)}
           </select>
           <button className="bt" onClick={() => c.editar(l)}>Editar</button>
+          <button className="bt" onClick={arquivar}>{arquivado ? "Voltar para o quadro" : "Arquivar"}</button>
           {!naCaixa && l.tel && <a className="bt" href={`${base}/sala/comercial/conversas`} onClick={() => c.setSel(l.id)}>Conversa{ms.length ? ` (${ms.length})` : ""}</a>}
         </div>
         <dl className="kv">

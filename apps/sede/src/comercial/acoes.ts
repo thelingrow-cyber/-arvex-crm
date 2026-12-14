@@ -13,6 +13,7 @@ const demo: typeof acoesReais = {
   editarLead: async (id, c) => salaDemo().editar(id, c),
   assumirLead: async (id, quem) => salaDemo().assumir(id, quem),
   devolverLead: async id => salaDemo().devolver(id),
+  arquivarLead: async (id, quem) => salaDemo().editar(id, { arquivado_em: quem ? new Date().toISOString() : null }),
   criarLead: async c => salaDemo().criar(c),
   garantirLead: async l => l.semLead ? salaDemo().criar({ nome: l.nome, tel: l.tel, status: "contato", origem: "whatsapp-agente-sdr" }) : l.id,
   lerNotas: async id => salaDemo().lerNotas(id),
@@ -27,7 +28,7 @@ const demo: typeof acoesReais = {
   midia: async () => AUDIO_DEMO,
 };
 const acoesReais = {
-  moverLead: real.moverLead, reordenar: real.reordenar, editarLead: real.editarLead, assumirLead: real.assumirLead, devolverLead: real.devolverLead,
+  moverLead: real.moverLead, reordenar: real.reordenar, editarLead: real.editarLead, assumirLead: real.assumirLead, devolverLead: real.devolverLead, arquivarLead: real.arquivarLead,
   criarLead: real.criarLead, garantirLead: real.garantirLead, lerNotas: real.lerNotas, anotar: real.anotar, registrarVenda: real.registrarVenda,
   resolver: real.resolver, responder: real.responder, conexao: real.conexao, qr: real.qr, desconectar: real.desconectar as () => Promise<unknown>, sincronizar: real.sincronizar, midia: real.midia,
 };

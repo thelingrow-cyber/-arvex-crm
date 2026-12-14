@@ -8,8 +8,8 @@ import { callAConfirmar, chaveTel, grupoConversa, iaPediu, nomeAtendente, resolv
 import { BarraZap, ConectarZap } from "./WhatsApp";
 
 // A caixa do atendimento: todas as conversas do número, com ou sem lead. Os grupos saem da própria conversa; só "resolvida" é marcada à mão.
-type G = Grupo | "todas" | "resolvidas";
-const VAZIO: Record<G, string> = { todas: "Nenhuma conversa aberta.", esperando: "Ninguém esperando resposta.", ia: "Nenhuma conversa com a IA agora.", aguardando: "Nada aguardando o lead.", resolvidas: "Nenhuma conversa resolvida." };
+type G = Grupo | "todas" | "resolvidas" | "arquivadas";
+const VAZIO: Record<G, string> = { todas: "Nenhuma conversa aberta.", esperando: "Ninguém esperando resposta.", ia: "Nenhuma conversa com a IA agora.", aguardando: "Nada aguardando o lead.", resolvidas: "Nenhuma conversa resolvida.", arquivadas: "Nenhuma conversa arquivada." };
 
 // não lida = o lead falou depois da última vez que esta pessoa abriu a conversa (guardado neste navegador)
 const CHAVE = "sede_vistas";
@@ -24,18 +24,19 @@ export default function Conversas({ c }: { c: ComercialCtx }) {
   const [vistas, setVistas] = useState<Vistas>(() => { const v = lerVistas(); if (v) return v; const n = { base: c.d.msgs.reduce((m, x) => Math.max(m, x.n ?? 0), 0), v: {} }; gravarVistas(n); return n; });
   const convs = useMemo(() => {
     const porChave = new Map<string, LeadV>();
-    const antigosPrimeiro = [...c.d.leads].sort((a, b) => a.created_at.localeCompare(b.created_at));
+    const arq = new Set(c.d.arquivados.map(l => l.id)), porData = (a: LeadV, b: LeadV) => a.created_at.localeCompare(b.created_at);
+    const antigosPrimeiro = [...[...c.d.arquivados].sort(porData), ...[...c.d.leads].sort(porData)];   // o do quadro ganha do arquivado com o mesmo número
     for (const l of antigosPrimeiro) { const k = chaveTel(l.tel); if (k) porChave.set(k, l); }   // dois cadastros do mesmo número: fica o mais novo
     for (const l of c.d.avulsos) porChave.set(chaveTel(l.tel), l);
     return [...c.d.porTel].flatMap(([k, ms]) => {
       const l = porChave.get(k), ult = ms[ms.length - 1]; if (!l || !ult) return [];
-      const g: G = resolvida(c.d.estados.get(k), ms) ? "resolvidas" : grupoConversa(c.comIa(l), ult.autor, iaPediu(l, ult.autor));
+      const g: G = arq.has(l.id) ? "arquivadas" : resolvida(c.d.estados.get(k), ms) ? "resolvidas" : grupoConversa(c.comIa(l), ult.autor, iaPediu(l, ult.autor));
       const pediu = g === "esperando" && iaPediu(l, ult.autor);
       return [{ k, l, ult, g, pediu, nova: ult.autor === "lead" && (ult.n ?? 0) > Math.max(vistas.base, vistas.v[k] ?? 0) }];
     }).sort((a, b) => Number(b.pediu) - Number(a.pediu) || (b.ult.em ?? "").localeCompare(a.ult.em ?? "") || (b.ult.n ?? 0) - (a.ult.n ?? 0));
   }, [c.d, vistas]);
-  const doGrupo = (g: G) => g === "todas" ? convs.filter(x => x.g !== "resolvidas") : convs.filter(x => x.g === g);
-  const grupos = ([["esperando", "Esperando resposta"], ...(c.d.ia.ligada ? [["ia", "Com o Agente SDR"]] : []), ["aguardando", "Aguardando o lead"], ["todas", "Todas"], ["resolvidas", "Resolvidas"]] as [G, string][]);
+  const doGrupo = (g: G) => g === "todas" ? convs.filter(x => x.g !== "resolvidas" && x.g !== "arquivadas") : convs.filter(x => x.g === g);
+  const grupos = ([["esperando", "Esperando resposta"], ...(c.d.ia.ligada ? [["ia", "Com o Agente SDR"]] : []), ["aguardando", "Aguardando o lead"], ["todas", "Todas"], ["resolvidas", "Resolvidas"], ...(convs.some(x => x.g === "arquivadas") ? [["arquivadas", "Arquivadas"]] : [])] as [G, string][]);
   const [g, setG] = useState<G>(() => doGrupo("esperando").length ? "esperando" : "todas");
   const t = q.trim().toLowerCase(), qd = t.replace(/\D/g, "");
   const lista = t ? convs.filter(x => x.l.nome.toLowerCase().includes(t) || (qd.length >= 4 && x.k.includes(chaveTel(qd)))) : doGrupo(g);   // a busca olha todos os grupos
@@ -43,10 +44,10 @@ export default function Conversas({ c }: { c: ComercialCtx }) {
   // o aberto pode ser um lead, um número avulso (que vira lead no meio do caminho) ou uma conversa nova ainda sem mensagem
   const aberto = useMemo(() => {
     if (!c.sel) return undefined;
-    const l = c.d.leads.find(x => x.id === c.sel); if (l) return l;
+    const todos = [...c.d.leads, ...c.d.arquivados], l = todos.find(x => x.id === c.sel); if (l) return l;
     if (!c.sel.startsWith("tel:")) return undefined;
     const k = c.sel.slice(4);
-    return c.d.leads.find(x => chaveTel(x.tel) === k) ?? c.d.avulsos.find(x => x.id === c.sel) ?? (novoTel && chaveTel(novoTel) === k ? avulso(k, [], novoTel) : undefined);
+    return todos.find(x => chaveTel(x.tel) === k) ?? c.d.avulsos.find(x => x.id === c.sel) ?? (novoTel && chaveTel(novoTel) === k ? avulso(k, [], novoTel) : undefined);
   }, [c.sel, c.d, novoTel]);
   const kAberta = aberto ? chaveTel(aberto.tel) : "", msgs = c.d.porTel.get(kAberta) ?? [], ultN = msgs[msgs.length - 1]?.n ?? 0;
   useEffect(() => {
@@ -78,7 +79,7 @@ export default function Conversas({ c }: { c: ComercialCtx }) {
           : aberto ? <Conversa key={kAberta} c={c} lead={aberto} msgs={msgs} modo="caixa" seguindo={false} onVoltar={() => c.setSel(null)} /> : <div className="vazio">Escolha uma conversa.</div>}
       </section>
       {aberto && !qr && <aside className="glass mod-ficha" aria-label="Ficha do lead"><Ficha key={aberto.id} c={c} l={aberto} naCaixa /></aside>}
-      {nova && <NovaConversa onFechar={() => setNova(false)} onAbrir={tel => { setNova(false); setQr(false); setNovoTel(tel); const k = chaveTel(tel); c.setSel(c.d.leads.find(x => chaveTel(x.tel) === k)?.id ?? "tel:" + k); }} />}
+      {nova && <NovaConversa onFechar={() => setNova(false)} onAbrir={tel => { setNova(false); setQr(false); setNovoTel(tel); const k = chaveTel(tel); c.setSel([...c.d.leads, ...c.d.arquivados].find(x => chaveTel(x.tel) === k)?.id ?? "tel:" + k); }} />}
     </div>
   );
 }

@@ -2,7 +2,7 @@
 // Regras herdadas do CRM (docs/crm/index.html): ids de etapa não mudam (quente = "Call feita", call = "Agendado");
 // "assumir" = leads.agente_pausado (a IA para naquele lead); a resposta sai pela evolution-proxy (action "send").
 import { sb } from "../lib/supabase";
-import { apelidos, chaveTel, daEmpresa, digitos, emIso, lerEstadoIa, numeroEnvio, telInteiro, type CamposEtapa, type EstadoIa } from "./regras";
+import { apelidos, chaveTel, daEmpresa, digitos, emIso, estaArquivado, lerEstadoIa, numeroEnvio, telInteiro, type CamposEtapa, type EstadoIa } from "./regras";
 export { daEmpresa, digitos, mesmoTel, quemMoveu, telCurto } from "./regras";
 
 export interface Etapa { id: string; nome: string; fase: "sdr" | "closer" | "fim" | "pausa" }
@@ -25,16 +25,17 @@ export interface LeadV {
   created_at: string; agente_pausado: boolean; atendente: string | null; ticket: number | null;
   proximo_passo: string | null; reabordar_em: string | null; data_call: string | null;
   origem?: string | null; resp?: string | null; closer?: string | null; motivo_perda?: string | null;
-  socio?: string | null; obs?: string | null;
+  socio?: string | null; obs?: string | null; arquivado_em?: string | null;
   /** conversa do WhatsApp de um número que ainda não é lead: aparece em Conversas e vira lead na primeira ação */
   semLead?: boolean;
 }
 export interface Mov { id: string; lead_id: string; de: string | null; para: string; at: string; por: string | null }
 export interface Msg { id: string; tel: string; autor: "lead" | "agente" | "humano"; por: string | null; texto: string; em: string | null; n?: number; midia?: string | null; waId?: string | null }
 /** porTel: mensagens por telefone (chaveTel), em ordem · avulsos: conversas sem lead · ia: o que o Agente SDR está fazendo de verdade */
-export interface DadosComercial { leads: LeadV[]; movs: Mov[]; msgs: Msg[]; porTel: Map<string, Msg[]>; avulsos: LeadV[]; ia: EstadoIa; estados: Map<string, string>; equipe: string[] }
+/** leads = os que estão no quadro · arquivados = fora dele, só em Leads → Arquivados, na busca das conversas e no Relatório */
+export interface DadosComercial { leads: LeadV[]; arquivados: LeadV[]; movs: Mov[]; msgs: Msg[]; porTel: Map<string, Msg[]>; avulsos: LeadV[]; ia: EstadoIa; estados: Map<string, string>; equipe: string[] }
 
-const COL_LEAD = "id, nome, tel, expert, status, posicao, created_at, agente_pausado, atendente, ticket, proximo_passo, reabordar_em, data_call, origem, resp, closer, motivo_perda, socio, obs";
+const COL_LEAD = "id, nome, tel, expert, status, posicao, created_at, agente_pausado, atendente, ticket, proximo_passo, reabordar_em, data_call, origem, resp, closer, motivo_perda, socio, obs, arquivado_em";
 
 type LinhaMsg = { id: number; session_id: string; tipo: string | null; texto: string | null; kw: { operator?: string; ts?: unknown; media?: string | null; wa_id?: string | null } | null };
 /** Mensagem no formato LangChain do agente (session_id = telefone; "||" separa balões), como o CRM lê. */
@@ -93,15 +94,22 @@ export async function lerComercial(contaSlug: string): Promise<DadosComercial> {
     unica<{ name: string | null; display_name: string | null; role: string | null }>(sb.from("profiles").select("name, display_name, role").limit(200)),
   ]);
   for (const p of perfis) if (p.name && p.display_name) { apelidos.set(p.name, p.display_name); apelidos.set(p.name.split("@")[0], p.display_name); }
-  const leads = ls.filter(x => daEmpresa(x, contaSlug));
-  const ids = new Set(leads.map(x => x.id)), deLead = new Set(ls.map(x => chaveTel(x.tel)).filter(Boolean)), daqui = new Set(leads.map(x => chaveTel(x.tel)).filter(Boolean));
+  const daConta = ls.filter(x => daEmpresa(x, contaSlug));
+  const ids = new Set(daConta.map(x => x.id)), deLead = new Set(ls.map(x => chaveTel(x.tel)).filter(Boolean)), daqui = new Set(daConta.map(x => chaveTel(x.tel)).filter(Boolean));
   const movs = hs.filter(m => ids.has(m.lead_id));
   // número sem lead nenhum: o atendimento é o da Cindy (mesma regra do lead sem expert)
   const msgs = todas.filter(m => { const k = chaveTel(m.tel); return daqui.has(k) || (contaSlug === "cindy" && !deLead.has(k)); });
   const porTel = indexar(msgs);
   const avulsos = [...porTel].filter(([k]) => !daqui.has(k)).map(([k, ms]) => avulso(k, ms));
-  return { leads, movs, msgs, porTel, avulsos, ia: ag, estados: new Map(est.reverse().map(e => [chaveTel(e.session_id), e.resolvida_em!])),
+  const { leads, arquivados } = separar(daConta, porTel);
+  return { leads, arquivados, movs, msgs, porTel, avulsos, ia: ag, estados: new Map(est.reverse().map(e => [chaveTel(e.session_id), e.resolvida_em!])),
     equipe: [...new Set(perfis.filter(p => p.display_name && (p.role === "admin" || p.role === "sdr")).map(p => p.display_name!))].sort() };
+}
+/** Separa o que está no quadro do que foi arquivado. */
+export function separar(ls: LeadV[], porTel: Map<string, Msg[]>): Pick<DadosComercial, "leads" | "arquivados"> {
+  const leads: LeadV[] = [], arquivados: LeadV[] = [];
+  for (const l of ls) (estaArquivado(l, porTel.get(chaveTel(l.tel))) ? arquivados : leads).push(l);
+  return { leads, arquivados };
 }
 /** Conversa sem lead, com cara de lead (id "tel:<chave>"), para a caixa tratar tudo igual. */
 export const avulso = (chave: string, ms: Msg[], tel = ms[ms.length - 1]?.tel ?? chave): LeadV => ({
@@ -124,11 +132,13 @@ export function assinarComercial(aoMudar: () => void): () => void {
 /* ---------- intervenções (sempre de uma pessoa logada; o banco registra quem) ---------- */
 export type EdicaoLead = Partial<Pick<LeadV, "nome" | "tel" | "origem" | "resp" | "closer" | "ticket" | "socio" | "obs" | "data_call" | "proximo_passo" | "reabordar_em">>;
 /** Só conta como gravado se o banco devolver a linha: quando a regra de acesso barra, ele não dá erro, só não muda nada. */
-async function atualizar(id: string, c: (EdicaoLead | CamposEtapa) & { status?: string; posicao?: number; agente_pausado?: boolean; atendente?: string | null; ia_devolvida_em?: string }) {
+async function atualizar(id: string, c: (EdicaoLead | CamposEtapa) & { status?: string; posicao?: number; agente_pausado?: boolean; atendente?: string | null; ia_devolvida_em?: string; arquivado_em?: string | null; arquivado_por?: string | null }) {
   const { data, error } = await sb.from("leads").update(c).eq("id", id).select("id");
   if (error) throw new Error(error.message);
   if (!data?.length) throw new Error("este lead está no nome de outra pessoa; peça a um diretor para passar para você");
 }
+/** Arquivar tira do quadro sem apagar; desarquivar devolve na mesma etapa. */
+export const arquivarLead = (id: string, quem: string | null) => atualizar(id, { arquivado_em: quem ? new Date().toISOString() : null, arquivado_por: quem });
 /** Mudar a etapa: o trigger grava status_history com o e-mail de quem mexeu. */
 export const moverLead = (id: string, para: string, extra: CamposEtapa & { posicao?: number } = {}) => atualizar(id, { status: para, ...extra });
 export const reordenar = (id: string, posicao: number) => atualizar(id, { posicao });

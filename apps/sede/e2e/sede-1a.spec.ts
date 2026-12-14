@@ -320,3 +320,24 @@ test("IA em teste (demo): a tela diz que é teste e só o número liberado apare
   await page.getByRole("group", { name: "Partes da sala Comercial" }).getByRole("link", { name: "Ao vivo", exact: true }).click();
   await expect(page.locator(".vivo-top")).toContainText("a IA está em teste");
 });
+test("arquivar (demo): o card sai do quadro e das conversas, fica em Arquivados e volta no botão", async ({ page }) => {
+  await page.goto("/sede/?demo=1&papel=equipe#/conta/cindy/sala/comercial/leads");
+  const partes = page.getByRole("group", { name: "Partes da sala Comercial" });
+  await page.locator(".tbl tbody tr", { hasText: "Carla Mendes" }).click();
+  await page.getByRole("button", { name: "Arquivar", exact: true }).click();
+  await expect(page.locator(".tbl tbody tr", { hasText: "Carla Mendes" })).toHaveCount(0);
+  await partes.getByRole("link", { name: "Pipeline", exact: true }).click();
+  await expect(page.locator(".card.lc").first()).toBeVisible();
+  await expect(page.locator(".card.lc", { hasText: "Carla Mendes" })).toHaveCount(0);
+  await partes.getByRole("link", { name: "Conversas", exact: true }).click();
+  const grupos = page.getByRole("group", { name: "Grupo de conversas" });
+  await grupos.getByRole("button", { name: /Todas/ }).click();
+  await expect(page.locator(".mod-lista .srow", { hasText: "Carla Mendes" })).toHaveCount(0);
+  await grupos.getByRole("button", { name: /Arquivadas/ }).click();
+  await expect(page.locator(".mod-lista .srow", { hasText: "Carla Mendes" })).toHaveCount(1);
+  await partes.getByRole("link", { name: "Leads", exact: true }).click();
+  await page.getByRole("button", { name: /Arquivados/ }).click();
+  await page.locator(".tbl tbody tr", { hasText: "Carla Mendes" }).click();
+  await page.getByRole("button", { name: "Voltar para o quadro" }).click();
+  await expect(page.locator(".vazio")).toContainText("Nenhum lead arquivado");
+});

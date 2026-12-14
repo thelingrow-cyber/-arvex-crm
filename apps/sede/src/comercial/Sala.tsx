@@ -63,7 +63,7 @@ export default function SalaComercial({ conta, aba, diretor }: { conta: Conta; a
   const zap = useWhatsApp(conta.slug === "cindy", ler);   // o número do atendimento é o da Cindy
   if (erro && !d) return <div className="page"><p className="aviso">Não carregou a sala Comercial: {erro}</p></div>;
   if (!d) return <div className="page"><p className="t3">Abrindo a sala…</p></div>;
-  if (!d.leads.length && conta.slug !== "cindy") return <div className="page"><div className="empty-p">Nenhum lead desta empresa no banco ainda.<br />Quando os leads chegarem, eles aparecem aqui andando pelas etapas.</div></div>;
+  if (!d.leads.length && !d.arquivados.length && conta.slug !== "cindy") return <div className="page"><div className="empty-p">Nenhum lead desta empresa no banco ainda.<br />Quando os leads chegarem, eles aparecem aqui andando pelas etapas.</div></div>;
 
   async function mover(lead: LeadV, para: string, posicao?: number) {
     if (lead.status !== para && pergunta(para)) { setMudar({ lead, para, posicao }); return; }
@@ -86,24 +86,27 @@ export default function SalaComercial({ conta, aba, diretor }: { conta: Conta; a
 
 /* ============ LEADS: a lista com a ficha ============ */
 function Leads({ c }: { c: ComercialCtx }) {
-  const [et, setEt] = useState("");
+  const [et, setEt] = useState(""), [arq, setArq] = useState(false);
+  const base = arq ? c.d.arquivados : c.d.leads;
   const [q, setQ] = useState("");
   const [lim, setLim] = useState(80);
   const ult = useMemo(() => { const m = new Map<string, { at: string; por: string | null }>(); c.d.movs.forEach(x => { const a = m.get(x.lead_id); if (!a || x.at > a.at) m.set(x.lead_id, x); }); return m; }, [c.d.movs]);
   const t = q.trim().toLowerCase(), qd = t.replace(/\D/g, "");
-  const lista = c.d.leads.filter(l => (!et || l.status === et) && (!t || l.nome.toLowerCase().includes(t) || (qd.length >= 4 && chaveTel(l.tel).includes(qd))));
-  const aberto = c.sel ? c.d.leads.find(l => l.id === c.sel) : undefined;
+  const lista = base.filter(l => (!et || l.status === et) && (!t || l.nome.toLowerCase().includes(t) || (qd.length >= 4 && chaveTel(l.tel).includes(qd))));
+  const aberto = c.sel ? [...c.d.leads, ...c.d.arquivados].find(l => l.id === c.sel) : undefined;
   return (
     <div className={`salamod ${aberto ? "" : "sem-painel"}`}>
       <div className="mod-lista">
-        <div className="hd" style={{ marginBottom: 10 }}><h1>Leads</h1><span className="mono">{lista.length} de {c.d.leads.length}</span><span style={{ flex: 1 }} /><button className="bt br" onClick={() => c.editar(null)}>Novo lead</button></div>
+        <div className="hd" style={{ marginBottom: 10 }}><h1>{arq ? "Leads arquivados" : "Leads"}</h1><span className="mono">{lista.length} de {base.length}</span><span style={{ flex: 1 }} /><button className="bt br" onClick={() => c.editar(null)}>Novo lead</button></div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
           <input className="busca-mod" placeholder="Buscar nome ou telefone…" value={q} onChange={e => setQ(e.target.value)} aria-label="Buscar lead" />
           <select className="busca-mod" style={{ maxWidth: 200 }} value={et} onChange={e => setEt(e.target.value)} aria-label="Filtrar por etapa">
-            <option value="">Todas as etapas</option>{ETAPAS.map(e => <option key={e.id} value={e.id}>{e.nome} ({c.d.leads.filter(l => l.status === e.id).length})</option>)}
+            <option value="">Todas as etapas</option>{ETAPAS.map(e => <option key={e.id} value={e.id}>{e.nome} ({base.filter(l => l.status === e.id).length})</option>)}
           </select>
+          {(arq || c.d.arquivados.length > 0) && <button className="chipb" aria-pressed={arq} onClick={() => { setArq(!arq); setEt(""); setLim(80); c.setSel(null); }}>Arquivados <span className="mono">{c.d.arquivados.length}</span></button>}
         </div>
-        <table className="tbl"><thead><tr><th>Lead</th><th>Etapa</th><th>Quem cuida</th><th>Última mudança</th><th>Chegou</th></tr></thead><tbody>
+        {!lista.length && <div className="vazio">{t || et ? "Nada encontrado." : arq ? "Nenhum lead arquivado." : "Nenhum lead no quadro. Os novos aparecem aqui."}</div>}
+        <table className="tbl" hidden={!lista.length}><thead><tr><th>Lead</th><th>Etapa</th><th>Quem cuida</th><th>Última mudança</th><th>Chegou</th></tr></thead><tbody>
           {lista.slice(0, lim).map(l => { const u = ult.get(l.id), qm = u ? quemMoveu(u.por) : null; return (
             <tr key={l.id} className="lkr" tabIndex={0} onClick={() => c.setSel(l.id)} onKeyDown={e => { if (e.key === "Enter") c.setSel(l.id); }} style={aberto?.id === l.id ? { background: "rgba(255,255,255,.04)" } : undefined}>
               <td><b style={{ fontWeight: 500 }}>{l.nome}</b><br /><span className="mono t3" style={{ fontSize: 11 }}>{telCurto(l.tel)}{l.origem ? " · " + l.origem : ""}</span></td>
@@ -124,9 +127,10 @@ function Leads({ c }: { c: ComercialCtx }) {
 const brl = (n: number) => "R$ " + Math.round(n).toLocaleString("pt-BR");
 function Relatorio({ c, diretor }: { c: ComercialCtx; diretor: boolean }) {
   const [dias, setDias] = useState(7);
-  const r = useMemo(() => relatorio(c.d.leads, c.d.movs, dias), [c.d, dias]);
+  const todos = useMemo(() => [...c.d.leads, ...c.d.arquivados].sort((a, b) => b.created_at.localeCompare(a.created_at)), [c.d]);   // arquivar limpa o quadro, não muda os números
+  const r = useMemo(() => relatorio(todos, c.d.movs, dias), [todos, c.d, dias]);
   const maxDia = Math.max(1, ...r.porDia.map(x => x.n)), maxF = Math.max(1, r.funil[0].n);
-  const recentes = c.d.leads.filter(l => dias === 0 || Date.parse(l.created_at) >= Date.now() - dias * 86_400_000).slice(0, 8);
+  const recentes = todos.filter(l => dias === 0 || Date.parse(l.created_at) >= Date.now() - dias * 86_400_000).slice(0, 8);
   return (
     <div className="page" style={{ maxWidth: 1240 }}>
       <div className="hd"><h1>Relatório</h1><span className="mono">leads, calls e vendas da operação · as etapas contam mudanças no período</span><span style={{ flex: 1 }} />
