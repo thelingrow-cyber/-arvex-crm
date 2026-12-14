@@ -8,7 +8,8 @@
 - `supabase/aplicar/token.mjs` aceita `--conta viziom` (antes só ARVEX).
 - **Memória da empresa (`20270203000100`)**: as funções estavam abertas para anon; agora só service_role. 16 testes verdes. NÃO gravada; faltam a rota na Edge Function e o exportador do Obsidian.
 - **Incidente na Viziom:** IA das óticas do core só responde "Já te respondo"; causa provável = chave da OpenAI vencida. Passo a passo em `SAASOPTICO/docs/missoes/2026-12-14-ia-parada-e-cs-no-ar.md`.
-- Próximo: Vitor cria a chave e roda `trocar_chave_openai.py --trocar` → `liberar_falha_ia.py --liberar` → `ligar.ps1`. Depois: publicar o core com o alarme; Carrossel; acesso por sala e CS da Cindy.
+- **Correção (14/12, manhã):** a causa mais provável é o `gpt-5-mini`, que a OpenAI desligou em 11/12, e não a chave. Script `SAASOPTICO/tools/virada/trocar_modelo_ia.py --trocar` passa as atendentes para `gpt-5.4-mini` (testado com a ficha da Style). A chave nova já está em `OPENAI_PROD_KEY`; ela passou pelo chat, então trocar por outra depois. `gpt-4.1-mini` sai em 14/01/2027.
+- Próximo: Vitor roda `trocar_modelo_ia.py --trocar` e `trocar_chave_openai.py --trocar` → `liberar_falha_ia.py --liberar` → `ligar.ps1`. Depois: publicar o core com o alarme; Carrossel; acesso por sala e CS da Cindy.
 - Comercial, Marketing e Produto da Viziom continuam como fichas: nenhum deles tem programa rodando.
 
 ## Funcionários da Viziom na sede (10/12/2026, Claude Code, Orion)
