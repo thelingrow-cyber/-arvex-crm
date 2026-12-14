@@ -1,5 +1,11 @@
 # Ponto de retomada
 
+## Cofre do Obsidian separado por negócio (14/12/2026, noite, Claude Code, Orion)
+
+- Pedido do Vitor: cada negócio separado. 8 negócios no vault `Documents/SecondBrain`, cada um com Painel, Inteligência, Voz e Comandos. Começar pela nota de Comandos do negócio.
+- Próximo: rotina semanal que atualiza os painéis; depois, testar um botão "Gerar" no Obsidian com roteiro.
+- Vitor decide: metas novas (o placar de 90 dias venceu em 06/12), os 12 conflitos da marca e a oferta da ARVEX.
+
 ## Calls na Sede + plugin ARVEX Call 1.0.0 (14/12/2026, noite, Claude Code, Orion → Dex/Dara/Gage)
 
 - Pedido do Vitor: melhorar o coach de call inteiro e criar o plugin para mandar à SDR. Story `SA-9a`, seção "Calls e plugin".
