@@ -305,7 +305,7 @@ test("pipeline: arrastar pergunta o que a etapa exige; venda fecha com parcelas;
   await page.getByLabel("Condição").selectOption("parcelado");
   await page.getByLabel("Número de parcelas").fill("3");
   await expect(page.getByLabel("Valor da parcela 3")).toHaveValue("333,34");
-  await page.getByRole("button", { name: "Registrar a venda" }).click();
+  await page.getByRole("dialog", { name: "Fechamento" }).getByRole("button", { name: "Registrar a venda" }).click();   // o aviso "Venda achada" atrás tem o mesmo botão
   await expect(page.locator(".toast-s")).toContainText("venda registrada");
   await expect(col("Fechado").locator(".card", { hasText: "Ótica Teste" })).toHaveCount(1);
 });
