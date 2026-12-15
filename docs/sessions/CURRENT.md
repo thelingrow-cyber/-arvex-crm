@@ -1,5 +1,19 @@
 # Ponto de retomada
 
+## Viziom área por área, começando pela IA das óticas (15/12/2026, noite, Orion → Dex)
+- Pedido do Vitor: pôr a Viziom inteira para funcionar, área por área, começando pela mais adiantada, "para não parar mais".
+- **Área 1, IA das óticas (SAASOPTICO `788405f`):** o core saiu dos modelos que a OpenAI desliga. Padrão e leitura de imagem passam para `gpt-5.4-mini` (o `gpt-4.1-mini` sai em 14/01/2027). Ficha com modelo desligado vira o atual. O preço do `gpt-5.4-mini` entrou na tabela de custo. 445 testes passando.
+- O publicador novo é `tools/virada/publicar_core.py`: monta a partir do último commit e guarda a imagem antiga. Com `--alarme-grupo` e `--alarme-conexao` ele também liga o alarme.
+- **Bloqueado para o Claude** (o banco e o servidor da Viziom ficam travados no modo automático). Quem roda é o Vitor, nesta ordem:
+  1. `trocar_chave_openai.py --trocar`
+  2. `liberar_falha_ia.py --liberar`
+  3. `publicar_core.py --publicar`
+- Falta o Vitor dizer qual grupo recebe o alarme e qual conexão envia.
+- Áudio (`whisper-1`) sai em 26/02/2027: trocar em janeiro, depois de confirmar o substituto na OpenAI.
+- Próximas áreas, nesta ordem: CS (`tools/cs/ligar.ps1`, nível 0) → Comercial (fila do Ruben + aula com a Cindy) → Marketing (carrossel) → Produto.
+- Thalita (15/12): a dúvida dela era sobre follow-up antes da call. Explicação mandada em 9 mensagens curtas. Opcional, não feito: marca "sem resposta há X dias" no cartão de Conversando.
+- CS da Cindy (15/12): só 2 alunas entraram sozinhas, e incompletas. As 7 vendas de 05/11 e as compras do checkout da Black não chegam ao CS. Há 26 tarefas antigas atrasadas. A Sabrina não entra desde 27/07. Propostas A/B/C esperando o Vitor.
+
 ## Grupos viram "Novo Mercado Óptico #N" + chamada da live (15/12/2026, Orion)
 - Pedido do Vitor: os 73 grupos antigos "Os Novos Donos" (que estavam "⚠️ ÚLTIMA OPORTUNIDADE · MÁQUINA ÓPTICA") renomeados sem aviso para "Novo Mercado Óptico #1…#72", do maior grupo para o menor (`tools/maquina/renomear_black.py "Novo Mercado Óptico #{n}"`). #71 e #73 não existem: são grupos de 2 pessoas ligados ao #2 e ao #14 (mesmo nome, trocar um troca o outro). OFICIAL e o grupo "O NOVO MERCADO ÓPTICO" ficaram como estavam.
 - Imagem + texto da live de hoje (20h), vindos do grupo ARVEX, com negritos aprovados pelo Vitor, enviados com marcação de todos em 70 grupos (`tools/maquina/grupos_novo_mercado.py`; log em `grupos-black.log`).
