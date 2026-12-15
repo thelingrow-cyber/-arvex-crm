@@ -2,7 +2,8 @@
 
 ## Venda → financeiro → CS e a Sabrina na Sede (15/12/2026, Orion → Dex/Dara)
 - Commit 157e150. IA acha venda na conversa e sugere (não grava sozinha ainda); venda registrada vai para o CS por gatilho; Carteira do CS na sala Mentoria; Sabrina entra só lá. Detalhes na SA-9a.
-- **Falta:** corrigir 2 testes de tela em 390 px; gravar as migrations 20270214 e 20270215 + publicar `respondi-webhook` e a Sede (OK do Vitor); texto para a Sabrina (aprovar); rotina do `tools/maquina/vendas_conversa.py`.
+- **15/12 (`4600b20`):** "Responder com a Cindy de Bolso" na ficha do CS: a Sabrina cola a dúvida da aluna e recebe mensagem curta no método da Cindy (nada sai sozinho). Função `cindy-de-bolso` publicada com o modo CS; recusas conferidas. Os 2 testes de 390 px passaram.
+- **Falta:** gravar as migrations 20270214 e 20270215 + publicar `respondi-webhook` e a Sede (OK do Vitor); ver a 1ª resposta real do modo CS; mandar no privado os textos da Sabrina (sistema novo) e da Thalita (login: e-mail `thalita...oliveira`, ela esqueceu), ambos aguardando aprovação; rotina do `tools/maquina/vendas_conversa.py`.
 
 ## Comercial da Cindy: porta de entrada (14/12/2026, noite, Orion → Dex/Dara)
 - Achado: aplicações do formulário novo da Black não entram no CRM desde 18/11 (função lia códigos do formulário antigo). Corrigido no código e ensaiado; **falta gravar** `20270214000100_comercial_entrada.sql` e publicar `respondi-webhook` (OK do Vitor), conferir o webhook no Respondi e importar as respostas perdidas.
