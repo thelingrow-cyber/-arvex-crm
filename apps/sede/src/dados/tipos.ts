@@ -34,7 +34,7 @@ export interface ItemOk {
 }
 export interface Semana { id: string; inicio: string; status: "aberta" | "fechada"; resumo: Record<string, { total: number; feitas: number }> | null; fechada_em: string | null }
 export interface ItemSemana { semana_id: string; tarefa_id: string; dono: string | null; humano: boolean; status_fim: string | null }
-export interface Membro { id: string; nome: string; papel: "diretor" | "equipe" | "cliente" }
+export interface Membro { id: string; nome: string; papel: "diretor" | "equipe" | "cliente"; /** ids das salas que a pessoa da equipe vê (vazio = todas) */ salas?: string[] | null }
 
 /** Sala Clientes (SA-12): resumo de uma conta de cliente, só para diretores da ARVEX. */
 export interface ResumoCliente {

@@ -95,8 +95,11 @@ const eventos: Evento[] = [
 
 /** ?demo=1&papel=equipe mostra a Sede como a SDR vê. */
 export const comoEquipe = new URLSearchParams(globalThis.location?.search ?? "").get("papel") === "equipe";
-const EU = comoEquipe ? "p-t" : "p-v";
-const membros: Membro[] = [{ id: "p-v", nome: "Vitor", papel: "diretor" }, { id: "p-g", nome: "Gabriel", papel: "diretor" }, ...(comoEquipe ? [{ id: "p-t", nome: "Thalita", papel: "equipe" as const }] : [])];
+/** ?demo=1&papel=cs mostra a Sede como a Sabrina (CS) vê: só a sala Mentoria. */
+export const comoCs = new URLSearchParams(globalThis.location?.search ?? "").get("papel") === "cs";
+const EU = comoEquipe ? "p-t" : comoCs ? "p-s" : "p-v";
+const membros: Membro[] = [{ id: "p-v", nome: "Vitor", papel: "diretor" }, { id: "p-g", nome: "Gabriel", papel: "diretor" }, ...(comoEquipe ? [{ id: "p-t", nome: "Thalita", papel: "equipe" as const, salas: ["s-cindy-comercial"] }] : []),
+  ...(comoCs ? [{ id: "p-s", nome: "Sabrina", papel: "equipe" as const, salas: ["s-cindy-mentoria"] }] : [])];
 let fila: ItemOk[] = [
   { id: "ok1", funcionario_id: "f-maestro", tipo: "so_voce", titulo: "Prévia do MP-02", detalhe: "no WhatsApp: pode = agenda no Instagram", tarefa_codigo: "MP-02", status: "esperando", criado_em: minAtras(18) },
   { id: "ok2", funcionario_id: "f-gerente", tipo: "so_voce", titulo: "Oferta OF-01", detalhe: "falta decidir preço e garantia; segura Comercial e Marketing", tarefa_codigo: "OF-01", status: "esperando", criado_em: minAtras(95) },

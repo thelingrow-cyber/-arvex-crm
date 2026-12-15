@@ -6,7 +6,7 @@ import { acoes } from "./acoes";
 import AoVivo, { comTransicao, type ComercialCtx } from "./AoVivo";
 import Calls from "./Calls";
 import Conversas from "./Conversas";
-import { assinarComercial, ETAPAS, lerComercial, NOME_ETAPA, quemMoveu, telCurto, type DadosComercial, type LeadV } from "./dados";
+import { assinarComercial, ETAPAS, lerComercial, NOME_ETAPA, quemMoveu, telCurto, type DadosComercial, type LeadV, type VendaAchada } from "./dados";
 import { FormLead, MudarEtapa } from "./Dialogos";
 import { Ficha } from "./Ficha";
 import Pipeline from "./Pipeline";
@@ -54,7 +54,7 @@ export default function SalaComercial({ conta, aba, diretor }: { conta: Conta; a
   const { d, digitando, erro, ler } = useComercial(conta);
   const [sel, setSel] = useState<string | null>(null);
   const [eu, setEu] = useState("Você");
-  const [mudar, setMudar] = useState<{ lead: LeadV; para: string; posicao?: number } | null>(null);
+  const [mudar, setMudar] = useState<{ lead: LeadV; para: string; posicao?: number; forma?: VendaAchada["forma"] } | null>(null);
   const [form, setForm] = useState<{ lead: LeadV | null } | null>(null);
   const [aviso, setAviso] = useState("");
   const [rascunho, setRascunho] = useState<{ id: string; texto: string } | null>(null);   // mensagem sugerida pela call, já escrita na conversa
@@ -78,12 +78,25 @@ export default function SalaComercial({ conta, aba, diretor }: { conta: Conta; a
   const c: ComercialCtx = { d, digitando, ler, sel, setSel, eu, diretor, zap, mover, editar: lead => setForm({ lead }), avisar: setAviso, rascunho, rascunhar: (id, texto) => { setRascunho(texto ? { id, texto } : null); setSel(id); }, comIa: l => !l.agente_pausado && d.ia.chaves.has(chaveTel(l.tel)) };
   return (
     <>
+      {aba !== "calls" && d.vendas.length > 0 && <VendasAchadas c={c} registrar={(lead, v) => setMudar({ lead: { ...lead, ticket: v.valor ?? lead.ticket }, para: "fechado", forma: v.forma })} />}
       {aba === "conversas" ? <Conversas c={c} /> : aba === "calls" ? <Calls c={c} conta={conta.slug} /> : aba === "pipeline" ? <Pipeline c={c} /> : aba === "leads" ? <Leads c={c} /> : aba === "relatorio" ? <Relatorio c={c} diretor={diretor} /> : <AoVivo c={c} />}
       {mudar && <MudarEtapa {...mudar} onFechar={() => setMudar(null)} onFeito={m => { setMudar(null); setAviso(m); ler(); }} />}
       {form && <FormLead lead={form.lead} equipe={d.equipe} eu={eu} diretor={diretor} onFechar={() => setForm(null)} onFeito={(m, id) => { setForm(null); setAviso(m); if (id) setSel(id); ler(); }} />}
       <div className={`toast-s ${aviso || erro ? "on" : ""}`} role="status">{aviso || (erro ? `Sem atualizar agora: ${erro}` : "")}</div>
     </>
   );
+}
+
+/* ============ VENDA ACHADA: a IA leu a conversa e acha que a pessoa pagou; a equipe confere ============ */
+function VendasAchadas({ c, registrar }: { c: ComercialCtx; registrar: (l: LeadV, v: VendaAchada) => void }) {
+  const todos = [...c.d.leads, ...c.d.arquivados];
+  const recusar = async (v: VendaAchada) => { try { await acoes.recusarVenda(v.id); c.avisar(`${v.nome}: marcado como não sendo venda.`); } catch (e) { c.avisar("Não salvou: " + (e as Error).message); } c.ler(); };
+  return <>{c.d.vendas.map(v => { const l = todos.find(x => x.id === v.lead_id); if (!l) return null; const valor = v.valor ? `R$ ${v.valor.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}` : null;
+    return <div key={v.id} className="achado" role="region" aria-label={`Venda achada: ${v.nome}`}>
+      <span><b>A IA acha que {v.nome} pagou</b>{[valor, v.forma === "cartao" ? "cartão" : v.forma].filter(Boolean).length ? ` · ${[valor, v.forma === "cartao" ? "cartão" : v.forma].filter(Boolean).join(" · ")}` : ""}</span>
+      <span className="prova">{v.prova}</span>
+      <button className="bt br" onClick={() => registrar(l, v)}>Registrar a venda</button><button className="bt" onClick={() => recusar(v)}>Não foi venda</button>
+    </div>; })}</>;
 }
 
 /* ============ LEADS: a lista com a ficha ============ */

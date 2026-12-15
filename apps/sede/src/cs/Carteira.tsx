@@ -1,0 +1,71 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { emDemo, meuNome } from "../dados/fonte";
+import { anotarCs, assinarCs, checksDoDia, diasDesde, ETAPAS_CS, feitos, lerCs, marcarPasso, moverCs, NOME_CS, novo, PASSOS, registrarContato, zap, type ClienteCs, type DadosCs } from "./dados";
+
+// Carteira do CS (sala Mentoria da Cindy): quem comprou entra sozinho em Onboarding. A Sabrina acompanha e se mete:
+// o dia começa pelo que chegou do comercial e pelos contatos da campanha que vencem hoje.
+const CHURN: Record<string, string> = { amarelo: "sem resposta", vermelho: "sumiu" };
+
+export default function Carteira() {
+  const [d, setD] = useState<DadosCs | null>(null), [erro, setErro] = useState(""), [sel, setSel] = useState<string | null>(null), [aviso, setAviso] = useState(""), [eu, setEu] = useState("CS");
+  const ler = useCallback(() => { lerCs().then(x => { setD(x); setErro(""); }).catch(e => setErro((e as Error).message)); }, []);
+  useEffect(() => { ler(); const parar = assinarCs(ler), id = setInterval(() => { if (document.visibilityState === "visible") ler(); }, 60_000); return () => { parar(); clearInterval(id); }; }, [ler]);
+  useEffect(() => { meuNome().then(n => n && setEu(n)).catch(() => {}); }, []);
+  useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(""), 5000); return () => clearTimeout(t); }, [aviso]);
+  const porId = useMemo(() => new Map((d?.clientes ?? []).map(c => [c.id, c])), [d]);
+  if (erro && !d) return <div className="page"><p className="aviso">Não abriu a carteira do CS: {erro}</p></div>;
+  if (!d) return <div className="page"><p className="t3">Abrindo a carteira…</p></div>;
+  const chegaram = d.clientes.filter(c => novo(c)), hoje = checksDoDia(d.checks).filter(k => porId.has(k.cliente_cs_id)), aberto = sel ? porId.get(sel) : undefined;
+  const faz = async (f: () => Promise<unknown>, ok: string) => { try { await f(); setAviso(ok); } catch (e) { setAviso("Não salvou: " + (e as Error).message); } ler(); };
+  return (
+    <div className={`pipe ${aberto ? "com-ficha" : ""}`}>
+      <div className="pipe-top">
+        <div className="hd"><h1>Carteira do CS</h1><span className="mono">{d.clientes.length} alunos · quem compra entra sozinho em Onboarding</span></div>
+        {(chegaram.length > 0 || hoje.length > 0) && <div className="cs-hoje" role="region" aria-label="Para hoje">
+          {chegaram.map(c => <button key={c.id} className="chipb" onClick={() => setSel(c.id)}>Chegou do comercial: <b>{c.nome}</b></button>)}
+          {hoje.map(k => <button key={k.id} className="chipb" onClick={() => setSel(k.cliente_cs_id)}>{porId.get(k.cliente_cs_id)?.nome} · D+{k.dia_relativo} {k.data_prevista! < new Date().toISOString().slice(0, 10) ? "atrasado" : "hoje"}</button>)}
+        </div>}
+      </div>
+      <div className="vivo-board pipe-b" aria-label="Carteira do CS">
+        {ETAPAS_CS.map(e => { const cs = d.clientes.filter(c => c.cs_stage === e.id); return (
+          <section key={e.id} className="vcol" aria-label={`${e.nome}: ${cs.length}`}>
+            <div className="col-h"><span className="dot" style={{ ["--c" as string]: e.id === "risco_churn" ? "#C8A96E" : e.id === "ativo" ? "#7FA894" : "#7FC8B0" }} />{e.nome}<span className="num">{cs.length}</span></div>
+            <div className="cards">{cs.map(c => { const p = PASSOS[c.cs_stage] ?? [], f = feitos(c), dias = diasDesde(c.data_fechamento), k = d.checks.find(x => x.cliente_cs_id === c.id);
+              return <button key={c.id} className={`card lc pc cs-card ${sel === c.id ? "sel" : ""}`} onClick={() => setSel(sel === c.id ? null : c.id)} aria-label={`${c.nome}, ${e.nome}`}>
+                <b>{c.nome}</b>
+                <span className="t3 miudo">{[dias != null ? `comprou há ${dias} ${dias === 1 ? "dia" : "dias"}` : null, p.length ? `${[...f].filter(x => p.includes(x)).length}/${p.length} passos` : null].filter(Boolean).join(" · ")}</span>
+                {(novo(c) || CHURN[c.churn_flag ?? ""] || k) && <span className="miudo cs-sinal">{novo(c) ? "chegou agora" : CHURN[c.churn_flag ?? ""] ? `${CHURN[c.churn_flag!]} há ${c.churn_dias_sem_resp ?? "?"} dias` : `D+${k!.dia_relativo}: ${k!.entregavel}`}</span>}
+              </button>; })}
+              {!cs.length && <p className="t3 miudo" style={{ padding: "6px 4px" }}>ninguém aqui</p>}</div>
+          </section>); })}
+      </div>
+      {aberto && <aside className="ficha-cs glass" aria-label={`Ficha de ${aberto.nome}`}><FichaCs c={aberto} d={d} eu={eu} faz={faz} fechar={() => setSel(null)} /></aside>}
+      <div className={`toast-s ${aviso ? "on" : ""}`} role="status">{aviso}</div>
+    </div>
+  );
+}
+
+function FichaCs({ c, d, eu, faz, fechar }: { c: ClienteCs; d: DadosCs; eu: string; faz: (f: () => Promise<unknown>, ok: string) => void; fechar: () => void }) {
+  const [obs, setObs] = useState(c.obs ?? ""); useEffect(() => setObs(c.obs ?? ""), [c.id, c.obs]);
+  const p = PASSOS[c.cs_stage] ?? [], f = feitos(c), ks = d.checks.filter(k => k.cliente_cs_id === c.id), w = zap(c.tel);
+  return (<>
+    <div className="dh" style={{ padding: "0 0 12px", border: 0 }}><span className="av lg h" aria-hidden="true">{c.nome.slice(0, 2).toUpperCase()}</span>
+      <span className="tt"><small>{[c.produto, c.data_fechamento && `comprou em ${c.data_fechamento.split("-").reverse().join("/")}`].filter(Boolean).join(" · ") || "aluno"}</small><b>{c.nome}</b></span>
+      <button className="ib" aria-label="Fechar" onClick={fechar}>✕</button></div>
+    <div className="det">
+      <div className="btns">
+        <select className="busca-mod mv" value="" aria-label="Mudar de etapa" onChange={e => { const v = e.target.value; if (v) faz(() => moverCs(c.id, v), `${c.nome} foi para ${NOME_CS[v]}.`); }}>
+          <option value="">{NOME_CS[c.cs_stage] ?? c.cs_stage} · mudar para…</option>{ETAPAS_CS.filter(e => e.id !== c.cs_stage).map(e => <option key={e.id} value={e.id}>{e.nome}</option>)}
+        </select>
+        {w && <a className="bt" href={w} target="_blank" rel="noopener">WhatsApp<span className="vh"> (abre em outra aba)</span></a>}
+      </div>
+      {p.length > 0 && <div><h4>Passos de {NOME_CS[c.cs_stage]}</h4>{p.map(s => <label key={s} className="cp marca-l"><input type="checkbox" checked={f.has(s)} onChange={() => faz(() => marcarPasso(c, s, eu), f.has(s) ? "Desmarcado." : "Feito.")} /><span>{s}</span></label>)}</div>}
+      {ks.length > 0 && <div><h4>Contatos da campanha</h4>{ks.map(k => <div key={k.id} className="nota"><p><b style={{ fontWeight: 500 }}>D+{k.dia_relativo}</b> · {k.entregavel}</p>
+        <small className="mono t3">{k.data_prevista?.split("-").reverse().join("/")}</small>
+        <div className="btns" style={{ marginTop: 6 }}><button className="bt" onClick={() => faz(() => registrarContato(k, true, eu), "Registrado: respondeu.")}>Respondeu</button><button className="bt" onClick={() => faz(() => registrarContato(k, false, eu), "Registrado: sem resposta.")}>Sem resposta</button></div></div>)}</div>}
+      <div><h4>Anotações</h4><form className="nota-f" onSubmit={e => { e.preventDefault(); faz(() => anotarCs(c.id, obs.trim()), "Anotado."); }}><textarea className="busca-mod" rows={3} value={obs} onChange={e => setObs(e.target.value)} aria-label="Anotações do aluno" /><button className="bt" disabled={obs === (c.obs ?? "")}>Salvar</button></form></div>
+      {(c.activities ?? []).length > 0 && <div><h4>Histórico</h4><div className="tline">{[...(c.activities ?? [])].reverse().slice(0, 12).map((a, i) => <div key={i} className="it"><span className="act pediu" aria-hidden="true">•</span><p>{a.sub}</p><span className="mono">{[NOME_CS[a.fase], a.por, a.data && new Date(a.data).toLocaleDateString("pt-BR")].filter(Boolean).join(" · ")}</span></div>)}</div></div>}
+      {emDemo && <p className="t3" style={{ margin: 0, fontSize: 11 }}>demonstração: nada é gravado</p>}
+    </div>
+  </>);
+}

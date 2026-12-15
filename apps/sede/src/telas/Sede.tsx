@@ -7,6 +7,7 @@ import { aberta, MAX_ORBITA, porCodigo, travada } from "../regras/sede";
 import { colunaDe, dono } from "../mesa/Mesa";
 import Semana from "../semana/Semana";
 import SalaClientes from "../clientes/SalaClientes";
+import Carteira from "../cs/Carteira";
 import SalaComercial, { ABAS_COMERCIAL, type AbaComercial } from "../comercial/Sala";
 import { Act, ACT, ACT_NOME, Av, Ic, IdTag, quando, stDe, VERBO } from "../casca/ui";
 
@@ -15,12 +16,13 @@ import { Act, ACT, ACT_NOME, Av, Ic, IdTag, quando, stDe, VERBO } from "../casca
 // (Só você decide · Órbita · Operação) com a linha do tempo, Mesa (fila, quadro, sessões), Estrutura em organograma.
 // Rotas: #/conta/<c> · /sala/<s> · /mesa · /estrutura · /funcionarios · /semana · /clientes[/<c>] · /ficha/<slug>
 export const CONTEUDO_URL = "https://radar-vs.vercel.app/";
-type Vista = { v: "agora"; sala: string; aba?: AbaComercial } | { v: "mesa" } | { v: "semana" } | { v: "estrutura" } | { v: "funcionarios" } | { v: "clientes"; slug: string } | { v: "ficha"; slug: string };
+type Vista = { v: "agora"; sala: string; aba?: AbaComercial; cs?: true } | { v: "mesa" } | { v: "semana" } | { v: "estrutura" } | { v: "funcionarios" } | { v: "clientes"; slug: string } | { v: "ficha"; slug: string };
 export function lerRota(resto: string): Vista {
   const [a, b, c] = resto.split("/");
   if (a === "mesa" || a === "semana" || a === "estrutura" || a === "funcionarios") return { v: a };
   if (a === "clientes") return { v: "clientes", slug: b ?? "" };
   if (a === "ficha" && b) return { v: "ficha", slug: b };
+  if (a === "sala" && b === "mentoria" && c === "carteira") return { v: "agora", sala: "mentoria", cs: true };
   return { v: "agora", sala: a === "sala" && b ? b : "", aba: a === "sala" && b === "comercial" && ABAS_COMERCIAL.some(x => x.id === c) ? (c as AbaComercial) : undefined };
 }
 const SUB: Record<Conta["tipo"], string> = { arvex: "a empresa trabalhando", produto: "empresa", cliente: "conta de cliente", pessoal: "projetos pessoais" };
@@ -30,10 +32,16 @@ const FICA = ["mesa", "semana", "estrutura", "funcionarios"];
 export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { conta: Conta; contas: Conta[]; d: DadosSede; resto: string; onMudou: () => void; onSair?: () => void }) {
   const modelo = useMemo(() => montarModelo(d), [d]);
   // quem é da equipe de um cliente (ex.: a SDR da Cindy) trabalha só na sala Comercial: menu curto e entrada direto nas conversas
-  const soComercial = d.membros.find(m => m.id === d.eu)?.papel === "equipe" && d.salas.some(s => s.slug === "comercial");
+  // e a CS (a Sabrina) trabalha só na carteira da Mentoria. Quem vê o quê vem de membros.salas_permitidas.
+  const meu = d.membros.find(m => m.id === d.eu), equipe = meu?.papel === "equipe";
+  const minhas = equipe && meu?.salas?.length ? d.salas.filter(s => meu.salas!.includes(s.id)) : d.salas;
+  const soComercial = equipe && minhas.some(s => s.slug === "comercial");
+  const soCs = equipe && !soComercial && conta.slug === "cindy" && minhas.some(s => s.slug === "mentoria");
   const pedida = lerRota(resto);
-  const rota: Vista = soComercial && !(pedida.v === "agora" && pedida.aba) ? { v: "agora", sala: "comercial", aba: "conversas" } : pedida;
-  const aba = rota.v === "agora" ? rota.aba : undefined, vivo = !!aba;
+  const rota: Vista = soComercial && !(pedida.v === "agora" && pedida.aba) ? { v: "agora", sala: "comercial", aba: "conversas" }
+    : soCs ? { v: "agora", sala: "mentoria", cs: true } : pedida;
+  const cs = rota.v === "agora" && !!rota.cs;
+  const aba = rota.v === "agora" ? rota.aba : undefined, vivo = !!aba || cs;
   const base = `#/conta/${conta.slug}`;
   const [sel, setSel] = useState<string | null>(null);
   const [pmenu, setPmenu] = useState(false);
@@ -45,7 +53,7 @@ export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { con
   useEffect(() => { setSel(null); setPmenu(false); }, [resto, conta.id]);
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { if (soComercial) return; e.preventDefault(); setPal(true); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { if (soComercial || soCs) return; e.preventDefault(); setPal(true); }
       else if (e.key === "Escape") { if (pal) setPal(false); else if (pmenu) setPmenu(false); else if (sel) setSel(null); else if (rota.v === "agora" && rota.sala && !vivo) location.hash = base; }
     };
     addEventListener("keydown", tecla); return () => removeEventListener("keydown", tecla);
@@ -67,6 +75,7 @@ export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { con
   else if (rota.v === "semana") view = <div className="page"><div className="hd"><h1>Semana</h1><span className="mono">teto: 5 itens só humanos por pessoa</span></div><Semana conta={conta} d={d} modelo={modelo} onMudou={onMudou} /></div>;
   else if (rota.v === "clientes") view = <div className="page"><div className="hd"><h1>Clientes</h1><span className="mono">só diretores da ARVEX · resultado, nunca a construção</span></div><SalaClientes base={base} slug={rota.slug} /></div>;
   else if (rota.v === "ficha") { const f = d.funcionarios.find(x => x.slug === rota.slug); view = <div className="page" style={{ maxWidth: 720 }}><div><a className="bt" href={base}>← {conta.nome}</a></div><div className="glass" style={{ padding: 16 }}>{f ? <Detalhe ctx={ctx} alvo={"f:" + f.id} aba0="ficha" /> : <p className="t3">{d.semCadastro ? "O cadastro de funcionários ainda não está no banco desta empresa." : `Não há funcionário "${rota.slug}" nesta empresa.`}</p>}</div></div>; }
+  else if (cs) view = <Carteira />;
   else if (aba) view = <SalaComercial conta={conta} aba={aba} diretor={d.membros.some(m => m.id === d.eu && m.papel === "diretor") || !d.eu} />;
   else view = <Agora ctx={ctx} nivel={nivel} />;
 
@@ -92,7 +101,7 @@ export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { con
           {pmenu && menuEmpresas}
         </div>
         <nav className="nav" aria-label="Seções">
-          {soComercial ? <><div className="h">Comercial</div>{ABAS_COMERCIAL.map(x => (
+          {soCs ? <><div className="h">Mentoria</div><a href={`${base}/sala/mentoria/carteira`} aria-current="page"><span className="dot" /><span>Carteira do CS</span></a></> : soComercial ? <><div className="h">Comercial</div>{ABAS_COMERCIAL.map(x => (
             <a key={x.id} href={`${base}/sala/comercial/${x.id}`} aria-current={aba === x.id ? "page" : undefined}>{x.id === "ao-vivo" ? <span className="pulse" /> : <span className="dot" />}<span>{x.nome}</span></a>))}</> : <>
           {lnk("", "salas", "Agora", "agora")}
           {lnk("/mesa", "mesa", "Mesa", "mesa", fila.length || null, true)}
@@ -113,10 +122,12 @@ export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { con
               <a key={s.id + x.id} className="sub" href={`${base}/sala/comercial/${x.id}`} aria-current={aba === x.id ? "page" : undefined}>
                 {x.id === "ao-vivo" ? <span className="pulse" /> : <span className="dot" />}<span>{x.nome}</span>
               </a>)) : null,
+            salaSlug(s.id) === "mentoria" && conta.slug === "cindy" && rota.v === "agora" && rota.sala === "mentoria" ?
+              <a key={s.id + "cs"} className="sub" href={`${base}/sala/mentoria/carteira`} aria-current={cs ? "page" : undefined}><span className="dot" /><span>Carteira do CS</span></a> : null,
           ])}</>}
         </nav>
         <div className="side-foot">
-          {soComercial ? <span className="t3" style={{ fontSize: 12, padding: "0 10px" }}>{d.membros.find(m => m.id === d.eu)?.nome}</span> : pessoas.map(p => (
+          {soComercial || soCs ? <span className="t3" style={{ fontSize: 12, padding: "0 10px" }}>{d.membros.find(m => m.id === d.eu)?.nome}</span> : pessoas.map(p => (
             <button key={p.id} onClick={() => { if (p.id === d.eu) location.hash = `${base}/mesa`; }}>
               <Av nome={p.nome} humano st={p.id === d.eu ? (fila.length ? "voce" : "trab") : "sem"} />
               <span><b style={{ fontWeight: 500 }}>{p.nome}</b><small>{p.id === d.eu ? (fila.length ? `${fila.length} ${fila.length === 1 ? "decisão" : "decisões"} com você` : "nada esperando você") : "diretor"}</small></span>
@@ -127,14 +138,16 @@ export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { con
       <div className="main">
         <header className={`top ${rota.v === "agora" && rota.sala === "comercial" ? "com-abas" : ""}`}>
           <button className="mlogo" onClick={() => setPmenu(!pmenu)} aria-expanded={pmenu} aria-label={`Empresa: ${conta.nome}. Trocar de empresa`} disabled={contas.length < 2}>ARVEX <small>{conta.nome}{contas.length > 1 ? " ⌄" : ""}</small></button>
-          {pmenu && <div className="pmenu-m">{menuEmpresas}<a className="bt" hidden={soComercial} style={{ marginTop: 6 }} href={CONTEUDO_URL} target="_blank" rel="noopener">Conteúdo ↗<span className="vh"> (abre em outra aba)</span></a></div>}
-          <span className="crumb">{conta.nome} / {rota.v === "agora" && nivel ? <>{vivo ? <>{modelo.salas.find(s => s.id === nivel)?.nome} / <b>{ABAS_COMERCIAL.find(x => x.id === aba)?.nome}</b></> : <>Agora / <b>{modelo.salas.find(s => s.id === nivel)?.nome}</b></>}</> : <b>{NOME_VISTA[rota.v]}</b>}</span>
-          {!soComercial && <span className="nums" aria-label="Números da semana"><span><b>{abertas}</b> abertas</span><span><b>{andamento}</b> em andamento</span><span><b>{travadas}</b> travadas</span><span className="me"><b>{modelo.decisoes}</b> com você</span></span>}
+          {pmenu && <div className="pmenu-m">{menuEmpresas}<a className="bt" hidden={soComercial || soCs} style={{ marginTop: 6 }} href={CONTEUDO_URL} target="_blank" rel="noopener">Conteúdo ↗<span className="vh"> (abre em outra aba)</span></a></div>}
+          <span className="crumb">{conta.nome} / {rota.v === "agora" && nivel ? <>{vivo ? <>{modelo.salas.find(s => s.id === nivel)?.nome} / <b>{cs ? "Carteira do CS" : ABAS_COMERCIAL.find(x => x.id === aba)?.nome}</b></> : <>Agora / <b>{modelo.salas.find(s => s.id === nivel)?.nome}</b></>}</> : <b>{NOME_VISTA[rota.v]}</b>}</span>
+          {!(soComercial || soCs) && <span className="nums" aria-label="Números da semana"><span><b>{abertas}</b> abertas</span><span><b>{andamento}</b> em andamento</span><span><b>{travadas}</b> travadas</span><span className="me"><b>{modelo.decisoes}</b> com você</span></span>}
           <span className="sp" />
           {rota.v === "agora" && rota.sala === "comercial" && <span className="seg" role="group" aria-label="Partes da sala Comercial">
             {[...(soComercial ? [] : [{ id: "", nome: "Órbita" }]), ...ABAS_COMERCIAL].map(x => <a key={x.id} className="bt" style={{ background: (aba ?? "") === x.id ? undefined : "transparent" }} href={`${base}/sala/comercial${x.id ? "/" + x.id : ""}`} aria-current={(aba ?? "") === x.id ? "page" : undefined}>{x.nome}</a>)}</span>}
-          {soComercial && onSair && <button className="bt sair-m" onClick={onSair}>Sair</button>}
-          {!soComercial && <button className="busca" onClick={() => setPal(true)} aria-label="Buscar (Ctrl+K)"><Ic n="busca" /><span>Buscar ou ir para…</span><span className="kbd">Ctrl K</span></button>}
+          {rota.v === "agora" && rota.sala === "mentoria" && conta.slug === "cindy" && !soCs && <span className="seg" role="group" aria-label="Partes da sala Mentoria">
+            {[{ id: "", nome: "Órbita" }, { id: "/carteira", nome: "Carteira do CS" }].map(x => <a key={x.id} className="bt" style={{ background: (cs ? "/carteira" : "") === x.id ? undefined : "transparent" }} href={`${base}/sala/mentoria${x.id}`} aria-current={(cs ? "/carteira" : "") === x.id ? "page" : undefined}>{x.nome}</a>)}</span>}
+          {(soComercial || soCs) && onSair && <button className="bt sair-m" onClick={onSair}>Sair</button>}
+          {!(soComercial || soCs) && <button className="busca" onClick={() => setPal(true)} aria-label="Buscar (Ctrl+K)"><Ic n="busca" /><span>Buscar ou ir para…</span><span className="kbd">Ctrl K</span></button>}
           <span className="live"><span className="pulse" /><span className="lt">ao vivo</span></span>
         </header>
         <main className={`view ${vivo ? "vivo-view" : rota.v === "agora" || rota.v === "estrutura" ? "agora" : ""}`} tabIndex={-1}>
@@ -142,7 +155,7 @@ export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { con
           {view}
         </main>
       </div>
-      {!soComercial && <nav className="bottom" aria-label="Navegação">
+      {!(soComercial || soCs) && <nav className="bottom" aria-label="Navegação">
         {([["", "salas", "Agora", "agora"], ["/mesa", "mesa", "Mesa", "mesa"], ["/estrutura", "estrutura", "Estrutura", "estrutura"], ["/funcionarios", "func", "Equipe", "funcionarios"], ["/semana", "semana", "Semana", "semana"]] as const).map(([h, ic, l, v]) => (
           <a key={v} href={`${base}${h}`} aria-current={rota.v === v ? "page" : undefined}><Ic n={ic} /><span>{l}</span>{v === "mesa" && fila.length > 0 && <span className="bd">{fila.length}</span>}</a>))}
       </nav>}

@@ -33,7 +33,9 @@ export interface Mov { id: string; lead_id: string; de: string | null; para: str
 export interface Msg { id: string; tel: string; autor: "lead" | "agente" | "humano"; por: string | null; texto: string; em: string | null; n?: number; midia?: string | null; waId?: string | null }
 /** porTel: mensagens por telefone (chaveTel), em ordem · avulsos: conversas sem lead · ia: o que o Agente SDR está fazendo de verdade */
 /** leads = os que estão no quadro · arquivados = fora dele, só em Leads → Arquivados, na busca das conversas e no Relatório */
-export interface DadosComercial { leads: LeadV[]; arquivados: LeadV[]; movs: Mov[]; msgs: Msg[]; porTel: Map<string, Msg[]>; avulsos: LeadV[]; ia: EstadoIa; estados: Map<string, string>; equipe: string[] }
+/** Venda que a IA achou na conversa e a equipe confere (vendas_sugeridas). */
+export interface VendaAchada { id: string; lead_id: string; nome: string; valor: number | null; forma: "pix" | "boleto" | "cartao" | null; prova: string; confianca: number; criado_em: string }
+export interface DadosComercial { leads: LeadV[]; arquivados: LeadV[]; movs: Mov[]; msgs: Msg[]; porTel: Map<string, Msg[]>; avulsos: LeadV[]; ia: EstadoIa; estados: Map<string, string>; equipe: string[]; vendas: VendaAchada[] }
 
 const COL_LEAD = "id, nome, tel, expert, status, posicao, created_at, agente_pausado, atendente, ticket, proximo_passo, reabordar_em, data_call, origem, resp, closer, motivo_perda, socio, obs, arquivado_em";
 
@@ -85,13 +87,14 @@ sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_OUT") { guardadas = []; ult
 
 export async function lerComercial(contaSlug: string): Promise<DadosComercial> {
   const desde = new Date(Date.now() - 90 * 86_400_000).toISOString();   // o Relatório vai até 90 dias
-  const [ls, hs, todas, ag, est, perfis] = await Promise.all([
+  const [ls, hs, todas, ag, est, perfis, vendas] = await Promise.all([
     tudo<LeadV>((a, b) => sb.from("leads").select(COL_LEAD).order("created_at", { ascending: false }).order("id").range(a, b)),
     tudo<Mov>((a, b) => sb.from("status_history").select("id, lead_id, de, para, at, por").gte("at", desde).order("at", { ascending: false }).order("id").range(a, b)),
     lerMsgs(),
     sb.rpc("comercial_ia").then(r => lerEstadoIa(r.error ? null : r.data)),   // falhou: mostra desligada, nunca "a IA cuida"
     unica<{ session_id: string; resolvida_em: string | null }>(sb.from("conversa_estado").select("session_id, resolvida_em").not("resolvida_em", "is", null).order("resolvida_em", { ascending: false }).limit(PAG)),
     unica<{ name: string | null; display_name: string | null; role: string | null }>(sb.from("profiles").select("name, display_name, role").limit(200)),
+    contaSlug === "cindy" ? sb.rpc("vendas_sugeridas").then(r => (Array.isArray(r.data) ? r.data : []) as VendaAchada[], () => []) : Promise.resolve([] as VendaAchada[]),   // ainda sem a função: nada
   ]);
   for (const p of perfis) if (p.name && p.display_name) { apelidos.set(p.name, p.display_name); apelidos.set(p.name.split("@")[0], p.display_name); }
   const daConta = ls.filter(x => daEmpresa(x, contaSlug));
@@ -103,7 +106,7 @@ export async function lerComercial(contaSlug: string): Promise<DadosComercial> {
   const avulsos = [...porTel].filter(([k]) => !daqui.has(k)).map(([k, ms]) => avulso(k, ms));
   const { leads, arquivados } = separar(daConta, porTel);
   return { leads, arquivados, movs, msgs, porTel, avulsos, ia: ag, estados: new Map(est.reverse().map(e => [chaveTel(e.session_id), e.resolvida_em!])),
-    equipe: [...new Set(perfis.filter(p => p.display_name && (p.role === "admin" || p.role === "sdr")).map(p => p.display_name!))].sort() };
+    equipe: [...new Set(perfis.filter(p => p.display_name && (p.role === "admin" || p.role === "sdr")).map(p => p.display_name!))].sort(), vendas };
 }
 /** Separa o que está no quadro do que foi arquivado. */
 export function separar(ls: LeadV[], porTel: Map<string, Msg[]>): Pick<DadosComercial, "leads" | "arquivados"> {
@@ -185,6 +188,9 @@ export async function registrarVenda(lead: LeadV, v: Venda) {
   const p = await sb.from("parcelas").insert(v.parcelas.map((x, i) => ({ venda_id: (data as { id: string }).id, numero: i + 1, total_parcelas: v.parcelas.length, valor: x.valor, vencimento: x.vencimento, metodo: v.metodo, status: "pendente" })));
   if (p.error) throw new Error("a venda entrou, mas as parcelas não (" + p.error.message + "); avise o financeiro");
 }
+
+/** Não foi venda: sai da fila (fica registrado quem disse). */
+export async function recusarVenda(id: string) { const { error } = await sb.rpc("recusar_venda_sugerida", { p_id: id }); if (error) throw new Error(error.message); }
 
 /* ---------- conversa ---------- */
 export async function resolver(tel: string, quem: string | null) {

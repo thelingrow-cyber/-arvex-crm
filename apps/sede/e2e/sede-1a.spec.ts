@@ -396,3 +396,43 @@ test("calls (demo): call sem lead é ligada a um; a ficha do lead mostra a call;
   await page.getByRole("link", { name: /nota 4,6/ }).click();
   await expect(painel.locator(".dh")).toContainText("Carla Mendes");
 });
+
+test("venda achada pela IA: aparece no Comercial, registrar abre o fechamento com valor e forma; não foi venda some", async ({ page }) => {
+  await page.goto("/sede/?demo=1&papel=equipe#/conta/cindy/sala/comercial/pipeline");
+  const achado = page.getByRole("region", { name: "Venda achada: Teresa Rocha" });
+  await expect(achado).toContainText("A IA acha que Teresa Rocha pagou · R$ 2.597 · pix");
+  await achado.getByRole("button", { name: "Registrar a venda" }).click();
+  const dlg = page.getByRole("dialog", { name: "Fechamento" });
+  await expect(dlg.getByLabel("Valor da venda (R$)")).toHaveValue("2597");
+  await expect(dlg.getByLabel("Forma")).toHaveValue("pix");
+  await dlg.getByRole("button", { name: "Cancelar" }).click();
+  await achado.getByRole("button", { name: "Não foi venda" }).click();
+  await expect(page.getByRole("region", { name: /Venda achada/ })).toHaveCount(0);
+});
+
+test("CS: a Sabrina entra direto na carteira, vê quem chegou do comercial, marca passo, registra contato e move de etapa", async ({ page }) => {
+  await page.goto("/sede/?demo=1&papel=cs");
+  await expect(page.getByRole("heading", { name: "Carteira do CS" })).toBeVisible();
+  await expect(page).toHaveURL(/\/conta\/cindy/);
+  await expect(page.getByRole("link", { name: /Comercial|Pipeline|Conversas/ })).toHaveCount(0);   // só a sala dela
+  const hoje = page.getByRole("region", { name: "Para hoje" });
+  await expect(hoje).toContainText("Chegou do comercial: Marina Alves");
+  await expect(hoje).toContainText("Luciana Prado · D+4 hoje");
+  await hoje.getByRole("button", { name: /Marina Alves/ }).click();
+  const ficha = page.getByRole("complementary", { name: "Ficha de Marina Alves" });
+  await ficha.getByLabel("Boas-vindas enviada (WhatsApp)").check();
+  await expect(page.getByRole("status")).toHaveText("Feito.");
+  await expect(hoje).not.toContainText("Marina Alves");   // mexeu, saiu de "chegou"
+  await ficha.getByLabel("Mudar de etapa").selectOption("triagem");
+  await expect(page.getByRole("region", { name: /Triagem: 2/ })).toBeVisible();
+  await hoje.getByRole("button", { name: /Luciana Prado/ }).first().click();
+  await page.getByRole("complementary", { name: "Ficha de Luciana Prado" }).getByRole("button", { name: "Respondeu" }).first().click();
+  await expect(page.getByRole("status")).toHaveText("Registrado: respondeu.");
+});
+
+test("diretor vê a carteira do CS dentro da sala Mentoria da Cindy", async ({ page }) => {
+  await page.goto("/sede/?demo=1#/conta/cindy/sala/mentoria");
+  await page.getByRole("link", { name: "Carteira do CS" }).first().click();
+  await expect(page.getByRole("heading", { name: "Carteira do CS" })).toBeVisible();
+  await expect(page.getByRole("region", { name: /Onboarding: 2/ })).toBeVisible();
+});

@@ -29,6 +29,7 @@ await db.exec(ler(join(aqui, "base-auth-local.sql")));
 await db.exec(ler(join(aqui, "base-crm.sql")));
 await db.exec(ler(join(aqui, "base-crm-pipeline.sql")));
 await db.exec(ler(join(aqui, "base-crm-calls.sql")));
+await db.exec(ler(join(aqui, "base-crm-cs.sql")));
 const antes = await retrato(db);
 await db.exec(ler(join(aqui, "pgtap-minimo.sql")));
 const comTap = await retrato(db);

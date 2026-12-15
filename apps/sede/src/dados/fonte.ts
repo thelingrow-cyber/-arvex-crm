@@ -21,7 +21,7 @@ async function lerSeExistir<T>(consulta: Resp<T>): Promise<T[] | null> {
 }
 
 export async function minhasContas(): Promise<Conta[]> {
-  if (emDemo) return demo.comoEquipe ? demo.contas.filter(c => c.slug === "cindy") : demo.contas;
+  if (emDemo) return demo.comoEquipe || demo.comoCs ? demo.contas.filter(c => c.slug === "cindy") : demo.contas;
   return ler<Conta>(sb.from("contas").select("id, slug, nome, tipo, status").eq("status", "ativa").order("tipo").order("nome"));
 }
 
@@ -42,13 +42,13 @@ export async function dadosDaSede(contaId: string): Promise<DadosSede> {
     lerSeExistir<Evento>(sb.from("eventos_trabalho").select("id, funcionario_id, tipo, tarefa_codigo, resumo, criado_em").eq("conta_id", contaId).gte("criado_em", desde).order("criado_em", { ascending: false }).limit(500)),
     lerSeExistir<ItemOk>(sb.from("fila_ok").select("id, funcionario_id, tipo, titulo, detalhe, tarefa_codigo, status, criado_em").eq("conta_id", contaId).in("status", ["esperando", "adiado"]).order("criado_em").limit(200)),
     lerSeExistir<Semana>(sb.from("semanas").select("id, inicio, status, resumo, fechada_em").eq("conta_id", contaId).order("inicio", { ascending: false }).limit(8)),
-    ler<{ user_id: string; papel: Membro["papel"] }>(sb.from("membros").select("user_id, papel").eq("conta_id", contaId).is("arquivado_em", null).limit(200)),
+    ler<{ user_id: string; papel: Membro["papel"]; salas_permitidas: string[] | null }>(sb.from("membros").select("user_id, papel, salas_permitidas").eq("conta_id", contaId).is("arquivado_em", null).limit(200)),
   ]);
   const aberta = semanas?.find(s => s.status === "aberta") ?? semanas?.[0];
   const semanaItens = aberta ? await ler<ItemSemana>(sb.from("semana_itens").select("semana_id, tarefa_id, dono, humano, status_fim").eq("semana_id", aberta.id).limit(500)) : [];
   const fora = funcionarios ? await visitantes(contaId, salas, desde) : { funcionarios: [], rotinas: [], eventos: [] };
   const nomesM = await nomesDe(membrosR.map(m => m.user_id));
-  const membros: Membro[] = membrosR.map(m => ({ id: m.user_id, papel: m.papel, nome: nomesM.get(m.user_id) ?? "sem nome" }));
+  const membros: Membro[] = membrosR.map(m => ({ id: m.user_id, papel: m.papel, nome: nomesM.get(m.user_id) ?? "sem nome", salas: m.salas_permitidas }));
   return { frentes, tarefas, salas, funcionarios: [...(funcionarios ?? []), ...fora.funcionarios], rotinas: [...(rotinas ?? []), ...fora.rotinas],
     ligacoes: ligacoes ?? [], eventos: [...(eventos ?? []), ...fora.eventos], pessoas: await nomes(salas), semCadastro: funcionarios === null,
     fila, semanas: semanas ?? [], semanaItens, membros, eu };
@@ -130,7 +130,7 @@ async function nomes(salas: Sala[]): Promise<Pessoa[]> {
 
 /** Primeiro nome de quem está logado, para a saudação. */
 export async function meuNome(): Promise<string> {
-  if (emDemo) return demo.comoEquipe ? "Thalita" : "Vitor";
+  if (emDemo) return demo.comoEquipe ? "Thalita" : demo.comoCs ? "Sabrina" : "Vitor";
   const { data } = await sb.auth.getUser();
   const id = data.user?.id; if (!id) return "";
   const { data: p } = await sb.from("profiles").select("display_name").eq("id", id).maybeSingle();

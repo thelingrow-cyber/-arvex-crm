@@ -104,11 +104,15 @@ export class SalaDemo {
     this.coach.set(cid, [...this.conversaCoach(cid), { role: "user", content: p, at }, { role: "assistant", content: r, at }]); return r;
   }
   fichaCoach() { return { ...this.ficha }; }
+  /** venda que a IA achou na conversa (só na demonstração) */
+  achadas = [{ id: "va1", lead_id: "l-teresa", nome: "Teresa Rocha", valor: 2597 as number | null, forma: "pix" as const, prova: "lead hoje 10:12: [foto] pronto, pix feito · equipe 10:14: Seja bem-vinda, Teresa!", confianca: 0.95, criado_em: new Date().toISOString() }];
+  recusarVenda(id: string) { this.achadas = this.achadas.filter(v => v.id !== id); }
   corrigirFicha(texto: string) { this.ficha.texto = texto; }
   dados(): DadosComercial {
     const porTel = indexar(this.d.msgs), deLead = new Set(this.d.leads.map(l => chaveTel(l.tel)));
     return { ...separar(this.d.leads.map(l => ({ ...l })), porTel), movs: [...this.d.movs], msgs: [...this.d.msgs], porTel, avulsos: [...porTel].filter(([k]) => !deLead.has(k)).map(([k, ms]) => avulso(k, ms)),
-      ia: this.ia(porTel), estados: new Map(this.estados), equipe: ["Gabriel", "Thalita", "Vitor"] };
+      ia: this.ia(porTel), estados: new Map(this.estados), equipe: ["Gabriel", "Thalita", "Vitor"],
+      vendas: this.achadas.filter(v => !this.d.leads.some(l => l.id === v.lead_id && l.status === "fechado")).map(v => ({ ...v })) };
   }
   /** na demonstração a IA cuida de todo mundo que a equipe não assumiu (?ia=desligada apaga, ?ia=teste simula o modo teste) */
   private ia(porTel: Map<string, Msg[]>) {

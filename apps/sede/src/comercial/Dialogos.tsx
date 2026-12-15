@@ -29,13 +29,13 @@ const PERGUNTA: Record<string, [string, string]> = {
   fup1: ["Follow-up 1", "Salvar"], fup2: ["Follow-up 2", "Salvar"], fup3: ["Follow-up 3", "Salvar"], volta_depois: ["Quando abordar de novo?", "Agendar retomada"], fechado: ["Fechamento", "Registrar a venda"],
 };
 
-export function MudarEtapa({ lead, para, posicao, onFechar, onFeito }: { lead: LeadV; para: string; posicao?: number; onFechar: () => void; onFeito: (msg: string) => void }) {
+export function MudarEtapa({ lead, para, posicao, forma, onFechar, onFeito }: { lead: LeadV; para: string; posicao?: number; forma?: Venda["metodo"] | null; onFechar: () => void; onFeito: (msg: string) => void }) {
   const amanha = new Date(Date.now() + 86_400_000);
   const [r, setR] = useState<RespostaEtapa>({
     dataCall: lead.data_call?.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/)?.[0] ?? `${diaLocal(amanha)}T10:00`,
     passo: PEDE_PASSO.includes(para) ? lead.proximo_passo ?? "" : "", ticket: lead.ticket ? String(lead.ticket).replace(".", ",") : "", retomar: diaLocal(new Date(Date.now() + 30 * 86_400_000)),
   });
-  const [v, setV] = useState<Omit<Venda, "valor" | "parcelas">>({ cliente: lead.nome, condicao: "avista", metodo: "pix", responsavel: lead.closer ?? lead.resp ?? "", obs: "" });
+  const [v, setV] = useState<Omit<Venda, "valor" | "parcelas">>({ cliente: lead.nome, condicao: "avista", metodo: forma ?? "pix", responsavel: lead.closer ?? lead.resp ?? "", obs: "" });
   const [np, setNp] = useState(2);
   const [ps, setPs] = useState<{ valor: string; vencimento: string }[]>([]);
   const [soValor, setSoValor] = useState(false);

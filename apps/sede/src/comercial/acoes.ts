@@ -20,6 +20,7 @@ const demo: typeof acoesReais = {
   lerNotas: async id => salaDemo().lerNotas(id),
   anotar: async (id, t, por) => salaDemo().anotar(id, t, por),
   registrarVenda: async () => {},
+  recusarVenda: async (id: string) => { salaDemo().recusarVenda(id); },
   resolver: async (tel, quem) => salaDemo().resolver(tel, quem),
   responder: async (tel, t) => salaDemo().falarTel(tel, "humano", t, "Você"),
   conexao: async () => ({ conectado: conectadoDemo, numero: conectadoDemo ? "5511980000000" : null, perfil: "Thalita" }),
@@ -40,7 +41,7 @@ const demo: typeof acoesReais = {
 };
 const acoesReais = {
   moverLead: real.moverLead, reordenar: real.reordenar, editarLead: real.editarLead, assumirLead: real.assumirLead, devolverLead: real.devolverLead, arquivarLead: real.arquivarLead,
-  criarLead: real.criarLead, garantirLead: real.garantirLead, lerNotas: real.lerNotas, anotar: real.anotar, registrarVenda: real.registrarVenda,
+  criarLead: real.criarLead, garantirLead: real.garantirLead, lerNotas: real.lerNotas, anotar: real.anotar, registrarVenda: real.registrarVenda, recusarVenda: real.recusarVenda,
   resolver: real.resolver, responder: real.responder, conexao: real.conexao, qr: real.qr, desconectar: real.desconectar as () => Promise<unknown>, sincronizar: real.sincronizar, midia: real.midia,
   lerCalls: calls.lerCalls, lerTranscricao: calls.lerTranscricao, resultadoCall: calls.resultadoCall, ligarCall: calls.ligarCall, analisarCall: calls.analisarCall,
   souEu: calls.souEu, lerConversaCoach: calls.lerConversaCoach, perguntarCoach: calls.perguntarCoach, lerFichaCoach: calls.lerFichaCoach, corrigirFichaCoach: calls.corrigirFichaCoach,
