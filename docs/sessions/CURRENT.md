@@ -1,5 +1,9 @@
 # Ponto de retomada
 
+## Venda → financeiro → CS e a Sabrina na Sede (15/12/2026, Orion → Dex/Dara)
+- Commit 157e150. IA acha venda na conversa e sugere (não grava sozinha ainda); venda registrada vai para o CS por gatilho; Carteira do CS na sala Mentoria; Sabrina entra só lá. Detalhes na SA-9a.
+- **Falta:** corrigir 2 testes de tela em 390 px; gravar as migrations 20270214 e 20270215 + publicar `respondi-webhook` e a Sede (OK do Vitor); texto para a Sabrina (aprovar); rotina do `tools/maquina/vendas_conversa.py`.
+
 ## Comercial da Cindy: porta de entrada (14/12/2026, noite, Orion → Dex/Dara)
 - Achado: aplicações do formulário novo da Black não entram no CRM desde 18/11 (função lia códigos do formulário antigo). Corrigido no código e ensaiado; **falta gravar** `20270214000100_comercial_entrada.sql` e publicar `respondi-webhook` (OK do Vitor), conferir o webhook no Respondi e importar as respostas perdidas.
 - A Thalita já usa a Sede (2 vendas de R$ 2.597 em 14/12; WhatsApp do comercial conectado em 14/12 à tarde).

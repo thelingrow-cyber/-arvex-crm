@@ -54,6 +54,15 @@ Mandar arquivo e áudio pela Sede (a ponte só envia texto), Reuniões/Coach, Co
 - `supabase/migrations/20270209000100_atendente_so_novos.sql` + rollback + `supabase/tests/fatia3/atendente_so_novos.sql` (23 testes)
 - `apps/sede/src/comercial/*`: estado real da IA (`comercial_ia`), "precisa de você", "confirmar call", "Passar para a IA"
 
+### Venda achada → financeiro → CS, e a Sabrina na Sede (15/12/2026)
+Pedido do Vitor: ver na conversa se foi venda e quanto, jogar no financeiro e no CS; a Sabrina acompanha como a Thalita.
+- [x] Migration `20270215000100_venda_cs.sql` (+rollback, 20 testes): `venda_sugestoes`, `vendas_para_ler`/`venda_sugerir` (crachá do Caixa ou do Follow-up; venda vale pelo telefone, não pelo card), `vendas_sugeridas`/`recusar_venda_sugerida` (equipe da Cindy), gatilho `vendas_para_cs` (toda venda da Cindy vai para o CS em Onboarding), Máquina Óptica desde 25/11 entra no CS, Sabrina membro da Cindy só na sala Mentoria.
+- [x] `tools/maquina/vendas_conversa.py` (prévia/--aplicar/--teste). Prévia nas conversas reais (transação desfeita): 2 vendas de 07/12 não registradas (Marcela, Laisa).
+- [x] Sede: aviso "A IA acha que fulana pagou" no Comercial (registrar abre o fechamento com valor e forma); Carteira do CS na sala Mentoria (`src/cs/`); equipe vê só as salas de `membros.salas_permitidas`.
+- [ ] 2 testes de tela no celular (390 px) falhando: fluxo da Sabrina e carteira aberta pelo diretor.
+- [ ] Gravar `20270214000100` e `20270215000100`, publicar `respondi-webhook` e a Sede (OK do Vitor).
+- [ ] Texto para a Sabrina (aprovação do Vitor) e rotina do robô de vendas (primeiro só sugerindo).
+
 ### Porta de entrada e dono do card (14/12/2026, noite)
 Pedido do Vitor: "do comercial ali da Cindy, tudo encaixado?". Achados na produção: o formulário de aplicação novo da Black não tinha nenhuma das perguntas que a função lia (Respondi caiu de 30–65 leads/mês para zero desde 18/11); a abertura automática da função ignorava a trava de teste da IA; card que volta por mensagem só voltava na tela (o plugin o escondia); venda e etapa mexidas pela SDR ficavam sem dono.
 - [x] `_shared/formulario.ts` (+6 testes): lê qualquer formulário pelo tipo e título; nada se perde (vai para a observação). `respondi-webhook` reescrita, sem mensagem automática e sem dado pessoal no registro.
