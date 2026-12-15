@@ -1,5 +1,9 @@
 # Ponto de retomada
 
+## Grupos viram "Novo Mercado Óptico #N" + chamada da live (15/12/2026, Orion)
+- Pedido do Vitor: os 73 grupos antigos "Os Novos Donos" (que estavam "⚠️ ÚLTIMA OPORTUNIDADE · MÁQUINA ÓPTICA") renomeados sem aviso para "Novo Mercado Óptico #1…#72", do maior grupo para o menor (`tools/maquina/renomear_black.py "Novo Mercado Óptico #{n}"`). #71 e #73 não existem: são grupos de 2 pessoas ligados ao #2 e ao #14 (mesmo nome, trocar um troca o outro). OFICIAL e o grupo "O NOVO MERCADO ÓPTICO" ficaram como estavam.
+- Imagem + texto da live de hoje (20h), vindos do grupo ARVEX, com negritos aprovados pelo Vitor, enviados com marcação de todos em 70 grupos (`tools/maquina/grupos_novo_mercado.py`; log em `grupos-black.log`).
+
 ## Venda → financeiro → CS e a Sabrina na Sede (15/12/2026, Orion → Dex/Dara)
 - Commit 157e150. IA acha venda na conversa e sugere (não grava sozinha ainda); venda registrada vai para o CS por gatilho; Carteira do CS na sala Mentoria; Sabrina entra só lá. Detalhes na SA-9a.
 - **15/12 (`4600b20`):** "Responder com a Cindy de Bolso" na ficha do CS: a Sabrina cola a dúvida da aluna e recebe mensagem curta no método da Cindy (nada sai sozinho). Função `cindy-de-bolso` publicada com o modo CS; recusas conferidas. Os 2 testes de 390 px passaram.
