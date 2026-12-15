@@ -1,6 +1,7 @@
 // Carteira do CS da Cindy (o que era o Kanban CS do CRM): mesmas tabelas, mesmas etapas e mesma função de registrar contato.
 import { emDemo } from "../dados/fonte";
 import { sb } from "../lib/supabase";
+import { contextoTexto, MAX_PERGUNTA, separarResposta, type ContextoCs } from "./regras";
 
 export const ETAPAS_CS = [
   { id: "onboarding", nome: "Onboarding" }, { id: "triagem", nome: "Triagem" }, { id: "campanha", nome: "Campanha" }, { id: "gate_cindy", nome: "Gate Cindy" },
@@ -69,6 +70,18 @@ export async function registrarContato(check: Check, respondeu: boolean, quem: s
   const { error } = await sb.rpc("registrar_tentativa", { p_check_id: check.id, p_resultado: respondeu ? "respondido" : "sem_resposta", p_obs: null, p_executado_por: quem });
   if (error) throw new Error(error.message);
 }
+/** Resposta curta com o método da Cindy (mesmo conhecimento da Cindy de Bolso) para a Sabrina mandar à aluna. */
+export async function respostaCs(pergunta: string, contexto: ContextoCs): Promise<{ mensagem: string; aviso: string }> {
+  const p = pergunta.trim().slice(0, MAX_PERGUNTA);
+  if (!p) throw new Error("cole o que a aluna mandou");
+  if (emDemo) return separarResposta(`Oi, ${contexto.nome?.split(" ")[0] ?? "tudo bem"}! A Cindy sempre fala: primeiro a gente cria desejo, depois oferta. Começa postando 3 vídeos do antes e depois essa semana e me conta como foi, combinado?\n---\nPara você: demonstração, nada foi enviado à IA.`);
+  const { data, error } = await sb.functions.invoke("cindy-de-bolso", { body: { acao: "cs", pergunta: p, contexto: contextoTexto(contexto) } });
+  if (error) { const r = (error as { context?: Response }).context; const corpo = r ? await r.json().catch(() => null) : null;
+    throw new Error(corpo?.erro === "acesso" ? "sem acesso ao CS da Cindy" : corpo?.erro === "limite" ? "limite do dia atingido" : corpo?.erro ?? error.message); }
+  if (!data?.resposta) throw new Error(data?.erro ?? "a IA não respondeu, tente de novo");
+  return separarResposta(data.resposta);
+}
+
 export function assinarCs(aoMudar: () => void): () => void {
   if (emDemo) return demoCs.ouvir(aoMudar);
   let t: ReturnType<typeof setTimeout> | undefined; const avisar = () => { clearTimeout(t); t = setTimeout(aoMudar, 300); };

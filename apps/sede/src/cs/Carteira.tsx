@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { emDemo, meuNome } from "../dados/fonte";
-import { anotarCs, assinarCs, checksDoDia, diasDesde, ETAPAS_CS, feitos, lerCs, marcarPasso, moverCs, NOME_CS, novo, PASSOS, registrarContato, zap, type ClienteCs, type DadosCs } from "./dados";
+import { anotarCs, assinarCs, checksDoDia, diasDesde, ETAPAS_CS, feitos, lerCs, marcarPasso, moverCs, NOME_CS, novo, PASSOS, registrarContato, respostaCs, zap, type ClienteCs, type DadosCs } from "./dados";
+import { MAX_PERGUNTA, zapComTexto } from "./regras";
 
 // Carteira do CS (sala Mentoria da Cindy): quem comprou entra sozinho em Onboarding. A Sabrina acompanha e se mete:
 // o dia começa pelo que chegou do comercial e pelos contatos da campanha que vencem hoje.
@@ -45,6 +46,32 @@ export default function Carteira() {
   );
 }
 
+// Responder com a Cindy de Bolso: a Sabrina cola a dúvida, a IA devolve uma mensagem curta com o método da Cindy.
+// Nada é enviado sozinho: ela lê, ajusta e manda (copiar ou abrir o WhatsApp já com o texto).
+function RespostaCs({ c }: { c: ClienteCs }) {
+  const [pergunta, setPergunta] = useState(""), [msg, setMsg] = useState(""), [aviso, setAviso] = useState(""), [estado, setEstado] = useState<"" | "pensando" | "copiado">(""), [erro, setErro] = useState("");
+  useEffect(() => { setPergunta(""); setMsg(""); setAviso(""); setErro(""); setEstado(""); }, [c.id]);
+  const gerar = async () => {
+    setEstado("pensando"); setErro("");
+    try { const r = await respostaCs(pergunta, { nome: c.nome, etapa: NOME_CS[c.cs_stage] ?? c.cs_stage, produto: c.produto, diasDesdeCompra: diasDesde(c.data_fechamento), obs: c.obs }); setMsg(r.mensagem); setAviso(r.aviso); setEstado(""); }
+    catch (e) { setErro((e as Error).message); setEstado(""); }
+  };
+  const copiar = async () => { try { await navigator.clipboard.writeText(msg); setEstado("copiado"); setTimeout(() => setEstado(""), 2000); } catch { setErro("não copiou: selecione o texto e copie"); } };
+  const w = msg ? zapComTexto(c.tel, msg) : null;
+  return (<div className="cs-ia"><h4>Responder com a Cindy de Bolso</h4>
+    <textarea className="busca-mod" rows={3} maxLength={MAX_PERGUNTA} placeholder="Cole aqui o que a aluna mandou" value={pergunta} onChange={e => setPergunta(e.target.value)} aria-label="O que a aluna mandou" />
+    <div className="btns"><button className="bt" disabled={!pergunta.trim() || estado === "pensando"} onClick={gerar}>{estado === "pensando" ? "Pensando…" : msg ? "Gerar outra" : "Gerar resposta"}</button></div>
+    {erro && <p className="aviso miudo" role="alert">Não gerou: {erro}</p>}
+    {msg && <>
+      {aviso && <p className="miudo cs-sinal" role="note">Para você: {aviso}</p>}
+      <textarea className="busca-mod" rows={5} value={msg} onChange={e => setMsg(e.target.value)} aria-label="Resposta para a aluna (pode editar)" />
+      <div className="btns"><button className="bt" onClick={copiar}>{estado === "copiado" ? "Copiado" : "Copiar"}</button>
+        {w && <a className="bt" href={w} target="_blank" rel="noopener">Abrir no WhatsApp com o texto<span className="vh"> (abre em outra aba)</span></a>}</div>
+      <p className="t3 miudo" style={{ margin: 0 }}>Leia antes de mandar. A IA usa só o método da Cindy; o que ela não souber, leve para a Cindy.</p>
+    </>}
+  </div>);
+}
+
 function FichaCs({ c, d, eu, faz, fechar }: { c: ClienteCs; d: DadosCs; eu: string; faz: (f: () => Promise<unknown>, ok: string) => void; fechar: () => void }) {
   const [obs, setObs] = useState(c.obs ?? ""); useEffect(() => setObs(c.obs ?? ""), [c.id, c.obs]);
   const p = PASSOS[c.cs_stage] ?? [], f = feitos(c), ks = d.checks.filter(k => k.cliente_cs_id === c.id), w = zap(c.tel);
@@ -63,6 +90,7 @@ function FichaCs({ c, d, eu, faz, fechar }: { c: ClienteCs; d: DadosCs; eu: stri
       {ks.length > 0 && <div><h4>Contatos da campanha</h4>{ks.map(k => <div key={k.id} className="nota"><p><b style={{ fontWeight: 500 }}>D+{k.dia_relativo}</b> · {k.entregavel}</p>
         <small className="mono t3">{k.data_prevista?.split("-").reverse().join("/")}</small>
         <div className="btns" style={{ marginTop: 6 }}><button className="bt" onClick={() => faz(() => registrarContato(k, true, eu), "Registrado: respondeu.")}>Respondeu</button><button className="bt" onClick={() => faz(() => registrarContato(k, false, eu), "Registrado: sem resposta.")}>Sem resposta</button></div></div>)}</div>}
+      <RespostaCs c={c} />
       <div><h4>Anotações</h4><form className="nota-f" onSubmit={e => { e.preventDefault(); faz(() => anotarCs(c.id, obs.trim()), "Anotado."); }}><textarea className="busca-mod" rows={3} value={obs} onChange={e => setObs(e.target.value)} aria-label="Anotações do aluno" /><button className="bt" disabled={obs === (c.obs ?? "")}>Salvar</button></form></div>
       {(c.activities ?? []).length > 0 && <div><h4>Histórico</h4><div className="tline">{[...(c.activities ?? [])].reverse().slice(0, 12).map((a, i) => <div key={i} className="it"><span className="act pediu" aria-hidden="true">•</span><p>{a.sub}</p><span className="mono">{[NOME_CS[a.fase], a.por, a.data && new Date(a.data).toLocaleDateString("pt-BR")].filter(Boolean).join(" · ")}</span></div>)}</div></div>}
       {emDemo && <p className="t3" style={{ margin: 0, fontSize: 11 }}>demonstração: nada é gravado</p>}

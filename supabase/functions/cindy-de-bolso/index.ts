@@ -6,6 +6,7 @@
 //   { acao: "entrar", email, senha }                  → confere e-mail + senha e devolve { ok, token }
 //   { acao: "sair", token }                           → encerra a sessão
 //   { acao: "chat", token, funcao?, messages: [...] } → resposta em streaming (SSE)
+//   { acao: "cs", pergunta, contexto? } + login da Sede → { resposta } curta para o CS mandar à aluna
 //   Senhas: PBKDF2-SHA256 (cdb_alunas.senha_hash); criadas por tools/cindy-de-bolso/criar_acesso.cjs.
 //   ?kiwify=<CDB_WEBHOOK_TOKEN>  (corpo = webhook da Kiwify) → libera/bloqueia a compradora
 //
@@ -290,6 +291,82 @@ async function chat(corpo: Record<string, unknown>): Promise<Response> {
   });
 }
 
+// ── Modo CS (Sede → sala Mentoria da Cindy) ───────────────────────────────────────────
+// A equipe do CS cola o que a aluna mandou e recebe uma mensagem curta, com o mesmo conhecimento.
+// Entra pelo login da Sede: membro ativo da conta da Cindy com a sala Mentoria (ou todas as salas).
+// As regras do modo vão na mensagem, não no system: o cache do conhecimento continua o mesmo das alunas.
+const LIMITE_CS_DIA = 150;
+const REGRAS_CS = `[MODO CS — leia antes de responder]
+Neste modo você NÃO está falando com a aluna. Você escreve a mensagem de WhatsApp que a equipe de CS da Cindy (a Sabrina) vai mandar para a aluna.
+- Escreva como a Sabrina, da equipe da Cindy, em primeira pessoa dela. Pode citar o método ("a Cindy ensina…", "na aula X a Cindy mostra…").
+- CURTA: de 2 a 5 frases, até 80 palavras. Jeito de WhatsApp. Sem títulos, sem negrito, sem listas (no máximo 3 passos curtos numa linha cada, se for passo a passo).
+- Só o método da Cindy. Se a dúvida pedir entregável grande (roteiro, calendário, diagnóstico completo), responda o essencial e indique usar a Cindy de Bolso ou a aula certa.
+- Se o método não cobre, diga com naturalidade que vai levar a dúvida para a Cindy ou para o encontro ao vivo. Nunca invente.
+- Nunca prometa resultado, prazo, reembolso, desconto, bônus, troca de turma ou qualquer condição comercial. Pagamento, acesso, reembolso, reclamação ou aluna querendo sair: escreva só um acolhimento curto ("vou verificar e já te retorno").
+- Depois da mensagem, SÓ se houver algo que a Sabrina precise saber antes de mandar (assunto sensível, risco de churn, dúvida que precisa da Cindy), acrescente uma linha "---" e depois "Para você: " com no máximo 1 frase. Senão, não escreva nada além da mensagem.`;
+
+async function membroDoCs(req: Request): Promise<string> {
+  const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
+  if (!jwt) return "";
+  const { data } = await db.auth.getUser(jwt);
+  const u = data?.user;
+  if (!u?.email) return "";
+  const { data: conta } = await db.from("contas").select("id").eq("slug", "cindy").maybeSingle();
+  if (!conta) return "";
+  const [{ data: m }, { data: sala }] = await Promise.all([
+    db.from("membros").select("salas_permitidas").eq("conta_id", conta.id).eq("user_id", u.id).is("arquivado_em", null).maybeSingle(),
+    db.from("salas").select("id").eq("conta_id", conta.id).eq("slug", "mentoria").is("arquivada_em", null).maybeSingle(),
+  ]);
+  if (!m) return "";
+  const salas = m.salas_permitidas as string[] | null;
+  return salas == null || (!!sala && salas.includes(sala.id)) ? limparEmail(u.email) : "";
+}
+
+async function responderCs(req: Request, corpo: Record<string, unknown>): Promise<Response> {
+  const email = await membroDoCs(req);
+  if (!email) return json({ erro: "acesso" }, 403);
+  if ((await usoHoje(email)) >= LIMITE_CS_DIA) return json({ erro: "limite" }, 429);
+  const pergunta = String(corpo.pergunta ?? "").trim().slice(0, 3000);
+  if (!pergunta) return json({ erro: "mensagem" }, 400);
+  const contexto = String(corpo.contexto ?? "").trim().slice(0, 800);
+  const texto = `${REGRAS_CS}\n\n${contexto ? `Ficha: ${contexto}\n\n` : ""}O que a aluna mandou:\n"""${pergunta}"""\n\nEscreva a mensagem.`;
+  const messages: Anthropic.MessageParam[] = [{ role: "user", content: texto }];
+  let resposta = "", uso: Uso = { entrada: 0, saida: 0 }, cache = 0, via = "cs";
+  try {
+    if (Date.now() < anthropicForaAte) throw new Error("anthropic em pausa");
+    // deno-lint-ignore no-explicit-any
+    const params: any = {
+      model: MODELO, max_tokens: 1500, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default",
+      output_config: { effort: "low" },
+      system: [
+        { type: "text", text: PERSONA },
+        { type: "text", text: CONHECIMENTO, cache_control: { type: "ephemeral", ttl: "1h" } },
+      ],
+      messages,
+    };
+    const final = await claude.beta.messages.create(params);
+    // deno-lint-ignore no-explicit-any
+    resposta = final.content.filter((b: any) => b.type === "text").map((b: any) => b.text).join("").trim();
+    const u = final.usage;
+    uso = { entrada: (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0), saida: u.output_tokens ?? 0 };
+    cache = u.cache_read_input_tokens ?? 0;
+  } catch (e) {
+    console.error("cs", e instanceof Anthropic.APIError ? `${e.status} ${e.message}` : e);
+    if (e instanceof Anthropic.APIError && (e.status === 400 || e.status === 401 || e.status === 403 || e.status >= 500)) {
+      anthropicForaAte = Date.now() + 10 * 60_000;
+    }
+    try { uso = await gemini(messages, (t) => { resposta += t; }); via = "cs:gemini"; }
+    catch (e2) { console.error("cs reserva", e2); return json({ erro: "a IA não respondeu agora, tente de novo em instantes" }, 503); }
+  }
+  if (!resposta) return json({ erro: "a IA não respondeu, tente de novo" }, 502);
+  await db.rpc("cdb_contar", { p_email: email, p_in: uso.entrada, p_out: uso.saida });
+  await db.from("cdb_conversas").insert({
+    email, funcao: via, pergunta: pergunta.slice(0, 4000), resposta: resposta.slice(0, 20000),
+    tokens_in: uso.entrada, tokens_cache: cache, tokens_out: uso.saida,
+  });
+  return json({ resposta });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ erro: "método" }, 405);
@@ -305,5 +382,6 @@ Deno.serve(async (req) => {
     return json({ ok: true });
   }
   if (corpo.acao === "chat") return chat(corpo);
+  if (corpo.acao === "cs") return responderCs(req, corpo);
   return json({ erro: "ação" }, 400);
 });

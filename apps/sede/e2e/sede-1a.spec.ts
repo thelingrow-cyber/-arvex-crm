@@ -430,6 +430,19 @@ test("CS: a Sabrina entra direto na carteira, vê quem chegou do comercial, marc
   await expect(page.getByRole("status")).toHaveText("Registrado: respondeu.");
 });
 
+test("CS: a Sabrina cola a dúvida da aluna e recebe resposta curta da Cindy de Bolso para copiar ou abrir no WhatsApp", async ({ page }) => {
+  await page.goto("/sede/?demo=1&papel=cs");
+  await page.getByRole("region", { name: "Para hoje" }).getByRole("button", { name: /Marina Alves/ }).click();
+  const ficha = page.getByRole("complementary", { name: "Ficha de Marina Alves" });
+  await expect(ficha.getByRole("button", { name: "Gerar resposta" })).toBeDisabled();
+  await ficha.getByLabel("O que a aluna mandou").fill("Cindy, por onde eu começo os vídeos?");
+  await ficha.getByRole("button", { name: "Gerar resposta" }).click();
+  await expect(ficha.getByLabel("Resposta para a aluna (pode editar)")).toHaveValue(/^Oi, Marina!/);
+  await expect(ficha.getByRole("note")).toContainText("Para você:");
+  await expect(ficha.getByRole("link", { name: /Abrir no WhatsApp com o texto/ })).toHaveAttribute("href", /^https:\/\/wa\.me\/55\d+\?text=Oi%2C%20Marina/);
+  await expect(ficha.getByRole("button", { name: "Gerar outra" })).toBeVisible();
+});
+
 test("diretor vê a carteira do CS dentro da sala Mentoria da Cindy", async ({ page }) => {
   await page.goto("/sede/?demo=1#/conta/cindy/sala/mentoria");
   await page.getByRole("link", { name: "Carteira do CS" }).first().click();

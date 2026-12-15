@@ -31,6 +31,7 @@ Mandar arquivo e áudio pela Sede (a ponte só envia texto), Reuniões/Coach, Co
 - `apps/sede/src/comercial/`: `Conversas.tsx`, `Pipeline.tsx`, `Ficha.tsx`, `Dialogos.tsx`, `WhatsApp.tsx`, `acoes.ts` (novos) · `dados.ts`, `regras.ts`, `simulacao.ts`, `AoVivo.tsx`, `Sala.tsx`
 - `apps/sede/src/telas/Sede.tsx`, `src/dados/{demo,fonte}.ts`, `src/estilo.css`, `index.html`
 - `apps/sede/testes/comercial.test.ts`, `apps/sede/e2e/sede-1a.spec.ts`
+- `apps/sede/src/cs/regras.ts` (novo), `apps/sede/src/cs/{Carteira.tsx,dados.ts}`, `apps/sede/testes/cs.test.ts` (novo), `supabase/functions/cindy-de-bolso/index.ts` (modo CS)
 - `supabase/migrations/20270208000100_comercial_cindy_equipe.sql` e a volta em `supabase/rollback/`
 
 ## Como foi conferido
@@ -59,7 +60,8 @@ Pedido do Vitor: ver na conversa se foi venda e quanto, jogar no financeiro e no
 - [x] Migration `20270215000100_venda_cs.sql` (+rollback, 20 testes): `venda_sugestoes`, `vendas_para_ler`/`venda_sugerir` (crachá do Caixa ou do Follow-up; venda vale pelo telefone, não pelo card), `vendas_sugeridas`/`recusar_venda_sugerida` (equipe da Cindy), gatilho `vendas_para_cs` (toda venda da Cindy vai para o CS em Onboarding), Máquina Óptica desde 25/11 entra no CS, Sabrina membro da Cindy só na sala Mentoria.
 - [x] `tools/maquina/vendas_conversa.py` (prévia/--aplicar/--teste). Prévia nas conversas reais (transação desfeita): 2 vendas de 07/12 não registradas (Marcela, Laisa).
 - [x] Sede: aviso "A IA acha que fulana pagou" no Comercial (registrar abre o fechamento com valor e forma); Carteira do CS na sala Mentoria (`src/cs/`); equipe vê só as salas de `membros.salas_permitidas`.
-- [ ] 2 testes de tela no celular (390 px) falhando: fluxo da Sabrina e carteira aberta pelo diretor.
+- [x] 2 testes de tela no celular (390 px): fluxo da Sabrina e carteira aberta pelo diretor (verdes em 15/12 nos dois tamanhos).
+- [x] **Responder com a Cindy de Bolso (15/12, pedido do Vitor: "usar a Cindy de Bolso como conhecimento para respostas no CS, só não precisam ser longas"):** na ficha do aluno, a Sabrina cola o que a aluna mandou e recebe mensagem de WhatsApp curta (2–5 frases, até 80 palavras) com o método da Cindy, escrita como a Sabrina; aviso "Para você" só quando há assunto sensível. Nada sai sozinho: Copiar ou Abrir no WhatsApp com o texto. Rota `acao: "cs"` na Edge Function `cindy-de-bolso` (mesmo conhecimento e mesmo cache das alunas; regras do modo vão na mensagem; login da Sede, só membro da Cindy com a sala Mentoria ou todas; 150/dia; registro em `cdb_conversas` com `funcao = cs`; reserva Gemini). **Função publicada 15/12**; recusas conferidas na produção (sem login e com chave pública → 403) e chat das alunas intacto. `src/cs/regras.ts` + `testes/cs.test.ts` (3) + 1 teste de tela. Falta ver a 1ª resposta real depois de publicar a Sede.
 - [ ] Gravar `20270214000100` e `20270215000100`, publicar `respondi-webhook` e a Sede (OK do Vitor).
 - [ ] Texto para a Sabrina (aprovação do Vitor) e rotina do robô de vendas (primeiro só sugerindo).
 
