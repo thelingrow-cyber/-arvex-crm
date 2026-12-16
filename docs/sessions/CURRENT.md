@@ -16,7 +16,7 @@
   - 15 funcionários, com as rotinas desligadas. O Gerente da Growth fica no centro; o Gestor de tráfego, na sala Tráfego. Entram também o CS, o Auditor do atendimento, a Ficha do Google e o Radar.
   - Frente GR com 18 tarefas, incluindo o **piloto** decidido em 16/12: 10 óticas grátis por 30 dias, sem call. Os 30 dias contam da campanha no ar, a verba é do dono e a entrada é em 3 levas. Os 6 vídeos de tela (V1 a V6) estão em `tools/gestor-trafego/onboarding.md`.
   - Ensaio na produção verde: é idempotente, a volta devolve o estado de antes e os leads não mudam.
-- **Falta o Vitor gravar:** `node supabase/aplicar/uma.mjs 20270217000100_arvex_growth.sql --gravar`.
+- **GRAVADO na produção (16/12, pelo Vitor)** e conferido: 15 funcionários, 24 rotinas desligadas, 19 ligações, 18 tarefas GR.
 - Depois:
   - GR-01/02: app da Meta e token (`conectar_meta.py`).
   - GR-04: vigia diário sem IA.
