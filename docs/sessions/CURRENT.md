@@ -1,5 +1,28 @@
 # Ponto de retomada
 
+## Arvex Growth: gestor de tráfego + sede própria (16/12/2026, Orion)
+- Decisões do Vitor (16/12):
+  - A Arvex Growth é a operação de tráfego para óticas. A aula do gestor da tutoria prevalece sobre o mercado, a política e a lei.
+  - Uma chave da Meta da ARVEX serve todas as óticas.
+  - **A Growth é uma área da ARVEX com sede própria, com todas as salas e os funcionários trabalhando dentro dela.**
+- Cérebro e código em `tools/gestor-trafego/`: `agente.md`, `onboarding.md`, `meta_ads.py`, `conectar_meta.py`, `leitura.py`, `EQUIPE.md`. O conhecimento das aulas fica fora do git.
+- **SA-16 (`docs/stories/sistema-arvex/SA-16.story.md`):**
+  - A fonte única é `supabase/seed/gera-growth.cjs`. Ela gera:
+    - a migration `20270217000100_arvex_growth.sql`;
+    - a volta;
+    - as 9 fichas em `docs/organizacao/growth/`.
+  - Conta `growth` (empresa), dirigida pelos diretores da ARVEX.
+  - 6 salas: Comercial, Onboarding, Tráfego, Criativos, Relacionamento e Financeiro.
+  - 9 funcionários, com as rotinas desligadas.
+  - Frente GR com 14 tarefas: o que falta para a 1ª ótica.
+  - Ensaio na produção verde: é idempotente, a volta devolve o estado de antes e os leads não mudam.
+- **Falta o Vitor gravar:** `node supabase/aplicar/uma.mjs 20270217000100_arvex_growth.sql --gravar`.
+- Depois:
+  - GR-01/02: app da Meta e token (`conectar_meta.py`).
+  - GR-04: vigia diário sem IA.
+  - GR-14: cartão de cada ótica, que é cliente da Growth e não conta.
+- O backup do WhatsApp está em `Documents/Backup WhatsApp`, commit local `28e0dd9`, sem remoto. Falta o Vitor criar o repositório privado `backup-whatsapp` no GitHub.
+
 ## Viziom área por área, começando pela IA das óticas (15/12/2026, noite, Orion → Dex)
 - Pedido do Vitor: pôr a Viziom inteira para funcionar, área por área, começando pela mais adiantada, "para não parar mais".
 - **Área 1, IA das óticas (SAASOPTICO `788405f`):** o core saiu dos modelos que a OpenAI desliga. Padrão e leitura de imagem passam para `gpt-5.4-mini` (o `gpt-4.1-mini` sai em 14/01/2027). Ficha com modelo desligado vira o atual. O preço do `gpt-5.4-mini` entrou na tabela de custo. 445 testes passando.

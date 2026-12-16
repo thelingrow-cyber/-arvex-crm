@@ -13,6 +13,13 @@
 | 5 | **Relator** | relatório semanal e mensal ao dono da ótica, em linguagem de loja (e vídeo mensal, aula 08) | leituras salvas + dados da Viziom | rascunho; o diretor aprova antes de enviar | a ligar |
 | 6 | **Elo Viziom** | junta conversa → venda por anúncio (o `source_id` que a Viziom grava é o ID do anúncio) e devolve ao Leitor | banco da Viziom (leitura) | só leitura | a ligar |
 
+## Na Sede (16/12/2026, SA-16)
+
+A Growth é uma empresa com sede própria (conta `growth`), com 6 salas: Comercial · Onboarding · Tráfego · Criativos · Relacionamento · Financeiro.
+O Leitor é o **Gestor de tráfego**, no centro da Órbita. Entraram 3 funcionários que completam as áreas: **Vigia das contas** (sem IA, todo dia), **SDR da Growth** e **Cobrança da Growth**.
+Fonte única: `supabase/seed/gera-growth.cjs` (fichas em `docs/organizacao/growth/`). O projeto GR traz o que falta para a 1ª ótica.
+Cada ótica vira cliente da Growth (cartão próprio), não conta (GR-14).
+
 ## Ordem de ligar
 
 1. **Leitor**: assim que a chave da Meta estiver salva (`conectar_meta.py`) e a ótica cadastrada em `clientes.json`.
