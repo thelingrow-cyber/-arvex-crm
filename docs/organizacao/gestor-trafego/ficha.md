@@ -5,7 +5,7 @@
 
 **Etiqueta:** tráfego pago
 **Sala:** Marketing · **Coordenador:** Vitor · **Tipo:** bot
-**Status:** desenho, não testado
+**Status:** inteligência montada e testada no papel (16/12/2026), API da Meta não ligada · cérebro em `tools/gestor-trafego/`
 
 ## O que faz
 Acompanha as campanhas de tráfego pago: lê os números, aponta o que está gastando sem retorno, propõe o que pausar, escalar ou testar e prepara a lista de criativos que faltam. Ele propõe e o diretor decide.

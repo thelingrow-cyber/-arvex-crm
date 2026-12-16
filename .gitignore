@@ -94,6 +94,9 @@ tools/cindy-de-bolso/conhecimento/
 supabase/functions/cindy-de-bolso/conhecimento.ts
 tools/cindy-de-bolso/testes/
 
+# Gestor de tráfego (Arvex Growth): conhecimento destilado das aulas pagas da mentoria (fora do git)
+tools/gestor-trafego/conhecimento/
+
 # fila diária do gerente (saída gerada, local)
 docs/organizacao/gerente/filas/
 

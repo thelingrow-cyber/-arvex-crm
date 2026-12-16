@@ -1,0 +1,18 @@
+# Gestor de tráfego (Arvex Growth)
+
+Agente que opera o Meta Ads das óticas clientes da Arvex Growth: lê os números, propõe ações, pede criativos e conduz o onboarding. Modo atual: **co-piloto** (propõe; o diretor decide e executa).
+
+| Arquivo | O que é | No git? |
+|---|---|---|
+| `agente.md` | instruções do agente: papel, limites, conflitos resolvidos provisoriamente, formatos de saída | sim |
+| `onboarding.md` | fluxo de entrada da ótica, com portões | sim |
+| `conhecimento/` | método, regras D01–D58, criativos, lacunas e complemento de mercado (M01–M29) | **não** (conteúdo pago da mentoria) |
+
+Origem do conhecimento: aulas 29 e 34 (tutoria de gestão de tráfego) e 27, 46–54 (Restart), transcritas por `tools/cindy-de-bolso/transcrever_aulas.py` e destiladas em 16/12/2026; complemento de mercado pesquisado na web no mesmo dia, com fonte por número.
+
+## Falta
+
+1. Teste no papel com números fictícios.
+2. Decisão do Vitor sobre os conflitos X1–X11 (`agente.md`).
+3. App da Meta com acesso avançado (App Review) para ler contas de clientes.
+4. Rotina diária e canal (fila do Gerente / WhatsApp).
