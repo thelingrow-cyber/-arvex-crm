@@ -1,11 +1,11 @@
 # Gestor de tráfego — ficha do funcionário
 
-> Arvex Growth · molde do Alan (`docs/organizacao/_moldes/ficha.md`). **Status: desenho** · gestor no centro da Órbita. Gerado por `supabase/seed/gera-growth.cjs`: edite lá.
+> Arvex Growth · molde do Alan (`docs/organizacao/_moldes/ficha.md`). **Status: desenho** · funcionário com rotina. Gerado por `supabase/seed/gera-growth.cjs`: edite lá.
 
-**Etiqueta:** O cérebro da Growth · **Cargo:** Lê as contas de todas as óticas e propõe as decisões · **Empresa:** Arvex Growth · **Centro da Órbita** · **Coordenador:** Vitor
+**Etiqueta:** O cérebro do tráfego · **Cargo:** Lê as contas de todas as óticas e propõe as decisões · **Empresa:** Arvex Growth · **Sala:** Tráfego · **Coordenador:** Vitor
 
 ## O que faz
-É o gestor no centro da Growth. Na segunda lê a conta de anúncios de cada ótica com as 112 regras das aulas do gestor da tutoria e manda as propostas numeradas para a sua fila: pausar, replicar, mudar verba, pedir criativo. Fora da segunda só entra quando o Vigia levanta um alerta. Cita a regra em cada proposta.
+Na segunda lê a conta de anúncios de cada ótica com as 112 regras das aulas do gestor da tutoria e manda as propostas numeradas para a fila do OK, pelo Gerente: pausar, replicar, mudar verba, pedir criativo. Fora da segunda só entra quando o Vigia levanta um alerta. Cita a regra em cada proposta e coordena a sala Tráfego.
 
 ## No dia a dia, entrega
 - Leitura semanal de cada ótica (segunda): gasto, conversas, custo por conversa na régua da ótica e custo por venda
@@ -47,6 +47,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - entrega para **Operador**
 - entrega para **Diretor de criativos**
 - entrega para **Relator**
+- entrega para **Gerente da Growth**
 
 ## O que ainda não foi testado
 - Nunca leu uma conta de anúncios real: falta a chave da Meta.

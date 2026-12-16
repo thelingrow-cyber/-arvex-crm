@@ -33,6 +33,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 
 ## Ligações
 - recebe de **Recepcionista**
+- entrega para **Gerente da Growth**
 
 ## O que ainda não foi testado
 - Tudo: ainda é desenho, não foi construído.

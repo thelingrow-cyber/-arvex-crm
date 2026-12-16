@@ -40,6 +40,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 ## Ligações
 - entrega para **Gestor de tráfego**
 - entrega para **Sucesso das óticas**
+- entrega para **Gerente da Growth**
 
 ## O que ainda não foi testado
 - Tudo: ainda é desenho, não foi construído.

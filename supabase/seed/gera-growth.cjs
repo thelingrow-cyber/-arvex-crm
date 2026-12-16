@@ -4,7 +4,7 @@
 // O que este arquivo cria (fonte única; edite aqui e rode de novo):
 //   • conta 'growth' (tipo 'produto' = empresa com sede própria, como a Viziom), dirigida pelos diretores da ARVEX;
 //   • 6 salas: Comercial · Onboarding · Tráfego · Criativos · Relacionamento · Financeiro;
-//   • 14 funcionários (equipe de tools/gestor-trafego/EQUIPE.md + CS, auditor do atendimento, ficha do Google e radar), todos em desenho e com rotina DESLIGADA;
+//   • 15 funcionários (Gerente no centro; equipe de tools/gestor-trafego/EQUIPE.md + CS, auditor do atendimento, ficha do Google e radar), todos em desenho e com rotina DESLIGADA;
 //   • o editor de vídeo é a máquina de edição da ARVEX (Rui), usada pelo Diretor de criativos; não é funcionário da Growth;
 //   • a frente de projeto GR (Arvex Growth) com as tarefas que faltam para a 1ª ótica, e o mapa trilha → sala.
 // Cada ótica cliente NÃO é conta: entra como cliente da Growth na próxima etapa (cartão por ótica), quando houver a 1ª.
@@ -34,8 +34,20 @@ const SALAS = [
 
 const F = [
   // ===================== CENTRO =====================
-  { slug: "gestor-growth", nome: "Gestor de tráfego", cargo: "Lê as contas de todas as óticas e propõe as decisões", etiqueta: "O cérebro da Growth", sala: null, centro: true,
-    faz: "É o gestor no centro da Growth. Na segunda lê a conta de anúncios de cada ótica com as 112 regras das aulas do gestor da tutoria e manda as propostas numeradas para a sua fila: pausar, replicar, mudar verba, pedir criativo. Fora da segunda só entra quando o Vigia levanta um alerta. Cita a regra em cada proposta.",
+  // Decisão do Vitor (16/12): o gestor de tráfego é UMA das partes (sala Tráfego); no centro fica o gerente da Growth inteira.
+  { slug: "gerente-growth", nome: "Gerente da Growth", cargo: "Placar da Growth e a sua fila do OK", etiqueta: "Placar e fila do OK", sala: null, centro: true,
+    faz: "É o gerente no centro da Growth. Todo dia às 8h manda o placar da operação inteira (óticas no ar, onboardings em andamento, alertas, renovações e cobranças) e a fila do OK com tudo o que as salas esperam de você, do mais urgente ao travado, com aprovação em lote (\"pode os 3\"). Vermelho de qualquer sala chega na hora, não espera o placar.",
+    entrega: ["Placar das 8h da Growth: óticas no ar, em onboarding, em risco; gasto total da semana; propostas esperando", "Fila do OK única, de todas as salas, com aprovação em lote", "Vermelho na hora (conta caída, dono reclamando, cancelamento)", "Lembrete às 17h do que ficou sem resposta"],
+    pedidos: ["Como está a Growth hoje?", "O que está esperando por mim?", "Pode os 3 da fila.", "O que está travado e por quê?"],
+    nunca: ["Aprovar no seu lugar.", "Mexer em campanha, verba ou anúncio.", "Falar com o dono da ótica.", "Inventar número: placar só com dado medido e a fonte.", "Tratar silêncio como aprovação."],
+    canal: "WhatsApp \"Você\" + fila do OK na Sede", memoria: "placares anteriores e a fila do OK (Sede)",
+    fonte: "molde do Gerente da ARVEX e da VISÃO da Viziom (fila única, lote, vermelho na hora) · regra do gerente do Alan", modelo: "placar sem IA (código); fila com " + NA_MAQUINA, custo: "a preencher",
+    rotinas: [["placar e fila do OK", "todo dia às 8h"], ["vermelho na hora", "quando uma sala marca vermelho"], ["relembrar o que ficou sem resposta", "todo dia às 17h"]],
+    nota: "Desenho. " + SILENCIO },
+
+  // ===================== TRÁFEGO =====================
+  { slug: "gestor-growth", nome: "Gestor de tráfego", cargo: "Lê as contas de todas as óticas e propõe as decisões", etiqueta: "O cérebro do tráfego", sala: "trafego", centro: false,
+    faz: "Na segunda lê a conta de anúncios de cada ótica com as 112 regras das aulas do gestor da tutoria e manda as propostas numeradas para a fila do OK, pelo Gerente: pausar, replicar, mudar verba, pedir criativo. Fora da segunda só entra quando o Vigia levanta um alerta. Cita a regra em cada proposta e coordena a sala Tráfego.",
     entrega: ["Leitura semanal de cada ótica (segunda): gasto, conversas, custo por conversa na régua da ótica e custo por venda", "Propostas numeradas para aprovar com \"pode N\" / \"não N\", cada uma com a regra que sustenta", "Alerta explicado quando o Vigia acusa algo", "Pedido de criativos para o Diretor de criativos"],
     pedidos: ["Como estão as óticas hoje?", "O que você propõe para a ótica X?", "Por que pausar esse anúncio?", "Pode 1 e 3, não 2."],
     nunca: ["Gastar, publicar ou mudar orçamento: só propõe; quem executa é o Operador, com o seu \"pode\".", "Inventar número: sem dado, escreve \"sem dado\".", "Prometer resultado ao dono da ótica.", "Misturar dados de uma ótica com outra.", "Pedir senha ou token no chat."],
@@ -44,8 +56,6 @@ const F = [
     rotinas: [["leitura semanal de todas as óticas", "segunda às 9h"], ["leitura de alerta", "quando o Vigia acusa algo"]],
     nota: "Construído (tools/gestor-trafego/leitura.py) e testado no papel com uma ótica fictícia; falta a chave da Meta (conectar_meta.py). " + SILENCIO,
     naoTestado: ["Nunca leu uma conta de anúncios real: falta a chave da Meta.", "O teste no papel usou 58 regras; o novo, com as 112, não foi feito."] },
-
-  // ===================== TRÁFEGO =====================
   { slug: "vigia-contas", nome: "Vigia das contas", cargo: "Confere todo dia se alguma conta precisa de atenção", etiqueta: "Sem IA, todo dia", sala: "trafego",
     faz: "Todo dia às 9h confere cada conta sem gastar IA: conta caiu ou foi restrita, anúncio reprovado, verba do mês acabando, e o corte do 3º dia (anúncio com 3 dias e menos de 100 pessoas, ou sem nenhuma conversa). Se está tudo normal, fica em silêncio. Se algo pede decisão, chama o Gestor.",
     entrega: ["Silêncio quando está tudo normal", "Alerta por ótica: o que aconteceu e desde quando", "Lista do corte do 3º dia para o Gestor propor"],
@@ -195,6 +205,10 @@ const LIGA = [
   ["auditor-atendimento", "gestor-growth", "passagem"], // segurar a escala
   ["auditor-atendimento", "relator", "passagem"],  // número para o relatório
   ["radar-concorrencia", "diretor-criativos", "passagem"], // ideias da semana
+  ["gestor-growth", "gerente-growth", "passagem"], // propostas da segunda para a fila do OK
+  ["suporte-growth", "gerente-growth", "passagem"],// vermelho do dono
+  ["sucesso-growth", "gerente-growth", "passagem"],// ótica em risco
+  ["cobranca-growth", "gerente-growth", "passagem"],// atrasados
 ];
 
 // Projeto da Growth: o que falta para a 1ª ótica (pendências reais de 16/12; nada inventado)
@@ -345,7 +359,7 @@ const ligTexto = slug => [
 for (const f of F) {
   const md = `# ${f.nome} — ficha do funcionário
 
-> Arvex Growth · molde do Alan (\`docs/organizacao/_moldes/ficha.md\`). **Status: desenho** · ${f.centro ? "gestor no centro da Órbita" : "funcionário com rotina"}. Gerado por \`supabase/seed/gera-growth.cjs\`: edite lá.
+> Arvex Growth · molde do Alan (\`docs/organizacao/_moldes/ficha.md\`). **Status: desenho** · ${f.centro ? "gerente no centro da Órbita" : "funcionário com rotina"}. Gerado por \`supabase/seed/gera-growth.cjs\`: edite lá.
 
 **Etiqueta:** ${f.etiqueta} · **Cargo:** ${f.cargo} · **Empresa:** Arvex Growth${f.sala ? ` · **Sala:** ${SALA_NOME[f.sala]}` : " · **Centro da Órbita**"} · **Coordenador:** Vitor
 
