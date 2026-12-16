@@ -16,7 +16,7 @@
 | 6 | Página, Instagram e WhatsApp ligados | Dono, com o passo a passo | API: WhatsApp ligado à página (necessário para anúncio de mensagem) | ligação confirmada |
 | 7 | Atendimento pronto | Dono + Viziom | Viziom ligada no número; teste de resposta em até 3 min | D45 |
 | 8 | Oferta com regulamento | Dono aprova o texto | regulamento escrito e salvo | D03 |
-| 9 | Primeiros criativos | Time de roteiro/edição | 3 a 5 conceitos, revisados contra a política | D04, D05, D07, M24–M26 |
+| 9 | Primeiros criativos | Time de roteiro/edição | 5 a 10 criativos em 3 formatos, revisados (grife, música, regulamento) | D03, D04, D05, D07 |
 | 10 | Estrutura proposta | Agente propõe, diretor aprova | proposta aprovada ("pode") | OK do diretor |
 | 11 | Campanha no ar | Diretor (até a API de escrita ser liberada) | primeira leitura do dia em 24 h | — |
 
@@ -49,7 +49,7 @@ O agente explica que a Meta mede a resposta e que demora queima a campanha (D45)
 ## 8 a 10. Oferta, criativos e estrutura
 
 - Regulamento: o agente escreve o rascunho a partir da oferta e o dono aprova.
-- Criativos: briefing pelo molde de `criativos.md`; nenhum sai sem revisão de política (exame de vista, pergunta de saúde, grife, música).
+- Criativos: briefing pelo molde de `criativos.md`; nenhum sai sem revisão de grife, música e regulamento.
 - Estrutura: proposta no formato "Proposta para aprovar" de `agente.md`, com verba diária já descontado o imposto.
 
 ## O que depende de liberar antes de rodar de verdade

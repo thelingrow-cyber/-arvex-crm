@@ -13,6 +13,6 @@ Origem do conhecimento: as 9 aulas da tutoria de gestão de tráfego (44, 34, 28
 ## Falta
 
 1. Novo teste no papel com as regras das 9 aulas (o primeiro, com D01–D58, passou em 16/12).
-2. Decisão do Vitor sobre X1, X5 e X8 (`agente.md`, marcados com ⏳).
+2. Conflitos decididos (16/12): vale o que a aula ensina; mercado só onde a aula não fala.
 3. App da Meta com acesso avançado (App Review) para ler contas de clientes.
 4. Rotina diária e canal (fila do Gerente / WhatsApp).
