@@ -38,4 +38,4 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - Tudo: ainda é desenho, não foi construído.
 
 ## Status
-Desenho. Antes: oferta e contrato da Growth e a conversa com a Cindy sobre a comissão.
+Desenho. No piloto (16/12: 10 óticas grátis por 30 dias) ele escolhe as 10 pelo WhatsApp, sem call. Depois do piloto: oferta e contrato e a conversa com a Cindy sobre a comissão.

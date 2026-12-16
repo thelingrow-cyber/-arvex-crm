@@ -44,4 +44,4 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - Tudo: ainda é desenho, não foi construído.
 
 ## Status
-Desenhado (onboarding.md com mensagens-modelo); entra quando fechar a 1ª ótica.
+Desenhado (onboarding.md com mensagens-modelo e os 6 vídeos de tela, V1 a V6: um por etapa, mais o print da tela final). Entra na 1ª leva do piloto.

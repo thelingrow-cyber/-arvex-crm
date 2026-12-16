@@ -42,6 +42,23 @@
 
 Se o dono travar numa etapa por 48 h, o agente avisa o diretor ("<ótica> parada na etapa 3 há 2 dias").
 
+## Vídeos de tela (o Vitor grava uma vez e todas as óticas usam)
+
+Pedido do Vitor (16/12): cada dono recebe um vídeo curto mostrando onde clicar e o que mandar. A Recepcionista manda **um vídeo por vez**, só o da etapa em que a ótica está, junto com a mensagem-modelo. Grave a tela onde o dono vai fazer: de preferência no celular, e no computador onde a Meta não deixa fazer pelo celular. Regrave quando a tela da Meta mudar.
+
+O que as aulas trazem: o gestor da tutoria ensina a conferir se a ótica já tem gerenciador (aula 28) e manda os alunos a um vídeo do YouTube para criar a conta de anúncios e o pagamento (aulas 28 e 44). Ele também prometeu um vídeo próprio para a verificação do gerenciador (aula 29). A parte de dar acesso a um parceiro **não está nas aulas**, porque elas ensinam o aluno a rodar sozinho. Esses vídeos são nossos.
+
+| # | Vídeo | Etapa | O que mostra | Base |
+|---|---|---|---|---|
+| V1 | Boas-vindas do piloto (o Vitor falando, 1–2 min) | 1 | O que é a Growth. Os 30 dias contam a partir da campanha no ar. A verba de anúncio é do dono: no mínimo R$ 50 por dia, mais os 12,15% de imposto da Meta. O que ele precisa fazer: gravar os vídeos, responder rápido e marcar "Pago". O que acontece no dia 30 | X2, X5, D45, D46 |
+| V2 | Você já tem gerenciador? | 2 | Página do Facebook → painel profissional → acesso à página: se aparece "portfólio empresarial", o gerenciador existe. Instagram da ótica vinculado à página | aulas 28 e 44, D59 |
+| V3 | Conta de anúncios no CNPJ e pagamento | 2 e 4 | Criar a conta no CNPJ da ótica (moeda real, fuso de São Paulo) e cadastrar o pagamento (Pix ou cartão) | D01, D59 |
+| V4 | Verificar o gerenciador | 3 | Onde enviar o documento da empresa e a foto do documento de quem criou o gerenciador | D02, aula 29 |
+| V5 | Adicionar a ARVEX como parceira | 5 | Colar o código do gerenciador da ARVEX e liberar a conta de anúncios, a página e o Instagram. Mostra que o dono continua dono de tudo | — (nosso) |
+| V6 | WhatsApp pronto para o anúncio | 6 | Ligar o WhatsApp Business à página. Ligar "atividade do cliente" nas ferramentas comerciais. Marcar a etiqueta "Pago" em toda venda | aula 14, D46 |
+
+Depois de cada vídeo, a Recepcionista pede **um print** da tela final, que é o portão da etapa enquanto a API não confere sozinha.
+
 ## 7. Atendimento
 
 O agente explica que a Meta mede a resposta e que demora queima a campanha (D45). Com a Viziom no número, o agente pede um teste: manda uma mensagem e mede o tempo de resposta. As etiquetas de venda na Viziom são o que permite medir **venda por anúncio** (a Viziom já grava de qual anúncio veio cada conversa).

@@ -22,6 +22,7 @@ Toda sexta escreve o relatório da semana para o dono de cada ótica, em linguag
 ## Gatilho e rotina
 - **relatório da semana ao dono**: sexta às 10h
 - **relatório do mês**: dia 1 às 10h
+- **relatório final do piloto**: dia 30 de cada ótica
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 
@@ -39,4 +40,4 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - Tudo: ainda é desenho, não foi construído.
 
 ## Status
-A ligar quando o 1º cliente entrar.
+A ligar quando a 1ª leva do piloto entrar. O relatório do dia 30 vira case e abre a conversa de continuidade.

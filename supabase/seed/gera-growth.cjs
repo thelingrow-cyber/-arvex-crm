@@ -93,7 +93,7 @@ const F = [
     canal: "WhatsApp da ótica + projeto de onboarding na Sede", memoria: "etapa de cada ótica",
     fonte: "tools/gestor-trafego/onboarding.md (regras D01, D02, D03, D45)", modelo: NA_MAQUINA, custo: "a preencher",
     rotinas: [["conduzir o onboarding", "quando uma ótica nova fecha"]],
-    nota: "Desenhado (onboarding.md com mensagens-modelo); entra quando fechar a 1ª ótica." },
+    nota: "Desenhado (onboarding.md com mensagens-modelo e os 6 vídeos de tela, V1 a V6: um por etapa, mais o print da tela final). Entra na 1ª leva do piloto." },
 
   // ===================== CRIATIVOS =====================
   { slug: "diretor-criativos", nome: "Diretor de criativos", cargo: "Pede, roteiriza e revisa os criativos de cada ótica", etiqueta: "5 a 10 por conjunto", sala: "criativos",
@@ -114,8 +114,8 @@ const F = [
     nunca: ["Enviar sem o OK do Vitor.", "Prometer resultado ou esconder semana ruim."],
     canal: "WhatsApp da ótica (depois do OK)", memoria: "leituras salvas + relatórios enviados",
     fonte: "agente.md (formato Relatório para o dono) · aula 08", modelo: NA_MAQUINA, custo: "a preencher",
-    rotinas: [["relatório da semana ao dono", "sexta às 10h"], ["relatório do mês", "dia 1 às 10h"]],
-    nota: "A ligar quando o 1º cliente entrar." },
+    rotinas: [["relatório da semana ao dono", "sexta às 10h"], ["relatório do mês", "dia 1 às 10h"], ["relatório final do piloto", "dia 30 de cada ótica"]],
+    nota: "A ligar quando a 1ª leva do piloto entrar. O relatório do dia 30 vira case e abre a conversa de continuidade." },
 
   { slug: "suporte-growth", nome: "Suporte da Growth", cargo: "Responde o dono da ótica quando ele escreve", etiqueta: "Linha de frente", sala: "relacionamento",
     faz: "Atende o dono da ótica no WhatsApp da Growth: \"por que o anúncio parou?\", \"quantas conversas vieram ontem?\", \"posso aumentar a verba?\". Classifica cada mensagem: no verde responde com o dado da última leitura e da Meta; no amarelo deixa o rascunho para você aprovar; no vermelho (reclamação, cancelamento, dinheiro, pedido de mudança na campanha) chama você na hora com o resumo pronto. Pedido de mudança vira proposta do Gestor, nunca ação direta.",
@@ -133,7 +133,7 @@ const F = [
     nunca: ["Oferecer desconto, mês grátis ou condição para segurar cliente.", "Enviar check-in sem o OK (até haver modelo aprovado)."],
     canal: "fila do OK na Sede + WhatsApp \"Você\" (vermelho)", memoria: "termômetro de cada ótica, semana a semana",
     fonte: "molde do Sucesso das óticas da Viziom (SAASOPTICO/tools/cs/sucesso.py) · Sucesso do Cliente do Alan (primeiros 30 dias, termômetro)", modelo: NA_MAQUINA, custo: "a preencher",
-    rotinas: [["termômetro da carteira", "segunda às 11h"], ["check-ins dos primeiros 30 dias", "D7, D15 e D30 de cada ótica"]],
+    rotinas: [["termômetro da carteira", "segunda às 11h"], ["check-ins dos primeiros 30 dias", "D7 e D15 de cada ótica"], ["conversa de continuidade do piloto", "dia 25 de cada ótica"]],
     nota: "Desenho. O termômetro usa as leituras do Gestor, o Diretor de criativos (gravou no prazo?) e o Suporte (o dono responde?)." },
   { slug: "auditor-atendimento", nome: "Auditor do atendimento", cargo: "Mede se a loja converte as conversas que o anúncio traz", etiqueta: "A culpa certa", sala: "relacionamento",
     faz: "Toda segunda lê na Viziom, para cada ótica, quanto tempo a loja levou para responder quem veio do anúncio, quantas conversas ficaram sem resposta e quantas viraram venda. Quando o anúncio traz conversa e a loja não converte, avisa o Gestor (segurar a escala) e põe o número no relatório do dono, para a culpa não cair no anúncio.",
@@ -174,7 +174,7 @@ const F = [
     canal: "a preencher", memoria: "a preencher",
     fonte: "plano do portfólio (16/12): Growth para a base da Cindy · regra X5 (mínimo R$ 50/dia)", modelo: "a preencher", custo: "a preencher",
     rotinas: [["conversar com os interessados", "a preencher"]],
-    nota: "Desenho. Antes: oferta e contrato da Growth e a conversa com a Cindy sobre a comissão." },
+    nota: "Desenho. No piloto (16/12: 10 óticas grátis por 30 dias) ele escolhe as 10 pelo WhatsApp, sem call. Depois do piloto: oferta e contrato e a conversa com a Cindy sobre a comissão." },
 
   // ===================== FINANCEIRO =====================
   { slug: "cobranca-growth", nome: "Cobrança da Growth", cargo: "Lembra a mensalidade de cada ótica", etiqueta: "Lembrete por modelo fixo", sala: "financeiro",
@@ -185,7 +185,7 @@ const F = [
     canal: "WhatsApp da ótica", memoria: "vencimentos por ótica",
     fonte: "molde de tools/maquina/cobranca.py (Cobrança da ARVEX)", modelo: SEM_IA, custo: "sem custo de IA",
     rotinas: [["lembrete da mensalidade", "todo dia às 10h"]],
-    nota: "Desenho. Depende da oferta e do contrato (valor e vencimento)." },
+    nota: "Desenho. Desligada no piloto (30 dias grátis). Depende da oferta e do contrato (valor e vencimento)." },
 ];
 
 // passagens de trabalho (de → para)
@@ -223,13 +223,17 @@ const T = [
   ["GR-05", "Ligar o Operador ao \"pode N\" do maestro", "Tráfego", "eu", "M", "GR-02", null],
   ["GR-06", "Elo Viziom: custo por venda por anúncio", "Tráfego", "eu", "M", null, "Lê origem_referral.source_id na Viziom (só leitura)."],
   ["GR-07", "Novo teste no papel com as 112 regras", "Tráfego", "eu", "P", null, null],
-  ["GR-08", "Oferta e contrato da Growth", "Comercial", "ambos", "M", null, "Plano de 16/12: R$ 1.200 por mês para a base da Cindy."],
+  ["GR-08", "Oferta e contrato para continuar depois do piloto (dia 30)", "Comercial", "ambos", "M", null, "Plano de 16/12: R$ 1.200 por mês. Precisa estar pronto antes do dia 25 da 1ª leva."],
   ["GR-09", "Combinar com a Cindy a comissão antes de vender para a base dela", "Comercial", "vitor", "P", null, null],
   ["GR-10", "Confirmar o nome do serviço", "Comercial", "vitor", "P", null, "Nome em aberto: Traf1?"],
-  ["GR-11", "Fechar a 1ª ótica", "Comercial", "vitor", "M", "GR-08", null],
+  ["GR-11", "Escolher as 10 óticas do piloto (de preferência clientes da Viziom)", "Comercial", "ambos", "M", "GR-15", "Piloto de 16/12: 10 óticas grátis por 30 dias, sem call. Precisa de verba (mín. R$ 50/dia), CNPJ, dono que grave e alguém respondendo rápido."],
   ["GR-12", "Passar o código do gerenciador de negócios da ARVEX (a ótica adiciona como parceira)", "Onboarding", "vitor", "P", null, null],
-  ["GR-13", "Onboarding da 1ª ótica (11 etapas)", "Onboarding", "eu", "G", "GR-11", "tools/gestor-trafego/onboarding.md"],
+  ["GR-13", "Onboarding da 1ª leva do piloto (3 óticas, 11 etapas)", "Onboarding", "eu", "G", "GR-16", "tools/gestor-trafego/onboarding.md. Os 30 dias contam da campanha no ar."],
   ["GR-14", "Cartão de cada ótica na Sede da Growth (clientes da Growth no banco)", "Tráfego", "eu", "G", "GR-11", "Substitui o clientes.json local."],
+  ["GR-15", "Mensagem do combinado do piloto", "Comercial", "eu", "P", null, "30 dias grátis a partir da campanha no ar; verba é do dono; ele grava e responde; uso do resultado como case; o que acontece no dia 30."],
+  ["GR-16", "Gravar os 6 vídeos de tela do onboarding (V1 a V6)", "Onboarding", "vitor", "M", "GR-12", "Lista e roteiro em tools/gestor-trafego/onboarding.md (Vídeos de tela)."],
+  ["GR-17", "Levas 2 e 3 do piloto (3 + 4 óticas, uma por semana)", "Onboarding", "eu", "G", "GR-13", "Só depois de corrigir os furos da 1ª leva."],
+  ["GR-18", "Conversa de continuidade no dia 25 de cada ótica", "Comercial", "ambos", "M", "GR-08", "O Sucesso prepara, o Relator fecha o dia 30 com o relatório que vira case."],
 ];
 
 // ---------- checagens ----------

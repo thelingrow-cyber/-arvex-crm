@@ -39,4 +39,4 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - Tudo: ainda é desenho, não foi construído.
 
 ## Status
-Desenho. Depende da oferta e do contrato (valor e vencimento).
+Desenho. Desligada no piloto (30 dias grátis). Depende da oferta e do contrato (valor e vencimento).

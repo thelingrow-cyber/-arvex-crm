@@ -24,7 +24,8 @@ Toda segunda, depois da leitura, mede a saúde de cada ótica: o resultado está
 
 ## Gatilho e rotina
 - **termômetro da carteira**: segunda às 11h
-- **check-ins dos primeiros 30 dias**: D7, D15 e D30 de cada ótica
+- **check-ins dos primeiros 30 dias**: D7 e D15 de cada ótica
+- **conversa de continuidade do piloto**: dia 25 de cada ótica
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 
