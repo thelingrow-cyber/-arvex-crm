@@ -25,3 +25,20 @@ test("WhatsApp: número brasileiro ganha 55 e o texto vai codificado", () => {
   assert.equal(zapComTexto("123", "oi"), null);
   assert.equal(zapComTexto(null, "oi"), null);
 });
+
+import { casaNome, pendenciasPorAluno } from "../src/cs/regras.ts";
+
+test("para hoje: um aviso por aluno, com quantos atrasados e desde quando", () => {
+  const agora = new Date(2026, 11, 16, 10).getTime();
+  const k = (id: string, d: string, status = "pendente") => ({ cliente_cs_id: id, data_prevista: d, status });
+  const r = pendenciasPorAluno([k("a", "2026-05-10"), k("a", "2026-05-02"), k("b", "2026-12-16"), k("a", "2026-12-20"), k("c", "2026-06-01", "respondido"), k("b", "2026-12-01")], agora);
+  assert.deepEqual(r, [{ id: "a", atrasados: 2, hoje: 0, desde: "2026-05-02" }, { id: "b", atrasados: 1, hoje: 1, desde: "2026-12-01" }]);
+  assert.deepEqual(pendenciasPorAluno([], agora), []);
+});
+
+test("busca: ignora acento e caixa", () => {
+  assert.equal(casaNome("Ótica Sapucaí", "sapucai"), true);
+  assert.equal(casaNome("Janayna", "JAN"), true);
+  assert.equal(casaNome("Kesly", "mar"), false);
+  assert.equal(casaNome("Kesly", "  "), true);
+});

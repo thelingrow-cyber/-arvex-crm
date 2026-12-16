@@ -434,7 +434,7 @@ test("CS: a Sabrina entra direto na carteira, vê quem chegou do comercial, marc
   await expect(page.getByRole("link", { name: /Comercial|Pipeline|Conversas/ })).toHaveCount(0);   // só a sala dela
   const hoje = page.getByRole("region", { name: "Para hoje" });
   await expect(hoje).toContainText("Chegou do comercial: Marina Alves");
-  await expect(hoje).toContainText("Luciana Prado · D+4 hoje");
+  await expect(hoje).toContainText("Luciana Prado · 1 contato hoje");
   await hoje.getByRole("button", { name: /Marina Alves/ }).click();
   const ficha = page.getByRole("complementary", { name: "Ficha de Marina Alves" });
   await ficha.getByLabel("Boas-vindas enviada (WhatsApp)").check();
@@ -465,4 +465,23 @@ test("diretor vê a carteira do CS dentro da sala Mentoria da Cindy", async ({ p
   await page.getByRole("link", { name: "Carteira do CS" }).first().click();
   await expect(page.getByRole("heading", { name: "Carteira do CS" })).toBeVisible();
   await expect(page.getByRole("region", { name: /Onboarding: 2/ })).toBeVisible();
+});
+
+test("diretor acha a carteira do CS direto no menu da Cindy, sem entrar na sala", async ({ page, isMobile }) => {
+  test.skip(isMobile, "no celular o menu fica na gaveta; o caminho é o mesmo link");
+  await page.goto("/sede/?demo=1#/conta/cindy");
+  await page.getByRole("navigation", { name: "Seções" }).getByRole("link", { name: "Carteira do CS" }).click();
+  await expect(page.getByRole("heading", { name: "Carteira do CS" })).toBeVisible();
+});
+
+test("CS: a Sabrina arrasta o cartão para outra etapa e busca aluno pelo nome", async ({ page, isMobile }) => {
+  test.skip(isMobile, "arrastar é do computador; no celular a etapa muda pela ficha (teste acima)");
+  await page.goto("/sede/?demo=1&papel=cs");
+  await expect(page.getByText("Arraste o cartão para mudar de etapa")).toBeVisible();
+  await page.getByRole("button", { name: "Renata Dias, Triagem" }).dragTo(page.getByRole("region", { name: /^Campanha: / }));
+  await expect(page.getByRole("status")).toHaveText("Renata Dias foi para Campanha.");
+  await expect(page.getByRole("region", { name: /Campanha: 2/ })).toBeVisible();
+  await page.getByLabel("Buscar aluno na carteira").fill("claudia");
+  await expect(page.getByRole("button", { name: /Cláudia Rocha/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Renata Dias/ })).toHaveCount(0);
 });

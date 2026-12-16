@@ -110,6 +110,8 @@ export default function Sede({ conta, contas, d, resto, onMudou, onSair }: { con
           {lnk("/funcionarios", "func", "Funcionários", "funcionarios", d.funcionarios.length)}
           {lnk("/semana", "semana", "Semana", "semana")}
           {conta.tipo === "arvex" && lnk("/clientes", "clientes", "Clientes", "clientes")}
+          {/* a carteira da Sabrina, à vista para os diretores (antes só aparecia depois de entrar na sala Mentoria) */}
+          {conta.slug === "cindy" && <a href={`${base}/sala/mentoria/carteira`} aria-current={cs ? "page" : undefined}><Ic n="clientes" /><span>Carteira do CS</span></a>}
           <a href={CONTEUDO_URL} target="_blank" rel="noopener"><Ic n="conteudo" /><span>Conteúdo</span><span className="ct" aria-hidden="true">↗</span><span className="vh"> (abre em outra aba)</span></a>
           {modelo.salas.length > 0 && <div className="h">Salas · entrar</div>}
           {modelo.salas.flatMap(s => [

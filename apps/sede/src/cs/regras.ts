@@ -35,3 +35,20 @@ export function zapComTexto(tel: string | null | undefined, texto: string): stri
   if (d.length < 12) return null;
   return `https://wa.me/${d}?text=${encodeURIComponent(texto)}`;
 }
+
+/** O "Para hoje" por aluno: um aviso por pessoa (quantos contatos vencidos e desde quando), não um por contato. Mais antigo primeiro. */
+export interface ContatoPendente { cliente_cs_id: string; data_prevista: string | null; status: string }
+const diaLocal = (agora: number) => { const d = new Date(agora), z = (n: number) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
+export function pendenciasPorAluno(cs: ContatoPendente[], agora = Date.now()): { id: string; atrasados: number; hoje: number; desde: string }[] {
+  const h = diaLocal(agora), m = new Map<string, { id: string; atrasados: number; hoje: number; desde: string }>();
+  for (const k of [...cs].filter(k => k.status === "pendente" && !!k.data_prevista && k.data_prevista.slice(0, 10) <= h).sort((a, b) => a.data_prevista!.localeCompare(b.data_prevista!))) {
+    const dia = k.data_prevista!.slice(0, 10), p = m.get(k.cliente_cs_id) ?? { id: k.cliente_cs_id, atrasados: 0, hoje: 0, desde: dia };
+    if (dia < h) p.atrasados++; else p.hoje++;
+    m.set(k.cliente_cs_id, p);
+  }
+  return [...m.values()];
+}
+
+/** Busca por nome sem acento e sem caixa. */
+const semAcento = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+export const casaNome = (nome: string, q: string) => !q.trim() || semAcento(nome).includes(semAcento(q.trim()));
