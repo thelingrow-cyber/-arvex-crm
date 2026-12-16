@@ -1,5 +1,16 @@
 # Ponto de retomada
 
+## Carteira do CS da Sabrina arrumada (16/12/2026, Orion · @dev)
+- A Sabrina dizia que não conseguia mexer na Carteira do CS da Sede. A permissão no banco estava certa (papel `cs`); o problema era a tela.
+- Feito e publicado (main `b4ed304`, origem master `27d3aeb`, SA-9a):
+  - arrastar o cartão muda a etapa;
+  - busca por aluno;
+  - "Para hoje" mostra um aviso por aluno;
+  - 7 colunas no notebook;
+  - link fixo "Carteira do CS" no menu da conta Cindy para os diretores.
+- A carteira estava parada desde 27/07. Há 26 contatos de campanha atrasados (4 alunos, desde maio). Não apaguei nada.
+- A passagem P2 do CS Viziom foi fechada.
+
 ## Arvex Growth: gestor de tráfego + sede própria (16/12/2026, Orion)
 - Decisões do Vitor (16/12):
   - A Arvex Growth é a operação de tráfego para óticas. A aula do gestor da tutoria prevalece sobre o mercado, a política e a lei.

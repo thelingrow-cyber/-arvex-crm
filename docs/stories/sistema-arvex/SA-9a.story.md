@@ -49,6 +49,7 @@ Mandar arquivo e áudio pela Sede (a ponte só envia texto), Reuniões/Coach, Co
 | Data | Quem | O quê |
 |---|---|---|
 | 14/12/2026 | @sm (River) · @po (Pax) | desenhada a partir do plano aprovado em 08/12 e do levantamento da produção |
+| 16/12/2026 | @dev (Dex) · @devops (Gage) | Carteira do CS: a Sabrina "não conseguia mexer" (permissão estava certa; era a tela). Cartão arrasta entre etapas, busca por aluno, "Para hoje" com um aviso por aluno (eram 26 avisos de 4 alunos, desde maio), 7 colunas cabem em 1366 px, linha de "como usar"; diretor acha a carteira no menu da Cindy. 51 testes + 66 de tela verdes. Publicada (main `b4ed304`, origem master `27d3aeb`). |
 | 14/12/2026 | @dev (Dex) · @data-engineer (Dara) | construído, ensaiado e testado; nomes da demonstração trocados por inventados |
 
 ### SDR IA em teste (14/12/2026)
