@@ -71,5 +71,7 @@ O agente explica que a Meta mede a resposta e que demora queima a campanha (D45)
 
 ## O que depende de liberar antes de rodar de verdade
 
+- **Caminho principal desde 16/12: o servidor MCP de anúncios da própria Meta** (Central de Ajuda 1456422242197840). Ele liga o Claude às contas de anúncios **sem app nosso**, com login no Facebook. No portfólio da ARVEX (Darling, verificado) ele já aparece em Integrações → Servidor MCP de anúncios. As travas oficiais ficam por conta: bloquear "criar campanhas" e orçamento acima de um valor. Falta: o perfil do Vitor como administrador, a decisão sobre o acesso do Cadu, o login do conector e o teste com a conta de uma ótica parceira. O app e a API abaixo viram o plano B (rotinas sem ninguém clicando).
+
 - **Acesso da API à conta de outra empresa** exige acesso avançado a `ads_read`/`ads_management`, que passa por **App Review** da Meta (ver `conhecimento/complemento-mercado.md`, seção d). Até lá, as conferências das etapas 2 a 6 são feitas por print que o dono manda, e o diretor sobe a campanha.
 - Código do gerenciador de negócios da ARVEX para o convite de parceiro.
