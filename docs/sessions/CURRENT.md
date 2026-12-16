@@ -10,6 +10,10 @@
   3. `publicar_core.py --publicar`
 - Falta o Vitor dizer qual grupo recebe o alarme e qual conexão envia.
 - Áudio (`whisper-1`) sai em 26/02/2027: trocar em janeiro, depois de confirmar o substituto na OpenAI.
+- **Funcionários no jeito do Alan (16/12, `8e96776`, main `17de33a`, no ar):** relido o site equipe.lendario.ai. O Alan NÃO dá nome de gente: usa nome de função, um lema curto, card com 1 frase, 3 entregas e "Não faz", "Pedidos que você pode fazer" com Copiar, "O que ainda não foi testado" e status honesto. A Sede ganhou a vista Equipe (por time) e a ficha nova. A ficha lê sem a coluna nova, então continua funcionando antes de ela ser gravada.
+  - Dados: lema e "não testado" dos 20 funcionários da Viziom em `supabase/seed/gera-funcionarios-viziom.cjs`; a v3 foi regerada.
+  - **Falta gravar `20270216000100_funcionarios_nao_testado.sql`.** O auto mode bloqueou a gravação. Depois dela, a v3 grava pelo `ligar.ps1`, que já tinha a ordem: ensaio e depois gravar.
+  - O teste de tela "ao vivo (SA-6)" falha antes das 6h, porque a linha do tempo só conta eventos a partir das 6h. Não tem relação com esta mudança.
 - Próximas áreas, nesta ordem: CS (`tools/cs/ligar.ps1`, nível 0) → Comercial (fila do Ruben + aula com a Cindy) → Marketing (carrossel) → Produto.
 - Thalita (15/12): a dúvida dela era sobre follow-up antes da call. Explicação mandada em 9 mensagens curtas. Opcional, não feito: marca "sem resposta há X dias" no cartão de Conversando.
 - CS da Cindy (15/12): só 2 alunas entraram sozinhas, e incompletas. As 7 vendas de 05/11 e as compras do checkout da Black não chegam ao CS. Há 26 tarefas antigas atrasadas. A Sabrina não entra desde 27/07. Propostas A/B/C esperando o Vitor.
