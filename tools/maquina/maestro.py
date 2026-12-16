@@ -85,6 +85,8 @@ def em_segundo_plano(nome, f, *a):
 def alvo(m, itens):
     if m["citada"] in itens:
         return m["citada"]
+    if m["citada"]:                      # respondeu em cima de algo que não é da máquina (ex.: card do CS da Viziom)
+        return None
     cod = re.search(r"\b([RrNn])(\d{1,2})\b", m["texto"] or "")          # R = roteiro da grade, N = notícia da manhã
     hoje = str(datetime.date.today())
     if cod:
@@ -233,6 +235,9 @@ def tratar(m):
         guardar_referencia(m, texto)
         return
     itens = zap.estado()["itens"]
+    if (m["citada"] and m["citada"] not in itens) or re.match(r"^\s*cs\b", texto, re.I):
+        log(f"ele: {texto!r} → do CS da Viziom (SAASOPTICO/tools/cs/ouvir.py), não da máquina")
+        return
     mid = alvo(m, itens)
     log(f"ele: {texto!r} → {itens[mid]['codigo'] + ' ' + itens[mid]['tipo'] if mid else 'sem alvo'}")
     if not texto:
