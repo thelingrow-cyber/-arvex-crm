@@ -42,6 +42,8 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - recebe de **Recepcionista**
 - recebe de **Vigia das contas**
 - recebe de **Elo Viziom**
+- recebe de **Suporte da Growth**
+- recebe de **Auditor do atendimento**
 - entrega para **Operador**
 - entrega para **Diretor de criativos**
 - entrega para **Relator**

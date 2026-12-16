@@ -10,10 +10,10 @@
   - A fonte única é `supabase/seed/gera-growth.cjs`. Ela gera:
     - a migration `20270217000100_arvex_growth.sql`;
     - a volta;
-    - as 9 fichas em `docs/organizacao/growth/`.
+    - as 14 fichas em `docs/organizacao/growth/`.
   - Conta `growth` (empresa), dirigida pelos diretores da ARVEX.
   - 6 salas: Comercial, Onboarding, Tráfego, Criativos, Relacionamento e Financeiro.
-  - 9 funcionários, com as rotinas desligadas.
+  - 14 funcionários (incluindo CS, Auditor do atendimento, Ficha do Google e Radar), com as rotinas desligadas.
   - Frente GR com 14 tarefas: o que falta para a 1ª ótica.
   - Ensaio na produção verde: é idempotente, a volta devolve o estado de antes e os leads não mudam.
 - **Falta o Vitor gravar:** `node supabase/aplicar/uma.mjs 20270217000100_arvex_growth.sql --gravar`.

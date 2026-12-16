@@ -16,7 +16,7 @@
 ## Na Sede (16/12/2026, SA-16)
 
 A Growth é uma empresa com sede própria (conta `growth`), com 6 salas: Comercial · Onboarding · Tráfego · Criativos · Relacionamento · Financeiro.
-O Leitor é o **Gestor de tráfego**, no centro da Órbita. Entraram 3 funcionários que completam as áreas: **Vigia das contas** (sem IA, todo dia), **SDR da Growth** e **Cobrança da Growth**.
+O Leitor é o **Gestor de tráfego**, no centro da Órbita. Entraram 8 funcionários que completam as áreas: **Vigia das contas** (sem IA, todo dia), **SDR da Growth**, **Cobrança da Growth**, **Suporte da Growth** e **Sucesso das óticas** (CS), **Auditor do atendimento** (a loja converte o que o anúncio traz?), **Ficha do Google** (aula 11) e **Radar da concorrência**. São 14 no total; o editor de vídeo é a máquina da ARVEX.
 Fonte única: `supabase/seed/gera-growth.cjs` (fichas em `docs/organizacao/growth/`). O projeto GR traz o que falta para a 1ª ótica.
 Cada ótica vira cliente da Growth (cartão próprio), não conta (GR-14).
 

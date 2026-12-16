@@ -33,6 +33,7 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 
 ## Ligações
 - recebe de **Gestor de tráfego**
+- recebe de **Radar da concorrência**
 
 ## O que ainda não foi testado
 - Tudo: ainda é desenho, não foi construído.

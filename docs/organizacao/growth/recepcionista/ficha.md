@@ -37,6 +37,8 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - recebe de **SDR da Growth**
 - entrega para **Gestor de tráfego**
 - entrega para **Cobrança da Growth**
+- entrega para **Sucesso das óticas**
+- entrega para **Ficha do Google**
 
 ## O que ainda não foi testado
 - Tudo: ainda é desenho, não foi construído.

@@ -4,7 +4,8 @@
 // O que este arquivo cria (fonte única; edite aqui e rode de novo):
 //   • conta 'growth' (tipo 'produto' = empresa com sede própria, como a Viziom), dirigida pelos diretores da ARVEX;
 //   • 6 salas: Comercial · Onboarding · Tráfego · Criativos · Relacionamento · Financeiro;
-//   • 9 funcionários (equipe de tools/gestor-trafego/EQUIPE.md), todos em desenho e com rotina DESLIGADA;
+//   • 14 funcionários (equipe de tools/gestor-trafego/EQUIPE.md + CS, auditor do atendimento, ficha do Google e radar), todos em desenho e com rotina DESLIGADA;
+//   • o editor de vídeo é a máquina de edição da ARVEX (Rui), usada pelo Diretor de criativos; não é funcionário da Growth;
 //   • a frente de projeto GR (Arvex Growth) com as tarefas que faltam para a 1ª ótica, e o mapa trilha → sala.
 // Cada ótica cliente NÃO é conta: entra como cliente da Growth na próxima etapa (cartão por ótica), quando houver a 1ª.
 //
@@ -106,6 +107,54 @@ const F = [
     rotinas: [["relatório da semana ao dono", "sexta às 10h"], ["relatório do mês", "dia 1 às 10h"]],
     nota: "A ligar quando o 1º cliente entrar." },
 
+  { slug: "suporte-growth", nome: "Suporte da Growth", cargo: "Responde o dono da ótica quando ele escreve", etiqueta: "Linha de frente", sala: "relacionamento",
+    faz: "Atende o dono da ótica no WhatsApp da Growth: \"por que o anúncio parou?\", \"quantas conversas vieram ontem?\", \"posso aumentar a verba?\". Classifica cada mensagem: no verde responde com o dado da última leitura e da Meta; no amarelo deixa o rascunho para você aprovar; no vermelho (reclamação, cancelamento, dinheiro, pedido de mudança na campanha) chama você na hora com o resumo pronto. Pedido de mudança vira proposta do Gestor, nunca ação direta.",
+    entrega: ["Resposta no verde com o número e de onde ele veio", "Rascunho no amarelo, com a pergunta e a fonte", "Vermelho na hora para o Vitor, com resumo (ótica, o que aconteceu, o que já foi dito)", "Pedido do dono passado ao Gestor como proposta"],
+    pedidos: ["O que os donos perguntaram hoje?", "Rascunha a resposta para a ótica X.", "Quais perguntas ficaram sem resposta?"],
+    nunca: ["Mudar campanha, verba ou anúncio (vira proposta do Gestor).", "Prometer resultado ou prazo de resultado.", "Falar de preço, desconto, contrato ou cancelamento (vermelho).", "Fingir ser pessoa: se perguntarem, é a assistente da Growth.", "Responder quando o Vitor falou na conversa nas últimas 2 h (uma voz por conversa)."],
+    canal: "WhatsApp da Growth (a preencher: número) + fila do OK na Sede", memoria: "conversas por ótica + leituras do Gestor",
+    fonte: "molde do Suporte da Viziom (SAASOPTICO/tools/cs/suporte.py: verde/amarelo/vermelho, uma voz por conversa) · leituras do Gestor", modelo: NA_MAQUINA, custo: "a preencher",
+    rotinas: [["responder o dono", "quando um dono de ótica escreve"], ["fechamento do dia", "todo dia às 18h"]],
+    nota: "Desenho. Na 1ª ótica o Vitor faz o suporte, para aprender o que o dono pergunta; isso vira a base de respostas." },
+  { slug: "sucesso-growth", nome: "Sucesso das óticas", cargo: "Cuida da saúde de cada ótica e avisa antes de cancelar", etiqueta: "Retenção e renovação", sala: "relacionamento",
+    faz: "Toda segunda, depois da leitura, mede a saúde de cada ótica: o resultado está dentro do esperado, o dono gravou os criativos no prazo, ele responde, o custo por venda está subindo. Marca verde, amarelo ou vermelho com o motivo e avisa antes do cancelamento. Acompanha os primeiros 30 dias e prepara a conversa de renovação.",
+    entrega: ["Termômetro semanal da carteira, com o motivo de cada cor", "Check-ins dos primeiros 30 dias em rascunho (D7, D15, D30)", "Ótica em risco com o que fazer, para o Vitor", "Lista de renovações do mês"],
+    pedidos: ["Quem está em risco de cancelar?", "Como está a carteira?", "Quem renova este mês?"],
+    nunca: ["Oferecer desconto, mês grátis ou condição para segurar cliente.", "Enviar check-in sem o OK (até haver modelo aprovado)."],
+    canal: "fila do OK na Sede + WhatsApp \"Você\" (vermelho)", memoria: "termômetro de cada ótica, semana a semana",
+    fonte: "molde do Sucesso das óticas da Viziom (SAASOPTICO/tools/cs/sucesso.py) · Sucesso do Cliente do Alan (primeiros 30 dias, termômetro)", modelo: NA_MAQUINA, custo: "a preencher",
+    rotinas: [["termômetro da carteira", "segunda às 11h"], ["check-ins dos primeiros 30 dias", "D7, D15 e D30 de cada ótica"]],
+    nota: "Desenho. O termômetro usa as leituras do Gestor, o Diretor de criativos (gravou no prazo?) e o Suporte (o dono responde?)." },
+  { slug: "auditor-atendimento", nome: "Auditor do atendimento", cargo: "Mede se a loja converte as conversas que o anúncio traz", etiqueta: "A culpa certa", sala: "relacionamento",
+    faz: "Toda segunda lê na Viziom, para cada ótica, quanto tempo a loja levou para responder quem veio do anúncio, quantas conversas ficaram sem resposta e quantas viraram venda. Quando o anúncio traz conversa e a loja não converte, avisa o Gestor (segurar a escala) e põe o número no relatório do dono, para a culpa não cair no anúncio.",
+    entrega: ["Tempo de resposta da loja às conversas do anúncio", "Conversas sem resposta e conversas que viraram venda", "Alerta ao Gestor quando o atendimento segura o resultado", "Trecho para o relatório do dono, com o número"],
+    pedidos: ["A ótica X está respondendo rápido?", "Quantas conversas do anúncio ficaram sem resposta?"],
+    nunca: ["Escrever no banco da Viziom.", "Mostrar ao dono a conversa de um cliente final; só números.", "Culpar funcionário da loja pelo nome."],
+    canal: "banco da Viziom (só leitura) → Gestor e Relator", memoria: "atendimento de cada ótica, semana a semana",
+    fonte: "aulas do gestor da tutoria (segurar a escala quando o atendimento está lento; teste no papel de 16/12: 11 min) · Viziom (origem='anuncio')", modelo: SEM_IA, custo: "sem custo de IA",
+    rotinas: [["medir o atendimento da loja", "segunda às 8h30"]],
+    nota: "Desenho. Só a Growth consegue: a ótica atende pela Viziom (etapa 7 do onboarding)." },
+
+  // ===================== TRÁFEGO (grátis) e CRIATIVOS (referência) =====================
+  { slug: "ficha-google", nome: "Ficha do Google", cargo: "Cuida do perfil da ótica no Google", etiqueta: "Tráfego grátis", sala: "trafego",
+    faz: "Arruma e mantém o perfil da ótica no Google como a aula 11 ensina: palavra-chave e bairro no nome, categorias, fotos novas, respostas às avaliações e pedido de avaliação para o cliente depois da venda.",
+    entrega: ["Checklist da ficha na entrada da ótica", "Resposta às avaliações em rascunho", "Lembrete de foto nova", "Pedido de avaliação depois da venda (modelo aprovado)"],
+    pedidos: ["Como está a ficha do Google da ótica X?", "Rascunha a resposta para essa avaliação."],
+    nunca: ["Publicar ou responder no Google sem o OK.", "Pedir avaliação em troca de desconto ou brinde.", "Escrever avaliação falsa."],
+    canal: "Google (perfil da empresa; acesso a preencher) + WhatsApp da ótica", memoria: "estado da ficha de cada ótica",
+    fonte: "aula 11 do gestor da tutoria · regra X14 do agente.md", modelo: NA_MAQUINA, custo: "a preencher",
+    rotinas: [["cuidar da ficha do Google", "terça às 10h"], ["pedir avaliação depois da venda", "quando a venda é marcada"]],
+    nota: "Desenho. Falta decidir como a ARVEX acessa o perfil da ótica no Google (gerente do perfil)." },
+  { slug: "radar-concorrencia", nome: "Radar da concorrência", cargo: "Vê o que as óticas da cidade estão anunciando", etiqueta: "Copiar o gancho", sala: "criativos",
+    faz: "Toda quinta olha na Biblioteca de Anúncios da Meta o que as óticas da mesma cidade de cada cliente estão anunciando (oferta, gancho, formato, há quanto tempo está no ar) e leva as melhores ideias ao Diretor de criativos: copiar o gancho, melhorar o resto.",
+    entrega: ["Anúncios dos concorrentes de cada ótica, com há quanto tempo estão no ar", "3 ideias por semana para o Diretor de criativos"],
+    pedidos: ["O que os concorrentes da ótica X estão anunciando?", "Algum concorrente mudou a oferta?"],
+    nunca: ["Copiar criativo inteiro, logo ou foto de outra ótica.", "Falar mal de concorrente em anúncio."],
+    canal: "Biblioteca de Anúncios da Meta → Diretor de criativos", memoria: "concorrentes de cada ótica",
+    fonte: "regra da casa: referência pelo gancho (feedback_copiar_so_gringo / modelar_nao_transpor) · Oráculo da ARVEX (espionagem)", modelo: NA_MAQUINA, custo: "a preencher",
+    rotinas: [["radar da concorrência", "quinta às 10h"]],
+    nota: "Desenho. A Biblioteca de Anúncios é consultada pelo site; a API dela não traz anúncio comum no Brasil." },
+
   // ===================== COMERCIAL =====================
   { slug: "sdr-growth", nome: "SDR da Growth", cargo: "Conversa com as óticas interessadas e marca a call", etiqueta: "Base da mentoria", sala: "comercial",
     faz: "Conversa com os donos de ótica interessados no serviço de tráfego, qualifica (verba mínima, atendimento pelo WhatsApp, quer gravar) e marca a call com o closer.",
@@ -139,6 +188,13 @@ const LIGA = [
   ["gestor-growth", "operador-meta", "passagem"],  // o que foi aprovado
   ["gestor-growth", "diretor-criativos", "passagem"], // pedido de criativos
   ["gestor-growth", "relator", "passagem"],        // leituras da semana
+  ["suporte-growth", "gestor-growth", "passagem"], // pedido do dono vira proposta
+  ["suporte-growth", "sucesso-growth", "passagem"],// sinal de insatisfação
+  ["recepcionista", "sucesso-growth", "passagem"], // começam os primeiros 30 dias
+  ["recepcionista", "ficha-google", "passagem"],   // ótica nova: arrumar a ficha
+  ["auditor-atendimento", "gestor-growth", "passagem"], // segurar a escala
+  ["auditor-atendimento", "relator", "passagem"],  // número para o relatório
+  ["radar-concorrencia", "diretor-criativos", "passagem"], // ideias da semana
 ];
 
 // Projeto da Growth: o que falta para a 1ª ótica (pendências reais de 16/12; nada inventado)
