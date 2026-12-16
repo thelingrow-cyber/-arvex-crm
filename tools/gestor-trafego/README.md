@@ -6,13 +6,13 @@ Agente que opera o Meta Ads das óticas clientes da Arvex Growth: lê os número
 |---|---|---|
 | `agente.md` | instruções do agente: papel, limites, conflitos resolvidos provisoriamente, formatos de saída | sim |
 | `onboarding.md` | fluxo de entrada da ótica, com portões | sim |
-| `conhecimento/` | método, regras D01–D58, criativos, lacunas e complemento de mercado (M01–M29) | **não** (conteúdo pago da mentoria) |
+| `conhecimento/` | método, regras D01–D112, criativos, lacunas e complemento de mercado (M01–M29) | **não** (conteúdo pago da mentoria) |
 
 Origem do conhecimento: as 9 aulas da tutoria de gestão de tráfego (44, 34, 28, 29, 21, 18, 14, 11, 08; a 06 é a mesma gravação da 08) e 27, 46–54 (Restart), transcritas por `tools/cindy-de-bolso/transcrever_aulas.py` e destiladas em 16/12/2026; complemento de mercado pesquisado na web no mesmo dia, com fonte por número.
 
 ## Falta
 
-1. Teste no papel com números fictícios.
-2. Decisão do Vitor sobre os conflitos X1–X11 (`agente.md`).
+1. Novo teste no papel com as regras das 9 aulas (o primeiro, com D01–D58, passou em 16/12).
+2. Decisão do Vitor sobre X1, X5 e X8 (`agente.md`, marcados com ⏳).
 3. App da Meta com acesso avançado (App Review) para ler contas de clientes.
 4. Rotina diária e canal (fila do Gerente / WhatsApp).
