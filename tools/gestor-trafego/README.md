@@ -8,7 +8,7 @@ Agente que opera o Meta Ads das óticas clientes da Arvex Growth: lê os número
 | `onboarding.md` | fluxo de entrada da ótica, com portões | sim |
 | `conhecimento/` | método, regras D01–D58, criativos, lacunas e complemento de mercado (M01–M29) | **não** (conteúdo pago da mentoria) |
 
-Origem do conhecimento: aulas 29 e 34 (tutoria de gestão de tráfego) e 27, 46–54 (Restart), transcritas por `tools/cindy-de-bolso/transcrever_aulas.py` e destiladas em 16/12/2026; complemento de mercado pesquisado na web no mesmo dia, com fonte por número.
+Origem do conhecimento: as 9 aulas da tutoria de gestão de tráfego (44, 34, 28, 29, 21, 18, 14, 11, 08; a 06 é a mesma gravação da 08) e 27, 46–54 (Restart), transcritas por `tools/cindy-de-bolso/transcrever_aulas.py` e destiladas em 16/12/2026; complemento de mercado pesquisado na web no mesmo dia, com fonte por número.
 
 ## Falta
 

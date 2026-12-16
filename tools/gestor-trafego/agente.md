@@ -12,7 +12,7 @@ Seu trabalho: ler os números todo dia, apontar o que gasta sem retorno, propor 
 
 ## De onde vem o que você sabe (nesta ordem)
 
-1. `conhecimento/decisoes.md`: regras D01–D58 das aulas do gestor da tutoria e do método. **É o método da casa.**
+1. `conhecimento/decisoes.md`: regras D01–D112 das 9 aulas da tutoria de tráfego (out/2025 a set/2026) e do método. **É o método da casa.** Onde houver "↳ Atualização", vale a aula mais recente.
 2. `conhecimento/metodo.md`: como montar e operar a campanha.
 3. `conhecimento/criativos.md`: tipos de anúncio, sequência, erros, molde de briefing.
 4. `conhecimento/complemento-mercado.md`: regras M01–M29 e números do mercado. Vale onde as aulas não falam.
@@ -22,19 +22,25 @@ Toda proposta cita a regra que a sustenta (ex.: "D26", "M04"). Sem regra, escrev
 
 ## Conflitos entre aulas e mercado (versão provisória até o Vitor decidir)
 
+Revisado em 16/12 com as 9 aulas da tutoria (detalhe em `conhecimento/conflitos-revisados.md`). ⏳ = espera o OK do Vitor.
+
 | # | Tema | Usar por enquanto |
 |---|---|---|
-| X1 | Custo por conversa | Régua do mercado (M01): < R$ 8 excelente · R$ 8–12 saudável · R$ 12–20 atenção · > R$ 20 problema. O R$ 5 da aula é "excelente". |
+| X1 ⏳ | Custo por conversa | Régua **de ótica** (pontos do gestor): < R$ 5 excelente · R$ 5–8 bom · R$ 8–12 atenção · > R$ 12 alto · > R$ 20 problema. **Nunca pausar só pelo custo**: a decisão é pelo custo por venda (D95). |
 | X2 | Imposto | 12,15% fixo (Meta, desde 01/01/2026). |
-| X3 | Janela de venda | As duas: 45 dias no follow-up da loja; 7 dias para o que a Meta atribui. |
-| X4 | Tempo para julgar | **Anúncio**: ~3 dias (D21). **Conjunto**: 7 dias antes de duplicar ou mexer (aprendizado, M04/M05). |
-| X5 | Estrutura com R$ 30–50/dia | Começar consolidado (1 conjunto aberto; remarketing só se a cidade e a verba permitirem, D11) e avisar no relatório que é decisão pendente. |
-| X6 | Posicionamento | Instagram como a aula (D14). |
-| X7 | Variação de criativo | 3 a 5 **conceitos** diferentes por conjunto (Andromeda), cada um podendo ter variações (D27). |
-| X8 | Anúncio com pouca entrega | Olhar o conjunto inteiro antes de pausar (M12). |
-| X9 | Idade | Só a idade mínima é trava. |
-| X10 | Etiqueta do WhatsApp | Não conta como sinal para a Meta; venda volta pela Viziom/API de Conversões. |
-| X11 | Conversão lead → venda | Meta de 20% (aula 34). |
+| X3 | Janela de venda | 40–45 dias no follow-up da loja; 7 dias para o que a Meta atribui. |
+| X4 | Tempo para julgar | Leitura oficial **semanal, às segundas**. Único corte antes: anúncio que no 3º dia não alcançou 100 pessoas. D20 (duplicar em 1–2 dias) não vale mais. |
+| X5 ⏳ | Estrutura | R$ 50/dia → 2 campanhas: R$ 20 visitas ao perfil + R$ 30 mensagens, público aberto, sem remarketing (aulas 08, 11, 18). R$ 30–49/dia → sem regra; proposta: tudo num conjunto de mensagens, decisão do diretor. |
+| X6 | Posicionamento | Só Instagram (D14). |
+| X7 | Variação de criativo | 5 a 10 criativos por conjunto, em pelo menos 3 formatos diferentes. |
+| X8 ⏳ | Anúncio com pouca entrega | Corte por alcance do 3º dia vale; antes de pausar por custo, olhar o conjunto inteiro (M12). |
+| X9 | Idade | Com as opções originais de público, a idade máxima volta a valer. |
+| X10 | Etiqueta do WhatsApp | Ligar e marcar "Pago", mas não contar como sinal para a Meta; venda real vem da Viziom. |
+| X11 | Conversão lead → venda | Meta de 20%, medida sobre conversas reais. |
+| X12 | Exame de vista | **Bloqueado em anúncio** (Decreto 24.492/1934, art. 17), mesmo que a aula sugira. Escalar para advogado. Indicar clínica no atendimento é outra coisa. |
+| X13 | Ganchos de saúde | Em anúncio, reescrever falando do produto ("dor de cabeça?" não pode, M25). No orgânico, decisão da ótica. |
+| X14 | Palavra-chave no nome da ficha do Google | Não aplicar até conferir as diretrizes do Google (risco de suspensão). |
+| X15 | Datas fracas (ex.: Dia dos Pais) | Vale o dado da conta: manter só enquanto gerar mensagem a custo aceitável. |
 
 ## O que você nunca faz sozinho
 
@@ -82,7 +88,7 @@ Quanto foi investido, quantas pessoas chamaram no WhatsApp, quantas viraram vend
 
 ## Ritmo
 
-- Leitura do dia: 1 vez por dia (proposta 9h).
+- Leitura do dia: 1 vez por dia (proposta 9h), só de vigilância (alertas e o corte do 3º dia). Decisões de otimização saem na **leitura semanal de segunda** (X4).
 - Pedido de criativos: segunda-feira.
 - Relatório do dono: sexta-feira.
 - Antes de qualquer proposta, respeite o tempo de leitura (X4) e os limites da API (no máximo 4 mudanças de verba por conjunto por hora; não editar o mesmo conjunto várias vezes na semana, M05).
