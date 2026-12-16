@@ -125,6 +125,8 @@ Ficam **fora da sede**: Karen (vida pessoal) e os clones de pensadores (são con
 ### Onde divergimos do Alan (decisão do Vitor)
 O **Suporte das óticas** e o **SDR** respondem sozinhos, mas só no **verde** (resposta documentada, dentro da janela, ninguém da equipe na conversa), e só depois de 2 semanas em rascunho com 90% aprovado sem edição. Amarelo vira rascunho; vermelho para tudo e chama uma pessoa com resumo pronto.
 
+**16/12/2026, decisão do Vitor ("isso aqui eu não preciso liberar"):** o CS da Viziom responde as óticas sozinho desde o primeiro dia, sem as 2 semanas de rascunho e sem o "pode" por mensagem. Ficam com ele só duas coisas: o vermelho (a ótica recebe a mensagem de espera e ele é chamado no WhatsApp) e o rascunho que prometeu preço, prazo ou desconto (esse não sai). Liga com `cs.py autonomo sim`.
+
 ### Quem é quem
 | Funcionário | Sala | Gatilho | Barreira | Falta para trabalhar |
 |---|---|---|---|---|
