@@ -59,10 +59,27 @@ test("ficha por link: campos do FR-4, vazio = pendente (AC-3 da SA-4)", async ({
   await expect(page.locator(".dh .tt b")).toContainText("Gerente");
   await expect(page.getByRole("tab", { name: "Ficha" })).toHaveAttribute("aria-selected", "true");
   const sec = (k: string) => page.locator(".det > div", { has: page.locator("h4", { hasText: k }) });
-  await expect(sec("Pedidos prontos")).toContainText("a preencher");
+  await expect(sec("Pedidos que você pode fazer").getByRole("button", { name: "Copiar" })).toHaveCount(2);
+  await expect(sec("O que ainda não foi testado")).toContainText("Aprovação em lote por áudio.");
+  await expect(sec("No dia a dia, entrega")).toContainText("fila do OK da manhã");
   await expect(page.locator(".det > p").first()).not.toHaveText("—");
   const dd = (k: string) => page.locator(".kv dt", { hasText: k }).locator("xpath=following-sibling::dd[1]");
   await expect(dd("Rotina")).toContainText("desligada");
+});
+
+test("Funcionários: equipe por time no jeito do Alan (lema, 3 entregas, Não faz, status honesto) e a tabela continua", async ({ page }) => {
+  await page.goto(SEDE + "/funcionarios");
+  await expect(page.getByRole("tab", { name: "Equipe" })).toHaveAttribute("aria-selected", "true");
+  const card = page.getByRole("button", { name: "Abrir a ficha: Gerente" });
+  await expect(card).toContainText("Fila do OK");
+  await expect(card).toContainText("Não faz: Aprovar no seu lugar.");
+  await expect(card.locator(".pill")).toHaveText("existe hoje");
+  await expect(page.getByRole("button", { name: "Abrir a ficha: Gestor de tráfego" }).locator(".pill")).toHaveText("desenho, não testado");
+  await card.click();
+  await expect(page.locator(".dh .tt b").first()).toContainText("Gerente · Fila do OK");
+  await page.getByRole("button", { name: "Fechar" }).first().click();
+  await page.getByRole("tab", { name: "Tabela" }).click();
+  await expect(page.locator("table.tbl")).toBeVisible();
 });
 
 test("menu: Agora, Mesa e Conteúdo em outra aba; no celular, barra embaixo sem rolar de lado", async ({ page }) => {

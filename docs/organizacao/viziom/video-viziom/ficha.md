@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Demonstração gravada, Reels e anúncio em vídeo · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
+**Etiqueta:** Reels e demonstração · **Cargo:** Demonstração gravada, Reels e anúncio em vídeo · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
 
 ## O que faz
 Transforma gravação e roteiro em vídeo curto da Viziom: a demonstração real (a IA atendendo do "oi" à visita marcada), Reels a partir dos roteiros do Redator e das pautas das Referências, e as versões de anúncio. Entrega cada vídeo em Reel, story e anúncio, com legenda e capa do Designer, no molde de edição da casa.
@@ -55,6 +55,9 @@ Vídeos aprovados na 1ª prévia (≥ 70%) · retenção nos 3 primeiros segundo
 - Bruto da demonstração real (tela da IA atendendo).
 - Pasta de brutos e de prontos da Viziom.
 - Molde de vídeo da Viziom aprovado (os de hoje são da marca do Vitor).
+
+## O que ainda não foi testado
+- Tudo: ainda é desenho, não foi construído.
 
 ## Status
 Novo na v3.

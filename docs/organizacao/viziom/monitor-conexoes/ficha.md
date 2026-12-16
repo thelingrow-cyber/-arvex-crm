@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: construído, ainda desligado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Alerta de IA de ótica parada · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
+**Etiqueta:** Conexão e IA no ar · **Cargo:** Alerta de IA de ótica parada · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
 
 ## O que faz
 A cada 15 minutos confere a atendente de cada ótica: conexão caída, conexão "surda" (sem mensagem recebida há horas em horário comercial) ou IA falhando (só responde "Já te respondo"). Avisa no grupo Operação antes de a ótica reclamar e passa ao Suporte o rascunho do aviso para a ótica.
@@ -45,6 +45,9 @@ Tempo até alguém saber da queda (meta < 15 min) · quedas descobertas pela ót
 ## Para começar a trabalhar todo dia, falta
 - Vitor ligar a rotina (tools/cs/ligar.ps1).
 - Para avisar com o PC desligado: publicar o core novo e ligar SAUDE_ATIVA, escolhendo o grupo e a conexão.
+
+## O que ainda não foi testado
+- Nunca rodou contra o banco real: testado com dados de exemplo.
 
 ## Status
 Construído em 14/12 (SAASOPTICO/tools/cs/monitor.py): conexão caída, conexão surda e IA caindo no Já te respondo (caso Style, 11/12). Testado sem os dados reais.

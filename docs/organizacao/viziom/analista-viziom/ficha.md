@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Lê os números e diz o que mudar · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
+**Etiqueta:** Números que mudam a decisão · **Cargo:** Lê os números e diz o que mudar · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
 
 ## O que faz
 Toda manhã lê os números do @viziom.io, dos anúncios e do site: alcance, salvamentos, compartilhamentos, cliques, conversas no direct e no WhatsApp, demonstrações marcadas. Diz em 3 linhas o que funcionou, o que não funcionou e o que mudar (gancho, capa, horário, público), com a leitura dos conselheiros da casa (Hormozi, Schwartz) como alerta, não como ordem. Liga o conteúdo ao comercial: quais posts e anúncios viraram conversa com o SDR.
@@ -51,6 +51,9 @@ Recomendações adotadas que melhoraram o número seguinte · alerta que chegou 
 - Métricas do @viziom.io pelo Zernio.
 - Origem de cada conversa do SDR marcada (qual post ou anúncio trouxe).
 - Leitura dos anúncios (só leitura).
+
+## O que ainda não foi testado
+- Tudo: ainda é desenho, não foi construído.
 
 ## Status
 Novo na v3. As métricas saíram do Social media e vieram para cá.

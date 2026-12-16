@@ -258,3 +258,20 @@ body[data-modo="pagina"] { overflow: auto; font-size: 15px; }
 .achado { margin: 0 20px 10px; padding: 10px 14px; border-radius: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; box-shadow: inset 0 0 0 1px rgba(212,182,124,.35); background: rgba(212,182,124,.06); font-size: var(--f13); }
 .achado .prova { flex: 1 1 320px; color: var(--tx2); } .achado b { font-weight: 500; }
 @media (max-width: 760px) { .ficha-cs { margin: 0 12px 12px; } .achado { margin: 0 12px 10px; } }
+
+/* Equipe no jeito do Alan: card com lema, uma frase, 3 entregas, "Não faz" e status honesto */
+.equipe { display: flex; flex-direction: column; gap: 22px; }
+.equipe .eq-t { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; }
+.equipe .eq-t h2 { font-size: 15px; font-weight: 600; margin: 0; }
+.equipe .eq-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.equipe .eq-c { display: flex; flex-direction: column; gap: 8px; padding: 14px; cursor: pointer; text-align: left; }
+.equipe .eq-c:focus-visible { outline: 2px solid var(--ac, #7FC8B0); outline-offset: 2px; }
+.equipe .eq-h { display: flex; gap: 10px; align-items: center; }
+.equipe .eq-h > span:last-child { display: flex; flex-direction: column; }
+.equipe .eq-h small { color: var(--tx2); font-size: 12px; }
+.equipe .eq-c p { margin: 0; font-size: 13px; color: var(--tx2); }
+.equipe .eq-c ul { margin: 0; padding-left: 18px; font-size: 13px; }
+.equipe .eq-nao b { color: var(--tx); font-weight: 500; }
+.equipe .eq-f { display: flex; justify-content: space-between; align-items: center; margin-top: auto; font-size: 12px; }
+.pedidos { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.pedidos li { display: flex; justify-content: space-between; gap: 10px; align-items: center; }

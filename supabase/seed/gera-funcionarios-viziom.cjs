@@ -337,6 +337,29 @@ for (const f of F) {
   }
   if (!NO_SERVIDOR.includes(f.slug)) f.modelo = f.modelo.replace(FORA_DO_PC, NA_MAQUINA).replace("Claude pela API para", "Claude pelo plano do Vitor para").replace("Claude pela API, sem mandar", "Claude pelo plano do Vitor, na máquina dele, sem mandar");
 }
+// Jeito do Alan (equipe.lendario.ai, relido em 16/12): nome de FUNÇÃO, não de gente; um lema curto ao lado do nome
+// ("Linha de frente", "Onboarding e retenção"); card com uma frase, 3 entregas e "Não faz"; e status honesto, com a lista
+// "O que ainda não foi testado". Se perguntarem, é assistente virtual: nenhum funcionário finge ser pessoa.
+const ETIQUETA = {
+  visao: "Placar e fila do OK", "cs-oticas": "Linha de frente", "sucesso-oticas": "Onboarding e retenção", "ajuste-ia-oticas": "A IA de cada ótica",
+  "monitor-conexoes": "Conexão e IA no ar", scout: "Base orgânica", "sdr-viziom": "Resposta e qualificação", "carrossel-viziom": "Um carrossel por dia",
+  "social-viziom": "Perfil @viziom.io", "trafego-viziom": "Anúncio sempre pausado", "chefe-mkt-viziom": "Linha de produção", "redator-viziom": "Texto da marca",
+  "designer-viziom": "Identidade Viziom", "video-viziom": "Reels e demonstração", "analista-viziom": "Números que mudam a decisão", "referencias-viziom": "Radar do mercado",
+  "paginas-viziom": "Site e conversão", "casos-viziom": "Prova real", "produto-viziom": "Pedidos e prioridades", codex: "Engenharia e arte",
+};
+const NAO_TESTADO = {
+  visao: ["O placar automático das 8h: travado sem acesso ao N8N/VPS.", "A fila do OK da conta Viziom: os funcionários ainda não gravam nela."],
+  "cs-oticas": ["Nunca leu uma ótica de verdade com a rotina ligada: os 16 de 16 foram na prova com o Claude.", "Responder sozinho no verde (nível 1): só depois de 2 semanas e 30 conversas acompanhadas."],
+  "sucesso-oticas": ["O termômetro nunca rodou com os dados reais das óticas.", "Os modelos de check-in D2 e D7 ainda não foram aprovados.", "A lista de quem pode subir de plano não foi construída."],
+  "ajuste-ia-oticas": ["Nenhum ajuste real feito por ele ainda: o primeiro é acompanhado (regra do Alan).", "O teste antes e depois com o modelo real depende da chave nova da OpenAI."],
+  "monitor-conexoes": ["Nunca rodou contra o banco real: testado com dados de exemplo."],
+  codex: ["Não roda sozinho: trabalha só por handoff."],
+};
+for (const f of F) {
+  f.etiqueta = ETIQUETA[f.slug];
+  if (!f.etiqueta) throw new Error("falta a etiqueta de " + f.slug);
+  f.naoTestado = NAO_TESTADO[f.slug] || ["Tudo: ainda é desenho, não foi construído."];
+}
 const fonteDe = f => f.fonte + (f.consulta.length ? " · Consulta: " + f.consulta.map(c => c.split("/")[1]).join(", ") : "");
 
 // ---------- checagem: toda ligação aponta para funcionário existente ----------
@@ -346,7 +369,7 @@ for (const [a, b] of LIGA) if (!SLUGS.includes(a) || !SLUGS.includes(b)) throw n
 const q = s => (s === null || s === undefined ? "null" : "'" + String(s).replace(/'/g, "''") + "'");
 const arr = a => (a && a.length ? "array[" + a.map(q).join(", ") + "]" : "null");
 const VZ = "(select id from public.contas where slug = 'viziom')";
-const COLS = ["nome", "cargo", "tipo", "centro", "sala_id", "faz", "entrega", "pedidos", "nunca_sozinho", "canal", "memoria", "modelo", "custo", "fonte", "status", "status_nota"];
+const COLS = ["nome", "cargo", "etiqueta", "tipo", "centro", "sala_id", "faz", "entrega", "pedidos", "nunca_sozinho", "canal", "memoria", "modelo", "custo", "fonte", "status", "status_nota", "nao_testado"];
 
 const sql = `-- Funcionários da VIZIOM — v3 (10/12/2026). GERADO por supabase/seed/gera-funcionarios-viziom.cjs: edite lá.
 -- v2 (20270205000100) gravada. v3: o Comercial passa a trabalhar a base orgânica com o Ruben: Scout vira "Base de leads";
@@ -357,16 +380,19 @@ const sql = `-- Funcionários da VIZIOM — v3 (10/12/2026). GERADO por supabase
 -- Rotinas: só as DESLIGADAS são trocadas (rotina ligada por um diretor nunca é mexida). Ligações da Viziom são refeitas.
 
 do $$ begin
+  if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'funcionarios_ia' and column_name = 'nao_testado') then
+    raise exception 'falta a coluna nao_testado: grave antes 20270216000100_funcionarios_nao_testado.sql';
+  end if;
   if not exists (select 1 from public.contas where slug = 'viziom') then
     raise exception 'falta a conta viziom: grave antes 20270201000100_contas_cindy_viziom.sql';
   end if;
 end $$;
 
 insert into public.funcionarios_ia (conta_id, slug, ${COLS.join(", ")})
-select c.id, v.slug, v.nome, v.cargo, v.tipo, v.centro, s.id, v.faz, v.entrega, v.pedidos, v.nunca, v.canal, v.memoria, v.modelo, v.custo, v.fonte, v.status, v.nota
+select c.id, v.slug, v.nome, v.cargo, v.etiqueta, v.tipo, v.centro, s.id, v.faz, v.entrega, v.pedidos, v.nunca, v.canal, v.memoria, v.modelo, v.custo, v.fonte, v.status, v.nota, v.nao_testado
 from (values
-${F.map(f => `  (${[q(f.slug), q(f.nome), q(f.cargo), q(f.tipo), f.centro ? "true" : "false", q(f.sala), q(f.faz), arr(f.entrega), arr(f.pedidos), arr(f.nunca), q(f.canal), q(f.memoria), q(f.modelo), q(f.custo), q(fonteDe(f)), q(f.status), q(f.nota)].join(", ")})`).join(",\n")}
-) as v (slug, nome, cargo, tipo, centro, sala, faz, entrega, pedidos, nunca, canal, memoria, modelo, custo, fonte, status, nota)
+${F.map(f => `  (${[q(f.slug), q(f.nome), q(f.cargo), q(f.etiqueta), q(f.tipo), f.centro ? "true" : "false", q(f.sala), q(f.faz), arr(f.entrega), arr(f.pedidos), arr(f.nunca), q(f.canal), q(f.memoria), q(f.modelo), q(f.custo), q(fonteDe(f)), q(f.status), q(f.nota), arr(f.naoTestado)].join(", ")})`).join(",\n")}
+) as v (slug, nome, cargo, etiqueta, tipo, centro, sala, faz, entrega, pedidos, nunca, canal, memoria, modelo, custo, fonte, status, nota, nao_testado)
 join public.contas c on c.slug = 'viziom'
 left join public.salas s on s.conta_id = c.id and s.slug = v.sala
 on conflict (conta_id, slug) do update set
@@ -452,7 +478,7 @@ ${lista(NIVEIS)}
 
 > Molde do Alan (\`docs/organizacao/_moldes/ficha.md\`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: ${f.status === "existente" ? "existe hoje" : f.nota.startsWith("Construído") ? "construído, ainda desligado" : "desenho, não testado"}** · ${f.tipo === "especialista" ? "especialista (chamado quando precisa)" : f.centro ? "gerente no centro da Órbita" : "funcionário com rotina"}. Gerado por \`supabase/seed/gera-funcionarios-viziom.cjs\`: edite lá.
 
-**Etiqueta:** ${f.cargo} · **Empresa:** Viziom${f.sala ? ` · **Sala:** ${SALA_NOME[f.sala]}` : " · **Centro da Órbita**"} · **Coordenador:** Vitor
+**Etiqueta:** ${f.etiqueta} · **Cargo:** ${f.cargo} · **Empresa:** Viziom${f.sala ? ` · **Sala:** ${SALA_NOME[f.sala]}` : " · **Centro da Órbita**"} · **Coordenador:** Vitor
 
 ## O que faz
 ${f.faz}
@@ -486,6 +512,9 @@ ${f.avaliacao}
 
 ## Para começar a trabalhar todo dia, falta
 ${lista(f.falta)}
+
+## O que ainda não foi testado
+${lista(f.naoTestado)}
 
 ## Status
 ${f.nota}

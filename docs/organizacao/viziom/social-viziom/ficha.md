@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Fila, métricas e comentários do @viziom.io · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
+**Etiqueta:** Perfil @viziom.io · **Cargo:** Fila, métricas e comentários do @viziom.io · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
 
 ## O que faz
 Cuida do perfil: na segunda de manhã monta a fila da semana (carrosséis do dia, um caso real por semana vindo dos Casos reais, Reels dos Vídeos, stories do Designer, institucionais) com o que o Vitor precisa aprovar; o convite padrão é "quer ver funcionando? chama no direct"; responde comentários e directs em rascunho, e o que for intenção de compra vai para o SDR.
@@ -54,6 +54,9 @@ Comentários e directs respondidos em menos de 24 h (meta 100%) · conversas no 
 ## Para começar a trabalhar todo dia, falta
 - Leitura de comentários e directs do @viziom.io pelo Zernio.
 - Modelos de resposta aprovados.
+
+## O que ainda não foi testado
+- Tudo: ainda é desenho, não foi construído.
 
 ## Status
 v2: a produção do carrossel saiu daqui e virou o funcionário Carrossel. v3: as métricas foram para o Analista.

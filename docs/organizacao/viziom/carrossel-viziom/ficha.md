@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Um carrossel por dia no padrão do Codex · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
+**Etiqueta:** Um carrossel por dia · **Cargo:** Um carrossel por dia no padrão do Codex · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
 
 ## O que faz
 Todo dia útil entrega um carrossel do @viziom.io pronto para aprovar, no MESMO padrão que o Codex fez e o Vitor já aprovou: pauta do calendário e da linha editorial, as 4 linhas escritas antes da arte, uma função nova de pauta que usa só os layouts de posts_v2.py, PNG 1080×1350, legenda no LEGENDAS.md e a checagem das regras G1–G10 antes de chegar ao Vitor. Não cria visual novo: o retrabalho já foi feito uma vez.
@@ -57,6 +57,9 @@ Aprovado na 1ª prévia (meta ≥ 80%) · tempo da pauta à prévia · salvament
 - Handoff diário fixo para o Codex (molde post_11_receita.py).
 - Banco de pautas para 20 dias úteis a partir do calendário e da linha editorial.
 - Horário de publicação da grade decidido pelo Vitor.
+
+## O que ainda não foi testado
+- Tudo: ainda é desenho, não foi construído.
 
 ## Status
 Novo na v2. Social media cuida da fila, das métricas e dos comentários; o Carrossel só produz a peça do dia.

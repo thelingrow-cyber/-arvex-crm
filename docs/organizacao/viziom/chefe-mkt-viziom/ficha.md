@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Recebe o pedido e distribui ao time · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
+**Etiqueta:** Linha de produção · **Cargo:** Recebe o pedido e distribui ao time · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
 
 ## O que faz
 É com ele que o Vitor e o Gabriel falam. Recebe o pedido em linguagem normal ("vamos divulgar a agenda nova, preciso de tudo pronto até quinta"), quebra em tarefas com prazo e passa ao Redator, ao Designer, ao Carrossel, aos Vídeos, ao Social media, às Páginas e ao Tráfego. Mantém a linha de produção do marketing visível na sede e o calendário da Viziom (lançamentos de funcionalidade, datas do varejo óptico, campanhas). Quando o pedido não vai dar certo pelos números do Analista, diz isso e propõe um meio-termo. Nada sai sem passar pela fila do OK.
@@ -58,6 +58,9 @@ Pedidos entregues no prazo · peças aprovadas na 1ª prévia · tempo do pedido
 ## Para começar a trabalhar todo dia, falta
 - Ficha da Viziom (produto, dor, público, ofertas) num lugar só.
 - Linha de produção do marketing na sede.
+
+## O que ainda não foi testado
+- Tudo: ainda é desenho, não foi construído.
 
 ## Status
 Novo na v3. Modelo do chefe do Alan: o Vitor fala com um, e ele distribui.

@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · gerente no centro da Órbita. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Gerente da operação Viziom · **Empresa:** Viziom · **Centro da Órbita** · **Coordenador:** Vitor
+**Etiqueta:** Placar e fila do OK · **Cargo:** Gerente da operação Viziom · **Empresa:** Viziom · **Centro da Órbita** · **Coordenador:** Vitor
 
 ## O que faz
 Gerente da Viziom no centro da Órbita. Às 8h manda o placar no grupo Operação e a fila do OK: o que cada funcionário espera do Vitor, do mais urgente ao travado, com aprovação em lote ("pode os 3"). Vermelho de qualquer sala chega na hora, não espera o placar.
@@ -68,6 +68,10 @@ Minutos por dia do Vitor em aprovações (meta ≤ 20) · itens que passaram de 
 - Acesso ao N8N/VPS para o placar (A4 travado).
 - Token do registrar-evento para a VISÃO.
 - Cada funcionário gravar o que espera na fila do OK da conta viziom.
+
+## O que ainda não foi testado
+- O placar automático das 8h: travado sem acesso ao N8N/VPS.
+- A fila do OK da conta Viziom: os funcionários ainda não gravam nela.
 
 ## Status
 Desenho. O Claude já assina como VISÃO no grupo Operação; o placar automático está travado sem acesso ao N8N/VPS. Silêncio não é sim: item sem resposta continua esperando. Relembra uma vez às 17h; o vermelho também vai para o Gabriel.

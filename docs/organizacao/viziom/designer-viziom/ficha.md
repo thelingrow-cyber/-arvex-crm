@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Criativos, capas, banners e stories · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
+**Etiqueta:** Identidade Viziom · **Cargo:** Criativos, capas, banners e stories · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
 
 ## O que faz
 Faz as peças estáticas que não são o carrossel: criativo de anúncio em 3 formatos (feed, story, quadrado), capa de Reel, story, banner do site e destaques do perfil, sempre na identidade da Viziom. O carrossel do dia continua com o Carrossel, no padrão do Codex.
@@ -53,6 +53,9 @@ Peça aprovada na 1ª prévia (≥ 70%) · criativo vencedor nos anúncios.
 ## Para começar a trabalhar todo dia, falta
 - Guia de marca da Viziom num arquivo só (cores, fontes, logo).
 - Molde de criativo de anúncio aprovado.
+
+## O que ainda não foi testado
+- Tudo: ainda é desenho, não foi construído.
 
 ## Status
 Novo na v3.

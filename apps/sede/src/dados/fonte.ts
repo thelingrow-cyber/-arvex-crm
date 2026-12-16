@@ -20,6 +20,14 @@ async function lerSeExistir<T>(consulta: Resp<T>): Promise<T[] | null> {
   throw new Error(error.message);
 }
 
+/** Funcionários com "O que ainda não foi testado"; banco sem a coluna nova (antes da 20270216000100) lê sem ela. */
+async function lerFuncionarios(contaId: string): Promise<Funcionario[] | null> {
+  const q = (cols: string) => sb.from("funcionarios_ia").select(cols).eq("conta_id", contaId).is("arquivado_em", null).order("nome").limit(500) as unknown as Resp<Funcionario>;
+  const r = await q(COL_F + ", nao_testado");
+  if (r.error && (r.error.code === "42703" || /nao_testado/.test(r.error.message))) return lerSeExistir<Funcionario>(q(COL_F));
+  return lerSeExistir<Funcionario>(Promise.resolve(r));
+}
+
 export async function minhasContas(): Promise<Conta[]> {
   if (emDemo) return demo.comoEquipe || demo.comoCs ? demo.contas.filter(c => c.slug === "cindy") : demo.contas;
   return ler<Conta>(sb.from("contas").select("id, slug, nome, tipo, status").eq("status", "ativa").order("tipo").order("nome"));
@@ -36,7 +44,7 @@ export async function dadosDaSede(contaId: string): Promise<DadosSede> {
     ler<Frente>(sb.from("projetos_frentes").select("key, nome, cor, ordem, ativo, conta_id").eq("conta_id", contaId).eq("ativo", true).order("ordem").limit(200)),
     ler<Tarefa>(sb.from("projetos_tarefas").select(COL_TAREFA).eq("conta_id", contaId).order("frente").order("ordem").limit(2000)),
     ler<Sala>(sb.from("salas").select("id, conta_id, slug, nome, cor, ordem, coordenador, humano").eq("conta_id", contaId).is("arquivada_em", null).order("ordem").limit(50)),
-    lerSeExistir<Funcionario>(sb.from("funcionarios_ia").select(COL_F).eq("conta_id", contaId).is("arquivado_em", null).order("nome").limit(500)),
+    lerFuncionarios(contaId),
     lerSeExistir<Rotina>(sb.from("rotinas").select("id, funcionario_id, descricao, quando, ligada, ligada_em").eq("conta_id", contaId).limit(1000)),
     lerSeExistir<Ligacao>(sb.from("ligacoes").select("id, de_id, para_id, tipo, nota").eq("conta_id", contaId).limit(1000)),
     lerSeExistir<Evento>(sb.from("eventos_trabalho").select("id, funcionario_id, tipo, tarefa_codigo, resumo, criado_em").eq("conta_id", contaId).gte("criado_em", desde).order("criado_em", { ascending: false }).limit(500)),

@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Anúncios pagos, sempre pausados · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
+**Etiqueta:** Anúncio sempre pausado · **Cargo:** Anúncios pagos, sempre pausados · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
 
 ## O que faz
 Só começa com os pré-requisitos do plano de dezembro: site novo no ar, demonstração gravada e o SDR respondendo no mesmo dia. O primeiro teste é pequeno, com a verba que o Vitor definir: reconhecimento 40%, conversa no WhatsApp do SDR 40% e remarketing 20%. Depois acompanha os anúncios: calcula o retorno líquido (desconta impostos, taxas e custo), avisa quando o anúncio cansa e prepara o pacote de subida sempre PAUSADO, dentro do teto diário que o Vitor assinou. Os criativos vêm do Designer e dos Vídeos, o texto do Redator, a prova dos Casos reais e a página das Páginas e site; a leitura é conferida pelo Analista. Quem clica cai no WhatsApp do SDR.
@@ -59,6 +59,9 @@ Custo por demonstração marcada · retorno líquido por real investido · fadig
 - Saber se a Viziom tem conta de anúncios e campanha ativa (a preencher).
 - Teto diário e verba do teste assinados pelo Vitor.
 - Leitura do gerenciador de anúncios (só leitura).
+
+## O que ainda não foi testado
+- Tudo: ainda é desenho, não foi construído.
 
 ## Status
 Novo na v2. Sem campanha ativa, fica só preparando o pacote pausado.

@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: construído, ainda desligado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Ajusta a IA de cada ótica · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
+**Etiqueta:** A IA de cada ótica · **Cargo:** Ajusta a IA de cada ótica · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
 
 ## O que faz
 Quando a ótica pede para a IA dela responder diferente, ou quando a IA dela errou com um cliente final, ajusta a ficha do agente SÓ daquela ótica, testa com o modelo real antes e depois e, se não for arriscado, aplica na hora, sem esperar o Vitor, com cópia da ficha antiga. Avisa a ótica que está feito e registra o caso no banco de melhorias gerais. O que é arriscado ou muda a estrutura sobe para o OK.
@@ -75,6 +75,10 @@ Tempo do pedido ao ajuste no ar (meta: no mesmo dia) · ajustes que precisaram v
 - Chave da OpenAI válida para o teste antes e depois (a de teste venceu em dez/2026).
 - Acompanhar o primeiro ajuste real (regra do Alan).
 - Lojas que já usam a ficha da tela Atendente: o ajuste ainda é feito por lá.
+
+## O que ainda não foi testado
+- Nenhum ajuste real feito por ele ainda: o primeiro é acompanhado (regra do Alan).
+- O teste antes e depois com o modelo real depende da chave nova da OpenAI.
 
 ## Status
 Construído em 14/12 (SAASOPTICO/tools/cs/ajustes.py): propõe a menor mudança, testa, guarda cópia, aplica por comando e volta em 1 passo; registra em docs/cs-automatico/melhorias-gerais.jsonl. Desde 10/12, o que não é arriscado e vale só para uma ótica é aplicado sem esperar o Vitor; o primeiro ajuste real é acompanhado (regra do Alan). Por enquanto todo ajuste espera o comando de aplicar, inclusive o verde.

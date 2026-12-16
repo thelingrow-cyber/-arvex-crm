@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Organiza a base orgânica para o SDR · **Empresa:** Viziom · **Sala:** Comercial · **Coordenador:** Vitor
+**Etiqueta:** Base orgânica · **Cargo:** Organiza a base orgânica para o SDR · **Empresa:** Viziom · **Sala:** Comercial · **Coordenador:** Vitor
 
 ## O que faz
 Junta toda a base orgânica da Viziom num lugar só: lista oficial da mentoria da Cindy, participantes dos grupos, contas de teste, compradores da Máquina Óptica, inscritos da aula, directs do Instagram e indicações. Completa nome, ótica, cidade e WhatsApp, tira duplicados, separa por lote (A, B, C, D), marca quem não pode ser contatado e monta o histórico de cada lead. Todo dia útil entrega ao SDR a fila do dia. Não fala com ninguém.
@@ -52,6 +52,9 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - Lista oficial dos alunos com a equipe da Cindy (resolve os 3.419 participantes sem número e os nomes que faltam).
 - Tabela de leads na sede no lugar da planilha (C2).
 - Base legal da prospecção revisada (regra do Alan).
+
+## O que ainda não foi testado
+- Tudo: ainda é desenho, não foi construído.
 
 ## Status
 v3 (10/12): era o Scout (prospecção fria pelo Dots). Pela estratégia de dezembro o trabalho é organizar a base quente; pesquisa fria só se um dia precisar.

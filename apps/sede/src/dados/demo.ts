@@ -56,7 +56,7 @@ const F = (slug: string, nome: string, cargo: string, sala: string, o: Partial<F
   status: "existente", status_nota: null, cliente_id: null, ...o,
 });
 const funcionarios: Funcionario[] = [
-  F("gerente", "Gerente", "Fila do seu OK", "organizacao", { centro: true, faz: "Junta o que espera decisão sua numa fila só e manda de manhã.", canal: "WhatsApp do Vitor", entrega: ["fila do OK da manhã"], nunca_sozinho: ["Aprovar no seu lugar."] }),
+  F("gerente", "Gerente", "Fila do seu OK", "organizacao", { centro: true, etiqueta: "Fila do OK", faz: "Junta o que espera decisão sua numa fila só e manda de manhã.", canal: "WhatsApp do Vitor", entrega: ["fila do OK da manhã"], pedidos: ["O que está pendente?", "Pode os 3 da fila."], nunca_sozinho: ["Aprovar no seu lugar."], nao_testado: ["Aprovação em lote por áudio."] }),
   F("maestro", "Maestro", "Ponte da máquina de conteúdo", "marketing", { faz: "Faz a ponte da máquina de conteúdo com o Vitor.", canal: "WhatsApp", memoria: "banco de pautas e ganchos" }),
   F("radar", "Radar", "Referências do dia", "marketing"),
   F("revisor", "Revisor", "Auditor dos roteiros", "marketing", { faz: "Confere cada roteiro antes de chegar ao Vitor." }),

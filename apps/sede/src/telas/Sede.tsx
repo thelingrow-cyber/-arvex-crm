@@ -497,13 +497,57 @@ const DEPOSITOS_ARVEX = [
 ];
 
 /* ============ FUNCIONÁRIOS (tabela) ============ */
+/** Status honesto, como nos cards do Alan: existe hoje · construído, ainda desligado · desenho, não testado. */
+const situacao = (f: Funcionario): [string, string] => f.status === "existente" ? ["existe hoje", "trab"]
+  : f.status_nota?.startsWith("Construído") ? ["construído, ainda desligado", "voce"] : ["desenho, não testado", "sem"];
+const primeiraFrase = (t: string | null) => t ? (t.match(/^.+?[.!?](\s|$)/)?.[0] ?? t).trim() : null;
+
+/** Equipe no jeito do Alan: por time, cada card com lema, uma frase, 3 entregas, "Não faz" e o status honesto. */
+function Equipe({ ctx, lista }: { ctx: Ctx; lista: Funcionario[] }) {
+  const { d, modelo } = ctx;
+  const bots = lista.filter(f => f.tipo !== "especialista");
+  const times = [
+    { id: "centro", nome: "Centro", fs: bots.filter(f => f.centro) },
+    ...modelo.salas.map(s => ({ id: s.id, nome: s.nome, fs: bots.filter(f => !f.centro && f.sala_id === s.id) })),
+    { id: "sem", nome: "Sem sala", fs: bots.filter(f => !f.centro && !modelo.salas.some(s => s.id === f.sala_id)) },
+    { id: "esp", nome: "Especialistas (chamados numa sessão)", fs: lista.filter(f => f.tipo === "especialista") },
+  ].filter(t => t.fs.length);
+  return <div className="equipe">{times.map(t => {
+    const existem = t.fs.filter(f => f.status === "existente").length;
+    return <section key={t.id} aria-label={t.nome}>
+      <div className="eq-t"><h2>{t.nome}</h2><span className="t3">{t.fs.length} {t.fs.length === 1 ? "funcionário" : "funcionários"} · {existem ? `${existem} ${existem === 1 ? "existe" : "existem"} hoje` : "nenhum existe hoje"}</span></div>
+      <div className="eq-g">{t.fs.map(f => {
+        const [rot, cls] = situacao(f), st = stDe(f, d.rotinas, d.eventos);
+        return <div key={f.id} className="card eq-c" role="button" tabIndex={0} aria-label={`Abrir a ficha: ${f.nome}`}
+          onClick={() => ctx.setSel("f:" + f.id)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ctx.setSel("f:" + f.id); } }}>
+          <span className="eq-h"><Av nome={f.nome} st={st.st} /><span><b>{f.nome}</b><small>{f.etiqueta ?? f.cargo ?? ""}</small></span></span>
+          {(primeiraFrase(f.faz) ?? (f.etiqueta ? f.cargo : null)) && <p>{primeiraFrase(f.faz) ?? f.cargo}</p>}
+          {f.entrega?.length ? <ul>{f.entrega.slice(0, 3).map(x => <li key={x}>{x}</li>)}</ul> : null}
+          {f.nunca_sozinho?.[0] && <p className="eq-nao"><b>Não faz:</b> {f.nunca_sozinho[0]}</p>}
+          <span className="eq-f"><span className={`pill ${cls}`}>{rot}</span><span className="t3">Abrir a ficha →</span></span>
+        </div>;
+      })}</div>
+    </section>;
+  })}</div>;
+}
+
+/** "Pedidos que você pode fazer", com botão Copiar em cada um (como no site do Alan). */
+function Pedidos({ xs }: { xs: string[] | null }) {
+  const [copiado, setCopiado] = useState<string | null>(null);
+  if (!xs?.length) return <div><h4>Pedidos que você pode fazer</h4><span className="tag af">a preencher</span></div>;
+  return <div><h4>Pedidos que você pode fazer</h4><ul className="pedidos">{xs.map(x => <li key={x}><span>"{x}"</span>
+    <button className="bt" onClick={() => navigator.clipboard.writeText(x).then(() => setCopiado(x), () => setCopiado(null))}>{copiado === x ? "Copiado" : "Copiar"}</button></li>)}</ul></div>;
+}
+
 function Funcionarios({ ctx }: { ctx: Ctx }) {
   const { d, modelo } = ctx;
   const lista = [...d.funcionarios].sort((a, b) => Number(a.tipo === "especialista") - Number(b.tipo === "especialista") || Number(b.centro) - Number(a.centro) || a.nome.localeCompare(b.nome));
   const ult = (id: string) => recentes(d.eventos.filter(e => e.funcionario_id === id))[0];
+  const [vista, setVista] = useState<"equipe" | "tabela">("equipe");
   return (
-    <div className="page"><div className="hd"><h1>Funcionários</h1><span className="mono">{lista.filter(f => f.tipo !== "especialista").length} com rotina · {lista.filter(f => f.tipo === "especialista").length} especialistas · {d.membros.filter(m => m.papel === "diretor").length} diretores</span></div>
-      <table className="tbl"><thead><tr><th>Funcionário</th><th>Tipo</th><th>Sala</th><th>Agora</th><th>Última atividade</th><th>Rotina</th></tr></thead><tbody>
+    <div className="page"><div className="hd"><h1>Funcionários</h1><span className="mono">{lista.filter(f => f.tipo !== "especialista").length} com rotina · {lista.filter(f => f.tipo === "especialista").length} especialistas · {d.membros.filter(m => m.papel === "diretor").length} diretores</span>
+        <span style={{ flex: 1 }} /><div className="tabs" role="tablist" aria-label="Como ver"><button role="tab" aria-selected={vista === "equipe"} onClick={() => setVista("equipe")}>Equipe</button><button role="tab" aria-selected={vista === "tabela"} onClick={() => setVista("tabela")}>Tabela</button></div></div>
+      {vista === "equipe" ? <Equipe ctx={ctx} lista={lista} /> : <table className="tbl"><thead><tr><th>Funcionário</th><th>Tipo</th><th>Sala</th><th>Agora</th><th>Última atividade</th><th>Rotina</th></tr></thead><tbody>
         {lista.map(f => { const st = stDe(f, d.rotinas, d.eventos), u = ult(f.id), rs = d.rotinas.filter(r => r.funcionario_id === f.id); return (
           <tr key={f.id} className="lkr" tabIndex={0} onClick={() => ctx.setSel("f:" + f.id)} onKeyDown={e => { if (e.key === "Enter") ctx.setSel("f:" + f.id); }}>
             <td><span style={{ display: "flex", gap: 10, alignItems: "center" }}><Av nome={f.nome} st={st.st} /><span><b style={{ fontWeight: 500 }}>{f.nome}</b><br /><span className="t3" style={{ fontSize: 12 }}>{f.cargo}</span></span></span></td>
@@ -513,7 +557,7 @@ function Funcionarios({ ctx }: { ctx: Ctx }) {
             <td>{u ? <span style={{ display: "flex", gap: 6, color: "var(--tx2)", fontSize: 12 }}><Act tipo={u.tipo} />{u.resumo ?? ACT_NOME[u.tipo]} <span className="mono t3">{quando(u.criado_em)}</span></span> : <span className="t3">—</span>}</td>
             <td>{rs.length ? <span className={`pill ${rs.some(r => r.ligada) ? "trab" : "sem"}`}>{rs.some(r => r.ligada) ? "ligada" : "desligada"}</span> : <span className="t3">sem rotina</span>}</td>
           </tr>); })}
-      </tbody></table></div>
+      </tbody></table>}</div>
   );
 }
 
@@ -538,10 +582,11 @@ function Detalhe({ ctx, alvo, voltar, aba0 }: { ctx: Ctx; alvo: string; voltar?:
     const tipo = f.centro ? "gerente geral" : f.tipo === "bot" ? "funcionário" : f.tipo === "instalado" ? "instalado no cliente" : "especialista";
     const fichaEl = f.tipo !== "especialista" ? (
       <div className="det"><p>{f.faz ?? "—"}</p>{f.fonte && <p className="mono t3" style={{ fontSize: 12 }}>fonte: {f.fonte}</p>}
-        {lst("No dia a dia, entrega", f.entrega)}{lst("Pedidos prontos", f.pedidos)}{lst("O que nunca faz sozinho", f.nunca_sozinho)}
+        {lst("No dia a dia, entrega", f.entrega)}<Pedidos xs={f.pedidos} />{lst("O que ele nunca faz sozinho", f.nunca_sozinho)}
+        {f.nao_testado?.length ? <div><h4>O que ainda não foi testado</h4><ul>{f.nao_testado.map(x => <li key={x}>{x}</li>)}</ul></div> : null}
         <dl className="kv"><dt>Rotina</dt><dd>{rs.length ? rs.map(r => <span key={r.id} style={{ display: "block", marginBottom: 4 }}>{r.descricao}{r.quando ? ` · ${r.quando}` : ""} <span className={`pill ${r.ligada ? "trab" : "sem"}`}>{r.ligada ? "ligada" : "desligada"}</span></span>) : af}</dd>
           <dt>Canal</dt><dd>{f.canal ?? af}</dd><dt>Memória</dt><dd>{f.memoria ?? af}</dd><dt>Modelo</dt><dd>{f.modelo ?? af}</dd><dt>Custo</dt><dd>{f.custo ?? af}</dd>
-          {f.de_fora && <><dt>De onde</dt><dd>da {f.de_fora}</dd></>}<dt>Status</dt><dd>{f.status === "existente" ? "existe hoje" : "desenho, não testado"}{f.status_nota ? ` · ${f.status_nota}` : ""}</dd></dl>
+          {f.de_fora && <><dt>De onde</dt><dd>da {f.de_fora}</dd></>}<dt>Status</dt><dd>{situacao(f)[0]}{f.status_nota ? ` · ${f.status_nota}` : ""}</dd></dl>
         <p className="t3" style={{ fontSize: 12, margin: 0 }}>Funcionário = rotina + memória + canal. Toda rotina nasce desligada; só um diretor liga.</p></div>
     ) : (
       <div className="det"><p>{f.faz ?? "—"}</p>{f.fonte && <p className="mono t3" style={{ fontSize: 12 }}>fonte: {f.fonte}</p>}
@@ -549,7 +594,7 @@ function Detalhe({ ctx, alvo, voltar, aba0 }: { ctx: Ctx; alvo: string; voltar?:
         <p className="t3" style={{ fontSize: 12, margin: 0 }}>Vira funcionário quando ganhar rotina, memória e canal, no molde docs/organizacao/_moldes/ficha.md.</p></div>);
     const entregas = evs.filter(e => e.tipo === "terminou");
     return <>
-      {cab(<Av nome={f.nome} st={st.st} lg />, `${tipo} · ${f.centro ? "centro da sede" : sala?.nome ?? "sem sala"}`, `${f.nome}${f.cargo ? " · " + f.cargo : ""}`)}
+      {cab(<Av nome={f.nome} st={st.st} lg />, `${tipo} · ${f.centro ? "centro da sede" : sala?.nome ?? "sem sala"}`, `${f.nome}${f.etiqueta ? " · " + f.etiqueta : f.cargo ? " · " + f.cargo : ""}`)}
       <span className={`pill ${st.st}`} style={{ marginBottom: 8 }}>{st.rotulo}</span>
       <div className="tabs" role="tablist" style={{ marginBottom: 14 }}><button role="tab" aria-selected={aba === "sessao"} onClick={() => setAba("sessao")}>Sessão</button><button role="tab" aria-selected={aba === "ficha"} onClick={() => setAba("ficha")}>Ficha</button></div>
       {aba === "ficha" ? fichaEl : (

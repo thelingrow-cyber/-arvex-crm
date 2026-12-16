@@ -18,6 +18,8 @@ export interface Funcionario {
   faz: string | null; entrega: string[] | null; pedidos: string[] | null; nunca_sozinho: string[] | null;
   canal: string | null; memoria: string | null; modelo: string | null; custo: string | null; fonte: string | null;
   status: "existente" | "desenho"; status_nota: string | null; cliente_id: string | null;
+  /** "O que ainda não foi testado" (ficha no jeito do Alan); ausente enquanto a coluna não está no banco */
+  nao_testado?: string[] | null;
   /** funcionário de outra conta que trabalha para esta (ex.: "Sede ARVEX" atendendo a Cindy) */
   de_fora?: string | null;
 }

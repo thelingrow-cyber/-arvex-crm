@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Contato, acompanhamento e agenda do Ruben · **Empresa:** Viziom · **Sala:** Comercial · **Coordenador:** Vitor
+**Etiqueta:** Resposta e qualificação · **Cargo:** Contato, acompanhamento e agenda do Ruben · **Empresa:** Viziom · **Sala:** Comercial · **Coordenador:** Vitor
 
 ## O que faz
 Trabalha a fila que a Base de leads entrega. Manda a primeira mensagem com o texto aprovado e segue a sequência de acompanhamento até ter resposta (D0 mensagem, D1 áudio, D3 prova com número real, D6 ligação, D7 encerramento). Conversa com quem responde, com a barreira verde, amarela e vermelha; faz as 4 perguntas de qualificação e marca a demonstração na agenda do Ruben, com o resumo. Para não depender só de resposta, quem não responde à mensagem vai para ligação: hoje na lista do Ruben; na fase 2, a própria IA liga, dizendo que é a assistente da Viziom. Preço e fechamento são do Ruben. Fechou, passa a ótica para o Sucesso.
@@ -95,6 +95,9 @@ Respostas por 100 contatos · demonstrações marcadas por semana · demonstraç
 - Agenda do Ruben com os horários livres que o SDR enxerga.
 - Base de leads com o lote A pronto.
 - Fase 2, ligação pela IA: provedor de voz, número e regras da Anatel para ligação ativa (a verificar).
+
+## O que ainda não foi testado
+- Tudo: ainda é desenho, não foi construído.
 
 ## Status
 v3 (10/12): base quente, não fria. O SDR abre, acompanha, qualifica e marca; o Ruben liga para quem não respondeu, demonstra, fala de preço e fecha. O primeiro lote é acompanhado (regra do Alan); depois a sequência com texto aprovado sai sozinha e a conversa livre segue os níveis.

@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Site, página de demonstração e testes · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
+**Etiqueta:** Site e conversão · **Cargo:** Site, página de demonstração e testes · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
 
 ## O que faz
 Cuida do site da Viziom e das páginas de campanha: põe no ar o site novo, que já está pronto; cria a página de demonstração para os anúncios, com o pixel e o botão do WhatsApp do SDR; confere todo dia se o site e os botões funcionam; e propõe teste A/B quando o Analista mostra onde o visitante sai. Quem constrói é o Codex, por handoff.
@@ -55,6 +55,9 @@ Site fora do ar ou botão quebrado descoberto por nós antes de alguém reclamar
 - Subir o site novo (viziom-site-20261201.zip): o que está no ar é o quebrado.
 - Pixel e conversões da Meta configurados.
 - Domínio e hospedagem confirmados.
+
+## O que ainda não foi testado
+- Tudo: ainda é desenho, não foi construído.
 
 ## Status
 Novo na v3. É pré-requisito do tráfego.

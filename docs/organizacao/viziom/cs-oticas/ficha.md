@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: construído, ainda desligado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Responde a ótica que escreve · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
+**Etiqueta:** Linha de frente · **Cargo:** Responde a ótica que escreve · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
 
 ## O que faz
 É quem atende a ótica cliente quando ela escreve no número de Suporte da Viziom. Classifica cada mensagem em verde, amarelo ou vermelho: no verde responde sozinho com a resposta documentada; no amarelo deixa o rascunho para aprovar; no vermelho para, avisa uma pessoa na hora e diz à ótica que a equipe já foi chamada. Às 18h fecha o dia com o que ficou aberto.
@@ -87,6 +87,10 @@ Tempo até a 1ª resposta (meta < 5 min no horário) · % resolvido sem pessoa �
 - G1: desligar o atendimento automático do Codex na turma (uma voz por canal).
 - Vitor aprovar as 15 respostas da base (cs.py base).
 - Para responder com o PC desligado: passar para o servidor, com número próprio de Suporte.
+
+## O que ainda não foi testado
+- Nunca leu uma ótica de verdade com a rotina ligada: os 16 de 16 foram na prova com o Claude.
+- Responder sozinho no verde (nível 1): só depois de 2 semanas e 30 conversas acompanhadas.
 
 ## Status
 Construído em 14/12 (SAASOPTICO/tools/cs/suporte.py): lê o WhatsApp, classifica e deixa o rascunho na fila; 16 de 16 na prova com o Claude, nada enviado. Começa no nível 0. Diferente do Alan, responde sozinho no verde, mas só depois das 2 semanas acompanhadas. Não confundir com o atendente de cada ótica: aquele é o produto.

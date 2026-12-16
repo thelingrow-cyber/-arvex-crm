@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Transforma o resultado das óticas clientes em prova · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
+**Etiqueta:** Prova real · **Cargo:** Transforma o resultado das óticas clientes em prova · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
 
 ## O que faz
 Sete dias depois de uma ótica cliente ligar a atendente, lê os números dela (conversas atendidas, quantas fora do horário, clientes marcados na agenda) e monta o resumo para a dona, que sai em rascunho pelo Sucesso. Com a permissão escrita da dona, transforma isso em prova da Viziom: um número medido e datado, o print da conversa sem dado do cliente final e o pedido de um áudio de 30 s. Entrega a prova ao Redator, ao Social media, aos anúncios e ao SDR.
@@ -54,6 +54,9 @@ Casos com permissão por semana (meta 1) · provas usadas em post, anúncio e ve
 - Leitura do uso por conta (a mesma do Sucesso).
 - Permissão das donas das óticas clientes.
 - Modelo do resumo dos 7 dias aprovado pelo Vitor.
+
+## O que ainda não foi testado
+- Tudo: ainda é desenho, não foi construído.
 
 ## Status
 Novo na v3. Sem prova real, anúncio e post viram promessa.

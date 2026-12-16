@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: construído, ainda desligado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Primeiros 14 dias e saúde da carteira · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
+**Etiqueta:** Onboarding e retenção · **Cargo:** Primeiros 14 dias e saúde da carteira · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
 
 ## O que faz
 Cuida de cada ótica do teste ao fechamento e depois da saúde da carteira. Segue o processo da turma (liberação no dia do aviso, check-in de 48 h, check-in da metade, conversa de continuidade) e, para quem já paga, mede o uso toda manhã: conversas que a IA atendeu, conexão, vencimento. Deixa o check-in em rascunho, porque dono de ótica não chama sozinho.
@@ -54,6 +54,11 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - Vitor ligar a rotina (tools/cs/ligar.ps1) e conferir o primeiro termômetro com os dados reais.
 - Vitor aprovar os modelos de check-in (D2 e D7).
 - Lista de quem pode subir de plano (sexta): ainda não construída.
+
+## O que ainda não foi testado
+- O termômetro nunca rodou com os dados reais das óticas.
+- Os modelos de check-in D2 e D7 ainda não foram aprovados.
+- A lista de quem pode subir de plano não foi construída.
 
 ## Status
 Construído em 14/12 (SAASOPTICO/tools/cs/sucesso.py): termômetro e check-ins D2 e D7 em rascunho; testado sem os dados reais. O D12 (continuidade) é conversa do Vitor. o Suporte responde quem escreve; o Sucesso vai atrás de quem não escreve.

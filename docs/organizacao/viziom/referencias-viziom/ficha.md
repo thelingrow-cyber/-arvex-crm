@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** O que o mercado está postando e anunciando · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
+**Etiqueta:** Radar do mercado · **Cargo:** O que o mercado está postando e anunciando · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
 
 ## O que faz
 Toda manhã traz as melhores referências do dia para a Viziom: posts e anúncios de SaaS, de IA no atendimento e de varejo, de fora e do Brasil, e o que os concorrentes estão anunciando. Para cada uma diz o mecanismo que funcionou e como viraria pauta da Viziom. Alimenta o banco de pautas do Carrossel e dos Vídeos.
@@ -49,6 +49,9 @@ Pautas usadas por semana · posts vindos de referência com desempenho acima da 
 
 ## Para começar a trabalhar todo dia, falta
 - Lista de perfis e concorrentes que o radar acompanha para a Viziom.
+
+## O que ainda não foi testado
+- Tudo: ainda é desenho, não foi construído.
 
 ## Status
 Novo na v3.

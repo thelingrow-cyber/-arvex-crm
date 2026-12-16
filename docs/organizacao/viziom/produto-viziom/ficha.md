@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Pedidos, queixas e prioridades · **Empresa:** Viziom · **Sala:** Produto · **Coordenador:** Vitor
+**Etiqueta:** Pedidos e prioridades · **Cargo:** Pedidos, queixas e prioridades · **Empresa:** Viziom · **Sala:** Produto · **Coordenador:** Vitor
 
 ## O que faz
 Toda sexta junta o que as óticas pediram e reclamaram (do Suporte e do Sucesso), as quedas da semana (do Monitor), o banco de melhorias gerais (os ajustes feitos para uma ótica só) e o quadro de missões, e devolve ao Vitor uma lista curta para decidir o que entra. No crivo do banco, marca o que deve ser replicado para todas as óticas, porque a estrutura da ficha é quase igual em todas. Para o que ele aprova, escreve a missão com critério de pronto e o handoff para o Codex, e confere a entrega contra o critério antes de chegar ao Vitor. Bug vermelho não espera a sexta.
@@ -54,6 +54,9 @@ Missões entregues no prazo (≥ 80%) · entregas do Codex aprovadas sem retraba
 
 ## Para começar a trabalhar todo dia, falta
 - Repositório privado no GitHub com Issues (G4), ou seguir no MISSOES.md.
+
+## O que ainda não foi testado
+- Tudo: ainda é desenho, não foi construído.
 
 ## Status
 Desenho. Hoje esse papel é do Claude numa sessão.

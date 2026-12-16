@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: desenho, não testado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Texto de post, anúncio, página e roteiro · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
+**Etiqueta:** Texto da marca · **Cargo:** Texto de post, anúncio, página e roteiro · **Empresa:** Viziom · **Sala:** Marketing · **Coordenador:** Vitor
 
 ## O que faz
 Escreve o texto de tudo que o time produz: legenda e gancho, roteiro de Reel, texto de anúncio (3 ângulos por pedido), texto de página e de e-mail. Parte da ficha da Viziom e da linha editorial e define antes para quem escreve (quem nem sabe que perde venda no WhatsApp × quem já procura uma atendente de IA). O Copy Chief da casa revisa antes de ir ao Vitor.
@@ -55,6 +55,9 @@ Texto aprovado sem reescrita (≥ 70%) · ângulo vencedor nos anúncios · prom
 ## Para começar a trabalhar todo dia, falta
 - Ficha da Viziom consolidada (vem do Chefe).
 - Banco de textos aprovados.
+
+## O que ainda não foi testado
+- Tudo: ainda é desenho, não foi construído.
 
 ## Status
 Novo na v3.
