@@ -14,6 +14,23 @@
 - Travou? Ele manda o print de onde parou e a Recepcionista responde com o próximo clique. É isso que substitui a call.
 - Sem resposta em 24 h: lembrete. Em 48 h: aviso ao diretor.
 
+## Primeiras 2 óticas: convite + 1 call curta (decisão do Vitor, 17/12)
+
+Hoje o convite; amanhã uma call de 15 min só para alinhar expectativa. Depois dela, tudo segue pelo kit (mensagem + vídeo). A call substitui o V1 e a triagem da M1 para essas duas.
+
+**M0-call · Convite**
+> Oi, [nome], tudo bem? Aqui é o Vitor, da ARVEX. Tô abrindo um piloto de tráfego pra 10 óticas: a gente roda os anúncios da tua ótica por 30 dias, de graça, com criativo, roteiro pra você gravar e acompanhamento todo dia. O único custo é a verba do anúncio, que você paga direto pra Meta, a partir de R$ 50 por dia. Separei uma das vagas pra você. Topa uma conversa rápida amanhã, uns 15 minutos, pra eu te explicar como funciona? Que horário fica bom?
+
+**Pauta da call (15 min)**
+1. **O que é (2 min):** 30 dias grátis; contam a partir da campanha no ar, não da call.
+2. **O que é dele (3 min):** verba mínima de R$ 50/dia + 12,15% de imposto da Meta, paga direto à Meta; gravar os vídeos que mandarmos; responder rápido no WhatsApp (a Meta mede); marcar quem comprou na lista "Pago".
+3. **O que esperar (3 min):** a primeira semana é de aprendizado da campanha; 30 dias mostram se o caminho está certo, não fazem milagre; no fim olhamos o número juntos e ele decide se continua. Não prometer faturamento.
+4. **Triagem ao vivo (4 min):** as 6 perguntas da M1. A resposta define o primeiro vídeo.
+5. **Próximo passo (2 min):** "Vou te mandar o passo a passo por aqui, um vídeo por vez, cada um termina num print. Travou, manda o print de onde parou." Combinar os acessos em 2 a 3 dias. Lembrar: ninguém da ARVEX pede senha nem código.
+6. **Se sobrar tempo:** verba mensal que ele topa e o que mais vende (adianta o briefing).
+
+Pedir licença para gravar a call: as dúvidas reais dele ajustam os vídeos.
+
 ## Mensagens (Halbert)
 
 **M0 · Convite**
