@@ -1,6 +1,53 @@
 # Sistema de roteiros para a marca pessoal
 
-## Plano v2 — 07/12/2026 (vigente; o desenho de 12/11 abaixo vira histórico)
+## Plano v3 — Ataque 18–31/12/2026 (VIGENTE; o Plano v2 abaixo vira histórico)
+
+**Meta (Vitor, 17/12):** 10 vídeos por dia até 31/12, o que dá 140 vídeos em 14 dias. O objetivo é alcance que construa posicionamento e venda.
+
+**O que o placar mostra (Zernio, 116 reels, 17/12)**
+
+| Tipo | Exemplos | Compartilhamentos por mil views | Duração |
+|---|---|---|---|
+| Identidade e figura histórica, que é o que compartilha | Criar e conquistar | 24 | curtos, de 16 a 34 s |
+| | Alexandre | 22 | |
+| | Ambição | 18 | |
+| | Comer sal | 16 | |
+| | Codex fingir | 14 | |
+| Reels de 20/11 a 17/12 | maioria | 0 a 5 | de 45 a 62 s |
+
+- A entrega base da conta caiu para algo entre 130 e 500 views. É volume que devolve essa base.
+- **EP01 da série (17/12):** 57% pularam logo no começo e a média assistida foi de 8 s em 57 s. Faltou a abertura dizer o que a pessoa perde se rolar o feed.
+
+**Decisões do Vitor (17/12)**
+- Grava 8 ou mais takes por dia, em 1 bloco.
+- **Só voz real**: a voz clonada não entra no perfil dele.
+- O CTA leva para a **ARVEX implementação de IA**, que é horizontal.
+
+**Grade diária (10)**
+
+| Trilha | Por dia | Regra |
+|---|---|---|
+| Lente | 4 | figura histórica ou ideia clássica aplicada a quem decide; uma cena e não a biografia; 25 a 40 s; fecho em primeira pessoa |
+| Identidade | 3 | confronta uma crença, nunca a pessoa; 20 a 30 s; abertura aberta (comportamento que qualquer um reconhece) |
+| Notícia com opinião | 1 | só com posição dele; o ângulo é negócio, não tecnologia; cerca de 1 min (decisão de 22/10) |
+| Eu construo, olha | 2 | bastidor real com tela (Sede, sistema rodando, caso resolvido); nicho borrado; agente sem nome de gente; **único com CTA**: "comenta SISTEMA" |
+
+- A série "Ideia idiota ou milionária" entra 2 vezes por semana no lugar de uma Lente, com a abertura refeita (ver memória do EP01).
+
+**Como roda**
+1. **Inventário antes de escrever.** O `banco-pautas/` tem roteiros de Identidade e Lente nunca gravados. Primeiro reaproveita (reescreve na régua atual), depois cria.
+2. **Lote na noite anterior.** Os 10 roteiros ficam em `02-Rascunhos/AAAA-MM-DD-ataque-dN/ROTEIROS.md`, todos passados no `checar_voz.py`. O Vitor recebe o texto inteiro no chat.
+3. **Gravação em 1 bloco.** Ordem pela energia: Identidade, depois Lentes, depois notícia, e por fim o bastidor na frente da tela.
+4. **Edição em lote durante a madrugada.** O molde da casa vai por roteiro (`montar.py`), com x264 veryfast e 1 thread, porque a RAM é curta.
+5. **Postagem espalhada.** São 10 horários por dia pelo Zernio, com a legenda só com @ e hashtags. A prévia passa pelo Vitor antes de ir ao ar.
+6. **Placar diário.** Rodar `python tools/radar/placar.py` às 9h. Compartilhamentos e salvamentos por mil views em 24 h decidem o lote seguinte: a trilha que passar de 10 compartilhamentos por mil ganha uma vaga, e a que ficar abaixo de 2 perde.
+7. **Captura.** Automação de comentário com DM no Zernio: a palavra SISTEMA dispara a DM da ARVEX implementação. O texto da DM só liga depois que o Vitor aprovar.
+
+**Portão novo, o do 1 segundo:** a primeira frase diz o que a pessoa perde se rolar o feed. Ele está em `_regras/checklists/roteiro.md`.
+
+---
+
+## Plano v2 — 07/12/2026 (histórico desde 17/12; substituído pelo Plano v3)
 
 **Por que mudou.** Os números dos 80 reels (Zernio, 14/09–05/12) mostram que o reel típico fica em ~1,6 mil views e que o sinal de posicionamento é o **compartilhamento por mil views**. Figura histórica ou ideia clássica aplicada a quem decide: Alexandre 169 mil (22 compart./mil), Criar e conquistar 60 mil (24), Ambição 3,3 mil (18), Comer sal 4,5 mil (16). Curiosidade de negócio e notícia/IA como assunto: 0–5 compart./mil. Créditos são limitados, então o gasto vai para o que o placar mostra que funciona.
 

@@ -1,5 +1,23 @@
 # Ponto de retomada
 
+## Marca pessoal: Ataque, 10 vídeos por dia até 31/12 (17/12/2026, Orion · Nina/Téo/Halbert)
+- **Pedido do Vitor:** o EP01 foi ruim e ele quer atacar o perfil com 10 vídeos por dia até o fim do ano. O sistema de conteúdo precisa virar o melhor de viral e posicionamento que vende.
+- **Diagnóstico pelo placar (Zernio, 116 reels):**
+  - O que compartilha é Identidade e figura histórica curta, de 14 a 24 compartilhamentos por mil.
+  - Os reels de 20/11 a 17/12 tiveram de 0 a 5 compartilhamentos por mil, com 45 a 62 s.
+  - EP01: 57% pularam logo no começo.
+- **Plano v3** no topo de `docs/conteudo/maquina/SISTEMA-DE-ROTEIROS.md`:
+  - Grade: 4 Lente, 3 Identidade, 1 Notícia e 2 "Eu construo" com CTA SISTEMA.
+  - Decisões do Vitor: 8 ou mais takes por dia, **só voz real** e CTA para a ARVEX implementação.
+  - Portão do 1 segundo em `_regras/checklists/roteiro.md`.
+- **Lote do dia 1** (18/12): `02-Rascunhos/2026-12-18-ataque-d1/ROTEIROS.md`, com 10 roteiros que passaram no `checar_voz.py` e têm fontes.
+- **Falta:**
+  - O Vitor aprovar o texto da DM do SISTEMA. Depois disso, criar a automação de comentário com DM no Zernio (conta `6ada8cccf527246cdb4441da`).
+  - O Vitor gravar o bloco.
+  - Editar em lote durante a madrugada.
+  - Agendar os 10 horários.
+  - Lote do dia 2.
+
 ## Carteira do CS da Sabrina arrumada (16/12/2026, Orion · @dev)
 - A Sabrina dizia que não conseguia mexer na Carteira do CS da Sede. A permissão no banco estava certa (papel `cs`); o problema era a tela.
 - Feito e publicado (main `b4ed304`, origem master `27d3aeb`, SA-9a):
@@ -1104,3 +1122,7 @@ Abrir `output/carrossel-marca-pessoal/presidente-ia-2026-10-07/contact-sheet.png
 **Próximo projeto decidido pelo Vitor:** depois de terminar a estruturação, instalar esse fluxo de agentes de conteúdo (ver seção 1 do estudo do Fabiano).
 
 **Pendências:** créditos das imagens (CREDITOS.txt de cada vídeo) para a legenda do post; no "Chegue atrasado", o Vitor ainda não rodou o REA (primeiro uso pendente); cardápio da grade v4 segue por montar.
+
+## Revisão local da arquitetura da Sede (17/12/2026 · Codex)
+- Mapa externo Mapa-ARVEX.html sobre HEAD 3541ad9, com 86 funções e 69 ligações nos cinco geradores. Sem alteração no app ou banco. Produção não verificada.
+- 51 testes unitários e typecheck da Sede passaram. Diagnóstico local, sem commit. Próximo passo sugerido: testar leitura e criação por conta no Comercial (regras.ts:53, dados.ts:155), depois destinatário e duplicidade em registrar_item_ok e status por execução.
