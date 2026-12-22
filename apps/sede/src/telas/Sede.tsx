@@ -585,6 +585,7 @@ function Detalhe({ ctx, alvo, voltar, aba0 }: { ctx: Ctx; alvo: string; voltar?:
     const fichaEl = f.tipo !== "especialista" ? (
       <div className="det"><p>{f.faz ?? "—"}</p>{f.fonte && <p className="mono t3" style={{ fontSize: 12 }}>fonte: {f.fonte}</p>}
         {lst("No dia a dia, entrega", f.entrega)}<Pedidos xs={f.pedidos} />{lst("O que ele nunca faz sozinho", f.nunca_sozinho)}
+        {f.placar ? <div><h4>Últimos 7 dias</h4><p style={{ margin: "0 0 4px" }}>{f.placar}</p>{f.placar_em && <p className="t3" style={{ fontSize: 12, margin: 0 }}>atualizado {new Date(f.placar_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</p>}</div> : null}
         {f.nao_testado?.length ? <div><h4>O que ainda não foi testado</h4><ul>{f.nao_testado.map(x => <li key={x}>{x}</li>)}</ul></div> : null}
         <dl className="kv"><dt>Rotina</dt><dd>{rs.length ? rs.map(r => <span key={r.id} style={{ display: "block", marginBottom: 4 }}>{r.descricao}{r.quando ? ` · ${r.quando}` : ""} <span className={`pill ${r.ligada ? "trab" : "sem"}`}>{r.ligada ? "ligada" : "desligada"}</span></span>) : af}</dd>
           <dt>Canal</dt><dd>{f.canal ?? af}</dd><dt>Memória</dt><dd>{f.memoria ?? af}</dd><dt>Modelo</dt><dd>{f.modelo ?? af}</dd><dt>Custo</dt><dd>{f.custo ?? af}</dd>

@@ -91,3 +91,16 @@ test("resolvido: tira o item do próprio funcionário (200 com quantos saíram);
   const semToken = await tratar(pedido({ tipo: "resolvido", titulo: "x" }), espiao().rpc, undefined, async () => ({ erro: { code: "AX401" } }));
   assert.equal(semToken.status, 401);
 });
+test("placar: grava o placar do próprio funcionário (200); vazio é 400; corta em 600 letras", async () => {
+  const vistos: unknown[] = [];
+  const rpcPl = async (p: unknown) => { vistos.push(p); return { n: 1 }; };
+  const r = await tratar(pedido({ tipo: "placar", placar: "  7 dias: 40 respostas · 1,2 mi tokens ", funcionario: "outro" }), espiao().rpc, undefined, undefined, rpcPl);
+  assert.equal(r.status, 200);
+  assert.deepEqual(await r.json(), { atualizado: 1 });
+  assert.deepEqual(vistos, [{ p_token: "arvx_abc", p_placar: "7 dias: 40 respostas · 1,2 mi tokens" }]);
+  assert.equal((await tratar(pedido({ tipo: "placar" }), espiao().rpc, undefined, undefined, rpcPl)).status, 400);
+  await tratar(pedido({ tipo: "placar", placar: "x".repeat(900) }), espiao().rpc, undefined, undefined, rpcPl);
+  assert.equal((vistos[1] as { p_placar: string }).p_placar.length, 600);
+  const semToken = await tratar(pedido({ tipo: "placar", placar: "x" }), espiao().rpc, undefined, undefined, async () => ({ erro: { code: "AX401" } }));
+  assert.equal(semToken.status, 401);
+});

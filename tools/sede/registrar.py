@@ -116,6 +116,25 @@ def resolver_ok(slug: str, titulo: str, nota: str | None = None, timeout: float 
     return None
 
 
+def placar(slug: str, texto: str, timeout: float = 5) -> bool:
+    """Grava o placar dos últimos 7 dias DESTE funcionário (até 600 letras, sem dado de cliente): a Sede mostra na ficha.
+    Devolve True se a sede aceitou. Nunca levanta exceção."""
+    token = token_de(slug)
+    if not token or not texto.strip():
+        return False
+    req = urllib.request.Request(URL, data=json.dumps({"tipo": "placar", "placar": texto.strip()[:600]}).encode("utf-8"), method="POST",
+                                 headers={"Content-Type": "application/json", "x-arvex-token": token})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            _anotar(f"{slug} placar {r.status}")
+            return r.status == 200
+    except urllib.error.HTTPError as e:
+        _anotar(f"{slug} placar RECUSADO {e.code}")
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+        _anotar(f"{slug} placar SEM REDE ({type(e).__name__})")
+    return False
+
+
 def registrar(slug: str, tipo: str, resumo: str | None = None, tarefa: str | None = None, timeout: float = 5) -> bool:
     """Registra um evento. Devolve True se a sede aceitou. Nunca levanta exceção."""
     req = montar(slug, tipo, resumo, tarefa)

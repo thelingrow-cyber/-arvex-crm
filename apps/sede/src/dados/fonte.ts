@@ -23,8 +23,8 @@ async function lerSeExistir<T>(consulta: Resp<T>): Promise<T[] | null> {
 /** Funcionários com "O que ainda não foi testado"; banco sem a coluna nova (antes da 20270216000100) lê sem ela. */
 async function lerFuncionarios(contaId: string): Promise<Funcionario[] | null> {
   const q = (cols: string) => sb.from("funcionarios_ia").select(cols).eq("conta_id", contaId).is("arquivado_em", null).order("nome").limit(500) as unknown as Resp<Funcionario>;
-  const r = await q(COL_F + ", nao_testado");
-  if (r.error && (r.error.code === "42703" || /nao_testado/.test(r.error.message))) return lerSeExistir<Funcionario>(q(COL_F));
+  const r = await q(COL_F + ", nao_testado, placar, placar_em");
+  if (r.error && (r.error.code === "42703" || /nao_testado|placar/.test(r.error.message))) return lerSeExistir<Funcionario>(q(COL_F));
   return lerSeExistir<Funcionario>(Promise.resolve(r));
 }
 
