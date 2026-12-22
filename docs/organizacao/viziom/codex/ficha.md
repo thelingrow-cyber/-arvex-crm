@@ -2,7 +2,7 @@
 
 > Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: existe hoje** · especialista (chamado quando precisa). Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Engenharia e arte · **Cargo:** Engenharia e arte por handoff · **Empresa:** Viziom · **Sala:** Produto · **Coordenador:** Vitor
+**Etiqueta:** Engenharia e arte · **Cargo:** Engenharia e arte por handoff · **Empresa:** Viziom · **Sala:** Produto e tecnologia · **Coordenador:** Vitor
 
 ## O que faz
 Executa em paralelo, a partir de um handoff: telas, testes, manutenção e a arte do carrossel do dia. Trabalha só na branch ou pasta da missão; o Claude revisa e integra (um faz, outro fornecedor revisa).

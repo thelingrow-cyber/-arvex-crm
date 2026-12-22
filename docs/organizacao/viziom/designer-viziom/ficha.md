@@ -24,8 +24,8 @@ Faz as peças estáticas que não são o carrossel: criativo de anúncio em 3 fo
 - Publicar sem OK.
 
 ## Gatilho e rotina
-- **peças pedidas**: quando o Chefe passa uma tarefa
-- **stories da semana**: segunda às 10h
+- **peças pedidas**: quando o Chefe passa uma tarefa · desligada
+- **stories da semana**: segunda às 10h · desligada
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 

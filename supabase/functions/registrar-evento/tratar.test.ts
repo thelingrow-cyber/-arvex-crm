@@ -80,3 +80,14 @@ test("pedido_ok: sem para ou título → 400; pessoa fora da conta → 422", asy
   assert.equal((await tratar(pedido({ tipo: "pedido_ok", para: "vitor" }), espiao().rpc, nada)).status, 400);
   assert.equal((await tratar(pedido({ tipo: "pedido_ok", para: "ninguem", titulo: "x" }), espiao().rpc, async () => ({ erro: { code: "AX404" } }))).status, 422);
 });
+test("resolvido: tira o item do próprio funcionário (200 com quantos saíram); sem título é 400", async () => {
+  const vistos: unknown[] = [];
+  const rpcRes = async (p: unknown) => { vistos.push(p); return { n: 1 }; };
+  const r = await tratar(pedido({ tipo: "resolvido", titulo: "  Ótica X: conexão caída ", nota: "voltou às 10:15", conta: "outra" }), espiao().rpc, undefined, rpcRes);
+  assert.equal(r.status, 200);
+  assert.deepEqual(await r.json(), { resolvidos: 1 });
+  assert.deepEqual(vistos, [{ p_token: "arvx_abc", p_titulo: "Ótica X: conexão caída", p_nota: "voltou às 10:15" }]);
+  assert.equal((await tratar(pedido({ tipo: "resolvido" }), espiao().rpc, undefined, rpcRes)).status, 400);
+  const semToken = await tratar(pedido({ tipo: "resolvido", titulo: "x" }), espiao().rpc, undefined, async () => ({ erro: { code: "AX401" } }));
+  assert.equal(semToken.status, 401);
+});

@@ -24,9 +24,9 @@ Toda manhã lê os números do @viziom.io, dos anúncios e do site: alcance, sal
 - Contar curtida como resultado (curtida não paga boleto).
 
 ## Gatilho e rotina
-- **alerta do dia**: todo dia às 8h30
-- **painel da semana**: segunda às 9h
-- **ranking do mês**: dia 1 às 10h
+- **alerta do dia**: todo dia às 8h30 · desligada
+- **painel da semana**: segunda às 9h · desligada
+- **ranking do mês**: dia 1 às 10h · desligada
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 

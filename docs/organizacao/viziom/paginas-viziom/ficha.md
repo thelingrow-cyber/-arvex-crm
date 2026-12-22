@@ -25,7 +25,7 @@ Cuida do site da Viziom e das páginas de campanha: põe no ar o site novo, que 
 - Coletar dado pessoal sem aviso de privacidade.
 
 ## Gatilho e rotina
-- **conferir site e botões**: todo dia às 7h30
+- **conferir site e botões**: todo dia às 7h30 · desligada
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 

@@ -23,8 +23,8 @@ Toda manhã traz as melhores referências do dia para a Viziom: posts e anúncio
 - Usar nome de concorrente em peça sem o OK.
 
 ## Gatilho e rotina
-- **referências do dia**: dias úteis às 7h
-- **banco de pautas**: sexta às 11h
+- **referências do dia**: dias úteis às 7h · desligada
+- **banco de pautas**: sexta às 11h · desligada
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 

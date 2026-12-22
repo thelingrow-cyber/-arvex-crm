@@ -28,8 +28,8 @@ Junta toda a base orgânica da Viziom num lugar só: lista oficial da mentoria d
 - Pôr no fluxo de venda quem já é cliente ou está em "não contatar".
 
 ## Gatilho e rotina
-- **fila do dia para o SDR**: dias úteis às 7h
-- **juntar fonte nova (aula, directs, indicações)**: quando chega lista nova
+- **fila do dia para o SDR**: dias úteis às 7h · desligada
+- **juntar fonte nova (aula, directs, indicações)**: quando chega lista nova · desligada
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 

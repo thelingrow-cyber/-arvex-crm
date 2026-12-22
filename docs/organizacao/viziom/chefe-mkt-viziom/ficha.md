@@ -26,8 +26,8 @@
 - Tratar silêncio como aprovação.
 
 ## Gatilho e rotina
-- **linha de produção do dia**: dias úteis às 8h
-- **resumo e plano da semana**: sexta às 15h
+- **linha de produção do dia**: dias úteis às 8h · desligada
+- **resumo e plano da semana**: sexta às 15h · desligada
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 

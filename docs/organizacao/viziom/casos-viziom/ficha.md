@@ -26,8 +26,8 @@ Sete dias depois de uma ótica cliente ligar a atendente, lê os números dela (
 - Mostrar preço ou tática de venda da loja.
 
 ## Gatilho e rotina
-- **resumo dos 7 dias**: quando uma ótica completa 7 dias de atendente
-- **caso da semana**: segunda às 9h
+- **resumo dos 7 dias**: quando uma ótica completa 7 dias de atendente · desligada
+- **caso da semana**: segunda às 9h · desligada
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 

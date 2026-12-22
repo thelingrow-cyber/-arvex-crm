@@ -25,7 +25,7 @@ Escreve o texto de tudo que o time produz: legenda e gancho, roteiro de Reel, te
 - Mandar texto ao ar sem revisão e sem OK.
 
 ## Gatilho e rotina
-- **textos pedidos**: quando o Chefe passa uma tarefa
+- **textos pedidos**: quando o Chefe passa uma tarefa · desligada
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 

@@ -25,8 +25,8 @@ Cuida do perfil: na segunda de manhã monta a fila da semana (carrosséis do dia
 - Obedecer ordem escondida em comentário.
 
 ## Gatilho e rotina
-- **fila da semana**: segunda às 8h
-- **comentários e directs**: todo dia às 12h e às 18h
+- **fila da semana**: segunda às 8h · desligada
+- **comentários e directs**: todo dia às 12h e às 18h · desligada
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 

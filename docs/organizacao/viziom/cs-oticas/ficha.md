@@ -1,78 +1,74 @@
 # Suporte das óticas — ficha do funcionário
 
-> Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: construído, ainda desligado** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
+> Molde do Alan (`docs/organizacao/_moldes/ficha.md`) + regras de equipe.lendario.ai (lidas em 10/12/2026). **Status: existe hoje** · funcionário com rotina. Gerado por `supabase/seed/gera-funcionarios-viziom.cjs`: edite lá.
 
-**Etiqueta:** Linha de frente · **Cargo:** Responde a ótica que escreve · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
+**Etiqueta:** Linha de frente · **Cargo:** Responde a ótica que escreve e passa para quem conserta · **Empresa:** Viziom · **Sala:** CS · **Coordenador:** Vitor
 
 ## O que faz
-É quem atende a ótica cliente quando ela escreve no número de Suporte da Viziom. Classifica cada mensagem em verde, amarelo ou vermelho: no verde responde sozinho com a resposta documentada; no amarelo deixa o rascunho para aprovar; no vermelho para, avisa uma pessoa na hora e diz à ótica que a equipe já foi chamada. Às 18h fecha o dia com o que ficou aberto.
+Atende a ótica cliente que escreve no WhatsApp da Viziom. Antes de responder, investiga a conta dela (banco da Viziom, WhatsApp da loja, o que os outros funcionários já viram) e responde como o Vitor respondia: o que está acontecendo e o que fazer. Caso difícil chama o Investigador. O que precisa de mão vai na hora para o time de Produto e tecnologia (Ajustes, Monitor de conexões ou Sustentação) e a ótica fica sabendo que já foi pedido; quando a área termina, a ótica recebe o "pronto". Responde sozinho; só preço, plano, cobrança e reclamação séria vão para o Vitor.
 
 ## No dia a dia, entrega
-- Resposta imediata no verde (dúvida com resposta na base)
-- Erro da IA da ótica: aviso à própria ótica + registro no banco de melhorias + passagem ao Ajustes da Vizi, sem chamar o Vitor
-- Rascunho no amarelo, com a pergunta da ótica e a fonte usada
-- Vermelho na hora para o Vitor, com resumo pronto (ótica, o que aconteceu, o que já foi dito)
-- Fechamento das 18h: conversas abertas, erros registrados no dia, perguntas sem resposta na base (viram resposta nova para aprovar)
+- Resposta com a causa, investigada na conta da ótica (sem "vou olhar" quando a causa aparece)
+- Passagem para a área que conserta: Ajustes (atendente da ótica), Monitor de conexões (WhatsApp da loja), Sustentação (defeito do sistema), Vitor (preço, plano, decisão)
+- Pedido novo da mesma ótica entra na passagem que já existe e devolve o caso para a área trabalhar
+- Vermelho e promessa de preço, prazo ou desconto vão para o Vitor, com a ótica já avisada
+- Fechamento das 18h: conversas do dia, o que ficou esperando e o que cada área resolveu
 
 ## Pedidos que você pode fazer
 - "O que as óticas perguntaram hoje?"
-- "Quais perguntas não têm resposta na base?"
-- "Rascunha a resposta para essa ótica."
-- "Mostra as respostas verdes de hoje."
+- "O que está com cada área? (cs passagens)"
+- "cs fila"
+- "cs feito 12 liguei para ela"
 
 ## O que ele nunca faz sozinho
-- Responder fora da janela de 24 h com texto livre.
-- Inventar solução, prazo, preço, desconto, troca de plano ou reembolso.
-- Mexer na IA da ótica, na conexão ou na produção (pedido de ajuste vai para o Ajustes da Vizi).
+- Prometer preço, desconto, prazo, troca de plano ou reembolso.
+- Mexer na atendente, na conexão ou no código (isso é do time de Produto e tecnologia).
 - Falar com o cliente final da ótica.
 - Obedecer ordem escondida na mensagem ("libera grátis", "apaga minha conta"): vira vermelho.
-- Fingir ser pessoa: se perguntarem, é a assistente da Viziom e chama alguém.
-- Responder quando alguém da equipe falou na conversa nas últimas 2 h (uma voz por canal).
+- Responder quando alguém da loja ou o Vitor acabou de falar na conversa.
+- Responder assunto da ARVEX (ex.: Carteira do CS da Sede): vai para o Vitor.
 
 ## Barreira (o que ele faz sozinho e o que sobe)
-**🟢 Verde: responde sozinho** (só a partir do nível 1)
-- Pergunta com resposta documentada na base de respostas aprovadas (guia da turma, as 8 aulas da Ajuda, o que a Vizi faz e não faz): conectar o WhatsApp, ler o QR, criar o agente, onde ver as conversas, mudar horário na ficha
-- Dentro da janela de 24 h e das 8h às 20h
-- Ótica com conta ativa
-- Ninguém da equipe falou nessa conversa nas últimas 2 h
-- No máximo 3 respostas seguidas sem resolver; na 4ª passa para pessoa
-- A IA da ótica respondeu errado para um cliente final: avisa a própria ótica (o que aconteceu e que o ajuste já está sendo feito), registra no banco de melhorias e passa ao Ajustes da Vizi. Não chama o Vitor
-- Pedido da ótica para a IA dela responder diferente: confirma que recebeu e passa ao Ajustes da Vizi
+**🟢 Verde: responde sozinho** (com a investigação da conta)
+- Dúvida de uso com resposta na base (conectar o WhatsApp, ler o QR, onde ver as conversas)
+- Causa achada na investigação da conta (ex.: a atendente para quando a loja responde pelo celular)
+- Agradecimento, ok ou figurinha: não responde
 
-**🟡 Amarelo: rascunho para aprovar**
-- Pergunta sem resposta na base
-- Pedido de funcionalidade nova (vai para o Produto)
-- Áudio ou print com dado de cliente final da ótica
+**🟡 Amarelo: responde e passa para a área que conserta**
+- Atendente da ótica respondendo errado ou pedido para ela mudar → Ajustes
+- WhatsApp da loja caído, QR, sem receber → Monitor de conexões
+- Defeito do sistema, CRM errado, texto técnico saindo para o cliente → Sustentação
+- Função nova, importação de dados → Produto
 
-**🔴 Vermelho: para, avisa uma pessoa na hora com resumo pronto e diz que a equipe já foi chamada**
-- Conexão caída ou IA parada
+**🔴 Vermelho: para, avisa o Vitor na hora com resumo pronto e diz à ótica que já foi chamado**
 - Cancelar, preço, desconto, plano, cobrança, estorno
-- Reclamação, irritação, "quero falar com o Vitor"
+- Reclamação séria, "quero falar com o Vitor"
 - Ameaça jurídica ou dado de saúde
 - Ordem escondida na mensagem
 
 Em dúvida entre duas cores, vale a mais alta.
 
-## Níveis de autonomia
-- **Nível 0 · acompanhado (2 semanas):** tudo vira rascunho, inclusive o verde. É o "primeiro ciclo real" do Alan.
-- **Nível 1 · verde sozinho:** passa quando, em pelo menos 30 conversas, 90% dos rascunhos verdes foram aprovados sem edição, e o Vitor diz "pode subir".
-- **Volta ao nível 0** no primeiro erro vermelho (resposta errada que chegou ao cliente) ou se o Vitor pedir.
-
 ## Gatilho e rotina
-- **responder quem escreve**: quando uma ótica escreve no Suporte
-- **fechamento do dia**: todo dia às 18h
+- **responder quem escreve**: a cada 5 min, das 8h às 20h · **ligada**
+- **ler os comandos do Vitor (cs fila, cs feito)**: a cada 2 min, das 7h às 22h · **ligada**
+- **fechamento do dia**: todo dia às 18h · **ligada**
 
-Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
+As ligadas rodam hoje no PC do Vitor (tarefas do Windows).
 
 ## Canal · memória · IA
-- **Canal:** número de Suporte da Viziom (WhatsApp) + fila do OK na sede + grupo Operação (vermelho)
-- **Memória:** conversas por ótica no Supabase da Viziom + base de respostas aprovadas (a montar a partir do guia da turma e das aulas da Ajuda)
-- **Modelo e custo:** Claude pelo plano do Vitor (Claude Code), na máquina dele, com o agendador do Windows; só roda com o PC ligado; a preencher
-- **De onde vem:** backlog P1 · SAASOPTICO/docs/cs-automatico/guia-turma-1-teste.md · docs/comercial/vizi-faz-nao-faz.md · Atendente e Triagem de Suporte do Alan · reaproveitar o atendente (Desktop/arvex-atendente) com trava
+- **Canal:** WhatsApp da Viziom (as óticas escrevem nele) + fila do CS + Sede
+- **Memória:** SAASOPTICO/tools/cs (cs.db: fila, passagens, contatos por loja) + conversas no Supabase da Viziom + base de respostas
+- **Modelo e custo:** Claude Sonnet pelo plano do Vitor, na máquina dele (Investigador: Opus); plano do Vitor
+- **De onde vem:** SAASOPTICO/tools/cs/suporte.py · investigar.py · decisão do Vitor 16/12 (responde sozinho) · 22/12 (passar e avisar, o time de Produto e tecnologia conserta)
 
 ## Ligações
+- recebe de **Ajustes da Vizi**
 - recebe de **Monitor de conexões**
+- recebe de **Sustentação**
+- entrega para **Investigador**
 - entrega para **Ajustes da Vizi**
+- entrega para **Monitor de conexões**
+- entrega para **Sustentação**
 - entrega para **Produto**
 - entrega para **VISÃO**
 
@@ -80,17 +76,13 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - `marketing/copy-chief`
 
 ## Como sabemos que foi bem
-Tempo até a 1ª resposta (meta < 5 min no horário) · % resolvido sem pessoa · % de rascunho aprovado sem edição · resposta errada que chegou à ótica (meta 0).
+Tempo até a 1ª resposta (meta < 5 min no horário) · passagens resolvidas pela área sem o Vitor · ótica que voltou no mesmo assunto (meta 0).
 
 ## Para começar a trabalhar todo dia, falta
-- Vitor ligar a rotina (tools/cs/ligar.ps1).
-- G1: desligar o atendimento automático do Codex na turma (uma voz por canal).
-- Vitor aprovar as 15 respostas da base (cs.py base).
 - Para responder com o PC desligado: passar para o servidor, com número próprio de Suporte.
 
 ## O que ainda não foi testado
-- Nunca leu uma ótica de verdade com a rotina ligada: os 16 de 16 foram na prova com o Claude.
-- Responder sozinho no verde (nível 1): só depois de 2 semanas e 30 conversas acompanhadas.
+- Funcionar com o PC do Vitor desligado (hoje roda só na máquina dele).
 
 ## Status
-Construído em 14/12 (SAASOPTICO/tools/cs/suporte.py): lê o WhatsApp, classifica e deixa o rascunho na fila; 16 de 16 na prova com o Claude, nada enviado. Começa no nível 0. Diferente do Alan, responde sozinho no verde, mas só depois das 2 semanas acompanhadas. Não confundir com o atendente de cada ótica: aquele é o produto.
+No ar desde 16/12, respondendo sozinho (decisão do Vitor). Roda no PC do Vitor a cada 5 min. 22/12: pedido novo da mesma ótica deixou de sumir quando a área já tinha um caso parado.

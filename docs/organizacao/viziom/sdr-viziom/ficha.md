@@ -59,10 +59,10 @@ Em dúvida entre duas cores, vale a mais alta.
 - **Volta ao nível 0** no primeiro erro vermelho (resposta errada que chegou ao cliente) ou se o Vitor pedir.
 
 ## Gatilho e rotina
-- **mensagens e sequência do dia**: dias úteis às 9h
-- **responder quem respondeu**: quando um lead escreve
-- **lista de ligações do Ruben**: dias úteis às 13h
-- **placar da semana**: domingo às 18h
+- **mensagens e sequência do dia**: dias úteis às 9h · desligada
+- **responder quem respondeu**: quando um lead escreve · desligada
+- **lista de ligações do Ruben**: dias úteis às 13h · desligada
+- **placar da semana**: domingo às 18h · desligada
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 

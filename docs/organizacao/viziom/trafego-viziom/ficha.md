@@ -26,8 +26,8 @@ Só começa com os pré-requisitos do plano de dezembro: site novo no ar, demons
 - Raspar a biblioteca de anúncios da Meta.
 
 ## Gatilho e rotina
-- **leitura dos anúncios**: todo dia às 9h
-- **relatório da semana**: segunda às 10h
+- **leitura dos anúncios**: todo dia às 9h · desligada
+- **relatório da semana**: segunda às 10h · desligada
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 

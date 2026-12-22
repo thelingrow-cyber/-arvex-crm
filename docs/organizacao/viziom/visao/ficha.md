@@ -27,9 +27,9 @@ Gerente da Viziom no centro da Órbita. Às 8h manda o placar no grupo Operaçã
 - Tratar silêncio como aprovação.
 
 ## Gatilho e rotina
-- **placar e fila do OK**: todo dia às 8h
-- **vermelho na hora**: quando um funcionário marca vermelho
-- **relembrar o que ficou sem resposta**: todo dia às 17h
+- **placar e fila do OK**: todo dia às 8h · desligada
+- **vermelho na hora**: quando um funcionário marca vermelho · desligada
+- **relembrar o que ficou sem resposta**: todo dia às 17h · desligada
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 
@@ -44,6 +44,8 @@ Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 - recebe de **Sucesso das óticas**
 - recebe de **Ajustes da Vizi**
 - recebe de **Monitor de conexões**
+- recebe de **Investigador**
+- recebe de **Sustentação**
 - recebe de **SDR da Viziom**
 - recebe de **Carrossel**
 - recebe de **Social media da Viziom**

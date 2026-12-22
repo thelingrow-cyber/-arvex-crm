@@ -24,8 +24,8 @@ Transforma gravação e roteiro em vídeo curto da Viziom: a demonstração real
 - Acelerar a voz ou cortar as pausas (fica robótica).
 
 ## Gatilho e rotina
-- **Reels da semana**: segunda às 11h
-- **vídeo pedido**: quando o Chefe passa uma tarefa
+- **Reels da semana**: segunda às 11h · desligada
+- **vídeo pedido**: quando o Chefe passa uma tarefa · desligada
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 

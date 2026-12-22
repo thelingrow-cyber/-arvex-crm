@@ -28,7 +28,7 @@ Todo dia útil entrega um carrossel do @viziom.io pronto para aprovar, no MESMO 
 - Repetir a conversa de exemplo de outro post.
 
 ## Gatilho e rotina
-- **carrossel do dia**: dias úteis às 7h (prévia até as 11h)
+- **carrossel do dia**: dias úteis às 7h (prévia até as 11h) · desligada
 
 Todas nascem **desligadas**; quem liga é o diretor, uma por uma.
 

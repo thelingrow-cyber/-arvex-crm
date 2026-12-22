@@ -93,6 +93,29 @@ def pedir_ok(slug: str, para: str, titulo: str, detalhe: str | None = None, tare
     return False
 
 
+def resolver_ok(slug: str, titulo: str, nota: str | None = None, timeout: float = 5) -> int | None:
+    """Tira da fila do OK o item que ESTE funcionário pôs com esse título e que se resolveu sozinho (ex.: a conexão voltou).
+    Devolve quantos saíram, ou None se não deu (sem token, sem rede, recusa). Nunca levanta exceção."""
+    token = token_de(slug)
+    if not token or not titulo.strip():
+        return None
+    corpo = {"tipo": "resolvido", "titulo": titulo.strip()[:200]}
+    if nota:
+        corpo["nota"] = nota.strip()[:300]
+    req = urllib.request.Request(URL, data=json.dumps(corpo).encode("utf-8"), method="POST",
+                                 headers={"Content-Type": "application/json", "x-arvex-token": token})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            n = json.loads(r.read().decode("utf-8") or "{}").get("resolvidos")
+            _anotar(f"{slug} resolvido {r.status} ({n})")
+            return n if isinstance(n, int) else None
+    except urllib.error.HTTPError as e:
+        _anotar(f"{slug} resolvido RECUSADO {e.code}")
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+        _anotar(f"{slug} resolvido SEM REDE ({type(e).__name__})")
+    return None
+
+
 def registrar(slug: str, tipo: str, resumo: str | None = None, tarefa: str | None = None, timeout: float = 5) -> bool:
     """Registra um evento. Devolve True se a sede aceitou. Nunca levanta exceção."""
     req = montar(slug, tipo, resumo, tarefa)
